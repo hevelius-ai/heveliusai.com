@@ -38,3 +38,10 @@ Proposal: https://claude.ai/artifact/Jat7ZdmzPGnPVvJgfgAS3E (28 Nov 2026). Branc
 - The owner: "no changes to existing projects", "remove any build or edits on git", "existing project are finalized and nothing is adding to them if i do not approve it", and "promps will be presented on a website", with how to use them together with the tools.
 - Done: hevelius-ai/asbuild#61, hevelius-ai/aschecked#9 and hevelius-ai/asrecorded#17 closed and their branches deleted; the three CR-4 records commits on aschecked-records reverted in a1f63ef (files as at b57e9af). The product repositories have only main.
 - The reviewed texts are saved in docs/cr-4-sources/ and become three prompt pages on the site (design section 5a). D5 (the AsRecorded tag) is the owner's own choice. Open: P1, run commands on the prompt pages.
+
+## 6. Cleanup and the last decisions (29 Nov 2026)
+
+- P1A: the prompt pages show the exact run commands, dated as tested. D5: the owner published AsRecorded v0.1.0 (04:04 UTC, tag on 5dba109).
+- AsRecorded's final check on 9c9abb7 found one false method clause; the prompt page replaces it (design section 5a).
+- Local cleanup (owner: "Yes to both"): deleted AsChecked's three message drafts in buildtools, the three shared notes files, AsRecorded's temporary clone repos/asrecorded (nothing unpushed) and the local branches docs/check-prompt (asbuild) and quick-check-prompt (aschecked); removed the PR #17 lines from asrecorded/control.md (4) and log.md (10). Kept as evidence: asrecorded/reviews/pr17-* and drafts/PR17-one-page.md.
+- Paused by the owner until the next day; next: the Fable 5.2 high review after 2026-12-01 09:00 UTC.

@@ -105,13 +105,14 @@ td.num { font-variant-numeric: tabular-nums; }
   </ul>
   <h3>Still open before the build</h3>
   <ul>
-    <li><b>P1, commands on the prompt pages.</b> Running a prompt safely needs exact commands (for AsRecorded, the read-only lock and a cost cap). The site's rule says no install commands. P1A: show the run commands on the three prompt pages only, dated as tested. P1B: describe the steps in words only. Lean: P1A, because the read-only lock is the safety; least sure of this one.</li>
-    <li><b>The AsRecorded release tag</b> (D5): the owner's choice. The owner has merged AsRecorded's own pull request #16, which sets its version to 0.1.0; no tag exists yet.</li>
+    <li>Nothing. P1 and D5 are decided (below).</li>
   </ul>
   <h3>Decided since the first version of this design</h3>
   <ul>
     <li><b>AsChecked's verdict line: 1A</b> (29 Nov): the quick-check prompt is shown exactly as tested, with a note above it to ignore its opening "safe for real users" line, which AsChecked itself never gives.</li>
     <li><b>AsRecorded's headline fix</b> (29 Nov): "at low effort, a run took about 4 minutes and cost about $1.50", used word for word here.</li>
+    <li><b>P1A</b> (29 Nov): the three prompt pages show the exact run commands, dated as tested in November 2026. Only those pages; the product pages and the main page keep the rule of no install commands.</li>
+    <li><b>D5 done by the owner</b>: AsRecorded's release v0.1.0 was published on GitHub on 29 Nov at 04:04 UTC (tag on <code>5dba109</code>). The /asrecorded Status line therefore reads "The code, the first record and the releases are on GitHub."</li>
   </ul>
   <p class="src">Sources, read on 29 November 2026: the three product folders on this computer; the reviewed texts at <code>hevelius-ai/asbuild</code> <code>a41c21e</code>, <code>hevelius-ai/aschecked</code> <code>eb36c52</code> and <code>hevelius-ai/asrecorded</code> <code>9c9abb7</code> (closed pull requests, read by commit); <code>hevelius-ai/asrecorded</code> <code>main</code>; heveliusai.com at <code>b8b2b6e</code>. Where the fact sheet below says "PR #61", "PR #9" or "PR #17", it means those commits.</p>
 </section>
@@ -523,7 +524,7 @@ td.num { font-variant-numeric: tabular-nums; }
   <h3>Order</h3>
   <ol>
     <li><b>Tuesday 1 December, after 4:00 AM Eastern:</b> Fable 5.2 at high effort reviews this design in a fresh session, read-only, against the sources in section 1, reporting only what is untrue, unsupported or missing.</li>
-    <li>The owner reads the design and the review's findings, answers P1 and D5, and approves it with any changes.</li>
+    <li>The owner reads the design and the review's findings, and approves it with any changes.</li>
     <li>The build on the branch <code>cr-4-three-tools</code>: the checks first, then the pages; screenshots for the owner before the pull request.</li>
     <li>The pull request: an independent review, the walkthrough, the merge-day check of every link and number. The owner merges; the live site is checked; cleanup.</li>
   </ol>
