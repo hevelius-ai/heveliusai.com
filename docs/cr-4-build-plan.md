@@ -32,3 +32,9 @@ Proposal: https://claude.ai/artifact/Jat7ZdmzPGnPVvJgfgAS3E (28 Nov 2026). Branc
 - AsChecked PR #9: 1A, the quick-check prompt published as tested, with a note to ignore its opening verdict line.
 - AsRecorded PR #17: PR17-3 A (push the wording fix, one Sonnet confirmation), and the headline fix: "...in all 6 runs on the recommended model; at low effort, a run took about 4 minutes and cost about $1.50." The design uses the same words; the site cites the PR #17 page, not the PDF test report, whose figures the reviews corrected in places.
 - The full design is `docs/cr-4-design.html`. Order: Fable 5.2 high review after 2026-12-01 09:00 UTC, then the owner's approval; no pull request and no build before both (owner, 29 Nov).
+
+## 5. The existing projects stay unchanged (29 Nov 2026)
+
+- The owner: "no changes to existing projects", "remove any build or edits on git", "existing project are finalized and nothing is adding to them if i do not approve it", and "promps will be presented on a website", with how to use them together with the tools.
+- Done: hevelius-ai/asbuild#61, hevelius-ai/aschecked#9 and hevelius-ai/asrecorded#17 closed and their branches deleted; the three CR-4 records commits on aschecked-records reverted in a1f63ef (files as at b57e9af). The product repositories have only main.
+- The reviewed texts are saved in docs/cr-4-sources/ and become three prompt pages on the site (design section 5a). D5 (the AsRecorded tag) is the owner's own choice. Open: P1, run commands on the prompt pages.

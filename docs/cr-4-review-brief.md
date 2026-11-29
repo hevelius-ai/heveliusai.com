@@ -21,11 +21,12 @@ Do not reopen the owner's decisions (section 1), propose new features or restyle
 ## Sources
 
 - Live site source: `site/` at commit `b8b2b6e`.
-- AsBuild: `hevelius-ai/asbuild`, PR #61 (latest head; it was `a41c21e`): `docs/with-the-check-prompt.md`, `docs/check-prompt.md`, `README.md`, `docs/DECISIONS.md` (D60, D62, D63). Local: `C:\Users\chris\Desktop\asbuild\AsBuild and the check prompt the full test report.pdf`.
-- AsChecked: `hevelius-ai/aschecked`, PR #9 (latest head; it was `268d830`): `docs/with-a-quick-check-prompt.md`, `docs/how-we-tested.md`, `README.md`. Local: `C:\Users\chris\Desktop\aschecked\AsChecked vs a strong prompt test results.pdf`, `records\s7-71\results\RESULTS.json`.
-- AsRecorded: `hevelius-ai/asrecorded`, `main` (`c1c5b11`) and PR #17 (latest head; it was `943bf3b`): `README.md`, `records/2026-11-10_to_2026-11-28/record.md`, `docs/with-the-gap-prompt.md`. Local: `C:\Users\chris\Desktop\asrecorded\BRD.md` (section 7, the wording rules), `deliverables\AsRecorded-overview.html`, `deliverables\AsRecorded-test-report.html`.
+- The reviewed prompt texts the website will present, saved byte for byte in `docs/cr-4-sources/` (its README gives each file's repository, commit and SHA-256). They came from three pull requests the owner had closed, because the existing product repositories stay unchanged: AsBuild `a41c21e`, AsChecked `eb36c52`, AsRecorded `9c9abb7`. For AsRecorded, cite these texts, not the PDF test report: their reviews corrected figures in the PDF.
+- AsBuild: `hevelius-ai/asbuild` `main`: `README.md`, `docs/DECISIONS.md` (D60, D62). Local: `C:\Users\chris\Desktop\asbuild\AsBuild and the check prompt the full test report.pdf`.
+- AsChecked: `hevelius-ai/aschecked` `main`: `README.md`, `docs/how-we-tested.md`. Local: `C:\Users\chris\Desktop\aschecked\AsChecked vs a strong prompt test results.pdf`, `records\s7-71\results\RESULTS.json`.
+- AsRecorded: `hevelius-ai/asrecorded` `main`: `README.md`, `records/2026-11-10_to_2026-11-28/record.md`. Local: `C:\Users\chris\Desktop\asrecorded\BRD.md` (section 7, the wording rules), `deliverables\AsRecorded-overview.html`.
 
-If a product pull request's head has moved since the design was written, check the design against the latest head and say where they differ.
+Also check section 5a: each prompt page's headline and sections against its source text, and that the listed changes from the source are the only ones. The product repositories must not be changed by anything in this design.
 
 ## Output
 

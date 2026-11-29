@@ -58,7 +58,7 @@ td.num { font-variant-numeric: tabular-nums; }
 <header style="display:grid;gap:.9rem">
   <p class="label">heveliusai.com · CR-4 design · for review · 29 November 2026</p>
   <h1>Three tools, one way of working: the full design</h1>
-  <p>The complete design for rebuilding heveliusai.com around AsBuild, AsChecked and AsRecorded. It takes in the owner's decisions of 29 November and the three product sessions' published reports. For every block that changes, it gives the current text and the new text in full. Every number the site will state is in the fact sheet, with its source.</p>
+  <p>The complete design for rebuilding heveliusai.com around AsBuild, AsChecked and AsRecorded. It takes in the owner's decisions of 29 November and the texts the three product sessions wrote and had reviewed, which the website now presents itself (the product repositories stay unchanged). For every block that changes, it gives the current text and the new text in full. Every number the site will state is in the fact sheet, with its source.</p>
   <div class="gate">
     <p><b>Nothing is built yet, and no pull request is opened.</b> The order the owner set:</p>
     <ol>
@@ -73,6 +73,7 @@ td.num { font-variant-numeric: tabular-nums; }
     <li><a href="#s3">The system, and the header</a></li>
     <li><a href="#s4">Main page</a></li>
     <li><a href="#s5">New page: /asrecorded</a></li>
+    <li><a href="#s5a">Three new prompt pages</a></li>
     <li><a href="#s6">/asbuild</a></li>
     <li><a href="#s7">/aschecked</a></li>
     <li><a href="#s8">/advisory, /about, /playbook, 404</a></li>
@@ -91,20 +92,28 @@ td.num { font-variant-numeric: tabular-nums; }
       <tr><td>D0</td><td>Build, in the existing site</td><td>The static site in <code>site/</code>, its checks and its deploy stay.</td></tr>
       <tr><td>D1</td><td>One site, a page per product</td><td>A new page, /asrecorded. No subdomains or new domains.</td></tr>
       <tr><td>D2</td><td>Keep the "Main" link</td><td>Eight header links (section 3).</td></tr>
-      <tr><td>D3</td><td>Publish each prompt and its report in its product repository first; favourable, but factual</td><td>The site links the three reports. Each product's section opens with the tool and its prompt as a pair; the detailed numbers stay in the reports.</td></tr>
+      <tr><td>D3</td><td>Changed later on 29 Nov: the prompts are presented on the website, with how to use each one together with its tool; the existing product repositories stay as they are (finalized); favourable, but factual</td><td>Three new prompt pages on heveliusai.com (section 5a), built from the texts the product sessions wrote and had reviewed. Each product page opens its prompt section with the tool and its prompt as a pair and links its prompt page.</td></tr>
       <tr><td>D4</td><td>Frame each product as tool plus prompt working together, factually</td><td>"Together" figures only where the tests show them (fact sheet, section 2).</td></tr>
-      <tr><td>D5</td><td>The owner tags AsRecorded before launch</td><td>The /asrecorded Status line says the releases are on GitHub.</td></tr>
+      <tr><td>D5</td><td>A release tag for AsRecorded: the owner's own step, only if the owner wants it (existing projects get nothing without the owner's approval)</td><td>The /asrecorded Status line has two versions; the build uses the one that is true on build day (section 5).</td></tr>
       <tr><td>D6</td><td>Our own record on the main page; no new offer; the owner reviews before publishing</td><td>The main page shows every count of the first record.</td></tr>
     </tbody>
   </table></div>
+  <h3>What happened to the product pull requests</h3>
+  <ul>
+    <li>The owner decided on 29 Nov that the existing projects are finalized and get nothing without the owner's approval. The three draft pull requests (<a href="https://github.com/hevelius-ai/asbuild/pull/61">hevelius-ai/asbuild#61</a>, <a href="https://github.com/hevelius-ai/aschecked/pull/9">hevelius-ai/aschecked#9</a>, <a href="https://github.com/hevelius-ai/asrecorded/pull/17">hevelius-ai/asrecorded#17</a>) are closed and their branches deleted; the three records commits pushed to the private <code>aschecked-records</code> are reverted (<code>a1f63ef</code>; its files are as they were at <code>b57e9af</code>). The product repositories have only <code>main</code>, unchanged by this work.</li>
+    <li>Their texts are kept as sources for the website, read by commit: AsBuild <code>a41c21e</code> (both reviewers APPROVE), AsChecked <code>eb36c52</code> (both APPROVE), AsRecorded <code>9c9abb7</code> (three review rounds; its last confirmation was still running when the pull request closed).</li>
+  </ul>
   <h3>Still open before the build</h3>
   <ul>
-    <li><b>The three product pull requests</b>, each a draft waiting for the owner: <a href="https://github.com/hevelius-ai/asbuild/pull/61">hevelius-ai/asbuild#61</a> (reviewed by Opus 5.5 and Sonnet 5.5 at high effort, both APPROVE), <a href="https://github.com/hevelius-ai/aschecked/pull/9">hevelius-ai/aschecked#9</a> (both reviews running) and <a href="https://github.com/hevelius-ai/asrecorded/pull/17">hevelius-ai/asrecorded#17</a> (review round 2 running). The site links their pages, so all three must be merged before the build, and the links are checked again on merge day.</li>
-    <li><b>AsChecked's verdict line: decided 1A</b> (29 Nov): the quick-check prompt is published as tested, with a note to ignore its opening "safe for real users" line. The site links the report page, not the prompt file.</li>
-    <li><b>AsRecorded: decided PR17-3 A and the headline fix</b> (29 Nov): its report's headline now says "at low effort, a run took about 4 minutes and cost about $1.50", and this design uses the same words.</li>
-    <li><b>The AsRecorded release tag</b> (D5), the owner's step, after its pull request merges.</li>
+    <li><b>P1, commands on the prompt pages.</b> Running a prompt safely needs exact commands (for AsRecorded, the read-only lock and a cost cap). The site's rule says no install commands. P1A: show the run commands on the three prompt pages only, dated as tested. P1B: describe the steps in words only. Lean: P1A, because the read-only lock is the safety; least sure of this one.</li>
+    <li><b>The AsRecorded release tag</b> (D5): the owner's choice. The owner has merged AsRecorded's own pull request #16, which sets its version to 0.1.0; no tag exists yet.</li>
   </ul>
-  <p class="src">Sources, read on 29 November 2026: the three product folders on this computer; the public repositories at <code>hevelius-ai/asbuild</code> PR #61 head <code>a41c21e</code>, <code>hevelius-ai/aschecked</code> PR #9 head <code>268d830</code>, <code>hevelius-ai/asrecorded</code> <code>main</code> <code>c1c5b11</code> and PR #17 head <code>943bf3b</code>; heveliusai.com at <code>b8b2b6e</code>.</p>
+  <h3>Decided since the first version of this design</h3>
+  <ul>
+    <li><b>AsChecked's verdict line: 1A</b> (29 Nov): the quick-check prompt is shown exactly as tested, with a note above it to ignore its opening "safe for real users" line, which AsChecked itself never gives.</li>
+    <li><b>AsRecorded's headline fix</b> (29 Nov): "at low effort, a run took about 4 minutes and cost about $1.50", used word for word here.</li>
+  </ul>
+  <p class="src">Sources, read on 29 November 2026: the three product folders on this computer; the reviewed texts at <code>hevelius-ai/asbuild</code> <code>a41c21e</code>, <code>hevelius-ai/aschecked</code> <code>eb36c52</code> and <code>hevelius-ai/asrecorded</code> <code>9c9abb7</code> (closed pull requests, read by commit); <code>hevelius-ai/asrecorded</code> <code>main</code>; heveliusai.com at <code>b8b2b6e</code>. Where the fact sheet below says "PR #61", "PR #9" or "PR #17", it means those commits.</p>
 </section>
 
 <section id="s2" aria-labelledby="s2-h">
@@ -125,7 +134,7 @@ td.num { font-variant-numeric: tabular-nums; }
       <tr><td>AsRecorded was built with AsBuild wired in; each of its four stories had its checks agreed in plain words before it was built</td><td>AsRecorded README, "Built with AsBuild"; overview, "How it was built"</td><td></td></tr>
     </tbody>
   </table></div>
-  <p class="small muted">Model names, costs per run and version numbers stay in the reports. The site's rule of no version numbers and no install commands holds. The one cost on the site is the gap prompt's $1.50 a run, a price a reader would pay.</p>
+  <p class="small muted">This table covers the product pages and the main page. There, the site's rule of no version numbers and no install commands holds, and the one cost is the gap prompt's $1.50 a run, a price a reader would pay. The three prompt pages (section 5a) carry their source texts' detailed results, model names and run commands, because a reader needs them to run a prompt as tested (P1).</p>
 </section>
 
 <section id="s3" aria-labelledby="s3-h">
@@ -261,7 +270,7 @@ td.num { font-variant-numeric: tabular-nums; }
   <div class="box new">
     <p class="label">With the gap prompt · "For what the record cannot show"</p>
     <p>AsRecorded and the gap prompt split the work. The tool writes the record by fixed rules; the prompt answers the questions the record cannot show but GitHub can, such as which workflow posted a check, which checks ran on commits pushed directly, and what a history rewrite replaced. On our first real record, with the tool's record in hand, the prompt answered every one of those questions correctly in all 6 runs on the recommended model; at low effort, a run took about 4 minutes and cost about $1.50. Where no one can answer from GitHub's history, it said "not shown" and made nothing up, in every run.</p>
-    <p>The prompt's answers go beside the record, not in it, marked as written by an AI model. The tool itself still never calls one. [The report has both prompts and every result.]</p>
+    <p>The prompt's answers go beside the record, not in it, marked as written by an AI model. The tool itself still never calls one. [Both prompts, how to run them with AsRecorded, and every result] (links /asrecorded-prompt)</p>
   </div>
   <div class="box new">
     <p class="label">Evidence · "The first real record"</p>
@@ -297,7 +306,42 @@ td.num { font-variant-numeric: tabular-nums; }
     <p><b>What you need.</b> Python and GitHub's own command-line tool, signed in to an account that can read the repositories. You write one short settings file: the repositories, the period, any accounts you declare agent-operated. The steps are in the README.</p>
     <p><b>Status.</b> AsRecorded is free and open source under the MIT licence. The code, the first record and the releases are on GitHub. It was built with AsBuild wired in and has no code specific to AsBuild: it runs on any GitHub repository. Nothing more is planned until a user asks: write to contact@heveliusai.com to say what you need.</p>
   </div>
-  <p class="small muted">Links on this page: <code>https://github.com/hevelius-ai/asrecorded</code>, its <code>#readme</code>, the record at <code>…/blob/main/records/2026-11-10_to_2026-11-28/record.md</code>, and the report at <code>…/blob/main/docs/with-the-gap-prompt.md</code>. If PR #17 merges with another path, the build uses the merged one.</p>
+  <p class="small muted">Links on this page: <code>https://github.com/hevelius-ai/asrecorded</code>, its <code>#readme</code>, the record at <code>…/blob/main/records/2026-11-10_to_2026-11-28/record.md</code> (all on its unchanged <code>main</code>), and <code>/asrecorded-prompt</code> on this site.</p>
+  <p class="small muted">Status line, two versions: with a release tag, "The code, the first record and the releases are on GitHub."; without one, "The code and the first record are on GitHub." The build uses whichever is true that day.</p>
+</section>
+
+<section id="s5a" aria-labelledby="s5a-h">
+  <h2 id="s5a-h">5a. Three new prompt pages</h2>
+  <p>Each prompt is shown on the website exactly as tested, beside how to use it together with its tool. Each page is built from the document its product session wrote and had reviewed in fresh sessions by Opus 5.5 and Sonnet 5.5 at high effort. It changes only what the website needs: links to repository files become links on this site or to the product's public README, "Back to the README" lines go, and the site's word rules apply everywhere except inside the prompt boxes. The full source texts are saved for the build and for the Fable review.</p>
+  <div class="table"><table>
+    <thead><tr><th>Page and address</th><th>Built from (read by commit)</th><th>Sections, in order</th></tr></thead>
+    <tbody>
+      <tr><td><b>AsBuild with the check prompt</b><br><code>/asbuild-prompt</code></td><td><code>hevelius-ai/asbuild</code> <code>a41c21e</code>: <code>docs/with-the-check-prompt.md</code>, <code>docs/check-prompt.md</code></td><td>Headline; when to use AsBuild, the prompt or both (the walkthrough and the use-case map); how to run it; the prompt, in a copy box; how it was tested; results by area; which model to run it on; limits (what was not tested, the one correct build the prompt rejected, AsBuild's limits, the prompt's limits, this test's limits)</td></tr>
+      <tr><td><b>AsChecked with a quick-check prompt</b><br><code>/aschecked-prompt</code></td><td><code>hevelius-ai/aschecked</code> <code>eb36c52</code>: <code>docs/with-a-quick-check-prompt.md</code>, <code>paste/quick-check-prompt.md</code></td><td>Headline; when to use which; how to run it; how to merge the two reports; the prompt, in a copy box, with the 1A note above it; the prompt's limits; how we tested it; detailed results</td></tr>
+      <tr><td><b>AsRecorded with the gap prompt</b><br><code>/asrecorded-prompt</code></td><td><code>hevelius-ai/asrecorded</code> <code>9c9abb7</code>: <code>docs/with-the-gap-prompt.md</code>, <code>prompts/README.md</code>, <code>prompts/gap-prompt.md</code>, <code>prompts/full-prompt.md</code></td><td>Headline; who does what (how each helps the other, the workflow); use cases; a worked example; practical advice; how to run them read-only, with a cost cap; the gap prompt and the full prompt, each in a copy box; how it was tested; detailed results; limits</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The three headlines, word for word</h3>
+  <div class="box new"><p class="label">/asbuild-prompt</p><p>AsBuild and the check prompt work as a pair. AsBuild runs by itself on every pull request; the prompt takes a second look when AsBuild says PROVEN on a change that matters. Together they gave the right answer on 71 of 73 hard cases (97%). AsBuild's WAITING FOR YOU, NOT PROVEN and UNRESOLVED were right every time (29 of 29), and the prompt caught 15 of the 16 builds AsBuild passed but should not have. The cases are small apps built for the test, two of them real pull requests, so the numbers show the pattern, not real-world rates.</p></div>
+  <div class="box new"><p class="label">/aschecked-prompt</p><p>AsChecked and a quick-check prompt look for problems in different ways, so together they miss less. On two real projects, over three rounds, they found all 18 confirmed serious problems that any review found: AsChecked alone found 17, the prompt alone 14. On 13 apps with planted problems, both found the most serious problem in every run, and neither raised a false alarm on the 3 apps built correctly. The apps and the two projects are our own.</p></div>
+  <div class="box new"><p class="label">/asrecorded-prompt</p><p>AsRecorded and the gap prompt split the work. The tool writes the record by fixed rules; the prompt answers the questions the record cannot show but GitHub can. On our first real record, the tool listed all 128 changes, and with its record in hand the prompt answered every one of those questions correctly in all 6 runs on the recommended model; at low effort, a run took about 4 minutes and cost about $1.50. Where no one can answer from GitHub's history, it said "not shown" and made nothing up, in every run. The test covers one period of our own repositories.</p></div>
+
+  <h3>The changes from the source documents</h3>
+  <ul>
+    <li><b>All three:</b> links to files in the repository become links to the copy box on the same page; a reader copies the prompt from the page, not from GitHub. Links to a product's README stay, to its public <code>main</code>.</li>
+    <li><b>/asbuild-prompt:</b> the run steps and the PowerShell commands stay as written (P1A), with "as tested in November 2026".</li>
+    <li><b>/aschecked-prompt:</b> step 1 becomes "Copy the prompt from the box below"; step 2 links the AsChecked README's "In the Claude Code desktop app" steps. Above the prompt, the 1A note: the prompt opens with a verdict on whether the app is safe for real users; ignore that line, because AsChecked never gives that verdict, and a "safe" beside a list of problems confuses.</li>
+    <li><b>/asrecorded-prompt:</b> the read-only way to run the prompts and its known gaps (the forms the lock does not catch) stay, with the commands (P1A). Its numbers are the corrected ones at <code>9c9abb7</code>, never the PDF test report's.</li>
+  </ul>
+
+  <h3>How the pages behave</h3>
+  <ul>
+    <li>Each prompt sits in a box that scrolls on its own, in the site's monospaced face, with a "Copy prompt" button. Without scripts the text stays selectable, as the e-mail address works today.</li>
+    <li>The prompt text on the page is byte for byte the tested text: a check compares it with a hash of the source file.</li>
+    <li>The prompts themselves contain words the site never uses in its own voice (AsRecorded's prompts list the words a record must never use; AsChecked's asks whether an app is safe). The word checks skip only the prompt boxes, which are marked as quoted prompt text.</li>
+    <li>The pages are not in the header. Each has the header, a line back to its product page, and the contact block. They are in the sitemap and share their product's share image.</li>
+  </ul>
 </section>
 
 <section id="s6" aria-labelledby="s6-h">
@@ -327,7 +371,7 @@ td.num { font-variant-numeric: tabular-nums; }
     <p class="label">With the check prompt · "A second look before you merge"</p>
     <p>AsBuild and the check prompt work as a pair. AsBuild runs by itself on every pull request; the prompt takes a second look when AsBuild says PROVEN on a change that matters. Together they gave the right answer on 71 of 73 hard cases (97%) in our tests.</p>
     <p>Each is strong where the other is not. AsBuild's WAITING FOR YOU, NOT PROVEN and UNRESOLVED were right every time (29 of 29), and it runs out of the builder's reach, with fixed rules, a receipt and no model cost. The prompt, run in a fresh session that did not do the build, reads the code, tries the app and runs the other tests again, and it caught 15 of the 16 builds AsBuild passed but should not have.</p>
-    <p>The cases are small apps built for the test, two of them real pull requests, so the numbers show the pattern, not real-world rates. [The report has the prompt, how to run it and every result.]</p>
+    <p>The cases are small apps built for the test, two of them real pull requests, so the numbers show the pattern, not real-world rates. [The prompt, how to run it with AsBuild, and every result] (links /asbuild-prompt)</p>
   </div>
 
   <h3>"What AsBuild does not do": one item added</h3>
@@ -347,7 +391,7 @@ td.num { font-variant-numeric: tabular-nums; }
   <h3>"How it was tested": one paragraph added after the benchmark paragraph</h3>
   <div class="box new">
     <p class="label">New paragraph</p>
-    <p>We also tested AsChecked beside a well-written quick-check prompt, in the same tool with the same model, on 16 apps it was never tuned on and two real projects. The two look for problems in different ways, so together they miss less: on the two real projects, over three rounds, they found all 18 confirmed serious problems that any review found, AsChecked alone 17 and the prompt alone 14. By the rule we fixed before the first run, AsChecked also found more known problems than the prompt in every round. [The report has the prompt and every result.]</p>
+    <p>We also tested AsChecked beside a well-written quick-check prompt, in the same tool with the same model, on 16 apps it was never tuned on and two real projects. The two look for problems in different ways, so together they miss less: on the two real projects, over three rounds, they found all 18 confirmed serious problems that any review found, AsChecked alone 17 and the prompt alone 14. By the rule we fixed before the first run, AsChecked also found more known problems than the prompt in every round. [The prompt, how to run it with AsChecked, and every result] (links /aschecked-prompt)</p>
   </div>
   <p class="small muted">The benchmark paragraph and the AsBuild paragraph stay as they are.</p>
 
@@ -355,7 +399,7 @@ td.num { font-variant-numeric: tabular-nums; }
   <div class="box new">
     <p class="label">With a prompt · "While you build, and before you go live"</p>
     <p>Use the quick-check prompt while you build: it is cheaper and quicker, so you can run it after each change. Run AsChecked before real people, money or personal data are involved, and whenever your publishing or deploy setup changes. For an app going public, run both in separate sessions and list each problem once.</p>
-    <p>Use the prompt only on your own project with no real keys in it: in our tests it once listed the names in a home folder outside the project, and it repeated pieces of key-like values in its own working notes. AsChecked did neither. [How to run them together]</p>
+    <p>Use the prompt only on your own project with no real keys in it: in our tests it once listed the names in a home folder outside the project, and it repeated pieces of key-like values in its own working notes. AsChecked did neither. [How to run them together] (links /aschecked-prompt)</p>
   </div>
   <p class="small muted">Unchanged: the hero, "Why", "Your project checks" drawing, the report illustration, "How it works", "What AsChecked is not", "Which tools it works in", the hand review, Status.</p>
 </section>
@@ -407,8 +451,10 @@ td.num { font-variant-numeric: tabular-nums; }
       <tr><td>/asrecorded description</td><td>(new)</td><td>AsRecorded is a free, open-source tool that reads the history of GitHub repositories and writes a record of how each change reached the default branch: who or what built it, who or what let it in, and what checked it.</td></tr>
       <tr><td>/about description</td><td>…founded in 2026 by Christopher Zaczek after fifteen years of transformation work with global banks.</td><td>Unchanged</td></tr>
       <tr><td>Structured data</td><td>Main page: Organization and WebSite</td><td>/asrecorded gets a SoftwareApplication entry like /asbuild's (free, MIT, its repository); the Organization names three tools where it names two</td></tr>
-      <tr><td>Sitemap</td><td>Six pages</td><td>Seven pages, in header order, with the build day as their date</td></tr>
-      <tr><td>Share image</td><td>One per page</td><td>New <code>img/share-asrecorded.png</code>, made by the existing image tool in the same style</td></tr>
+      <tr><td>Sitemap</td><td>Six pages</td><td>Ten pages: the seven header pages in header order, then the three prompt pages, with the build day as their date</td></tr>
+      <tr><td>Share image</td><td>One per page</td><td>New <code>img/share-asrecorded.png</code>, made by the existing image tool in the same style; each prompt page uses its product's image</td></tr>
+      <tr><td>Prompt page titles</td><td>(new)</td><td>"AsBuild with the check prompt | Hevelius AI Group"; "AsChecked with a quick-check prompt | Hevelius AI Group"; "AsRecorded with the gap prompt | Hevelius AI Group"</td></tr>
+      <tr><td>Prompt page descriptions</td><td>(new)</td><td>/asbuild-prompt: "How to use AsBuild with the check prompt as a second look before you merge: when to use which, the prompt as tested, how to run it, and what our tests found." /aschecked-prompt: "How to use AsChecked with a quick-check prompt while you build and before you go live: when to use which, the prompt as tested, how to run it, and what our tests found." /asrecorded-prompt: "How to use AsRecorded with the gap prompt for what a record cannot show: who does what, the prompts as tested, how to run them read-only, and what our tests found."</td></tr>
     </tbody>
   </table></div>
   <p class="small muted">After launch, the owner's steps: AsRecorded's GitHub About website set to <code>https://heveliusai.com/asrecorded</code>; the publish checklist (link previews, PageSpeed, a real phone, Search Console, IndexNow for the seven addresses).</p>
@@ -426,8 +472,12 @@ td.num { font-variant-numeric: tabular-nums; }
       <tr><td>CR4-4</td><td>Every sentence with a number from the fact sheet appears exactly as written there, and no other test number appears on the site; "together" never claims AsBuild and its prompt beat the prompt alone.</td></tr>
       <tr><td>CR4-5</td><td>Every place that names the tools names all three: the main page mission and playbook teaser, the contact lines, /about (text and cards), /advisory's approach, /playbook's hero and contact, the 404 page's list, the main page description.</td></tr>
       <tr><td>CR4-6</td><td>The main page picture: the wide and tall drawings carry the same words; its text alternative names the five steps in order; every word at 13px or more at 360px.</td></tr>
-      <tr><td>CR4-7</td><td>The off-site links are exactly the reviewed list: the CR-3 list plus the AsRecorded repository, its README, its first record, and the three reports. Each is opened by hand on merge day.</td></tr>
-      <tr><td>CR4-8</td><td>The sitemap lists seven pages in header order; every page has its share image; the accessibility scan passes on /asrecorded in both themes.</td></tr>
+      <tr><td>CR4-7</td><td>The off-site links are exactly the reviewed list: the CR-3 list plus the AsRecorded repository, its README, its first record, and the AsChecked README's desktop-app steps. Nothing links a closed pull request or a deleted branch. Each is opened by hand on merge day.</td></tr>
+      <tr><td>CR4-8</td><td>The sitemap lists ten pages in the order of section 9; every page has its share image; the accessibility scan passes on /asrecorded and the three prompt pages in both themes.</td></tr>
+      <tr><td>CR4-9</td><td>Each prompt box holds its prompt byte for byte as tested: its text matches the SHA-256 of the source file at its commit, listed in <code>docs/cr-4-sources/README.md</code> (AsChecked's prompt is the same text as its frozen copy, whose hash differs only because that copy has Windows line endings).</td></tr>
+      <tr><td>CR4-10</td><td>The word checks run on every prompt page outside the marked prompt boxes; /asrecorded-prompt also keeps AsRecorded's own word rules there.</td></tr>
+      <tr><td>CR4-11</td><td>Each "Copy prompt" button copies the whole prompt, says so in words, and falls back to selecting it; with scripts off, the prompt is still on the page and selectable.</td></tr>
+      <tr><td>CR4-12</td><td>Each product page links its prompt page, and each prompt page links back to its product page.</td></tr>
     </tbody>
   </table></div>
   <p class="small muted">CR-3 checks updated: CR3-2 (header), CR3-3 (AsChecked lines), CR3-8 (link list), CR3-9 (pictures), "CR-3: About names…", "Advisory's approach names all three". The raw-file claim-word check covers the new page.</p>
@@ -439,10 +489,12 @@ td.num { font-variant-numeric: tabular-nums; }
     <thead><tr><th>#</th><th>Risk</th><th>What stops it</th></tr></thead>
     <tbody>
       <tr><td>1</td><td>Eight header links break onto two lines or become hard to tap between 640 and 1024px.</td><td>CR4-1; if it fails, "Menu" stays up to 768px, and the owner sees screenshots before the pull request.</td></tr>
-      <tr><td>2</td><td>A product report changes its path or its numbers before it merges, and the site then links a missing page or quotes an old number.</td><td>The build starts only after the three product pull requests merge; the merge-day check opens every link and compares every number with the merged reports.</td></tr>
+      <tr><td>2</td><td>A prompt on the site drifts from the tested text (a smart quote, a line ending, an edit), so readers run an untested prompt.</td><td>CR4-9 compares each prompt box with the hash of its source file; the build copies the text, never retypes it.</td></tr>
+      <tr><td>2b</td><td>The run commands go out of date as the AI tools change their options.</td><td>Each command is dated "as tested in November 2026"; P1 is the owner's choice.</td></tr>
       <tr><td>3</td><td>"Together" wording reads as more than the tests show (AsBuild with its prompt did not beat the prompt alone; AsChecked's 18 is out of what the reviews found, not an answer key).</td><td>The fact sheet carries each qualifier; CR4-4 pins each sentence; the Fable review checks each against its source.</td></tr>
       <tr><td>4</td><td>A word AsRecorded never uses slips onto its page.</td><td>CR4-3 on the text and the raw file.</td></tr>
       <tr><td>5</td><td>AsRecorded is not tagged at launch, so "the releases are on GitHub" is untrue.</td><td>On build day the Status line is checked against GitHub; without a tag it reads "The code and the first record are on GitHub".</td></tr>
+      <tr><td>5b</td><td>The build or a session touches a finalized product repository again.</td><td>The owner's rule (29 Nov): nothing is added to an existing project without the owner's approval of that exact change. The build reads the product repositories only; every brief carries the rule.</td></tr>
       <tr><td>6</td><td>A private name or value reaches the site (the first record covers one private repository).</td><td>The site shows only counts and two rows from a public repository; CR4-7 limits the links.</td></tr>
       <tr><td>7</td><td>The main page grows too long with a third product section.</td><td>The new section has the same parts as the other two and no more; the owner reviews the screenshots.</td></tr>
     </tbody>
@@ -453,7 +505,7 @@ td.num { font-variant-numeric: tabular-nums; }
   <h2 id="s12-h">12. Done, budget and order</h2>
   <h3>"Done", in three lines</h3>
   <ol>
-    <li>Every page names the three tools, and every sentence about a product matches its merged repository and reports on the day of launch, checked by the site's tests and by hand.</li>
+    <li>Every page names the three tools, every sentence about a product matches its repository and the reviewed texts on the day of launch, and the three prompt pages show each prompt exactly as tested, checked by the site's tests and by hand.</li>
     <li>/asrecorded is live, with its six patterns and its "cannot show" list word for word.</li>
     <li>The owner approved this design after the Fable review; one independent review of the pull request ends APPROVE; a first-time-user walkthrough finds no BLOCKER.</li>
   </ol>
@@ -461,7 +513,7 @@ td.num { font-variant-numeric: tabular-nums; }
   <div class="table"><table>
     <thead><tr><th>Line</th><th>Estimate</th><th>Report at</th><th>Hard stop</th></tr></thead>
     <tbody>
-      <tr><td>Agent hours (design, done; build, review, walkthrough)</td><td class="num">10 to 16</td><td class="num">13</td><td class="num">20</td></tr>
+      <tr><td>Agent hours (design, done; build, review, walkthrough)</td><td class="num">was 10 to 16, now 14 to 22 (three prompt pages and the copy button)</td><td class="num">was 13, now 18</td><td class="num">was 20, now 26</td></tr>
       <tr><td>Owner hours</td><td class="num">2 to 3</td><td class="num">2.5</td><td class="num">4</td></tr>
       <tr><td>Review and walkthrough cost</td><td class="num">$25 to $50</td><td class="num">$40</td><td class="num">$70</td></tr>
       <tr><td>Calendar, after the owner's approval</td><td class="num">3 to 5 days</td><td class="num">4</td><td class="num">7</td></tr>
@@ -470,8 +522,7 @@ td.num { font-variant-numeric: tabular-nums; }
   <h3>Order</h3>
   <ol>
     <li><b>Tuesday 1 December, after 4:00 AM Eastern:</b> Fable 5.2 at high effort reviews this design in a fresh session, read-only, against the sources in section 1, reporting only what is untrue, unsupported or missing.</li>
-    <li>The owner reads the design and the review's findings, and approves it with any changes.</li>
-    <li>The owner merges the three product pull requests and tags AsRecorded.</li>
+    <li>The owner reads the design and the review's findings, answers P1 and D5, and approves it with any changes.</li>
     <li>The build on the branch <code>cr-4-three-tools</code>: the checks first, then the pages; screenshots for the owner before the pull request.</li>
     <li>The pull request: an independent review, the walkthrough, the merge-day check of every link and number. The owner merges; the live site is checked; cleanup.</li>
   </ol>
