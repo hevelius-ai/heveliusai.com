@@ -26,3 +26,9 @@ Proposal: https://claude.ai/artifact/Jat7ZdmzPGnPVvJgfgAS3E (28 Nov 2026). Branc
 2. D3A: one pull request per product repository, each adding the prompt and a public report page; drafts for the owner's review, merged by the owner.
 3. Mock-up of the site changes, with screenshots, for the owner's yes.
 4. The build, the checks first; review (Fable 5.2 high, after its weekly reset on 1 Dec 09:00 UTC) and a walkthrough; the owner reviews and merges.
+
+## 4. Later owner decisions (29 Nov 2026)
+
+- AsChecked PR #9: 1A, the quick-check prompt published as tested, with a note to ignore its opening verdict line.
+- AsRecorded PR #17: PR17-3 A (push the wording fix, one Sonnet confirmation), and the headline fix: "...in all 6 runs on the recommended model; at low effort, a run took about 4 minutes and cost about $1.50." The design uses the same words; the site cites the PR #17 page, not the PDF test report, whose figures the reviews corrected in places.
+- The full design is `docs/cr-4-design.html`. Order: Fable 5.2 high review after 2026-12-01 09:00 UTC, then the owner's approval; no pull request and no build before both (owner, 29 Nov).
