@@ -1,0 +1,28 @@
+# CR-4 build plan: three tools, one way of working
+
+Proposal: https://claude.ai/artifact/Jat7ZdmzPGnPVvJgfgAS3E (28 Nov 2026). Branch `cr-4-three-tools`. Times UTC.
+
+## 1. Owner's decisions (29 Nov 2026, about 02:00)
+
+| Id | Decision | Note |
+| --- | --- | --- |
+| D0 | D0-1: build, in the existing site | |
+| D1 | D1A: one site, a page per product | |
+| D2 | Keep the "Main" link | Header becomes eight links: Main, AsBuild, AsChecked, AsRecorded, Playbook, Advisory, About, Contact. The mock-up must show it still fits from 640 to 1024px (CR3-2) |
+| D3 | D3A: publish each prompt and its test report in its product repository first | The reports present the tool and its prompt as one system, favourable to using the product, but every sentence true and sourced; no raw number dumps |
+| D4 | Frame each product as tool plus prompt, working together | "Together they cover almost 100%" only where the tests show it: see section 2 |
+| D5 | D5A: the owner tags AsRecorded before launch | Owner's step |
+| D6 | D6A: our own record on the main page; no new offer | The owner reviews before publishing |
+
+## 2. What "together" really covers (from the test results)
+
+- **AsBuild + check prompt:** right on 71 of 73 hard cases (97%). Source: "AsBuild and the check prompt: the full test report", summary.
+- **AsChecked + quick-check prompt:** on the two real projects, all 18 confirmed serious problems that any review found over three rounds (AsChecked alone 17, the prompt alone 14). In each single round, one review from each found 15. On the 13 planted apps, both found the most serious problem in every run (39 of 39 each). The sandbox has no "almost 100%" figure to quote: the report gives counts per round (44, 44, 45 together), not a share of the planted total. Source: "AsChecked vs a strong prompt", "Using both together"; `records/s7-71/results/RESULTS.json`.
+- **AsRecorded + gap prompt:** the tool listed all 128 changes and all 1152 cells; with the tool's record, the prompt on Sonnet 5.5 answered every question GitHub's data can answer (G1, G2, G3, G5) in 6 of 6 runs, and made nothing up on the questions no one can answer, in every run. Source: the AsRecorded test report, sections 4 and 5.
+
+## 3. Order
+
+1. Owner approves the three report headlines (full text in chat, 29 Nov).
+2. D3A: one pull request per product repository, each adding the prompt and a public report page; drafts for the owner's review, merged by the owner.
+3. Mock-up of the site changes, with screenshots, for the owner's yes.
+4. The build, the checks first; review (Fable 5.2 high, after its weekly reset on 1 Dec 09:00 UTC) and a walkthrough; the owner reviews and merges.

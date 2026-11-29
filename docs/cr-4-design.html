@@ -1,0 +1,481 @@
+<title>CR-4 Website Design</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
+<style>
+/* Layout: one reading column like heveliusai.com. Current text in grey boxes, new text in blue boxes, facts in tables. */
+:root {
+  --bg: #F5F6F8; --surface: #FFFFFF; --fg: #0B1F3A; --muted: #44546B; --rule: #D3D8E0;
+  --link: #1B4B8F; --new: #EEF3FA; --new-edge: #1B4B8F; --old: #EFF0F2; --old-edge: #8A94A3; --warn: #8A4B00;
+  --display: "Montserrat", "Avenir Next", "Segoe UI", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1626; --surface: #132036; --fg: #E6ECF5; --muted: #A5B3C7; --rule: #2A3A55;
+  --link: #8DB6F2; --new: #17284A; --new-edge: #8DB6F2; --old: #1A2436; --old-edge: #6E7C92; --warn: #F2B266; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1626; --surface: #132036; --fg: #E6ECF5; --muted: #A5B3C7; --rule: #2A3A55;
+  --link: #8DB6F2; --new: #17284A; --new-edge: #8DB6F2; --old: #1A2436; --old-edge: #6E7C92; --warn: #F2B266; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.65 var(--body); }
+.wrap { max-width: 52rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+section { display: grid; gap: 1rem; min-width: 0; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.7rem); }
+h2 { font-size: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.15rem; margin-top: .5rem; }
+h4 { font-family: var(--body); font-size: 1rem; font-weight: 600; }
+p, ul, ol { margin: 0; }
+ul, ol { padding-left: 1.25rem; display: grid; gap: .4rem; }
+a { color: var(--link); }
+.label { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+.src { font-size: .85rem; color: var(--muted); }
+code { font: .88em var(--mono); overflow-wrap: anywhere; }
+.table { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; }
+.pair { display: grid; gap: .6rem; }
+.box { padding: .85rem 1rem; display: grid; gap: .55rem; border-radius: 0 6px 6px 0; min-width: 0; }
+.box .label { margin-bottom: .1rem; }
+.old { background: var(--old); border-left: 3px solid var(--old-edge); }
+.new { background: var(--new); border-left: 3px solid var(--new-edge); }
+.new .label { color: var(--new-edge); }
+.gate { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; display: grid; gap: .5rem; }
+.warn { color: var(--warn); }
+.toc { columns: 2 16rem; column-gap: 2rem; }
+.toc li { break-inside: avoid; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+
+<header style="display:grid;gap:.9rem">
+  <p class="label">heveliusai.com · CR-4 design · for review · 29 November 2026</p>
+  <h1>Three tools, one way of working: the full design</h1>
+  <p>The complete design for rebuilding heveliusai.com around AsBuild, AsChecked and AsRecorded. It takes in the owner's decisions of 29 November and the three product sessions' published reports. For every block that changes, it gives the current text and the new text in full. Every number the site will state is in the fact sheet, with its source.</p>
+  <div class="gate">
+    <p><b>Nothing is built yet, and no pull request is opened.</b> The order the owner set:</p>
+    <ol>
+      <li>A Fable 5.2 review of this design at high effort, after its weekly reset on Tuesday 1 December at 4:00 AM Eastern (09:00 UTC).</li>
+      <li>The owner reads it and approves it, with any changes.</li>
+      <li>Only then the build, and the pull request.</li>
+    </ol>
+  </div>
+  <ol class="toc">
+    <li><a href="#s1">Decisions and what is still open</a></li>
+    <li><a href="#s2">Fact sheet: every number and its source</a></li>
+    <li><a href="#s3">The system, and the header</a></li>
+    <li><a href="#s4">Main page</a></li>
+    <li><a href="#s5">New page: /asrecorded</a></li>
+    <li><a href="#s6">/asbuild</a></li>
+    <li><a href="#s7">/aschecked</a></li>
+    <li><a href="#s8">/advisory, /about, /playbook, 404</a></li>
+    <li><a href="#s9">Page titles, descriptions, sitemap and share images</a></li>
+    <li><a href="#s10">Checks to write first</a></li>
+    <li><a href="#s11">Premortem</a></li>
+    <li><a href="#s12">Done, budget and order</a></li>
+  </ol>
+</header>
+
+<section id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h">1. Decisions and what is still open</h2>
+  <div class="table"><table>
+    <thead><tr><th>Id</th><th>The owner's decision (29 Nov 2026)</th><th>What it means in this design</th></tr></thead>
+    <tbody>
+      <tr><td>D0</td><td>Build, in the existing site</td><td>The static site in <code>site/</code>, its checks and its deploy stay.</td></tr>
+      <tr><td>D1</td><td>One site, a page per product</td><td>A new page, /asrecorded. No subdomains or new domains.</td></tr>
+      <tr><td>D2</td><td>Keep the "Main" link</td><td>Eight header links (section 3).</td></tr>
+      <tr><td>D3</td><td>Publish each prompt and its report in its product repository first; favourable, but factual</td><td>The site links the three reports. Each product's section opens with the tool and its prompt as a pair; the detailed numbers stay in the reports.</td></tr>
+      <tr><td>D4</td><td>Frame each product as tool plus prompt working together, factually</td><td>"Together" figures only where the tests show them (fact sheet, section 2).</td></tr>
+      <tr><td>D5</td><td>The owner tags AsRecorded before launch</td><td>The /asrecorded Status line says the releases are on GitHub.</td></tr>
+      <tr><td>D6</td><td>Our own record on the main page; no new offer; the owner reviews before publishing</td><td>The main page shows every count of the first record.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Still open before the build</h3>
+  <ul>
+    <li><b>The three product pull requests</b>, each a draft waiting for the owner: <a href="https://github.com/hevelius-ai/asbuild/pull/61">hevelius-ai/asbuild#61</a> (reviewed by Opus 5.5 and Sonnet 5.5 at high effort, both APPROVE), <a href="https://github.com/hevelius-ai/aschecked/pull/9">hevelius-ai/aschecked#9</a> (both reviews running) and <a href="https://github.com/hevelius-ai/asrecorded/pull/17">hevelius-ai/asrecorded#17</a> (review round 2 running). The site links their pages, so all three must be merged before the build, and the links are checked again on merge day.</li>
+    <li><b>AsChecked's 1A or 1B</b>: publish the quick-check prompt as tested with a note to ignore its opening "safe for real users" line, or remove that line and mark the prompt as changed and untested. The site links the report page, not the prompt file, so the site text is the same either way.</li>
+    <li><b>The AsRecorded release tag</b> (D5), the owner's step, after its pull request merges.</li>
+  </ul>
+  <p class="src">Sources, read on 29 November 2026: the three product folders on this computer; the public repositories at <code>hevelius-ai/asbuild</code> PR #61 head <code>a41c21e</code>, <code>hevelius-ai/aschecked</code> PR #9 head <code>268d830</code>, <code>hevelius-ai/asrecorded</code> <code>main</code> <code>c1c5b11</code> and PR #17 head <code>943bf3b</code>; heveliusai.com at <code>b8b2b6e</code>.</p>
+</section>
+
+<section id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h">2. Fact sheet: every number the site will state</h2>
+  <p>The site states no number that is not in this table. The checks pin each sentence that holds one.</p>
+  <div class="table"><table>
+    <thead><tr><th>Fact, as the site will say it</th><th>Source</th><th>Qualifier the site keeps</th></tr></thead>
+    <tbody>
+      <tr><td>AsBuild and the check prompt together gave the right answer on 71 of 73 hard cases (97%)</td><td>"AsBuild and the check prompt: the full test report", summary; AsBuild PR #61 <code>docs/with-the-check-prompt.md</code></td><td>Small apps built for the test, two of them real pull requests; the numbers show the pattern, not real-world rates</td></tr>
+      <tr><td>AsBuild's WAITING FOR YOU, NOT PROVEN and UNRESOLVED were right every time (29 of 29)</td><td>Same report, summary</td><td>Same</td></tr>
+      <tr><td>The prompt caught 15 of the 16 builds AsBuild passed but should not have</td><td>Same report, summary</td><td>Same. Not stated: that together beat the prompt alone (the report says it did not)</td></tr>
+      <tr><td>AsChecked and a quick-check prompt together found all 18 confirmed serious problems that any review found on two real projects, over three rounds; AsChecked alone 17, the prompt alone 14</td><td>"AsChecked vs a strong prompt", "Using both together"; AsChecked PR #9 <code>docs/with-a-quick-check-prompt.md</code></td><td>"That any review found": the pool is every problem the six reviews listed, checked against the code; there is no outside answer key for the real projects. The projects are our own</td></tr>
+      <tr><td>By the rule fixed before the first run, AsChecked found more known problems than the prompt in every round</td><td>Same report, verdict (43 against 42 per round)</td><td>The site gives no share of the planted problems: the report gives counts, not a share</td></tr>
+      <tr><td>The gap prompt, with the tool's record, answered every question the record cannot show but GitHub can, correctly, in all 6 runs on the recommended model, for about $1.50 and 4 minutes each</td><td>AsRecorded test report, summary and section 4 (Sonnet 5.5, prompt S); AsRecorded PR #17 <code>docs/with-the-gap-prompt.md</code></td><td>One period of our own repositories</td></tr>
+      <tr><td>On the questions no one can answer from GitHub's history, it said "not shown" and made nothing up, in every run</td><td>Same report, "The questions nobody can answer"</td><td>Same</td></tr>
+      <tr><td>The first record: our seven repositories, 10 to 28 November 2026 (28 November not included); 128 changes, 119 through a pull request and 9 pushed directly; 125 with AI shown; 110 "Agent and person"; 9 "One account", 8 of them by our declared agent account</td><td>AsRecorded README and <code>records/2026-11-10_to_2026-11-28/record.md</code>; the overview</td><td>All counts shown together, including the direct pushes</td></tr>
+      <tr><td>Ten rows, picked by a fixed seed, were worked out again by hand by a separate session that never saw the tool's code or output: all ten match. Writing the record again from the same saved data gave the same bytes. A reader given only the record answered five set questions correctly</td><td>AsRecorded overview, "The first real record"</td><td></td></tr>
+      <tr><td>AsRecorded was built with AsBuild wired in; each of its four stories had its checks agreed in plain words before it was built</td><td>AsRecorded README, "Built with AsBuild"; overview, "How it was built"</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">Model names, costs per run and version numbers stay in the reports. The site's rule of no version numbers and no install commands holds. The one cost on the site is the gap prompt's $1.50 a run, a price a reader would pay.</p>
+</section>
+
+<section id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h">3. The system, and the header</h2>
+  <p>Each tool answers one question at one moment, works on its own, and comes with a prompt for what its fixed rules cannot do. None needs another. The site says "three free tools that each work on their own and fit one way of working", and never calls them one product.</p>
+  <div class="table"><table>
+    <thead><tr><th>Moment</th><th>Tool (fixed rules)</th><th>Its prompt (a model's second look)</th><th>Question</th></tr></thead>
+    <tbody>
+      <tr><td>Every pull request</td><td>AsBuild: runs by itself, with a receipt, no model cost</td><td>The check prompt, on a PROVEN that matters</td><td>Does this change pass the checks I agreed?</td></tr>
+      <tr><td>Before real users</td><td>AsChecked: a read-only review of the whole project</td><td>The quick-check prompt, often while building</td><td>What would a professional fix first?</td></tr>
+      <tr><td>Over a period</td><td>AsRecorded: no model at run time</td><td>The gap prompt, for what the record cannot show</td><td>How did each change get in?</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">AsChecked is itself a method an AI model follows, so its pair is a structured method and a short prompt; AsBuild and AsRecorded never call a model. The site says this where it matters (the /aschecked limits already say a model writes its report).</p>
+  <h3>Header, every page</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now</p><p>Main · AsBuild · AsChecked · Playbook · Advisory · About · Contact</p></div>
+    <div class="box new"><p class="label">New</p><p>Main · AsBuild · AsChecked · AsRecorded · Playbook · Advisory · About · Contact</p></div>
+  </div>
+  <p class="small">Below 640px the links stay behind the "Menu" button, as today. From 640 to 1024px eight links may not fit on one row: the build proves each link stays on one line and tappable there (premortem item 1), and, if they do not fit, the "Menu" button stays up to 768px instead.</p>
+  <h3>Contact lines, every page</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now (main page; the other pages say the same in shorter form)</p><p>Write to us about AsBuild, AsChecked or advisory work. Tell us about your team and what you want to achieve. We reply by email.</p></div>
+    <div class="box new"><p class="label">New</p><p>Write to us about AsBuild, AsChecked, AsRecorded or advisory work. Tell us about your team and what you want to achieve. We reply by email.</p></div>
+  </div>
+  <p class="small muted">The same change on /asbuild, /aschecked and the new /asrecorded ("Write to us about AsBuild, AsChecked, AsRecorded or advisory work. Replies come by email.") and on /about ("About AsBuild, AsChecked, AsRecorded, or to talk about an assessment or advisory work. We reply by email."). /advisory and /playbook keep theirs.</p>
+</section>
+
+<section id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h">4. Main page</h2>
+
+  <h3>Hero</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now</p><p><b>AI you can trust, because you can verify it.</b></p><p>We build free tools that check AI-built work. We help organizations adopt AI with structure, governance and evidence.</p><p>[See AsBuild] [See AsChecked]</p></div>
+    <div class="box new"><p class="label">New</p><p><b>AI you can trust, because you can verify it.</b></p><p>We build free tools that check and record AI-built work. We help organizations adopt AI with structure, governance and evidence.</p><p>[See AsBuild] [See AsChecked] [See AsRecorded]</p></div>
+  </div>
+
+  <h3>Mission</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now, second paragraph</p><p>So you keep your own AI builder and add two checks from outside it. AsBuild checks each change against tests you approved, before you merge. AsChecked reads the whole project and lists what a professional would fix first. The rules we build by are published as the Hevelius playbook.</p></div>
+    <div class="box new"><p class="label">New, second paragraph</p><p>So you keep your own AI builder and add three tools from outside it. AsBuild checks each change against tests you approved, before you merge. AsChecked reads the whole project and lists what a professional would fix first. AsRecorded writes down how each change got in: who or what built it, who or what let it in, and what checked it. Each tool comes with a prompt for what its fixed rules cannot do, and in our tests each tool did better with its prompt than alone. The rules we build by are published as the Hevelius playbook.</p></div>
+  </div>
+  <p class="small muted">The first paragraph ("AI can now write good code, fast. …") stays.</p>
+
+  <h3>"How it fits": heading, picture and caption</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now</p><p><b>Two checks, at two moments.</b></p><p>Picture words: You build with AI. Two checks from outside it. 01 You: say what you want, approve the tests. 02 Your AI builder: builds the change, in your own setup. 03 AsBuild: checks each change against your tests. 04 AsChecked: reads the project, lists what to fix. Arrows: NOT PROVEN sends it back; you read the receipt and merge; what to fix comes back to you. Key: you, and what comes back to you; an AI: it builds, or reads and reports; a program: it checks and records.</p><p>Caption: Your AI builds. AsBuild checks each change. AsChecked reads the whole project. You decide.</p></div>
+    <div class="box new"><p class="label">New</p><p><b>Three tools, three questions.</b></p><p>Picture words: You build with AI. Three tools from outside it. 01 You: say what you want, approve the tests. 02 Your AI builder: builds the change, in your own setup. 03 AsBuild: checks each change against your tests. 04 AsChecked: reads the project, lists what to fix. 05 AsRecorded: records how each change got in. Arrows: NOT PROVEN sends it back; you read the receipt and merge; what to fix comes back to you; the record comes to you. Key: unchanged.</p><p>Caption: Your AI builds. AsBuild checks each change. AsChecked reads the whole project. AsRecorded records how each change got in. You decide.</p></div>
+  </div>
+  <p class="small muted">The wide and the tall drawing carry the same words, as the CR-3 check requires; the text alternative lists the five steps in the drawing's order. AsRecorded is drawn as "a program", like AsBuild. The prompts are not drawn: the picture stays a five-step flow, and the text below it names them.</p>
+
+  <h3>Product sections: AsBuild and AsChecked gain one sentence each, AsRecorded is new</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now, AsBuild section (unchanged except the sentence added below)</p><p>Your AI writes the code. AsBuild checks it against the tests you approved, before you merge.</p><p>Every requirement you agree gets a test that fails before the change and passes after it. A program on GitHub runs those tests and puts a plain receipt on the pull request: PROVEN, NOT PROVEN, WAITING FOR YOU or UNRESOLVED. It is maker-checker, the control banks use, applied to AI: your agent builds, a program checks, and you approve.</p></div>
+    <div class="box new"><p class="label">New sentence, after "…and you approve."</p><p>With its check prompt as a second look on a PROVEN that matters, the two gave the right answer on 71 of 73 hard cases in our tests.</p></div>
+    <div class="box old"><p class="label">Now, AsChecked section (unchanged except the sentence added below)</p><p>You built something with AI. AsChecked reads it and tells you, in plain words, what a professional would fix first.</p><p>You run it in the AI tool you already use. It is written only to read your project. You get at most five findings, most harmful first, each with its evidence, a fix and a prompt you can paste to your AI builder.</p></div>
+    <div class="box new"><p class="label">New sentence, after "…paste to your AI builder."</p><p>In our tests, AsChecked and a quick-check prompt together found all 18 confirmed serious problems that any review found on two real projects.</p></div>
+    <div class="box new"><p class="label">New section, after AsChecked's</p>
+      <p class="small muted">Product</p>
+      <p><b>AsRecorded</b></p>
+      <p class="small">Free and open source · MIT licence</p>
+      <p>Your AI agents build and let in changes. AsRecorded writes down how each one got in.</p>
+      <p>For each change it shows who or what built it, who or what let it in, whether a person gave an approval, whether AI is shown, and which checks ran, with one of six plain patterns such as "Agent and person" or "One account": facts, not grades. It only reads the history and never calls an AI model when it runs, so the same history always gives the same record. With its gap prompt, it also answers what the record cannot show but GitHub can, such as which workflow posted a check.</p>
+      <p><b>What you need</b><br>Python and GitHub's own command-line tool, signed in to an account that can read the repositories.</p>
+      <p>For people who answer for changes an AI agent built and they did not read themselves.</p>
+      <p>[Get it on GitHub] [How AsRecorded works]</p>
+    </div>
+  </div>
+
+  <h3>"The Hevelius playbook" teaser</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now, last sentence</p><p>AsBuild and AsChecked were built by them.</p></div>
+    <div class="box new"><p class="label">New, last sentence</p><p>AsBuild, AsChecked and AsRecorded were built by them.</p></div>
+  </div>
+
+  <h3>"We check our own work the same way."</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now</p><p>AsChecked reviewed AsBuild and found two ways a pull request could have been reported as PROVEN when it should not have been. Both are fixed, and the record is public.</p></div>
+    <div class="box new"><p class="label">New (the first paragraph stays; two added)</p><p>AsChecked reviewed AsBuild and found two ways a pull request could have been reported as PROVEN when it should not have been. Both are fixed, and the record is public.</p><p>AsRecorded wrote a record of our own seven repositories from 10 to 28 November 2026: 128 changes, 119 through a pull request and 9 pushed directly. In 110, AI is shown in the history and a person using another account gave an approval or let the change in. In 9, the account that opened the change also let it in; 8 of those are our declared agent account. The whole record is public.</p><p>AsRecorded itself was built with AsBuild wired in: each of its four stories had its checks agreed in plain words before it was built.</p></div>
+  </div>
+  <p class="small muted">"The record is public" links AsBuild's known-issues page, as now; "The whole record is public" links <code>records/2026-11-10_to_2026-11-28/record.md</code> in the AsRecorded repository.</p>
+  <p class="small muted">Unchanged on the main page: the Advisory teaser (the AsChecked hand review stays the only hand-run offer), "Who you work with", the footer.</p>
+</section>
+
+<section id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h">5. New page: /asrecorded</h2>
+  <p>Built in the same order and style as /asbuild and /aschecked, from the AsRecorded README, overview, requirements and its PR #17 report only. On this page the site's word rules are joined by AsRecorded's own: it never says approved, compliant, certified, secure, safe, audited or passed; it says "AI shown" or "not shown", never "no AI".</p>
+  <p class="small muted">The page has no new drawing: the six patterns and two sample rows are tables. Section labels follow the other product pages.</p>
+
+  <div class="box new">
+    <p class="label">Hero</p>
+    <p><b>AsRecorded</b></p>
+    <p>A record of how each change reached a GitHub repository: who or what built it, who or what let it in, and what checked it.</p>
+    <p class="small">Free and open source · MIT licence</p>
+    <p>[Get it on GitHub] [Read the first record]</p>
+  </div>
+  <div class="box new">
+    <p class="label">Why · "Why a record"</p>
+    <p>Rules on changing software ask that each change is authorised, tested and let in by someone other than the person who made it. The usual evidence is one approval on each pull request. With AI agents, that evidence can still look clean and mean less: an agent works under a person's account and the same account lets the change in; only an AI reviewer gives the approval; or auto-merge lets the change in and nobody looks.</p>
+    <p>AsRecorded shows, for a whole period, which changes fall into which case, from the history itself.</p>
+  </div>
+  <div class="box new">
+    <p class="label">What it writes · "What it writes for each change"</p>
+    <p>A table of six rows:</p>
+    <ul>
+      <li><b>Built by:</b> the account that opened the pull request. For a change pushed straight to the default branch: "no pull request: not shown".</li>
+      <li><b>Let in by:</b> the account that merged it; or "auto-merge switched on by …"; or the merge queue; for a direct push, "pushed by …".</li>
+      <li><b>Approvals:</b> each approval given before the merge, marked "on the merged version" or "on an earlier version".</li>
+      <li><b>AI shown:</b> "yes" or "not shown"; the record never claims that AI was not used. Yes when the account is a known coding agent, is declared agent-operated in the settings, or a commit carries a marker such as a Co-Authored-By line naming an AI tool. The record says which.</li>
+      <li><b>Pattern:</b> one of the six below.</li>
+      <li><b>Checks:</b> each check on the merged version and how it ended, or "no checks ran on the merged version". A check that finished after the merge is not counted.</li>
+    </ul>
+    <p>You get three files: a plain-words record to publish or hand to a reader, a spreadsheet with one row per change, and the same facts for programs.</p>
+  </div>
+  <div class="box new">
+    <p class="label">Patterns · "Six patterns, facts not grades"</p>
+    <p>Each change gets the first pattern that fits. They describe how a change got in, not whether it was good.</p>
+    <ul>
+      <li><b>No pull request:</b> pushed straight to the default branch.</li>
+      <li><b>Two people:</b> AI is not shown; a person using another account gave an approval, or let it in by hand.</li>
+      <li><b>Agent and person:</b> AI is shown, or a bot opened it; a person using an account that did not open it gave an approval, or let it in by hand.</li>
+      <li><b>AI reviewer only:</b> the only approvals came from bots or declared accounts.</li>
+      <li><b>Automatic, no approval:</b> no approval; let in by auto-merge, a merge queue, a bot, or a declared agent-operated account that did not open it.</li>
+      <li><b>One account:</b> the account that opened it also let it in; the record says when that account is declared agent-operated.</li>
+    </ul>
+    <p>A team can write down the patterns it allows and the checks it requires. Each change outside that rule is then listed, with its reason in one plain sentence.</p>
+  </div>
+  <div class="box new">
+    <p class="label">Limits · "What a record cannot show"</p>
+    <p>Every record ends with this list, word for word:</p>
+    <p>AI use that leaves no trace in the history; whether an approver read or understood the change; whether the checks were good checks; which workflow posted a check of a given name; two accounts held by one person, unless declared; anything outside the listed repositories or outside GitHub; history that was rewritten.</p>
+  </div>
+  <div class="box new">
+    <p class="label">With the gap prompt · "For what the record cannot show"</p>
+    <p>AsRecorded and the gap prompt split the work. The tool writes the record by fixed rules; the prompt answers the questions the record cannot show but GitHub can, such as which workflow posted a check, which checks ran on commits pushed directly, and what a history rewrite replaced. On our first real record, with the tool's record in hand, the prompt answered every one of those questions correctly in all 6 runs on the recommended model, for about $1.50 and 4 minutes each. Where no one can answer from GitHub's history, it said "not shown" and made nothing up, in every run.</p>
+    <p>The prompt's answers go beside the record, not in it, marked as written by an AI model. The tool itself still never calls one. [The report has both prompts and every result.]</p>
+  </div>
+  <div class="box new">
+    <p class="label">Evidence · "The first real record"</p>
+    <p>The first record covers our own seven repositories, from 10 to 28 November 2026 (28 November not included). It was collected live from GitHub and is public.</p>
+    <p>128 changes: 119 through a pull request, 9 pushed directly · 125 with AI shown · 110 "Agent and person" · 9 "One account", 8 of them by our declared agent account.</p>
+    <p>Three checks were made on it. Ten rows, picked by a fixed seed, were worked out again by hand from GitHub by a separate session that never saw the tool's code or its output: all ten match. Writing the record again from the same saved data gave the same bytes. And a reader given only the record answered five set questions correctly.</p>
+    <p>Two rows, as written (a table): <code>hevelius-ai/asbuild</code> · <code>b5c7b26</code> · 2026-11-10 17:05 · pushed directly · no pull request: not shown · pushed by heveliusai-dev · AI shown: yes · No pull request · checks not read for a direct push; and <code>hevelius-ai/asbuild</code> · #1 · 2026-11-10 19:21 · pull request · heveliusai-dev · chrisz-glitch · AI shown: yes · Agent and person · check: success.</p>
+    <p>[Read the whole record]</p>
+  </div>
+  <div class="box new">
+    <p class="label">How it keeps its promises</p>
+    <ul>
+      <li><b>It only reads.</b> Every call to GitHub is a read, and a test fails on any other call in its code. That test covers code written plainly, not code written to hide a call.</li>
+      <li><b>It never calls an AI model when it runs.</b> The same saved data gives the same three files, byte for byte, and each record lists the checksums of its data files.</li>
+      <li><b>Logins only from what GitHub confirms</b>: opening, letting in, giving an approval, switching auto-merge on, pushing. A commit's author line is text anyone can write, so a login taken only from it is never printed.</li>
+      <li><b>No email addresses and no pull request titles</b> in any output: a change is named by its number and a link.</li>
+    </ul>
+  </div>
+  <div class="box new">
+    <p class="label">Limits · "What AsRecorded is not"</p>
+    <ul>
+      <li>It is not an audit, a certificate or a gate. It blocks nothing and lets nothing in.</li>
+      <li>It does not read, review or test the code. AsBuild checks each change against your tests; AsChecked reviews the whole project.</li>
+      <li>It covers GitHub only: pull requests into the default branch, and commits pushed straight to it.</li>
+    </ul>
+  </div>
+  <div class="box new">
+    <p class="label">Who it is for · "Created for people who answer for AI-built changes"</p>
+    <p>For people who answer for changes an AI agent built and they did not read themselves: a team lead, a manager, a client or a reviewer who wants the picture without reading GitHub. For a solo builder who pushes straight to the main branch, the record is true but thin.</p>
+  </div>
+  <div class="box new">
+    <p class="label">Requirements and Status</p>
+    <p><b>What you need.</b> Python and GitHub's own command-line tool, signed in to an account that can read the repositories. You write one short settings file: the repositories, the period, any accounts you declare agent-operated. The steps are in the README.</p>
+    <p><b>Status.</b> AsRecorded is free and open source under the MIT licence. The code, the first record and the releases are on GitHub. It was built with AsBuild wired in and has no code specific to AsBuild: it runs on any GitHub repository. Nothing more is planned until a user asks: write to contact@heveliusai.com to say what you need.</p>
+  </div>
+  <p class="small muted">Links on this page: <code>https://github.com/hevelius-ai/asrecorded</code>, its <code>#readme</code>, the record at <code>…/blob/main/records/2026-11-10_to_2026-11-28/record.md</code>, and the report at <code>…/blob/main/docs/with-the-gap-prompt.md</code>. If PR #17 merges with another path, the build uses the merged one.</p>
+</section>
+
+<section id="s6" aria-labelledby="s6-h">
+  <h2 id="s6-h">6. /asbuild</h2>
+
+  <h3>"Why an AI's 'done' is not enough", second paragraph</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now</p><p>Banks solved this long ago with maker-checker. The person who does the work never approves it; a checker verifies it against evidence, and the record stays. AsBuild applies the same control to AI. Your agent is the maker, AsBuild is the checker, and you sign off. Each pull request ends up showing what you approved before the build, that every agreed test failed before the change and passes after it, who built the change and who merged it.</p></div>
+    <div class="box new"><p class="label">New</p><p>Banks solved this long ago with maker-checker. The person who does the work never approves it; a checker verifies it against evidence, and the record stays. AsBuild applies the same control to AI. Your agent is the maker, AsBuild is the checker, and you sign off. Each pull request ends up showing what you approved before the build, and that every agreed test failed before the change and passes after it. Who built each change and who let it in, across a whole period, is what AsRecorded records.</p></div>
+  </div>
+  <p class="small muted">Why: AsBuild's README says, held by a locked test, that AsBuild does not check who built a change and who merged it. The new sentence leaves that to AsRecorded, which does.</p>
+
+  <h3>"How it works", step 4</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now</p><p><b>You read the receipt and merge</b> when it says PROVEN. The receipt stays on the pull request.</p></div>
+    <div class="box new"><p class="label">New</p><p><b>You read the receipt and merge</b> when it says PROVEN; for a change that matters, after a second look with the check prompt. The receipt stays on the pull request.</p></div>
+  </div>
+
+  <h3>"Four verdicts", the PROVEN row</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now</p><p>Every test you approved failed before the change and passes now, none of them was changed, and none of your app's other tests that ran failed. Read it, and merge it if you want it.</p></div>
+    <div class="box new"><p class="label">New</p><p>Every test you approved failed before the change and passes now, none of them was changed, and none of your app's other tests that ran failed. Read it; for a change that matters, give it a second look with the check prompt; then merge it if you want it.</p></div>
+  </div>
+
+  <h3>New section after "Four verdicts"</h3>
+  <div class="box new">
+    <p class="label">With the check prompt · "A second look before you merge"</p>
+    <p>AsBuild and the check prompt work as a pair. AsBuild runs by itself on every pull request; the prompt takes a second look when AsBuild says PROVEN on a change that matters. Together they gave the right answer on 71 of 73 hard cases (97%) in our tests.</p>
+    <p>Each is strong where the other is not. AsBuild's WAITING FOR YOU, NOT PROVEN and UNRESOLVED were right every time (29 of 29), and it runs out of the builder's reach, with fixed rules, a receipt and no model cost. The prompt, run in a fresh session that did not do the build, reads the code, tries the app and runs the other tests again, and it caught 15 of the 16 builds AsBuild passed but should not have.</p>
+    <p>The cases are small apps built for the test, two of them real pull requests, so the numbers show the pattern, not real-world rates. [The report has the prompt, how to run it and every result.]</p>
+  </div>
+
+  <h3>"What AsBuild does not do": one item added</h3>
+  <div class="box new"><p class="label">New item, after "It does not decide whether your requirements are the right ones…"</p><p>It does not read your code or try your app. The check prompt does, as a second look.</p></div>
+
+  <h3>Status, last sentence</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now</p><p>So far AsBuild has been used on those two demos and on one private project.</p></div>
+    <div class="box new"><p class="label">New</p><p>So far AsBuild has been used on those two demos, on one private project, and to build AsRecorded.</p></div>
+  </div>
+  <p class="small muted">Unchanged: the hero, "How it works" drawing, "Who it is for", "What you need", "What comes next" (AsBuild is complete as it stands; the check prompt is a document, not a change to AsBuild).</p>
+</section>
+
+<section id="s7" aria-labelledby="s7-h">
+  <h2 id="s7-h">7. /aschecked</h2>
+
+  <h3>"How it was tested": one paragraph added after the benchmark paragraph</h3>
+  <div class="box new">
+    <p class="label">New paragraph</p>
+    <p>We also tested AsChecked beside a well-written quick-check prompt, in the same tool with the same model, on 16 apps it was never tuned on and two real projects. The two look for problems in different ways, so together they miss less: on the two real projects, over three rounds, they found all 18 confirmed serious problems that any review found, AsChecked alone 17 and the prompt alone 14. By the rule we fixed before the first run, AsChecked also found more known problems than the prompt in every round. [The report has the prompt and every result.]</p>
+  </div>
+  <p class="small muted">The benchmark paragraph and the AsBuild paragraph stay as they are.</p>
+
+  <h3>New section after "Which tools it works in"</h3>
+  <div class="box new">
+    <p class="label">With a prompt · "While you build, and before you go live"</p>
+    <p>Use the quick-check prompt while you build: it is cheaper and quicker, so you can run it after each change. Run AsChecked before real people, money or personal data are involved, and whenever your publishing or deploy setup changes. For an app going public, run both in separate sessions and list each problem once.</p>
+    <p>Use the prompt only on your own project with no real keys in it: in our tests it once listed the names in a home folder outside the project, and it repeated pieces of key-like values in its own working notes. AsChecked did neither. [How to run them together]</p>
+  </div>
+  <p class="small muted">Unchanged: the hero, "Why", "Your project checks" drawing, the report illustration, "How it works", "What AsChecked is not", "Which tools it works in", the hand review, Status.</p>
+</section>
+
+<section id="s8" aria-labelledby="s8-h">
+  <h2 id="s8-h">8. /advisory, /about, /playbook, 404</h2>
+
+  <h3>/advisory: "The way we design AI work"</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now, intro</p><p>The principles behind AsBuild, AsChecked and our playbook apply to any process where AI does part of the work.</p></div>
+    <div class="box new"><p class="label">New, intro</p><p>The principles behind AsBuild, AsChecked, AsRecorded and our playbook apply to any process where AI does part of the work.</p></div>
+    <div class="box old"><p class="label">Now, last principle</p><p><b>Checks that do not depend on the AI.</b> Where the output matters, a program or a person checks it. AI output is never its own proof.</p></div>
+    <div class="box new"><p class="label">New, last principle</p><p><b>Checks that do not depend on the AI.</b> Where the output matters, a program or a person checks it, and a record shows who let each change in. AI output is never its own proof.</p></div>
+  </div>
+  <p class="small muted">No new offer (D6). The four offers, "Why an outside view" and "How we work" stay.</p>
+
+  <h3>/about</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now, "Hevelius AI Group LLC", first paragraph</p><p>Hevelius AI Group LLC is an AI advisory and developer-tools company in Naples, Florida, founded in 2026 by Christopher Zaczek. It builds AsBuild, a Claude Code plugin, and AsChecked, a review method that runs in the AI tool you already use, and publishes the rules it builds by. It advises organizations on AI readiness, transformation and governance.</p></div>
+    <div class="box new"><p class="label">New</p><p>Hevelius AI Group LLC is an AI advisory and developer-tools company in Naples, Florida, founded in 2026 by Christopher Zaczek. It builds AsBuild, a Claude Code plugin; AsChecked, a review method that runs in the AI tool you already use; and AsRecorded, a command-line tool that records how each change reached a GitHub repository. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.</p></div>
+    <div class="box old"><p class="label">Now, section heading</p><p><b>Two tools, a playbook, one practice</b> (cards: AsBuild, AsChecked, The playbook, Advisory)</p></div>
+    <div class="box new"><p class="label">New</p><p><b>Three tools, a playbook, one practice</b> (cards: AsBuild, AsChecked, AsRecorded, The playbook, Advisory)</p><p>New card: <b>AsRecorded.</b> A free, open-source record of how each change reached a GitHub repository: who or what built it, who or what let it in, and what checked it. [Read about AsRecorded]</p></div>
+  </div>
+  <p class="small muted">The structured data on /about names AsRecorded beside the other two where it lists what the company makes.</p>
+
+  <h3>/playbook</h3>
+  <p class="small muted">The rules, the sources paragraph and "The three skills" stay. Two lines name the tools:</p>
+  <div class="pair">
+    <div class="box old"><p class="label">Now, hero, last sentence</p><p>AsBuild and AsChecked were built by them.</p></div>
+    <div class="box new"><p class="label">New</p><p>AsBuild, AsChecked and AsRecorded were built by them.</p></div>
+    <div class="box old"><p class="label">Now, contact</p><p>Write to us about the playbook, AsBuild, AsChecked or advisory work. Replies come by email.</p></div>
+    <div class="box new"><p class="label">New</p><p>Write to us about the playbook, AsBuild, AsChecked, AsRecorded or advisory work. Replies come by email.</p></div>
+  </div>
+
+  <h3>404</h3>
+  <div class="pair">
+    <div class="box old"><p class="label">Now, "Where to go from here" (after AsChecked)</p><p>AsChecked: a read-only review of what you built with AI.</p></div>
+    <div class="box new"><p class="label">New line added after it</p><p>AsRecorded: a record of how each change got in.</p></div>
+  </div>
+</section>
+
+<section id="s9" aria-labelledby="s9-h">
+  <h2 id="s9-h">9. Page titles, descriptions, sitemap and share images</h2>
+  <div class="table"><table>
+    <thead><tr><th>Item</th><th>Now</th><th>New</th></tr></thead>
+    <tbody>
+      <tr><td>Main page description</td><td>Hevelius AI Group builds AsBuild and AsChecked, free tools that check AI-built work, and helps organizations adopt AI with structure, governance and evidence.</td><td>Hevelius AI Group builds AsBuild, AsChecked and AsRecorded, free tools that check and record AI-built work, and helps organizations adopt AI with structure, governance and evidence.</td></tr>
+      <tr><td>/asrecorded title</td><td>(new)</td><td>AsRecorded: a record of how each change got in | Hevelius AI Group</td></tr>
+      <tr><td>/asrecorded description</td><td>(new)</td><td>AsRecorded is a free, open-source tool that reads the history of GitHub repositories and writes a record of how each change reached the default branch: who or what built it, who or what let it in, and what checked it.</td></tr>
+      <tr><td>/about description</td><td>…founded in 2026 by Christopher Zaczek after fifteen years of transformation work with global banks.</td><td>Unchanged</td></tr>
+      <tr><td>Structured data</td><td>Main page: Organization and WebSite</td><td>/asrecorded gets a SoftwareApplication entry like /asbuild's (free, MIT, its repository); the Organization names three tools where it names two</td></tr>
+      <tr><td>Sitemap</td><td>Six pages</td><td>Seven pages, in header order, with the build day as their date</td></tr>
+      <tr><td>Share image</td><td>One per page</td><td>New <code>img/share-asrecorded.png</code>, made by the existing image tool in the same style</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">After launch, the owner's steps: AsRecorded's GitHub About website set to <code>https://heveliusai.com/asrecorded</code>; the publish checklist (link previews, PageSpeed, a real phone, Search Console, IndexNow for the seven addresses).</p>
+</section>
+
+<section id="s10" aria-labelledby="s10-h">
+  <h2 id="s10-h">10. Checks to write first</h2>
+  <p>Written before the pages change and seen failing, as the build loop requires. Existing CR-3 checks that the new text changes are updated in the same step.</p>
+  <div class="table"><table>
+    <thead><tr><th>Check</th><th>What it proves</th></tr></thead>
+    <tbody>
+      <tr><td>CR4-1</td><td>The header has eight links in this order on every page; below 640px they sit behind "Menu"; from 640 to 1024px each link is on one line and tappable.</td></tr>
+      <tr><td>CR4-2</td><td>/asrecorded exists with its title and description; its six patterns and its "cannot show" list match the AsRecorded README word for word; its first-record counts and two rows match the fact sheet.</td></tr>
+      <tr><td>CR4-3</td><td>/asrecorded, in its text and its raw file, holds none of approved, compliant, certified, secure, safe, audited, passed, and never "no AI".</td></tr>
+      <tr><td>CR4-4</td><td>Every sentence with a number from the fact sheet appears exactly as written there, and no other test number appears on the site; "together" never claims AsBuild and its prompt beat the prompt alone.</td></tr>
+      <tr><td>CR4-5</td><td>Every place that names the tools names all three: the main page mission and playbook teaser, the contact lines, /about (text and cards), /advisory's approach, /playbook's hero and contact, the 404 page's list, the main page description.</td></tr>
+      <tr><td>CR4-6</td><td>The main page picture: the wide and tall drawings carry the same words; its text alternative names the five steps in order; every word at 13px or more at 360px.</td></tr>
+      <tr><td>CR4-7</td><td>The off-site links are exactly the reviewed list: the CR-3 list plus the AsRecorded repository, its README, its first record, and the three reports. Each is opened by hand on merge day.</td></tr>
+      <tr><td>CR4-8</td><td>The sitemap lists seven pages in header order; every page has its share image; the accessibility scan passes on /asrecorded in both themes.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">CR-3 checks updated: CR3-2 (header), CR3-3 (AsChecked lines), CR3-8 (link list), CR3-9 (pictures), "CR-3: About names…", "Advisory's approach names all three". The raw-file claim-word check covers the new page.</p>
+</section>
+
+<section id="s11" aria-labelledby="s11-h">
+  <h2 id="s11-h">11. Premortem: how this could go wrong</h2>
+  <div class="table"><table>
+    <thead><tr><th>#</th><th>Risk</th><th>What stops it</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Eight header links break onto two lines or become hard to tap between 640 and 1024px.</td><td>CR4-1; if it fails, "Menu" stays up to 768px, and the owner sees screenshots before the pull request.</td></tr>
+      <tr><td>2</td><td>A product report changes its path or its numbers before it merges, and the site then links a missing page or quotes an old number.</td><td>The build starts only after the three product pull requests merge; the merge-day check opens every link and compares every number with the merged reports.</td></tr>
+      <tr><td>3</td><td>"Together" wording reads as more than the tests show (AsBuild with its prompt did not beat the prompt alone; AsChecked's 18 is out of what the reviews found, not an answer key).</td><td>The fact sheet carries each qualifier; CR4-4 pins each sentence; the Fable review checks each against its source.</td></tr>
+      <tr><td>4</td><td>A word AsRecorded never uses slips onto its page.</td><td>CR4-3 on the text and the raw file.</td></tr>
+      <tr><td>5</td><td>AsRecorded is not tagged at launch, so "the releases are on GitHub" is untrue.</td><td>On build day the Status line is checked against GitHub; without a tag it reads "The code and the first record are on GitHub".</td></tr>
+      <tr><td>6</td><td>A private name or value reaches the site (the first record covers one private repository).</td><td>The site shows only counts and two rows from a public repository; CR4-7 limits the links.</td></tr>
+      <tr><td>7</td><td>The main page grows too long with a third product section.</td><td>The new section has the same parts as the other two and no more; the owner reviews the screenshots.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s12" aria-labelledby="s12-h">
+  <h2 id="s12-h">12. Done, budget and order</h2>
+  <h3>"Done", in three lines</h3>
+  <ol>
+    <li>Every page names the three tools, and every sentence about a product matches its merged repository and reports on the day of launch, checked by the site's tests and by hand.</li>
+    <li>/asrecorded is live, with its six patterns and its "cannot show" list word for word.</li>
+    <li>The owner approved this design after the Fable review; one independent review of the pull request ends APPROVE; a first-time-user walkthrough finds no BLOCKER.</li>
+  </ol>
+  <h3>Budget</h3>
+  <div class="table"><table>
+    <thead><tr><th>Line</th><th>Estimate</th><th>Report at</th><th>Hard stop</th></tr></thead>
+    <tbody>
+      <tr><td>Agent hours (design, done; build, review, walkthrough)</td><td class="num">10 to 16</td><td class="num">13</td><td class="num">20</td></tr>
+      <tr><td>Owner hours</td><td class="num">2 to 3</td><td class="num">2.5</td><td class="num">4</td></tr>
+      <tr><td>Review and walkthrough cost</td><td class="num">$25 to $50</td><td class="num">$40</td><td class="num">$70</td></tr>
+      <tr><td>Calendar, after the owner's approval</td><td class="num">3 to 5 days</td><td class="num">4</td><td class="num">7</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Order</h3>
+  <ol>
+    <li><b>Tuesday 1 December, after 4:00 AM Eastern:</b> Fable 5.2 at high effort reviews this design in a fresh session, read-only, against the sources in section 1, reporting only what is untrue, unsupported or missing.</li>
+    <li>The owner reads the design and the review's findings, and approves it with any changes.</li>
+    <li>The owner merges the three product pull requests and tags AsRecorded.</li>
+    <li>The build on the branch <code>cr-4-three-tools</code>: the checks first, then the pages; screenshots for the owner before the pull request.</li>
+    <li>The pull request: an independent review, the walkthrough, the merge-day check of every link and number. The owner merges; the live site is checked; cleanup.</li>
+  </ol>
+</section>
+
+<footer class="src" style="border-top:1px solid var(--rule);padding-top:1rem">Prepared for the owner of Hevelius AI Group LLC. This file lives on the local branch <code>cr-4-three-tools</code> as <code>docs/cr-4-design.html</code>, so the Fable review reads the same text.</footer>
+
+</div>
