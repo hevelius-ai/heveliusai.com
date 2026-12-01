@@ -151,7 +151,7 @@
 <ul><li>Claude Code, signed in.</li><li>git, and the project's own test tools: Python with pytest for a Python app, or Node.js and npm for a Vite and Vitest app.</li><li>AsBuild's folder layout on <code>main</code>: the story in <code>dev-docs/stories/S&lt;n&gt;/story.md</code> and its approved checks in <code>tests/acceptance/S&lt;n&gt;/</code>. The build must be on a local branch named <code>build/S&lt;n&gt;</code>.</li></ul>
 <p><strong>A safety note.</strong> The prompt runs the build's tests on your computer, without asking before each command. Run it only on code you would run yourself. AsBuild runs the tests on GitHub's machines instead.</p>
 <h3 id="steps-windows-powershell-one-command-per-box">Steps (Windows PowerShell, one command per box)</h3>
-<p>The commands below are as tested in November 2026.</p>
+<p>Written in November 2026. The step 3 command was run once, on a clean test copy, as stated under it.</p>
 <p><strong>1. Save the prompt.</strong> Copy the text in the box at the end of this page into a file outside the project, for example <code>C:\checker\check-prompt.md</code>.</p>
 <p><strong>2. Bring both branches up to date.</strong> Open PowerShell in the project folder and run:</p>
 <div class="scroll code" tabindex="0"><pre class="cmd"><code>git fetch origin</code></pre></div>
