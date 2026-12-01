@@ -1,0 +1,81 @@
+<title>CR-4 Skill Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
+<style>
+/* Layout: one column; a verdict table, then findings grouped by the skill's steps, each with what to change. */
+:root { --bg:#F5F6F8; --surface:#FFFFFF; --fg:#0B1F3A; --muted:#44546B; --rule:#D3D8E0; --link:#1B4B8F; --hi:#8A2E1F; --med:#8A5A00; --ok:#0E6B4F;
+  --display:"Montserrat","Avenir Next","Segoe UI",Arial,sans-serif; --body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0D1626; --surface:#132036; --fg:#E6ECF5; --muted:#A5B3C7; --rule:#2A3A55; --link:#8DB6F2; --hi:#F29B8A; --med:#F2C266; --ok:#6FD3AE; color-scheme: dark } }
+:root[data-theme="dark"] { --bg:#0D1626; --surface:#132036; --fg:#E6ECF5; --muted:#A5B3C7; --rule:#2A3A55; --link:#8DB6F2; --hi:#F29B8A; --med:#F2C266; --ok:#6FD3AE; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.65 var(--body); }
+.wrap { max-width: 52rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; display: grid; gap: 2rem; }
+section { display: grid; gap: .9rem; min-width: 0; }
+h1, h2 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.5rem); }
+h2 { font-size: 1.35rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+p, ul, ol { margin: 0; } ul, ol { padding-left: 1.25rem; display: grid; gap: .45rem; }
+a { color: var(--link); } code { font: .88em var(--mono); }
+.label { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.small { font-size: .9rem; } .muted { color: var(--muted); }
+.f { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .9rem 1rem; display: grid; gap: .45rem; }
+.g { font: 600 .78rem/1 var(--mono); letter-spacing: .06em; }
+.g.h { color: var(--hi); } .g.m { color: var(--med); } .g.o { color: var(--ok); }
+.table { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--rule); } tr:last-child td { border-bottom: 0; } th { font-weight: 600; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+</style>
+<div class="wrap">
+<header style="display:grid;gap:.8rem">
+  <p class="label">heveliusai.com · CR-4 · review against the www-building skill · 1 December 2026</p>
+  <h1>Where CR-4 stands against the new website skill</h1>
+  <p>I reviewed the CR-4 design, the structure options and the hub story against the new <code>www-building</code> skill: its six steps (research, teardown, structure in a picker, briefs, copy back, fact-check and build), its structure rules (AIDA, situation-problem-solution-payoff, hero, proof, objections, two layers) and its truth, graphics and build gates. The truth rules, the two layers, the graphics and the build gates are in good shape. The process gaps are bigger: the structure was never chosen in a picker, and the copy was written by an AI, which the skill now says the owner does.</p>
+</header>
+
+<section aria-labelledby="sum-h">
+  <h2 id="sum-h">Summary</h2>
+  <div class="table"><table>
+    <thead><tr><th>Skill step or rule</th><th>CR-4 today</th><th>Grade</th></tr></thead>
+    <tbody>
+      <tr><td>1 Research, 2 Teardown</td><td>Done today, after the design was written (guides read; four sites torn down)</td><td><span class="g m">MEDIUM</span> the design predates it</td></tr>
+      <tr><td>3 Structure in a picker</td><td>Not done: one structure per page, chosen by me</td><td><span class="g h">HIGH</span> for the process</td></tr>
+      <tr><td>4 Briefs; the owner writes the copy</td><td>Not done: every line was drafted by AI</td><td><span class="g h">HIGH</span> for the process</td></tr>
+      <tr><td>5 Copy back</td><td>Not done</td><td><span class="g m">MEDIUM</span></td></tr>
+      <tr><td>6 Fact-check</td><td>Done: fact sheet, sources, qualifiers, word checks</td><td><span class="g o">GOOD</span></td></tr>
+      <tr><td>AIDA and situation-problem-solution-payoff</td><td>Mostly present; proof sits too low and the main page's hero has three equal buttons</td><td><span class="g m">MEDIUM</span></td></tr>
+      <tr><td>Two layers, graphics, build gates</td><td>Done (leads, "Under the hood", G1 to G5, checks, gates)</td><td><span class="g o">GOOD</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="proc-h">
+  <h2 id="proc-h">Process findings</h2>
+  <div class="f"><span class="g h">HIGH · P1</span><p><b>The copy is AI-written.</b> Every new sentence in the design and the hub story was drafted by me and then fact-checked. The skill's step 4 says the owner writes the copy from briefs, because AI-written copy drifts toward generic. The facts would not change; the wording would be yours.</p><p class="small">Change: keep the drafted text only as the source for briefs and as a fact-checked fallback; the owner writes each field.</p></div>
+  <div class="f"><span class="g h">HIGH · P2</span><p><b>No section was chosen in place.</b> Each page has one structure. The skill asks for three or four variants per section, shown in an interactive picker, so you choose what works on the page itself.</p><p class="small">Change: build the picker for the three pages that change most (the main page, the /tools hub, /asrecorded), with the variants from the research, placeholder copy marked as such.</p></div>
+  <div class="f"><span class="g m">MEDIUM · P3</span><p><b>No way to hand your copy back.</b> The skill asks for a "Copy all" export of picks, briefs and your text.</p><p class="small">Change: the picker stores your picks and text in the page's own shared store, which I can read back directly; a "Copy all" button puts it on your clipboard as Markdown as well.</p></div>
+  <div class="f"><span class="g m">MEDIUM · P4</span><p><b>Research came after the design.</b> The design's structure was not derived from the teardown.</p><p class="small">Change: the picker's variants come from the research, so step 3 corrects this.</p></div>
+</section>
+
+<section aria-labelledby="str-h">
+  <h2 id="str-h">Structure findings (apply whatever the picker decides)</h2>
+  <div class="f"><span class="g m">MEDIUM · S1</span><p><b>Proof sits too low.</b> On the main page the first numbers appear in "We check our own work", near the bottom. Strong sites put proof straight after the hero.</p><p class="small">Change: a proof band under the main page's hero and the hub's hero: "71 of 73 hard cases right with AsBuild and its prompt", "18 of 18 confirmed serious problems found by AsChecked and its prompt", "128 changes recorded from our own repositories". All three are in the fact sheet.</p></div>
+  <div class="f"><span class="g m">MEDIUM · S2</span><p><b>The main page's hero has three equal buttons.</b> The research favours one primary action and at most one secondary.</p><p class="small">Change: primary "See the three tools" (the hub under C1), secondary "Talk to us".</p></div>
+  <div class="f"><span class="g m">MEDIUM · S3</span><p><b>The headline may fail the "what is it" test.</b> "AI you can trust, because you can verify it." is a promise; a reader who sees only it may not know we offer free tools. Worth a variant in the picker that says what we offer.</p><p class="small">Change: one hero variant with a specific headline (a brief, for you to write: [What we offer, in under 9 words: free tools that check AI-built work]).</p></div>
+  <div class="f"><span class="g m">MEDIUM · S4</span><p><b>Objections are handled, but not where the reader has them.</b> "Does it cost anything?", "Does it change my code?", "Do I have to change how I work?" are answered across several sections (free, read-only, works on its own).</p><p class="small">Change: a short objections block next to each product's main action ("Free. Read-only. Works on its own, even if you use only one."), using the skill's "claim, even if objection" form.</p></div>
+  <div class="f"><span class="g m">MEDIUM · S5</span><p><b>Little of the product in use.</b> The pages show diagrams; the research favours the real thing.</p><p class="small">Change: show a real AsBuild receipt and the existing public clip of AsBuild catching a weakened test (copied into the site, not changed in AsBuild's repository), a real AsChecked report excerpt (the page already has an illustration), and AsRecorded's two real rows (already in the design).</p></div>
+  <div class="f"><span class="g o">LOW · S6</span><p><b>Every page ends with an action?</b> The hub and product pages do; the main page ends with the contact block, which is an action but not a tool action. A one-line final call to action above it would close the AIDA loop.</p></div>
+  <div class="f"><span class="g o">LOW · S7</span><p><b>Friction removers.</b> "Free", "nothing installed in your repositories", "read-only" are true and strong; they belong right beside the buttons, as the research shows.</p></div>
+</section>
+
+<section aria-labelledby="next-h">
+  <h2 id="next-h">What I suggest next</h2>
+  <ol>
+    <li>Fable reviews the design, the structure options and the hub story with the new skill, independently (it does not see this page).</li>
+    <li>I build the picker for the main page, the /tools hub and /asrecorded: three or four variants per section from the research, placeholder copy, your picks and your text stored in the page, and a "Copy all" button. About 3 to 5 agent hours.</li>
+    <li>You pick the structure in place and write the copy in the brief fields; I fact-check every line against the fact sheet and show each problem with the full sentence.</li>
+    <li>Then the build, under the gates already in the design.</li>
+  </ol>
+</section>
+</div>

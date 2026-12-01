@@ -36,6 +36,10 @@ Last, read `docs/cr-4-hub-story.html`: the draft text and graphics for the `/too
 
 Then say in a few lines whether the story makes the three read as one way of working, whether an engineer would find it credible, and what is missing.
 
+## Part 4: the website skill
+
+Load the skill `www-building` (in `~/.claude/skills/www-building/`, with its `references/research.md`). It is the owner's new way of building websites: research, a teardown of strong marketing sites, AIDA and situation-problem-solution-payoff structure, section variants chosen in an interactive picker, copy briefs the owner writes, a copy-back export, and truth, graphics and build gates. Review the three documents above against it, independently: where they follow it, where they fall short, and the few changes that would matter most to a reader who builds with AI and to an engineer. Grade each as in part 2, and give a short ordered list of what to do next. Do not open `docs/cr-4-skill-review.html`.
+
 ## Sources
 
 - Live site source: `site/` at commit `b8b2b6e`.
@@ -46,4 +50,4 @@ Then say in a few lines whether the story makes the three read as one way of wor
 
 ## Output
 
-A short report, in this order: part 1's view on the structure; a verdict on the design (APPROVE, or CHANGES NEEDED if any HIGH or MEDIUM) with its findings, most serious first; part 3's findings and view on the story. Write nothing else and change no file.
+A short report, in this order: part 1's view on the structure; a verdict on the design (APPROVE, or CHANGES NEEDED if any HIGH or MEDIUM) with its findings, most serious first; part 3's findings and view on the story; part 4's review against the website skill and its ordered next steps. Write nothing else and change no file.
