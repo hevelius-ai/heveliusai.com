@@ -34,6 +34,10 @@ Separately from the findings above, read `docs/cr-4-structure-options.html` on t
 
 Give your own view: which option you would choose for this site and its readers, why, how sure you are (a percentage), and what would change your mind. If you see a better arrangement than the four, describe it in a few lines. Check the facts in its first section against the sources and report any that are wrong as findings. This part is advice for the owner, not a gate.
 
+## Part 3: the ecosystem story (read only after part 2 is written)
+
+Only after you have written your view on the structure, read `docs/cr-4-hub-story.html`: the draft text for the `/tools` hub page that option C1 would add, telling how the three tools and their prompts hand work to each other. Report, as findings with grades as in part 1, any sentence that is untrue, says more than its source supports, or claims a link between the tools that does not exist. Then say in a few lines whether the story makes the three read as one way of working, and what is missing from it.
+
 ## Output
 
-A short report: a verdict on the design (APPROVE, or CHANGES NEEDED if any HIGH or MEDIUM), then the findings, most serious first, then part 2's view on the structure. Write nothing else and change no file.
+A short report: a verdict on the design (APPROVE, or CHANGES NEEDED if any HIGH or MEDIUM), then the findings, most serious first, then part 2's view on the structure, then part 3's findings and view on the story. Write nothing else and change no file.
