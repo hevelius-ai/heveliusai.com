@@ -1,0 +1,210 @@
+<title>CR-4 Structure Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
+<style>
+/* Layout: one reading column; each option has a wireframe drawn as page outlines, then the same set of facts in a table. */
+:root {
+  --bg: #F5F6F8; --surface: #FFFFFF; --fg: #0B1F3A; --muted: #44546B; --rule: #D3D8E0;
+  --link: #1B4B8F; --block: #E4E9F1; --tool: #DCE7F7; --prompt: #EEF3FA; --edge: #1B4B8F;
+  --display: "Montserrat", "Avenir Next", "Segoe UI", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1626; --surface: #132036; --fg: #E6ECF5; --muted: #A5B3C7; --rule: #2A3A55;
+  --link: #8DB6F2; --block: #1C2B45; --tool: #1F3459; --prompt: #182844; --edge: #8DB6F2; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1626; --surface: #132036; --fg: #E6ECF5; --muted: #A5B3C7; --rule: #2A3A55;
+  --link: #8DB6F2; --block: #1C2B45; --tool: #1F3459; --prompt: #182844; --edge: #8DB6F2; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.65 var(--body); }
+.wrap { max-width: 56rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+section { display: grid; gap: 1rem; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.6rem); }
+h2 { font-size: 1.45rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.1rem; }
+p, ul, ol { margin: 0; }
+ul, ol { padding-left: 1.25rem; display: grid; gap: .4rem; }
+a { color: var(--link); }
+.label { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.small { font-size: .9rem; }
+.muted { color: var(--muted); }
+code { font: .88em var(--mono); }
+.table { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 44rem; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+.wf { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .75rem; }
+.wf svg { display: block; min-width: 40rem; width: 100%; height: auto; }
+.wf text { font-family: var(--body); fill: var(--fg); }
+.wf .m { fill: var(--muted); }
+.wf .pg { fill: var(--bg); stroke: var(--rule); }
+.wf .hd { fill: var(--fg); }
+.wf .hdt { fill: var(--bg); font-family: var(--mono); }
+.wf .bl { fill: var(--block); }
+.wf .tl { fill: var(--tool); stroke: var(--edge); }
+.wf .pr { fill: var(--prompt); stroke: var(--edge); stroke-dasharray: 4 3; }
+.wf .ln { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+.wf .ah { fill: var(--muted); }
+.box { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; display: grid; gap: .5rem; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+
+<header style="display:grid;gap:.9rem">
+  <p class="label">heveliusai.com · CR-4 · structure options · 30 November 2026</p>
+  <h1>Where the three tools live on the site</h1>
+  <p>Three ways to arrange AsBuild, AsChecked, AsRecorded and their three prompts on heveliusai.com. They use the same text: the CR-4 design's page text, fact sheet and word rules hold in every option. Only the arrangement changes: which pages exist, what the header shows, and where a reader lands. Nothing is built.</p>
+  <p class="small muted">This page lays the options out evenly and gives no recommendation, so that an independent review can form its own view.</p>
+</header>
+
+<section aria-labelledby="facts-h">
+  <h2 id="facts-h">Facts that bear on the choice</h2>
+  <ul>
+    <li><b>Outside links to today's addresses.</b> The GitHub About of <code>hevelius-ai/asbuild</code> links <code>https://heveliusai.com/asbuild</code>, and of <code>hevelius-ai/aschecked</code> links <code>https://heveliusai.com/aschecked</code>. AsRecorded's has no website. The products' READMEs do not link the site. Changing a repository's About is a change to an existing project, which needs the owner's approval.</li>
+    <li><b>Today's pages</b> are flat addresses (<code>/asbuild</code>, <code>/aschecked</code>, …) on GitHub Pages, listed in the sitemap and sent to search engines. GitHub Pages cannot send a server redirect; a moved page needs a small stub that forwards the reader (a meta refresh with a canonical link).</li>
+    <li><b>Page sizes today</b>: /asbuild 31.7 KB, /aschecked 28.9 KB, the main page 28.7 KB of HTML. The three prompt pages' source texts are 30 KB (AsBuild), 15 KB (AsChecked) and 40 KB (AsRecorded) of Markdown.</li>
+    <li><b>The header</b> has seven links today; the CR-4 design (option A below) makes it eight. Below 640px the links sit behind a "Menu" button.</li>
+    <li><b>The site's checks</b> (312 today) open each page by its address; many CR-3 checks are written against /asbuild and /aschecked.</li>
+    <li><b>The owner asked</b> for the three tools to read as one ecosystem, each tool presented together with its prompt.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="a-h">
+  <h2 id="a-h">Option A: a page per tool (the CR-4 design as written)</h2>
+  <div class="wf" role="img" aria-label="Option A. Header with eight links: Main, AsBuild, AsChecked, AsRecorded, Playbook, Advisory, About, Contact. The main page has a 'Three tools, three questions' section with three cards. Each card leads to its own tool page, and each tool page leads to its own prompt page.">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="aA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="hd" x="10" y="10" width="880" height="30" rx="4"/>
+      <text class="hdt" x="22" y="30" font-size="12.5">Main · AsBuild · AsChecked · AsRecorded · Playbook · Advisory · About · Contact   (8)</text>
+      <rect class="pg" x="10" y="55" width="200" height="230" rx="5"/>
+      <text x="22" y="76" font-size="13" font-weight="600">/ (main page)</text>
+      <rect class="bl" x="22" y="88" width="176" height="24" rx="3"/><text class="m" x="30" y="105" font-size="11.5">hero, mission</text>
+      <rect class="tl" x="22" y="120" width="176" height="88" rx="3"/><text x="30" y="138" font-size="11.5" font-weight="600">Three tools, three questions</text>
+      <text class="m" x="30" y="156" font-size="11">picture + three cards:</text><text class="m" x="30" y="172" font-size="11">AsBuild · AsChecked</text><text class="m" x="30" y="188" font-size="11">· AsRecorded</text>
+      <rect class="bl" x="22" y="216" width="176" height="56" rx="3"/><text class="m" x="30" y="234" font-size="11.5">playbook, own work,</text><text class="m" x="30" y="250" font-size="11.5">advisory, contact</text>
+      <g>
+        <rect class="pg" x="260" y="55" width="190" height="105" rx="5"/><text x="272" y="76" font-size="13" font-weight="600">/asbuild</text>
+        <rect class="bl" x="272" y="86" width="166" height="32" rx="3"/><text class="m" x="280" y="106" font-size="11">product page</text>
+        <rect class="pr" x="272" y="124" width="166" height="26" rx="3"/><text class="m" x="280" y="141" font-size="11">"second look" section</text>
+        <rect class="pg" x="260" y="175" width="190" height="60" rx="5"/><text x="272" y="196" font-size="12.5" font-weight="600">/asbuild-prompt</text><text class="m" x="272" y="216" font-size="11">prompt, how to use both</text>
+      </g>
+      <g>
+        <rect class="pg" x="470" y="55" width="190" height="105" rx="5"/><text x="482" y="76" font-size="13" font-weight="600">/aschecked</text>
+        <rect class="bl" x="482" y="86" width="166" height="32" rx="3"/><text class="m" x="490" y="106" font-size="11">product page</text>
+        <rect class="pr" x="482" y="124" width="166" height="26" rx="3"/><text class="m" x="490" y="141" font-size="11">"while you build" section</text>
+        <rect class="pg" x="470" y="175" width="190" height="60" rx="5"/><text x="482" y="196" font-size="12.5" font-weight="600">/aschecked-prompt</text><text class="m" x="482" y="216" font-size="11">prompt, how to use both</text>
+      </g>
+      <g>
+        <rect class="pg" x="680" y="55" width="210" height="105" rx="5"/><text x="692" y="76" font-size="13" font-weight="600">/asrecorded (new)</text>
+        <rect class="bl" x="692" y="86" width="186" height="32" rx="3"/><text class="m" x="700" y="106" font-size="11">product page</text>
+        <rect class="pr" x="692" y="124" width="186" height="26" rx="3"/><text class="m" x="700" y="141" font-size="11">"gap prompt" section</text>
+        <rect class="pg" x="680" y="175" width="210" height="60" rx="5"/><text x="692" y="196" font-size="12.5" font-weight="600">/asrecorded-prompt</text><text class="m" x="692" y="216" font-size="11">prompts, how to use both</text>
+      </g>
+      <path class="ln" d="M198,150 C230,150 230,108 258,108" marker-end="url(#aA)"/>
+      <path class="ln" d="M355,160 V173" marker-end="url(#aA)"/><path class="ln" d="M565,160 V173" marker-end="url(#aA)"/><path class="ln" d="M785,160 V173" marker-end="url(#aA)"/>
+      <text class="m" x="260" y="270" font-size="11.5">Ten pages in the sitemap: seven in the header, three prompt pages. No address moves.</text>
+    </svg>
+  </div>
+</section>
+
+<section aria-labelledby="b-h">
+  <h2 id="b-h">Option B: one page for all three tools</h2>
+  <div class="wf" role="img" aria-label="Option B. Header with six links: Main, Tools, Playbook, Advisory, About, Contact. One long page at /tools: an intro with the picture and a which-tool-when table, then an AsBuild section, an AsChecked section and an AsRecorded section, each with its prompt part. The old addresses /asbuild and /aschecked become stubs that forward to the matching section.">
+    <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="hd" x="10" y="10" width="880" height="30" rx="4"/>
+      <text class="hdt" x="22" y="30" font-size="12.5">Main · Tools · Playbook · Advisory · About · Contact   (6)</text>
+      <rect class="pg" x="300" y="55" width="300" height="265" rx="5"/>
+      <text x="312" y="76" font-size="13" font-weight="600">/tools (one long page)</text>
+      <rect class="bl" x="312" y="86" width="276" height="34" rx="3"/><text class="m" x="320" y="107" font-size="11">intro, the picture, which tool when</text>
+      <rect class="tl" x="312" y="128" width="276" height="52" rx="3"/><text x="320" y="147" font-size="11.5" font-weight="600">AsBuild</text><text class="m" x="320" y="165" font-size="11">product text + its prompt part</text>
+      <rect class="tl" x="312" y="188" width="276" height="52" rx="3"/><text x="320" y="207" font-size="11.5" font-weight="600">AsChecked</text><text class="m" x="320" y="225" font-size="11">product text + its prompt part</text>
+      <rect class="tl" x="312" y="248" width="276" height="52" rx="3"/><text x="320" y="267" font-size="11.5" font-weight="600">AsRecorded</text><text class="m" x="320" y="285" font-size="11">product text + its prompt part</text>
+      <rect class="pg" x="40" y="130" width="180" height="40" rx="5"/><text class="m" x="52" y="155" font-size="11.5">/asbuild → stub</text>
+      <rect class="pg" x="40" y="190" width="180" height="40" rx="5"/><text class="m" x="52" y="215" font-size="11.5">/aschecked → stub</text>
+      <path class="ln" d="M220,150 H310" marker-end="url(#aB)"/><path class="ln" d="M220,210 H310" marker-end="url(#aB)"/>
+      <rect class="pr" x="660" y="128" width="210" height="172" rx="5"/>
+      <text x="672" y="150" font-size="12" font-weight="600">The prompts: two ways</text>
+      <text class="m" x="672" y="172" font-size="11">B1: inside each section,</text><text class="m" x="672" y="188" font-size="11">folded until opened</text>
+      <text class="m" x="672" y="214" font-size="11">B2: three prompt pages,</text><text class="m" x="672" y="230" font-size="11">linked from each section</text>
+      <text class="m" x="672" y="262" font-size="11">Main page: its three cards</text><text class="m" x="672" y="278" font-size="11">link the sections</text>
+    </svg>
+  </div>
+</section>
+
+<section aria-labelledby="c-h">
+  <h2 id="c-h">Option C: one page and three sub pages</h2>
+  <div class="wf" role="img" aria-label="Option C. Header with six links: Main, Tools, Playbook, Advisory, About, Contact. A hub page at /tools shows the picture, a which-tool-when table and one card per tool. Each card leads to a tool sub page, which holds or links its prompt. In C1 the sub pages keep today's addresses; in C2 they move under /tools/ and the old addresses become stubs.">
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="aC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="hd" x="10" y="10" width="880" height="30" rx="4"/>
+      <text class="hdt" x="22" y="30" font-size="12.5">Main · Tools · Playbook · Advisory · About · Contact   (6)</text>
+      <rect class="pg" x="330" y="55" width="240" height="120" rx="5"/>
+      <text x="342" y="76" font-size="13" font-weight="600">/tools (hub)</text>
+      <rect class="bl" x="342" y="86" width="216" height="30" rx="3"/><text class="m" x="350" y="105" font-size="11">the picture, which tool when</text>
+      <rect class="tl" x="342" y="124" width="66" height="38" rx="3"/><text class="m" x="348" y="147" font-size="10.5">AsBuild</text>
+      <rect class="tl" x="417" y="124" width="66" height="38" rx="3"/><text class="m" x="421" y="147" font-size="10.5">AsChecked</text>
+      <rect class="tl" x="492" y="124" width="66" height="38" rx="3"/><text class="m" x="494" y="147" font-size="10.5">AsRecorded</text>
+      <g>
+        <rect class="pg" x="60" y="210" width="220" height="90" rx="5"/><text x="72" y="231" font-size="12.5" font-weight="600">C1 /asbuild · C2 /tools/asbuild</text>
+        <rect class="bl" x="72" y="240" width="196" height="22" rx="3"/><text class="m" x="80" y="256" font-size="10.5">product page, "Tools › AsBuild"</text>
+        <rect class="pr" x="72" y="268" width="196" height="22" rx="3"/><text class="m" x="80" y="284" font-size="10.5">its prompt: section or own page</text>
+      </g>
+      <g>
+        <rect class="pg" x="340" y="210" width="220" height="90" rx="5"/><text x="352" y="231" font-size="12.5" font-weight="600">C1 /aschecked · C2 /tools/…</text>
+        <rect class="bl" x="352" y="240" width="196" height="22" rx="3"/><text class="m" x="360" y="256" font-size="10.5">product page, "Tools › AsChecked"</text>
+        <rect class="pr" x="352" y="268" width="196" height="22" rx="3"/><text class="m" x="360" y="284" font-size="10.5">its prompt: section or own page</text>
+      </g>
+      <g>
+        <rect class="pg" x="620" y="210" width="230" height="90" rx="5"/><text x="632" y="231" font-size="12.5" font-weight="600">C1 /asrecorded · C2 /tools/…</text>
+        <rect class="bl" x="632" y="240" width="206" height="22" rx="3"/><text class="m" x="640" y="256" font-size="10.5">product page, "Tools › AsRecorded"</text>
+        <rect class="pr" x="632" y="268" width="206" height="22" rx="3"/><text class="m" x="640" y="284" font-size="10.5">its prompt: section or own page</text>
+      </g>
+      <path class="ln" d="M375,162 C375,190 170,185 170,208" marker-end="url(#aC)"/>
+      <path class="ln" d="M450,162 V208" marker-end="url(#aC)"/>
+      <path class="ln" d="M525,162 C525,190 735,185 735,208" marker-end="url(#aC)"/>
+      <text class="m" x="600" y="80" font-size="11">Main page: "Three tools,</text><text class="m" x="600" y="96" font-size="11">three questions" stays,</text><text class="m" x="600" y="112" font-size="11">shorter, and links /tools</text>
+    </svg>
+  </div>
+  <p class="small"><b>C1</b> keeps the tool pages at today's addresses and adds the hub above them; the header changes, the addresses do not. <b>C2</b> moves the tool pages under <code>/tools/</code> and leaves forwarding stubs at the old addresses.</p>
+</section>
+
+<section aria-labelledby="cmp-h">
+  <h2 id="cmp-h">Side by side</h2>
+  <div class="table"><table>
+    <thead><tr><th></th><th>A: a page per tool</th><th>B: one page for all</th><th>C1: hub + today's addresses</th><th>C2: hub + /tools/ addresses</th></tr></thead>
+    <tbody>
+      <tr><td>Header</td><td>8 links</td><td>6 links</td><td>6 links</td><td>6 links</td></tr>
+      <tr><td>Pages in the sitemap</td><td>10 (7 + 3 prompt pages)</td><td>5 or 8 (B1: prompts folded in; B2: + 3 prompt pages), + 2 stubs</td><td>8 or 11 (hub + 7; prompts as sections or as pages)</td><td>as C1, + 2 stubs</td></tr>
+      <tr><td>First-time visitor</td><td>Sees the three tools on the main page; each tool is one click away</td><td>Sees everything on one page; long scroll, every tool side by side</td><td>The hub shows the system and which tool when, then one click to a tool</td><td>As C1</td></tr>
+      <tr><td>Returning user who wants one tool</td><td>Lands on its page, from the header or GitHub</td><td>Lands in the middle of a long page (from a forwarding stub, or from the section link)</td><td>Lands on its page, as today</td><td>Lands on its page, via a stub from GitHub</td></tr>
+      <tr><td>The ecosystem view</td><td>On the main page only</td><td>The whole page</td><td>The hub page, plus a "Tools ›" line on each tool page</td><td>As C1</td></tr>
+      <tr><td>Where the prompts go</td><td>Own pages, linked from each tool page</td><td>B1: folded in each section. B2: own pages</td><td>A section on each tool page, or own pages</td><td>As C1</td></tr>
+      <tr><td>Outside links (GitHub About of AsBuild and AsChecked)</td><td>Unchanged and still right</td><td>Reach a stub that forwards; changing the About needs the owner's approval</td><td>Unchanged and still right</td><td>Reach a stub that forwards</td></tr>
+      <tr><td>Search engines</td><td>A page per product name</td><td>One page for three product names; the old addresses fade out</td><td>A page per product name, plus the hub</td><td>A page per product name at new addresses; the old ones fade out</td></tr>
+      <tr><td>Longest page (HTML, estimate)</td><td>About 32 KB (a tool page)</td><td>About 85 to 95 KB (B2), more with B1</td><td>About 32 KB; more if the prompt is a section</td><td>As C1</td></tr>
+      <tr><td>Change to the build estimate (14 to 22 agent hours)</td><td>None</td><td>+3 to +6 hours: merging pages, stubs, rewriting most checks that open /asbuild and /aschecked</td><td>+2 to +4 hours: the hub page, the header, the breadcrumb line</td><td>+4 to +7 hours: C1 plus moving pages, stubs and their checks</td></tr>
+      <tr><td>New text needed</td><td>None beyond the design</td><td>The page intro; section links</td><td>The hub's intro and its which-tool-when table (both taken from the design's main page and section 3)</td><td>As C1</td></tr>
+      <tr><td>Risk the design's premortem does not cover yet</td><td>Eight header links between 640 and 1024px</td><td>A very long page on a phone; forwarding stubs; losing per-product search entries</td><td>One more page to keep true</td><td>As C1, plus stubs and search entries moving</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="same-h">
+  <h2 id="same-h">The same in every option</h2>
+  <ul>
+    <li>All the page text, the fact sheet, the word rules and the prompts exactly as tested, from the CR-4 design.</li>
+    <li>The main page keeps its hero, mission, "We check our own work the same way", advisory and contact sections.</li>
+    <li>/playbook, /advisory, /about and 404 change only as the design says, plus the header.</li>
+    <li>No change to any existing product repository.</li>
+  </ul>
+</section>
+
+<footer class="small muted" style="border-top:1px solid var(--rule);padding-top:1rem">Companion to the CR-4 design (<code>docs/cr-4-design.html</code>). Both live on the local branch <code>cr-4-three-tools</code> of heveliusai.com; nothing is built or pushed.</footer>
+
+</div>

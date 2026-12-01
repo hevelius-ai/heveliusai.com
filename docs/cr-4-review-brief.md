@@ -28,6 +28,12 @@ Do not reopen the owner's decisions (section 1), propose new features or restyle
 
 Also check section 5a: each prompt page's headline and sections against its source text, and that the listed changes from the source are the only ones. The product repositories must not be changed by anything in this design.
 
+## Part 2: an independent view on the structure
+
+Separately from the findings above, read `docs/cr-4-structure-options.html` on the same branch. It lays out where the three tools and their prompts could live on the site: A (a page per tool, as the design is written), B (one page for all three), C1 (a hub page plus the tool pages at today's addresses) and C2 (a hub page plus tool pages moved under `/tools/`). It gives no recommendation on purpose.
+
+Give your own view: which option you would choose for this site and its readers, why, how sure you are (a percentage), and what would change your mind. If you see a better arrangement than the four, describe it in a few lines. Check the facts in its first section against the sources and report any that are wrong as findings. This part is advice for the owner, not a gate.
+
 ## Output
 
-A short report: a verdict (APPROVE, or CHANGES NEEDED if any HIGH or MEDIUM), then the findings, most serious first. Write nothing else and change no file.
+A short report: a verdict on the design (APPROVE, or CHANGES NEEDED if any HIGH or MEDIUM), then the findings, most serious first, then part 2's view on the structure. Write nothing else and change no file.
