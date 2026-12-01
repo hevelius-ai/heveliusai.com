@@ -45,3 +45,8 @@ Proposal: https://claude.ai/artifact/Jat7ZdmzPGnPVvJgfgAS3E (28 Nov 2026). Branc
 - AsRecorded's final check on 9c9abb7 found one false method clause; the prompt page replaces it (design section 5a).
 - Local cleanup (owner: "Yes to both"): deleted AsChecked's three message drafts in buildtools, the three shared notes files, AsRecorded's temporary clone repos/asrecorded (nothing unpushed) and the local branches docs/check-prompt (asbuild) and quick-check-prompt (aschecked); removed the PR #17 lines from asrecorded/control.md (4) and log.md (10). Kept as evidence: asrecorded/reviews/pr17-* and drafts/PR17-one-page.md.
 - Paused by the owner until the next day; next: the Fable 5.2 high review after 2026-12-01 09:00 UTC.
+
+## 7. Built and reviewed (1 Dec 2026)
+
+- Owner (1 Dec): the site goes live today; extras (the section picker, briefs, owner-written copy, real receipt images) follow later. Structure C1, confirmed by Fable 5.2's independent view (about 70% over A).
+- PR #29. Fable 5.2 (high) reviewed the built pages at c0c581a: CHANGES NEEDED, 1 HIGH (the hero's "nothing installed" line, untrue for AsBuild), 1 MEDIUM (required checks do not cover direct pushes), 9 LOW; all taken in. Its L8: the fact sheet in docs/cr-4-design.html section 2 is out of date: the pages also carry 57 of 73, 15 and 6 to 13, 10 of 11, 16 of 44, 35 of 41, the other models' 3 of 4, 1 of 2 and 0 of 4, and AsChecked's per-review times and costs; each matches its source (the reviewed texts, the public record).
