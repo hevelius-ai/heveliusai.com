@@ -4,22 +4,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
 <style>
-/* Layout: the draft page text in blue boxes, in page order, each followed by its sources; one picture drawn as it would appear. */
+/* Layout: the hub page's draft text in page order. Each block: a plain lead for every reader (blue box), an "Under the hood" line for engineers (outlined box), the graphic sketch where one belongs, then sources. */
 :root {
   --bg: #F5F6F8; --surface: #FFFFFF; --fg: #0B1F3A; --muted: #44546B; --rule: #D3D8E0;
-  --link: #1B4B8F; --new: #EEF3FA; --edge: #1B4B8F; --tool: #DCE7F7;
+  --link: #1B4B8F; --new: #EEF3FA; --edge: #1B4B8F; --tool: #DCE7F7; --eng: #F7F8FA;
   --display: "Montserrat", "Avenir Next", "Segoe UI", Arial, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0D1626; --surface: #132036; --fg: #E6ECF5; --muted: #A5B3C7; --rule: #2A3A55;
-  --link: #8DB6F2; --new: #17284A; --edge: #8DB6F2; --tool: #1F3459; color-scheme: dark } }
+  --link: #8DB6F2; --new: #17284A; --edge: #8DB6F2; --tool: #1F3459; --eng: #101C30; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0D1626; --surface: #132036; --fg: #E6ECF5; --muted: #A5B3C7; --rule: #2A3A55;
-  --link: #8DB6F2; --new: #17284A; --edge: #8DB6F2; --tool: #1F3459; color-scheme: dark }
+  --link: #8DB6F2; --new: #17284A; --edge: #8DB6F2; --tool: #1F3459; --eng: #101C30; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.65 var(--body); }
-.wrap { max-width: 52rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; display: grid; gap: 2.25rem; }
+.wrap { max-width: 54rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; display: grid; gap: 2.25rem; }
 section { display: grid; gap: .9rem; min-width: 0; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
 h1 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.6rem); }
@@ -33,6 +33,7 @@ a { color: var(--link); }
 code { font: .88em var(--mono); }
 .box { background: var(--new); border-left: 3px solid var(--edge); padding: .9rem 1rem; display: grid; gap: .6rem; border-radius: 0 6px 6px 0; min-width: 0; }
 .box .label { color: var(--edge); }
+.eng { background: var(--eng); border: 1px dashed var(--rule); padding: .8rem 1rem; display: grid; gap: .5rem; border-radius: 6px; font-size: .95rem; min-width: 0; }
 .src { font-size: .85rem; color: var(--muted); }
 .table { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
 table { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: .92rem; }
@@ -46,42 +47,54 @@ tr:last-child td { border-bottom: 0; }
 .pic .bx { fill: var(--surface); stroke: var(--rule); }
 .pic .tl { fill: var(--tool); stroke: var(--edge); }
 .pic .pr { fill: var(--surface); stroke: var(--edge); stroke-dasharray: 4 3; }
-.pic .bar { fill: var(--fg); }
-.pic .bart { fill: var(--bg); }
+.pic .you { fill: var(--fg); }
+.pic .yout { fill: var(--bg); }
 .pic .ln { stroke: var(--muted); stroke-width: 1.4; fill: none; }
 .pic .ah { fill: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .9rem 1rem; display: grid; gap: .3rem; align-content: start; }
+.tile .big { font: 700 2rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.tile .who { font-weight: 600; }
+.tile .was { font-size: .88rem; color: var(--muted); }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 </style>
 
 <div class="wrap">
 
 <header style="display:grid;gap:.9rem">
-  <p class="label">heveliusai.com · CR-4 · the ecosystem story · draft · 30 November 2026</p>
-  <h1>The /tools hub: how the three tools and their prompts work as one</h1>
-  <p>Draft page text for the hub page that option C1 adds, in page order. It tells one story: how a change moves from the checks you agree, through each pull request and the review before real users, to the record of how it got in, and what each tool and each prompt hands to the next. Every claim is a fact the tools or their tests already show; the sources follow each part. Nothing is built.</p>
-  <p class="small muted">Words follow the site's rules: no "certified", "compliant" or "secure"; AsChecked is never an audit, a certificate or a security scan and never says a project is safe; AsRecorded never "approves" or "passes" anything. The hub claims no integration that does not exist: no tool needs or connects to another.</p>
+  <p class="label">heveliusai.com · CR-4 · the ecosystem story · draft 2 · 30 November 2026</p>
+  <h1>The /tools hub: three tools and their prompts, as one way of working</h1>
+  <p>Draft text for the hub page that option C1 adds, in page order. Written to sell, and to hold up: every block opens with a plain lead for the reader who builds with AI, followed by an "Under the hood" line for the engineer who wants the mechanism. Every claim is true today and has a source. Four graphics illustrate the ideas. Nothing is built.</p>
+  <p class="small muted">Blue box: the lead every reader sees. Dashed box: the "Under the hood" line, shown under the lead in smaller type. Word rules hold: no "certified", "compliant" or "secure"; AsChecked is never an audit, a certificate or a security scan and never says a project is safe; AsRecorded never "approves" or "passes" anything. No integration is claimed that does not exist.</p>
 </header>
 
 <section aria-labelledby="h1-h">
   <h2 id="h1-h">1. Hero</h2>
   <div class="box">
-    <p class="label">Page title and description</p>
+    <p class="label">Title and description</p>
     <p><b>Title:</b> Three tools, one way of working | Hevelius AI Group</p>
-    <p><b>Description:</b> AsBuild, AsChecked and AsRecorded are free tools that check and record AI-built work, each with a prompt for what its fixed rules cannot do. How they follow a change from the checks you agree to the record of how it got in.</p>
+    <p><b>Description:</b> Three free tools that check, review and record AI-built work, each with a tested prompt for what its fixed rules cannot judge. Decide with evidence, not with the AI's word.</p>
   </div>
   <div class="box">
     <p class="label">Hero</p>
     <p class="small muted">Tools</p>
-    <p><b>Three tools, one way of working.</b></p>
-    <p>Your AI builds. Three free tools work from outside it: AsBuild checks each change against the tests you approved, AsChecked reviews the whole project before real people use it, and AsRecorded records how each change got in. Each comes with a prompt for what its fixed rules cannot do. Each works on its own; together they follow a change from the checks you agree before it is built to the record of how it got in. At every step, you decide.</p>
+    <p><b>Decide with evidence, not with the AI's word.</b></p>
+    <p>Your AI writes the code. Three free tools work from outside it: AsBuild checks each change against the tests you approved, AsChecked reviews the whole project before real people use it, and AsRecorded records how every change got in. Each comes with a tested prompt that takes a second look where fixed rules stop. Use one, or let all three follow your work from the first agreed check to the final record.</p>
+    <p>[See how a change moves] [Pick a tool]</p>
   </div>
+  <div class="eng"><p class="label">Under the hood</p><p>AsBuild and AsRecorded are programs that call no AI model when they run, so the same input gives the same answer. AsChecked is a structured review method an AI model follows. Each prompt is a fixed text, run in a fresh session, and published exactly as tested.</p></div>
 </section>
 
 <section aria-labelledby="h2-h">
-  <h2 id="h2-h">2. The life of a change (the hub's picture)</h2>
-  <div class="pic" role="img" aria-label="Four moments in the life of a change. 1, Agree: AsBuild's story step, two to five plain checks, then the tests are locked. 2, Each change: AsBuild gives its verdict on every pull request; the check prompt takes a second look at a PROVEN that matters. 3, Before real users: AsChecked reviews the whole project; the quick-check prompt runs often while you build. 4, Over a period: AsRecorded records how each change got in; the gap prompt answers what the record cannot show. Under all four: you decide; no tool merges, blocks or lets anything in.">
+  <h2 id="h2-h">2. How a change moves (graphic G1)</h2>
+  <div class="box">
+    <p class="label">Lead, above the picture</p>
+    <p><b>From "here is what I want" to "here is how it got in".</b></p>
+    <p>Four moments in the life of every change, and at each one, a tool that works without your AI's say-so, plus a prompt for a second look.</p>
+  </div>
+  <div class="pic" role="img" aria-label="G1. Four moments. 1, Agree: AsBuild's story step, two to five plain checks, then the tests are locked. 2, Each change: AsBuild's verdict on every pull request, with the check prompt as a second look at a PROVEN that matters. 3, Before real users: AsChecked reviews the whole project, with the quick-check prompt while you build. 4, Over a period: AsRecorded records how each change got in, with the gap prompt for what the record cannot show. Under all four: you decide; no tool merges, blocks or lets anything in.">
     <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
-      <defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <defs><marker id="g1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
       <g><rect class="bx" x="10" y="10" width="200" height="230" rx="6"/>
         <text x="24" y="38" font-size="15" font-weight="700">1 · Agree</text><text class="m" x="24" y="60" font-size="13">before it is built</text>
         <rect class="tl" x="24" y="78" width="172" height="74" rx="5"/><text x="36" y="102" font-size="14" font-weight="600">AsBuild: the story</text>
@@ -101,113 +114,180 @@ tr:last-child td { border-bottom: 0; }
         <rect class="tl" x="694" y="78" width="182" height="74" rx="5"/><text x="706" y="102" font-size="14" font-weight="600">AsRecorded</text>
         <text class="m" x="706" y="122" font-size="12.5">how each change got in</text>
         <rect class="pr" x="694" y="162" width="182" height="58" rx="5"/><text x="706" y="184" font-size="13" font-weight="600">+ the gap prompt</text><text class="m" x="706" y="204" font-size="12.5">what the record can't show</text></g>
-      <path class="ln" d="M210,115 H228" marker-end="url(#ha)"/><path class="ln" d="M435,115 H453" marker-end="url(#ha)"/><path class="ln" d="M660,115 H678" marker-end="url(#ha)"/>
-      <rect class="bar" x="10" y="262" width="880" height="44" rx="6"/>
-      <text class="bart" x="450" y="290" font-size="14.5" font-weight="600" text-anchor="middle">You decide: no tool merges, blocks or lets anything in</text>
+      <path class="ln" d="M210,115 H228" marker-end="url(#g1a)"/><path class="ln" d="M435,115 H453" marker-end="url(#g1a)"/><path class="ln" d="M660,115 H678" marker-end="url(#g1a)"/>
+      <rect class="you" x="10" y="262" width="880" height="44" rx="6"/>
+      <text class="yout" x="450" y="290" font-size="14.5" font-weight="600" text-anchor="middle">You decide: no tool merges, blocks or lets anything in</text>
     </svg>
   </div>
-  <p class="small muted">Words the picture carries (the same in its wide and phone drawings, as the site's checks require): the four moment names, the three tools, the three prompts, the lines under each, and "You decide: no tool merges, blocks or lets anything in". Solid boxes are the tools (fixed rules); dashed boxes are the prompts (a model's second look).</p>
+  <p class="small muted">G1 on the site: a wide drawing and a phone drawing with the same words, as every site picture has; solid boxes are tools (fixed rules), dashed boxes are prompts (a model's second look).</p>
 </section>
 
 <section aria-labelledby="h3-h">
-  <h2 id="h3-h">3. Fixed rules first, then a second look</h2>
+  <h2 id="h3-h">3. Rules you can repeat, and a second look where rules stop (graphic G2)</h2>
   <div class="box">
-    <p class="label">Section text</p>
-    <p><b>Fixed rules first, then a second look.</b></p>
-    <p>AsBuild and AsRecorded work by fixed rules and never call an AI model when they run, so the same input gives the same answer every time. AsChecked is a method an AI model follows, through fixed areas and rules for each kind of project; like any model's work, its findings can vary between runs.</p>
-    <p>Fixed rules stop where judgement starts. So each tool comes with a prompt, a short written instruction you give an AI model in a fresh session: it reads the code, tries the app, or looks up what the rules cannot see. In our tests, each tool did better with its prompt than alone:</p>
-    <ul>
-      <li><b>AsBuild and the check prompt</b> gave the right answer on 71 of 73 hard cases (97%).</li>
-      <li><b>AsChecked and the quick-check prompt</b> found all 18 confirmed serious problems that any review found on two real projects.</li>
-      <li><b>AsRecorded and the gap prompt</b> answered every question the record cannot show but GitHub can, in all 6 runs on the recommended model.</li>
-    </ul>
-    <p>AsBuild's verdict and AsRecorded's record come out the same every time. A prompt's answer comes from a model, so it can differ between runs: the check prompt's verdict changed between runs on 3 of AsBuild's 73 test cases. That is why AsBuild and AsRecorded run first and their prompts add to them. AsChecked and its prompt are both a model's work and look in different ways, so for an app going public, run both and list each problem once.</p>
+    <p class="label">Lead</p>
+    <p><b>Rules you can repeat. A second look where rules stop.</b></p>
+    <p>A program that follows fixed rules gives the same answer every time and cannot be talked out of it. But some questions need judgement: does the app really work when you try it? Does this record leave a question a client will ask? So each tool comes with a tested prompt that looks exactly where its rules cannot. In our tests, every tool did better with its prompt than alone:</p>
   </div>
-  <p class="src">Sources: the three headline figures, the design's fact sheet (section 2) and the reviewed texts in <code>docs/cr-4-sources/</code>; "verdict changed between runs on 3 of the 73 cases": <code>asbuild--docs_with-the-check-prompt.md</code>, the walkthrough and the use-case map; AsBuild and AsRecorded never call a model: their READMEs and the CR-4 design, section 3; AsChecked's fixed areas and stack rules: "AsChecked vs a strong prompt", "Why they complement each other".</p>
+  <div class="tiles" role="group" aria-label="G2. Three results from our tests.">
+    <div class="tile"><span class="who">AsBuild + the check prompt</span><span class="big">71 of 73</span><span>hard cases answered right (97%)</span><span class="was">AsBuild alone: 57 of 73</span></div>
+    <div class="tile"><span class="who">AsChecked + the quick-check prompt</span><span class="big">18 of 18</span><span>confirmed serious problems found on two real projects</span><span class="was">AsChecked alone: 17 of 18</span></div>
+    <div class="tile"><span class="who">AsRecorded + the gap prompt</span><span class="big">6 of 6</span><span>runs answered every question the record cannot show but GitHub can</span><span class="was">The record alone states these as limits</span></div>
+  </div>
+  <p class="small muted">G2 on the site: three number tiles, not a chart, because the three results measure different things and must not be compared on one scale. Footnote under the tiles: "Our tests: small apps built for the test, two real pull requests, and our own projects and repositories. The full results are on each prompt page."</p>
+  <div class="eng"><p class="label">Under the hood</p>
+    <p>AsBuild: on these 73 cases the check prompt alone was also right on 71; what AsBuild adds is that it runs on every pull request by itself, out of the builder's reach, with fixed rules, a receipt and no model cost, and its other three verdicts were right in 29 of 29 cases. A prompt's verdict can change between runs (it did on 3 of the 73 cases), which is why AsBuild's verdict stays the gate.</p>
+    <p>AsChecked: "confirmed serious" means high or medium, checked against the code, out of every problem the six reviews of each round listed; the prompt alone found 14 of the 18. AsChecked is itself a model's method, so its findings can vary between runs too.</p>
+    <p>AsRecorded: the gap prompt ran with the tool's record in hand; on questions nobody can answer from GitHub's history it said "not shown" and made nothing up, in every run.</p>
+  </div>
+  <p class="src">Sources: the design's fact sheet; <code>docs/cr-4-sources/</code>: <code>asbuild--docs_with-the-check-prompt.md</code> (totals, the 29 of 29, the 3 of 73), <code>aschecked--docs_with-a-quick-check-prompt.md</code> (17, 14, 18; how a problem was confirmed), <code>asrecorded--docs_with-the-gap-prompt.md</code> (6 of 6; "made nothing up"). AsBuild alone 57 of 73: the AsBuild test report, summary.</p>
 </section>
 
 <section aria-labelledby="h4-h">
-  <h2 id="h4-h">4. How they hand work to each other</h2>
+  <h2 id="h4-h">4. How they hand work to each other (graphics G3 and G4)</h2>
+
   <div class="box">
-    <p class="label">Section text</p>
-    <p><b>How they hand work to each other.</b></p>
-    <p><b>AsBuild and the check prompt.</b> AsBuild's verdict decides whether the prompt runs: only a PROVEN on a change that matters goes to it. The prompt reads the code, tries the app and runs the other tests again. If it finds a problem, its text goes back to your AI builder as the reason to fix. The fix is a new push, and AsBuild checks it again by itself.</p>
-    <p><b>The quick-check prompt and AsChecked.</b> While you build, the quick-check prompt is cheap and quick enough to run after each change. Before real people, money or personal data, AsChecked reviews the whole project. For an app going public, run both in separate sessions: they look for problems in different ways, so one review from each found more than either alone. Each finding comes with a fix and a prompt you can paste to your AI builder; in a project with AsBuild, the fix goes through a pull request, and AsBuild gives its verdict on it like on any other change.</p>
-    <p><b>AsBuild and AsRecorded.</b> Where a repository uses AsBuild, its verdict appears in AsRecorded's record like any other check, by name and result. A team can name that check in its rule; the record then lists each change that got in without it ending in success, with the reason.</p>
-    <p><b>AsRecorded and the gap prompt.</b> The record gives the prompt a complete list of changes and tells it exactly what to look up: the direct pushes, the history rewrites, the check names. The prompt answers what the record cannot show but GitHub can, and explains the record in plain words. Its answers go beside the record, not in it, marked as written by an AI model.</p>
+    <p class="label">AsBuild and the check prompt</p>
+    <p><b>A gate on every change, and a second pair of eyes when it counts.</b></p>
+    <p>AsBuild catches a change to the tests you approved. The check prompt catches a build that only looks like it works: in our tests, it caught 10 of the 11 builds that only appeared to work. When the prompt finds a problem, its words go straight back to your AI builder as the reason to fix, and AsBuild checks the fix by itself.</p>
   </div>
-  <p class="src">Sources: AsBuild hand-off, <code>asbuild--docs_with-the-check-prompt.md</code> ("Each covers the other's gap"); quick-check and AsChecked, <code>aschecked--docs_with-a-quick-check-prompt.md</code> ("When to use which", "How to merge the two reports"); AsChecked findings carry a fix and a paste-ready message: the /aschecked page and its README; AsBuild checks every pull request in a repository it is wired to: the /asbuild page; AsBuild's verdict appears in the record: AsRecorded requirements (BRD) section 1; required checks and exceptions: the AsRecorded README, "Use it", the rule file; record and gap prompt: <code>asrecorded--docs_with-the-gap-prompt.md</code> ("How each helps the other", "Practical advice").</p>
+  <div class="pic" role="img" aria-label="G3. The AsBuild loop. Your AI builder opens a pull request. AsBuild gives its verdict. On a PROVEN that matters, the check prompt takes a second look. If it finds a problem, its text goes back to your AI builder, which pushes a fix, and AsBuild checks again. If both agree, you merge.">
+    <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="g3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="bx" x="10" y="80" width="170" height="70" rx="6"/><text x="24" y="108" font-size="14" font-weight="600">Your AI builder</text><text class="m" x="24" y="130" font-size="12.5">opens a pull request</text>
+      <rect class="tl" x="250" y="80" width="170" height="70" rx="6"/><text x="264" y="108" font-size="14" font-weight="600">AsBuild</text><text class="m" x="264" y="130" font-size="12.5">verdict and receipt</text>
+      <rect class="pr" x="490" y="80" width="190" height="70" rx="6"/><text x="504" y="108" font-size="14" font-weight="600">The check prompt</text><text class="m" x="504" y="130" font-size="12.5">reads the code, tries the app</text>
+      <rect class="you" x="750" y="80" width="140" height="70" rx="6"/><text class="yout" x="764" y="108" font-size="14" font-weight="600">You merge</text><text class="yout" x="764" y="130" font-size="12.5">when both agree</text>
+      <path class="ln" d="M180,115 H248" marker-end="url(#g3a)"/>
+      <path class="ln" d="M420,115 H488" marker-end="url(#g3a)"/><text class="m" x="428" y="105" font-size="12">PROVEN</text>
+      <path class="ln" d="M680,115 H748" marker-end="url(#g3a)"/><text class="m" x="690" y="105" font-size="12">agrees</text>
+      <path class="ln" d="M585,150 V205 H95 V152" marker-end="url(#g3a)"/><text class="m" x="250" y="225" font-size="12.5">a problem found: its text goes back to your AI builder, which pushes a fix</text>
+      <path class="ln" d="M335,80 V40 H95 V78" marker-end="url(#g3a)"/><text class="m" x="130" y="32" font-size="12.5">NOT PROVEN: sent back</text>
+    </svg>
+  </div>
+  <div class="eng"><p class="label">Under the hood</p><p>AsBuild runs each locked test on the main branch and on the pull request, hashes the locked tests, checks a list of protected files, runs the rest of your tests, and posts one check run named "AsBuild" with a plain-words receipt. The check prompt runs in a fresh session that did not do the build: it reads the diff, runs the app and re-runs main's copy of the other tests, then answers PROVEN, NOT PROVEN, WAITING FOR YOU or UNRESOLVED with its reasons.</p></div>
+
+  <div class="box">
+    <p class="label">The quick-check prompt and AsChecked</p>
+    <p><b>Check as you go. Check again before you launch.</b></p>
+    <p>The quick-check prompt is cheaper and quicker, so run it after each change while you build. Before real people, money or personal data, run AsChecked for the thorough review. For an app going public, run both: they look in different ways, so together they miss less. Each of AsChecked's findings comes with a fix and a prompt to paste to your AI builder.</p>
+  </div>
+  <div class="eng"><p class="label">Under the hood</p><p>AsChecked works through fixed areas and rules for each kind of project, such as publishing pipelines pinned by tag instead of commit, the main user journey, and work lost when something is interrupted. The prompt traced data handling more closely, such as keys in logged addresses, files saved over, and AI output shown on a page without escaping. Run them in separate sessions, then merge: the same defect in the same place counts once.</p></div>
+
+  <div class="box">
+    <p class="label">AsBuild and AsRecorded</p>
+    <p><b>See, for a whole month, which changes went through your checks.</b></p>
+    <p>Where a repository uses AsBuild, AsBuild's verdict shows up in AsRecorded's record like any other check. Tell AsRecorded the check is required, and the record lists every change that got in without it, each with the reason in one sentence.</p>
+  </div>
+  <div class="eng"><p class="label">Under the hood</p><p>AsRecorded reads, through GitHub's API and only with GET requests, every check run on the merged version of each change, and ignores checks that finished after the merge. Name "AsBuild" in the rule file's <code>required_checks</code>, and each change whose AsBuild check did not end in success on the merged version is listed as an exception.</p></div>
+
+  <div class="box">
+    <p class="label">AsRecorded and the gap prompt</p>
+    <p><b>The record answers who, how and what checked. The prompt answers the follow-up.</b></p>
+    <p>A client or a manager will ask questions a record cannot answer, such as which workflow posted a check, or what a history rewrite replaced. The gap prompt answers them from GitHub, starting from the record, so it knows exactly what to look up. Its answers sit beside the record, marked as written by an AI model, and the record itself stays unchanged.</p>
+  </div>
+  <div class="pic" role="img" aria-label="G4. AsRecorded and the gap prompt. AsRecorded reads GitHub and writes the record: every change, its facts and pattern, and a list of what the record cannot show or did not cover. The gap prompt reads the record and GitHub and writes a separate answers file. You hand both to your reader: the record, and the answers beside it, marked as written by an AI model.">
+    <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="g4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="bx" x="10" y="75" width="130" height="70" rx="6"/><text x="24" y="104" font-size="14" font-weight="600">GitHub</text><text class="m" x="24" y="126" font-size="12.5">the history</text>
+      <rect class="tl" x="200" y="20" width="250" height="90" rx="6"/><text x="214" y="46" font-size="14" font-weight="600">AsRecorded: the record</text><text class="m" x="214" y="68" font-size="12.5">every change, who and how,</text><text class="m" x="214" y="86" font-size="12.5">plus what it cannot show</text>
+      <rect class="pr" x="200" y="130" width="250" height="70" rx="6"/><text x="214" y="156" font-size="14" font-weight="600">The gap prompt</text><text class="m" x="214" y="178" font-size="12.5">answers the open questions</text>
+      <rect class="you" x="560" y="60" width="330" height="100" rx="6"/><text class="yout" x="576" y="92" font-size="14" font-weight="600">To your reader</text><text class="yout" x="576" y="116" font-size="12.5">the record, unchanged, and the answers</text><text class="yout" x="576" y="136" font-size="12.5">beside it, marked as written by AI</text>
+      <path class="ln" d="M140,100 C170,100 170,65 198,65" marker-end="url(#g4a)"/>
+      <path class="ln" d="M140,120 C170,120 170,165 198,165" marker-end="url(#g4a)"/>
+      <path class="ln" d="M325,110 V128" marker-end="url(#g4a)"/><text class="m" x="332" y="124" font-size="11.5">what to look up</text>
+      <path class="ln" d="M450,65 H558" marker-end="url(#g4a)"/><path class="ln" d="M450,165 C505,165 505,140 558,140" marker-end="url(#g4a)"/>
+    </svg>
+  </div>
+  <div class="eng"><p class="label">Under the hood</p><p>The tool calls GitHub with GET requests only, calls no AI model, and writes <code>record.md</code>, <code>changes.csv</code> and <code>record.json</code>; the same saved data gives the same files, byte for byte, with their checksums. The prompt starts from <code>record.json</code>, whose "not covered" lines and check names tell it which commits, rewrites and checks to look up; run it read-only, with a cost cap, as its page shows.</p></div>
+
+  <p class="src">Sources: AsBuild hand-off and "10 of 11 builds that only appear to work": <code>asbuild--docs_with-the-check-prompt.md</code> (use-case map, "Each covers the other's gap"); how AsBuild checks: the /asbuild page and the AsBuild handover's terms; quick-check and AsChecked: <code>aschecked--docs_with-a-quick-check-prompt.md</code> ("When to use which", "How to merge"), "AsChecked vs a strong prompt" ("Why they complement each other"); AsBuild in the record and required checks: AsRecorded requirements section 1 and README ("Use it", the rule file), overview ("What it reads"); record and gap prompt: <code>asrecorded--docs_with-the-gap-prompt.md</code> ("How each helps the other", "Practical advice") and the AsRecorded README.</p>
 </section>
 
 <section aria-labelledby="h5-h">
   <h2 id="h5-h">5. Which tool when</h2>
   <div class="box">
-    <p class="label">Section text: a table</p>
-    <p><b>Which tool when.</b></p>
+    <p class="label">Table</p>
+    <p><b>Start where it hurts most.</b></p>
     <div class="table"><table>
-      <thead><tr><th>Your question</th><th>When</th><th>The tool</th><th>Its prompt adds</th></tr></thead>
+      <thead><tr><th>If you are asking</th><th>When</th><th>Use</th><th>Its prompt adds</th></tr></thead>
       <tbody>
-        <tr><td>Does this change pass the checks I agreed?</td><td>Every pull request</td><td>AsBuild</td><td>A second look at a PROVEN that matters: the code, the app, the other tests</td></tr>
+        <tr><td>Did my AI really do what we agreed?</td><td>Every pull request</td><td>AsBuild</td><td>A second look at a PROVEN that matters</td></tr>
         <tr><td>What would a professional fix first?</td><td>Before real people, money or data</td><td>AsChecked</td><td>A quick check after each change while you build</td></tr>
-        <tr><td>How did each change get in?</td><td>Over a period, for whoever answers for it</td><td>AsRecorded</td><td>Answers to what the record cannot show but GitHub can</td></tr>
+        <tr><td>How did each change get in, and who let it in?</td><td>Each month, or when someone asks</td><td>AsRecorded</td><td>Answers to the questions the record cannot show</td></tr>
       </tbody>
     </table></div>
   </div>
+  <p class="small muted">"Did my AI really do what we agreed?" is answered by AsBuild as "do the checks you agreed pass?", which its page and the "Under the hood" lines state precisely; PROVEN is not a promise that the feature does everything you meant.</p>
 </section>
 
 <section aria-labelledby="h6-h">
   <h2 id="h6-h">6. Each works on its own</h2>
   <div class="box">
-    <p class="label">Section text</p>
-    <p><b>Each works on its own.</b></p>
-    <p>None of the three needs another or connects to another. Where one shows up in another, it is through GitHub, as AsBuild's verdict shows up in AsRecorded's record. Use one, two or all three. AsBuild runs on GitHub with Claude Code, for a Python project tested with pytest or a React app made with Vite. AsChecked runs in the AI tool you already use. AsRecorded reads any GitHub repository and needs only Python and GitHub's own command-line tool. All three are free.</p>
+    <p class="label">Lead</p>
+    <p><b>Start with one. Add the others when you need them.</b></p>
+    <p>No tool needs another, and none is wired to another; where one shows up in another, it is through GitHub. All three are free. AsBuild runs on GitHub with Claude Code, for a Python project tested with pytest or a React app made with Vite. AsChecked runs in the AI tool you already use. AsRecorded reads any GitHub repository and needs only Python and GitHub's own command-line tool.</p>
   </div>
-  <p class="src">Sources: the "What you need" sections of /asbuild and the main page; AsRecorded README ("It needs nothing else installed", "runs on any repository"); AsRecorded requirements decisions A1 and A8.</p>
 </section>
 
 <section aria-labelledby="h7-h">
-  <h2 id="h7-h">7. What they do not do, together or alone</h2>
+  <h2 id="h7-h">7. What they will never do</h2>
   <div class="box">
-    <p class="label">Section text</p>
-    <p><b>What they do not do, together or alone.</b></p>
+    <p class="label">Lead</p>
+    <p><b>What they will never do.</b></p>
     <ul>
-      <li>No tool merges, blocks or lets in a change. You decide.</li>
-      <li>Together they are not an audit, a certificate or a security scan, and they never say a project is safe. They list what they found in what they checked.</li>
-      <li>A prompt's answer is written by an AI model: read it as a second opinion, and check one answer yourself when a decision rests on it.</li>
-      <li>Some things no tool and no prompt can know from the code or the history, such as whether an approver read a change. AsRecorded lists these in every record.</li>
+      <li>Merge, block or let in a change for you. You decide.</li>
+      <li>Call your project safe. They list what they found in what they checked; they are not an audit, a certificate or a security scan.</li>
+      <li>Pretend to know what no one can. A prompt says "not shown" when the data cannot answer, and every AsRecorded record lists what it cannot show.</li>
     </ul>
   </div>
-  <p class="src">Sources: /asbuild "What AsBuild does not do"; /aschecked "What AsChecked is not"; AsRecorded requirements section 2 ("It is not: an audit … or a gate"); the gap prompt's "check one answer yourself" from its practical advice; AsRecorded's fixed "What this record cannot show".</p>
 </section>
 
 <section aria-labelledby="h8-h">
-  <h2 id="h8-h">8. We use them on our own work</h2>
+  <h2 id="h8-h">8. We build this way ourselves</h2>
   <div class="box">
-    <p class="label">Section text</p>
-    <p><b>We use them on our own work.</b></p>
-    <p>AsChecked reviewed AsBuild and found two ways a pull request could have been reported as PROVEN when it should not have been; both are fixed. AsRecorded was built with AsBuild wired in, each of its four stories with its checks agreed in plain words before it was built. And AsRecorded wrote a record of our own seven repositories from 10 to 28 November 2026: 128 changes, 119 through a pull request and 9 pushed directly. The rules we follow are published as the Hevelius playbook.</p>
+    <p class="label">Lead</p>
+    <p><b>We build this way ourselves.</b></p>
+    <p>AsChecked reviewed AsBuild and found two ways a pull request could have been reported as PROVEN when it should not have been; both are fixed. AsRecorded was built with AsBuild wired in. And AsRecorded's record of our own seven repositories, from 10 to 28 November 2026, shows 128 changes: in 110, AI is shown in the history and a person using another account gave an approval or let the change in. Nine were pushed straight to the main branch, and the record says so too. The rules we follow are published as the Hevelius playbook.</p>
   </div>
-  <p class="src">Sources: the main page's "We check our own work the same way"; AsRecorded README "Built with AsBuild" and its first record; the design's fact sheet.</p>
+  <div class="eng"><p class="label">Under the hood</p><p>Those 110 are the record's "Agent and person" pattern: AI is shown in the history (a known coding agent's account, a declared agent account, or an AI marker in a commit), or a bot opened the change. The first record is public in the AsRecorded repository, with a ten-row check worked out again by hand from GitHub.</p></div>
 </section>
 
 <section aria-labelledby="h9-h">
-  <h2 id="h9-h">9. The three tools (cards)</h2>
+  <h2 id="h9-h">9. Pick a tool (cards)</h2>
   <div class="box">
-    <p class="label">Three cards, each linking its tool page and its prompt page</p>
-    <p><b>AsBuild.</b> Checks each change against the tests you approved, before you merge. [AsBuild] [With the check prompt]</p>
-    <p><b>AsChecked.</b> Tells you, in plain words, what a professional would fix first. [AsChecked] [With a quick-check prompt]</p>
-    <p><b>AsRecorded.</b> Records how each change reached your repository: who or what built it, who or what let it in, and what checked it. [AsRecorded] [With the gap prompt]</p>
+    <p class="label">Three cards, each with two buttons</p>
+    <p><b>AsBuild.</b> Your AI says it is done. AsBuild shows whether the checks you agreed really pass, before you merge. [See AsBuild] [Use it with the check prompt]</p>
+    <p><b>AsChecked.</b> Built something with AI? Find out what a professional would fix first, in plain words. [See AsChecked] [Use it with the quick-check prompt]</p>
+    <p><b>AsRecorded.</b> Show anyone how every change got in, who built it and who let it in, without them reading GitHub. [See AsRecorded] [Use it with the gap prompt]</p>
   </div>
 </section>
 
 <section aria-labelledby="h10-h">
-  <h2 id="h10-h">10. What else changes under C1</h2>
+  <h2 id="h10-h">10. Going deeper: where the technical detail lives</h2>
+  <p>The hub stays readable; every engineer's question has a next click. Links go only to what is public today, because the existing product repositories get nothing new.</p>
+  <div class="table"><table>
+    <thead><tr><th>Question an engineer asks</th><th>Where the hub sends them</th><th>Public today?</th></tr></thead>
+    <tbody>
+      <tr><td>How were the prompts tested, and what are all the numbers?</td><td>The three prompt pages on this site: method, every result by area and model, limits</td><td>Yes, once the site is built (the test reports and their run data are not public on GitHub)</td></tr>
+      <tr><td>How was AsChecked benchmarked across models?</td><td><code>hevelius-ai/aschecked</code> <code>docs/how-we-tested.md</code></td><td>Yes</td></tr>
+      <tr><td>Can I see AsBuild's verdicts on real pull requests?</td><td>The two demo repositories' four pull requests, already linked from /asbuild; AsBuild's README and known issues</td><td>Yes</td></tr>
+      <tr><td>Can I check AsRecorded's first record myself?</td><td><code>hevelius-ai/asrecorded</code> <code>records/2026-11-10_to_2026-11-28/</code>: the record, the CSV, the JSON and the ten-row re-derivation</td><td>Yes</td></tr>
+      <tr><td>How does each tool work inside?</td><td>Each product's README and its code</td><td>Yes</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">One thing an engineer may notice: AsBuild's public decision log (D62) records an earlier stage of the prompt comparison (38 hard cases); the site's 73 come from the full report after six rounds. The AsBuild prompt page says so in its "How it was tested" part, so nobody reads the two as a contradiction. If the owner later wants the full test reports and run data public on GitHub, that would be a new public repository, not a change to an existing one; it is not in this design.</p>
+</section>
+
+<section aria-labelledby="h11-h">
+  <h2 id="h11-h">11. What else changes under C1</h2>
   <ul>
     <li><b>Header:</b> Main · Tools · Playbook · Advisory · About · Contact. "Tools" leads to this hub.</li>
-    <li><b>Tool pages:</b> keep their addresses (/asbuild, /aschecked, /asrecorded) and the design's text, with one line at the top: "Tools › AsBuild" (and so on), linking back to the hub.</li>
-    <li><b>Main page:</b> "Three tools, three questions" keeps its picture and caption, and its three product sections shrink to the cards of section 9 plus a link "How the three work together", to the hub. The hub carries the full story; the main page stays short.</li>
-    <li><b>Prompt pages:</b> unchanged from the design (section 5a), each with a line back to its tool page.</li>
-    <li><b>Checks:</b> the design's CR4-1 becomes six header links; the hub gets the same checks as the other pages, plus its picture's two drawings carrying the same words; every number on the hub is one from the fact sheet.</li>
+    <li><b>Tool pages:</b> keep their addresses (/asbuild, /aschecked, /asrecorded) and the design's text, with a line at the top, "Tools › AsBuild", back to the hub. G3 also appears on /asbuild-prompt, G4 on /asrecorded-prompt.</li>
+    <li><b>Main page:</b> "Three tools, three questions" keeps its picture; its product sections shrink to the three cards of section 9 plus a link "How the three work together", to the hub.</li>
+    <li><b>Prompt pages:</b> as in the design (section 5a), each with a line back to its tool page.</li>
+    <li><b>Graphics on the site:</b> G1, G3 and G4 are drawn like the site's existing pictures: a wide and a phone drawing with the same words, a text alternative, every word 13px or more. G2 is three number tiles with a footnote.</li>
+    <li><b>Checks:</b> CR4-1 becomes six header links; the hub gets every page check; each graphic's two drawings carry the same words; every number on the hub is one from the fact sheet, and the "alone" figures appear only beside their "together" figures.</li>
   </ul>
 </section>
 

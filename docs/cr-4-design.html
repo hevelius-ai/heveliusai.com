@@ -74,6 +74,7 @@ td.num { font-variant-numeric: tabular-nums; }
     <li><a href="#s4">Main page</a></li>
     <li><a href="#s5">New page: /asrecorded</a></li>
     <li><a href="#s5a">Three new prompt pages</a></li>
+    <li><a href="#s5b">Voice and graphics</a></li>
     <li><a href="#s6">/asbuild</a></li>
     <li><a href="#s7">/aschecked</a></li>
     <li><a href="#s8">/advisory, /about, /playbook, 404</a></li>
@@ -331,7 +332,7 @@ td.num { font-variant-numeric: tabular-nums; }
   <h3>The changes from the source documents</h3>
   <ul>
     <li><b>All three:</b> links to files in the repository become links to the copy box on the same page; a reader copies the prompt from the page, not from GitHub. Links to a product's README stay, to its public <code>main</code>.</li>
-    <li><b>/asbuild-prompt:</b> the run steps and the PowerShell commands stay as written (P1A), with "as tested in November 2026".</li>
+    <li><b>/asbuild-prompt:</b> the run steps and the PowerShell commands stay as written (P1A), with "as tested in November 2026". "How it was tested" adds one sentence, so an engineer who opens AsBuild's public decision log does not read a contradiction: "AsBuild's decision log records an earlier stage of this comparison, after 38 hard cases; the figures here are from the full test, after six rounds and 73 cases."</li>
     <li><b>/aschecked-prompt:</b> step 1 becomes "Copy the prompt from the box below"; step 2 links the AsChecked README's "In the Claude Code desktop app" steps. Above the prompt, the 1A note: the prompt opens with a verdict on whether the app is safe for real users; ignore that line, because AsChecked never gives that verdict, and a "safe" beside a list of problems confuses.</li>
     <li><b>/asrecorded-prompt:</b> the read-only way to run the prompts and its known gaps (the forms the lock does not catch) stay, with the commands (P1A). Its numbers are the corrected ones at <code>9c9abb7</code>, never the PDF test report's.</li>
     <li><b>/asrecorded-prompt, one clause not carried over.</b> The final confirmation check on <code>9c9abb7</code> (Sonnet 5.5 at high effort, 29 Nov) found one HIGH that was not fixed before the pull request closed. In "How it was tested", the clause "and afterwards a script checked that every command each run sent began with <code>gh api --method GET</code> (it did not check the rest of each command)" is false: the saved scores list 24 commands that did not begin that way, in 15 of the 33 runs, and at least 8 of them ran; none was a write. The page replaces it with: "Afterwards, the saved scores list 24 commands, in 15 of the 33 runs, that did not begin with <code>gh api --method GET</code>; at least 8 of them ran, and none was a write." The Fable review checks this sentence against the saved review records (<code>asrecorded\reviews\pr17-*</code>).</li>
@@ -343,6 +344,17 @@ td.num { font-variant-numeric: tabular-nums; }
     <li>The prompt text on the page is byte for byte the tested text: a check compares it with a hash of the source file.</li>
     <li>The prompts themselves contain words the site never uses in its own voice (AsRecorded's prompts list the words a record must never use; AsChecked's asks whether an app is safe). The word checks skip only the prompt boxes, which are marked as quoted prompt text.</li>
     <li>The pages are not in the header. Each has the header, a line back to its product page, and the contact block. They are in the sitemap and share their product's share image.</li>
+  </ul>
+</section>
+
+<section id="s5b" aria-labelledby="s5b-h">
+  <h2 id="s5b-h">5b. Voice and graphics (owner, 30 Nov)</h2>
+  <p>The owner's rule for all site text: "technical enough for someone who is engineer to say its a good idea but presented in a way that average user to read it and want to use it. all text need to be true but done from marketing, promo and sale perspective", with graphics to illustrate the ideas, and links to the public repositories for the deepest technical detail.</p>
+  <ul>
+    <li><b>Two layers per block:</b> a benefit-led plain lead for the reader who builds with AI, then an "Under the hood" line with the mechanism an engineer checks. Where a favourable figure leaves something out (for example, AsBuild with its prompt equals the prompt alone on the 73 cases), the engineer layer says it.</li>
+    <li><b>Done to this standard:</b> the /tools hub story (<code>docs/cr-4-hub-story.html</code>, draft 2), with four graphics: G1 how a change moves, G2 three result tiles, G3 the AsBuild loop, G4 the record and the gap prompt.</li>
+    <li><b>Still to bring to this standard</b>, before the build mock-up: the new blocks in sections 4 to 8 of this design (they are true and sourced, but written plainly). The facts do not change; only the leads and the "Under the hood" lines are added. One more graphic is planned for /aschecked-prompt: G5, "check as you go, check before you launch", the quick-check prompt across the build and AsChecked at launch.</li>
+    <li><b>Technical links:</b> only to what is public today (the hub story's section 10): the prompt pages on this site for the prompt tests; <code>aschecked/docs/how-we-tested.md</code>; AsBuild's demos, README and known issues; AsRecorded's public first record and re-derivation.</li>
   </ul>
 </section>
 
