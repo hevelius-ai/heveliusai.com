@@ -77,3 +77,41 @@
     }
   });
 })();
+
+// Each prompt on the prompt pages gets a "Copy prompt" button. Without a script the prompt stays on the page,
+// selectable, as the email address does.
+(function () {
+  var boxes = document.querySelectorAll("pre[data-prompt]");
+  for (var i = 0; i < boxes.length; i++) {
+    (function (pre) {
+      var bar = document.createElement("div");
+      bar.className = "prompt-tools";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-quiet";
+      btn.textContent = "Copy prompt";
+      var status = document.createElement("span");
+      status.setAttribute("aria-live", "polite");
+      bar.appendChild(btn);
+      bar.appendChild(status);
+      pre.parentNode.insertBefore(bar, pre);
+      btn.addEventListener("click", function () {
+        status.textContent = "";
+        function done() { status.textContent = "Prompt copied."; }
+        function fallback() {
+          var range = document.createRange();
+          range.selectNodeContents(pre);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          status.textContent = "Prompt selected. Copy it with your keyboard.";
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pre.textContent).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    })(boxes[i]);
+  }
+})();

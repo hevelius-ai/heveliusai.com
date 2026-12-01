@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Hevelius AI Group</title>
-<meta name="description" content="Hevelius AI Group builds AsBuild and AsChecked, free tools that check AI-built work, and helps organizations adopt AI with structure, governance and evidence.">
+<meta name="description" content="Hevelius AI Group builds AsBuild, AsChecked and AsRecorded, free tools that check and record AI-built work, and helps organizations adopt AI with structure, governance and evidence.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F6F8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1F3A">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Hevelius AI Group">
 <meta property="og:url" content="https://heveliusai.com/">
 <meta property="og:title" content="Hevelius AI Group">
-<meta property="og:description" content="AI you can trust, because you can verify it. AsBuild and AsChecked, free tools that check what AI builds, and advisory on AI adoption.">
+<meta property="og:description" content="AI you can trust, because you can verify it. AsBuild, AsChecked and AsRecorded, free tools that check and record what AI builds, and advisory on AI adoption.">
 <meta property="og:image" content="https://heveliusai.com/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -68,8 +68,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
         <li><a href="/" aria-current="page">Main</a></li>
-        <li><a href="/asbuild">AsBuild</a></li>
-        <li><a href="/aschecked">AsChecked</a></li>
+        <li><a href="/tools">Tools</a></li>
         <li><a href="/playbook">Playbook</a></li>
         <li><a href="/advisory">Advisory</a></li>
         <li><a href="/about">About</a></li>
@@ -84,17 +83,30 @@
     <div class="wrap">
       <div class="hero-copy">
         <h1>AI you can trust, because you can verify it.</h1>
-        <p class="lede">We build free tools that check AI-built work. We help organizations adopt AI with structure, governance and evidence.</p>
+        <p class="lede">Your AI writes the code. Our free tools check it, review it and record how it got in, so you decide with evidence, not with the AI's word. And we help organizations adopt AI with structure, governance and evidence.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="/asbuild">See AsBuild</a>
-          <a class="btn btn-quiet" href="/aschecked">See AsChecked</a>
+          <a class="btn btn-primary" href="/tools">See the three tools</a>
+          <a class="btn btn-quiet" href="#contact">Talk to us</a>
         </div>
+        <p class="muted">Free. Open source. Nothing installed in the repositories they read.</p>
       </div>
       <div class="plate">
         <img src="img/emblem.svg" width="800" height="800" alt="The Hevelius emblem: an engraved moon inside a ring, with the letter H.">
       </div>
     </div>
   </div>
+
+  <section id="results" aria-labelledby="results-h">
+    <div class="wrap stack">
+      <div class="section-head section-head-full flush"><p class="label">In our tests</p><h2 id="results-h">Each tool does better with its prompt.</h2></div>
+      <ul class="tiles">
+        <li class="tile"><span class="who">AsBuild + the check prompt</span><span class="big">71 of 73</span><span>hard cases answered right (97%)</span><span class="was">AsBuild alone: 57 of 73</span></li>
+        <li class="tile"><span class="who">AsChecked + the quick-check prompt</span><span class="big">15</span><span>confirmed serious problems found on two real projects in every round, by one run of each</span><span class="was">One run alone: 6 to 13</span></li>
+        <li class="tile"><span class="who">AsRecorded</span><span class="big">128</span><span>changes recorded from our own seven repositories</span><span class="was">10 to 28 November 2026 (28 November not included); the record is public</span></li>
+      </ul>
+      <p class="fineprint-note muted">Our tests: small apps built for the test, two real pull requests, and our own projects and repositories. <a class="tap-inline" href="/tools">How the three work together, and every result</a>.</p>
+    </div>
+  </section>
 
   <section id="mission" aria-labelledby="mission-h">
     <div class="wrap side">
@@ -104,100 +116,24 @@
       </div>
       <div class="prose">
         <p>AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.</p>
-        <p>So you keep your own AI builder and add two checks from outside it. AsBuild checks each change against tests you approved, before you merge. AsChecked reads the whole project and lists what a professional would fix first. The rules we build by are published as the Hevelius playbook.</p>
+        <p>So keep the AI builder you like, and add three tools that work from outside it. AsBuild checks every change against the tests you approved, before you merge. AsChecked tells you what a professional would fix first, before real people use what you built. AsRecorded shows anyone how each change got in: who or what built it, who or what let it in, and what checked it. Each comes with a tested prompt for a second look where fixed rules stop, and in our tests every tool did better with its prompt than alone. The rules we build by are published as the Hevelius playbook.</p>
+        <div class="under"><p class="muted"><strong>Under the hood.</strong> AsBuild and AsRecorded call no AI model when they run, so the same input gives the same answer. AsChecked is a structured review method an AI model follows. Each prompt is a fixed text, run in a fresh session and published exactly as tested; for AsRecorded's, you put in your own repositories and period.</p></div>
       </div>
     </div>
   </section>
 
   <section id="fit" aria-labelledby="fit-h">
     <div class="wrap stack">
-      <div class="section-head section-head-full flush"><p class="label">How it fits</p><h2 id="fit-h">Two checks, at two moments.</h2></div>
-      <figure class="diagram diagram-orbit">
-        <div class="diagram-wide">
-<svg viewBox="0 150 960 730" role="img" aria-labelledby="checks-t checks-d">
-<title id="checks-t">Two checks from outside your AI builder</title>
-<desc id="checks-d">A ring of four stops. You say what you want and approve the tests; your AI builder builds the change; AsBuild, a program, checks each change against those tests; AsChecked, a review run by an AI model, reads the whole project and lists what to fix; the results come back to you.</desc>
-<defs><marker id="checks-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="dg-ah" d="M0,0 L10,5 L0,10 z"/></marker>
-<clipPath id="checks-disc"><circle cx="480" cy="490" r="150"/></clipPath></defs>
-<circle class="dg-core" cx="480" cy="490" r="150"/>
-<circle class="dg-crescent" cx="420" cy="490" r="150" clip-path="url(#checks-disc)"/>
-<path class="dg-line" d="M558.8,247.5 A255,255 0 0 1 722.5,411.2" marker-end="url(#checks-ah)"/>
-<path class="dg-line" d="M722.5,568.8 A255,255 0 0 1 558.8,732.5" marker-end="url(#checks-ah)"/>
-<path class="dg-line" d="M401.2,732.5 A255,255 0 0 1 237.5,568.8" marker-end="url(#checks-ah)"/>
-<path class="dg-line" d="M237.5,411.2 A255,255 0 0 1 401.2,247.5" marker-end="url(#checks-ah)"/>
-<path class="dg-loop" d="M549,752 Q742,752 742,559" marker-end="url(#checks-ah)"/>
-<text x="480" y="456" text-anchor="middle" class="dg-mid">You build with AI.</text>
-<text x="480" y="490" text-anchor="middle" class="dg-mid">Two checks</text>
-<text x="480" y="524" text-anchor="middle" class="dg-mid">from outside it.</text>
-<circle class="dg-you" cx="480" cy="235" r="68"/>
-<text x="480" y="211" text-anchor="middle" class="dg-num dg-on-soft">01</text>
-<text x="480" y="233" text-anchor="middle" class="dg-role dg-on">You</text>
-<text x="480" y="251" text-anchor="middle" class="dg-act dg-on-soft">say what you want,</text>
-<text x="480" y="266" text-anchor="middle" class="dg-act dg-on-soft">approve the tests</text>
-<circle class="dg-agent" cx="735" cy="490" r="68"/>
-<text x="735" y="466" text-anchor="middle" class="dg-num">02</text>
-<text x="735" y="488" text-anchor="middle" class="dg-role">Your AI builder</text>
-<text x="735" y="506" text-anchor="middle" class="dg-act">builds the change,</text>
-<text x="735" y="521" text-anchor="middle" class="dg-act">in your own setup</text>
-<circle class="dg-prog" cx="480" cy="745" r="68"/>
-<text x="480" y="721" text-anchor="middle" class="dg-num">03</text>
-<text x="480" y="743" text-anchor="middle" class="dg-role">AsBuild</text>
-<text x="480" y="761" text-anchor="middle" class="dg-act">checks each change</text>
-<text x="480" y="776" text-anchor="middle" class="dg-act">against your tests</text>
-<circle class="dg-agent" cx="225" cy="490" r="68"/>
-<text x="225" y="466" text-anchor="middle" class="dg-num">04</text>
-<text x="225" y="488" text-anchor="middle" class="dg-role">AsChecked</text>
-<text x="225" y="506" text-anchor="middle" class="dg-act">reads the project,</text>
-<text x="225" y="521" text-anchor="middle" class="dg-act">lists what to fix</text>
-<text x="716" y="760" class="dg-cap" font-style="italic">NOT PROVEN sends it back</text>
-<text x="270" y="708" text-anchor="end" class="dg-cap" font-style="italic">you read the receipt and merge</text>
-<text x="270" y="282" text-anchor="end" class="dg-cap" font-style="italic">what to fix comes back to you</text>
-<circle class="dg-you dg-key" cx="60" cy="858" r="8"/><text x="76" y="862" class="dg-cap">you, and what comes back to you</text>
-<circle class="dg-agent dg-key" cx="330" cy="858" r="8"/><text x="346" y="862" class="dg-cap">an AI: it builds, or reads and reports</text>
-<circle class="dg-prog dg-key" cx="640" cy="858" r="8"/><text x="656" y="862" class="dg-cap">a program: it checks and records</text>
-</svg>
-        </div>
-        <div class="diagram-tall">
-<svg viewBox="0 0 340 866" role="img" aria-labelledby="checks-tall-t checks-tall-d">
-<title id="checks-tall-t">Two checks from outside your AI builder</title>
-<desc id="checks-tall-d">A ring of four stops. You say what you want and approve the tests; your AI builder builds the change; AsBuild, a program, checks each change against those tests; AsChecked, a review run by an AI model, reads the whole project and lists what to fix; the results come back to you.</desc>
-<defs><marker id="checks-tall-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="dg-ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<path class="dg-line" d="M86,140 V212" marker-end="url(#checks-tall-ah)"/>
-<path class="dg-line" d="M86,316 V388" marker-end="url(#checks-tall-ah)"/>
-<path class="dg-line" d="M86,492 V564" marker-end="url(#checks-tall-ah)"/>
-<path class="dg-line" d="M42,622 H30 Q14,622 14,606 V110 Q14,94 30,94 H38" marker-end="url(#checks-tall-ah)"/>
-<text x="14" y="34" class="dg-cap" font-style="italic">what to fix comes back to you</text>
-<path class="dg-loop" d="M118,415 Q146,358 118,301" marker-end="url(#checks-tall-ah)"/>
-<text x="150" y="354" class="dg-cap" font-style="italic">NOT PROVEN</text>
-<text x="150" y="372" class="dg-cap" font-style="italic">sends it back</text>
-<circle class="dg-you" cx="86" cy="94" r="44"/>
-<text x="86" y="99" text-anchor="middle" class="dg-num dg-on-soft">01</text>
-<text x="146" y="82" class="dg-role">You</text>
-<text x="146" y="108" class="dg-act">say what you want,</text>
-<text x="146" y="128" class="dg-act">approve the tests</text>
-<circle class="dg-agent" cx="86" cy="270" r="44"/>
-<text x="86" y="275" text-anchor="middle" class="dg-num">02</text>
-<text x="146" y="258" class="dg-role">Your AI builder</text>
-<text x="146" y="284" class="dg-act">builds the change</text>
-<circle class="dg-prog" cx="86" cy="446" r="44"/>
-<text x="86" y="451" text-anchor="middle" class="dg-num">03</text>
-<text x="146" y="434" class="dg-role">AsBuild</text>
-<text x="146" y="460" class="dg-act">checks each change</text>
-<text x="146" y="480" class="dg-act">against your tests</text>
-<circle class="dg-agent" cx="86" cy="622" r="44"/>
-<text x="86" y="627" text-anchor="middle" class="dg-num">04</text>
-<text x="146" y="610" class="dg-role">AsChecked</text>
-<text x="146" y="636" class="dg-act">reads the project,</text>
-<text x="146" y="656" class="dg-act">lists what to fix</text>
-<text x="14" y="716" class="dg-mid">You build with AI.</text>
-<text x="14" y="742" class="dg-mid">Two checks from outside it.</text>
-<circle class="dg-you dg-key" cx="22" cy="786" r="8"/><text x="40" y="791" class="dg-cap">you, and what comes back to you</text>
-<circle class="dg-agent dg-key" cx="22" cy="814" r="8"/><text x="40" y="819" class="dg-cap">an AI: it builds, or reads and reports</text>
-<circle class="dg-prog dg-key" cx="22" cy="842" r="8"/><text x="40" y="847" class="dg-cap">a program: it checks and records</text>
-</svg>
-        </div>
-        <figcaption>Your AI builds. AsBuild checks each change. AsChecked reads the whole project. You decide.</figcaption>
-      </figure>
+      <div class="section-head section-head-full flush"><p class="label">How it fits</p><h2 id="fit-h">Three tools, three questions.</h2></div>
+      <p class="intro muted">Does this change pass the checks I agreed? What should I fix before people use it? How did each change get in? One tool answers each, and each has a prompt for a second look.</p>
+      <ol class="moments">
+        <li><span class="when">Agree</span><span class="sub">before it is built</span><span class="t">AsBuild: the story</span><span class="d">2 to 5 plain checks, then the tests are locked</span></li>
+        <li><span class="when">Each change</span><span class="sub">every pull request</span><span class="t">AsBuild: the verdict</span><span class="d">by itself, with a receipt</span><span class="p">+ the check prompt, on a PROVEN that matters</span></li>
+        <li><span class="when">Before real users</span><span class="sub">the whole project</span><span class="t">AsChecked</span><span class="d">what to fix first</span><span class="p">+ the quick-check prompt, often, while you build</span></li>
+        <li><span class="when">Over a period</span><span class="sub">for whoever answers for it</span><span class="t">AsRecorded</span><span class="d">how each change got in</span><span class="p">+ the gap prompt, for what the record cannot show</span></li>
+      </ol>
+      <div class="decide">You decide: no tool merges, blocks or lets anything in.</div>
+      <p><a class="arrow tap" href="/tools">How the three work together</a></p>
     </div>
   </section>
 
@@ -212,6 +148,8 @@
         <div class="prose">
           <p>Your AI writes the code. AsBuild checks it against the tests you approved, before you merge.</p>
           <p>Every requirement you agree gets a test that fails before the change and passes after it. A program on GitHub runs those tests and puts a plain receipt on the pull request: PROVEN, NOT PROVEN, WAITING FOR YOU or UNRESOLVED. It is maker-checker, the control banks use, applied to AI: your agent builds, a program checks, and you approve.</p>
+          <p>Add the check prompt as a second look on a PROVEN that matters, and the pair gave the right answer on 71 of 73 hard cases in our tests.</p>
+          <div class="under"><p class="muted"><strong>Under the hood.</strong> On those cases the prompt alone also reached 71. What AsBuild adds is a verdict that runs on every pull request by itself, out of the builder's reach, with fixed rules and a receipt, at no model cost.</p></div>
         </div>
         <div class="block">
           <h3>What you need</h3>
@@ -235,6 +173,8 @@
         <div class="prose">
           <p>You built something with AI. AsChecked reads it and tells you, in plain words, what a professional would fix first.</p>
           <p>You run it in the AI tool you already use. It is written only to read your project. You get at most five findings, most harmful first, each with its evidence, a fix and a prompt you can paste to your AI builder.</p>
+          <p>Run it beside the quick-check prompt: on two real projects, one run of each found 15 confirmed serious problems in every round, against 6 to 13 for one run alone.</p>
+          <div class="under"><p class="muted"><strong>Under the hood.</strong> Over three rounds, everything any review found adds up to 18 confirmed serious problems: AsChecked alone found 17, the prompt alone 14. They look in different ways, fixed review areas against traced data handling, so together they miss less.</p></div>
         </div>
         <div class="block">
           <h3>What you need</h3>
@@ -247,6 +187,30 @@
     </div>
   </section>
 
+  <section id="asrecorded" aria-labelledby="asrecorded-h">
+    <div class="wrap stack">
+      <div class="section-head section-head-full flush">
+        <p class="label">Product</p>
+        <h2 id="asrecorded-h">AsRecorded</h2>
+        <p class="status">Free and open source · MIT licence</p>
+      </div>
+      <div class="split">
+        <div class="prose">
+          <p>Your AI agents build changes, and sometimes let them in too. AsRecorded shows anyone exactly how each change got in.</p>
+          <p>One plain record for any period you choose: who or what built each change, who or what let it in, whether a person gave an approval, whether AI is shown, and which checks ran. Hand it to a client, a manager or your own team; nobody has to read GitHub. Its gap prompt answers the follow-up questions the record cannot, such as which workflow posted a check.</p>
+          <div class="under"><p class="muted"><strong>Under the hood.</strong> It reads GitHub's history with GET requests only and never calls an AI model, so the same saved data gives the same files, byte for byte, with checksums. Each change gets one of six fixed patterns, from "Agent and person" to "One account", stated as facts, not grades.</p></div>
+        </div>
+        <div class="block">
+          <h3>What you need</h3>
+          <p>Python and GitHub's own command-line tool, signed in to an account that can read the repositories.</p>
+          <p class="muted">For people who answer for changes an AI agent built and they did not read themselves.</p>
+          <p><a class="tap" href="https://github.com/hevelius-ai/asrecorded" target="_blank" rel="noopener">Get it on GitHub</a></p>
+          <p><a class="arrow tap" href="/asrecorded">How AsRecorded works</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="playbook" aria-labelledby="playbook-h">
     <div class="wrap side">
       <div class="section-head">
@@ -254,7 +218,7 @@
         <h2 id="playbook-h">The Hevelius playbook</h2>
       </div>
       <div class="prose">
-        <p>Nine rules for building with AI agents, written down as three skills that an agent loads at the start of every session. AsBuild and AsChecked were built by them.</p>
+        <p>Nine rules for building with AI agents, written down as three skills that an agent loads at the start of every session. AsBuild, AsChecked and AsRecorded were built by them.</p>
         <p><a class="arrow tap" href="/playbook">Read the nine rules</a></p>
       </div>
     </div>
@@ -267,7 +231,10 @@
         <h2 id="proof-h">We check our own work the same way.</h2>
       </div>
       <div class="prose">
+        <p class="quote-lead">We use our tools on our own work, and publish what they find.</p>
         <p>AsChecked reviewed AsBuild and found two ways a pull request could have been reported as PROVEN when it should not have been. Both are fixed, and <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild/blob/main/docs/KNOWN-ISSUES.md" target="_blank" rel="noopener">the record is public</a>.</p>
+        <p>AsRecorded wrote a record of our own seven repositories from 10 to 28 November 2026 (28 November not included): 128 changes, 119 through a pull request and 9 pushed directly, 125 with AI shown. In 110, AI is shown in the history and a person using another account gave an approval or let the change in. In 9, the account that opened the change also let it in; 8 of those are our declared agent account. <a class="tap-inline" href="https://github.com/hevelius-ai/asrecorded/blob/main/records/2026-11-10_to_2026-11-28/record.md" target="_blank" rel="noopener">The whole record is public</a>.</p>
+        <p>AsRecorded itself was built with AsBuild wired in: each of its four stories had its checks agreed in plain words before it was built.</p>
       </div>
     </div>
   </section>
@@ -312,7 +279,7 @@
         <div class="prose">
           <p class="label">Contact</p>
           <h2 id="contact-h">Get in touch.</h2>
-          <p>Write to us about AsBuild, AsChecked or advisory work. Tell us about your team and what you want to achieve. We reply by email.</p>
+          <p>Write to us about AsBuild, AsChecked, AsRecorded or advisory work. Tell us about your team and what you want to achieve. We reply by email.</p>
         </div>
         <div class="contact-card">
           <p class="email"><a class="tap" href="mailto:contact@heveliusai.com">contact@heveliusai.com</a></p>

@@ -85,8 +85,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
         <li><a href="/">Main</a></li>
-        <li><a href="/asbuild">AsBuild</a></li>
-        <li><a href="/aschecked" aria-current="page">AsChecked</a></li>
+        <li><a href="/tools" aria-current="true">Tools</a></li>
         <li><a href="/playbook">Playbook</a></li>
         <li><a href="/advisory">Advisory</a></li>
         <li><a href="/about">About</a></li>
@@ -273,6 +272,9 @@
       <div class="section-head"><p class="label">Evidence</p><h2 id="tested-h">How it was tested</h2></div>
       <div class="prose">
         <p>In a benchmark we ran AsChecked on four real projects in which earlier hand reviews had found 19 problems, with 13 model and effort settings, and scored every report without knowing which setting wrote it. We also ran AsChecked on 24 sample apps we built, 19 of them with problems planted on purpose. <a class="tap-inline" href="https://github.com/hevelius-ai/aschecked/blob/main/docs/how-we-tested.md" target="_blank" rel="noopener">The testing page has every result, with each benchmark setting's score, cost and time</a>.</p>
+        <h3>Better together: two different ways of looking.</h3>
+        <p>We also tested AsChecked beside a well-written quick-check prompt, in the same tool with the same model, on 16 apps it was never tuned on and two real projects. The two look for problems in different ways, so together they miss less: on the two real projects, over three rounds, they found all 18 confirmed serious problems that any review found, AsChecked alone 17 and the prompt alone 14; in each round, one run of each found 15, against 6 to 13 for one run alone. By the rule we fixed before the first run, AsChecked also found more known problems than the prompt on the sample apps in every round. <a class="tap-inline" href="/aschecked-prompt">The prompt, how to run it with AsChecked, and every result</a>.</p>
+        <div class="under"><p class="muted"><strong>Under the hood.</strong> "Confirmed serious" means high or medium, checked against the code, out of every problem that the reports on each project listed over three rounds. AsChecked's lead by the fixed rule came from one rule-based check the prompt missed in every run: publishing actions pinned by tag instead of by commit. The test ran both sides in the same tool, with the same model and mode, each in a fresh copy of the app, scored blind.</p></div>
         <p>It also reviewed our own AsBuild, and found two ways a pull request could have been reported as PROVEN when it should not have been. Both are fixed.</p>
       </div>
     </div>
@@ -289,6 +291,22 @@
           <div class="section-head flush"><p class="label">Who it is for</p><h2 id="for-h">Created for people who build with AI</h2></div>
           <p>For people who built an app, a site or an automation with an AI tool and are about to show it to real users, a client or an investor. You do not need to read code to use the report.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="go-live-h">
+    <div class="wrap side">
+      <div class="section-head"><p class="label">With a prompt</p><h2 id="go-live-h">Check as you go. Check again before you launch.</h2></div>
+      <div class="prose">
+        <p>Use the quick-check prompt while you build: it is cheaper and quicker, so you can run it after each change. Run AsChecked before real people, money or personal data are involved, and whenever your publishing or deploy setup changes. For an app going public, run both in separate sessions and list each problem once.</p>
+        <ol class="moments moments-three">
+          <li><span class="when">While you build</span><span class="t">The quick-check prompt</span><span class="d">after each change</span></li>
+          <li><span class="when">Before real people, money or data</span><span class="t">AsChecked</span><span class="d">the thorough review</span></li>
+          <li><span class="when">Going public</span><span class="t">Both</span><span class="d">each problem listed once</span></li>
+        </ol>
+        <p>Use the prompt only on your own project with no real keys in it: in our tests it once listed the names in a home folder outside the project, and it repeated pieces of key-like values in its own working notes. AsChecked did neither. <a class="arrow tap" href="/aschecked-prompt">How to run them together</a></p>
+        <div class="under"><p class="muted"><strong>Under the hood.</strong> Per review, the prompt took a median of 1.3 minutes and $0.60 at API prices, against 1.9 minutes and $1.03 for AsChecked. Run side by side, the pair takes about two minutes and $1.63; nothing merges the two reports for you yet, so paste both to your AI builder and ask for each problem once.</p></div>
       </div>
     </div>
   </section>
@@ -315,7 +333,7 @@
         <div class="prose">
           <p class="label">Contact</p>
           <h2 id="contact-h">Get in touch</h2>
-          <p>Write to us about AsBuild, AsChecked or advisory work. Replies come by email.</p>
+          <p>Write to us about AsBuild, AsChecked, AsRecorded or advisory work. Replies come by email.</p>
         </div>
         <div class="contact-card">
           <p class="email"><a class="tap" href="mailto:contact@heveliusai.com">contact@heveliusai.com</a></p>

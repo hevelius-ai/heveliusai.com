@@ -85,8 +85,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
         <li><a href="/">Main</a></li>
-        <li><a href="/asbuild" aria-current="page">AsBuild</a></li>
-        <li><a href="/aschecked">AsChecked</a></li>
+        <li><a href="/tools" aria-current="true">Tools</a></li>
         <li><a href="/playbook">Playbook</a></li>
         <li><a href="/advisory">Advisory</a></li>
         <li><a href="/about">About</a></li>
@@ -111,7 +110,7 @@
       <div class="section-head"><p class="label">Why</p><h2 id="why-h">Why an AI's "done" is not enough</h2></div>
       <div class="prose">
         <p>AI coding agents now write good code, fast. What they cannot do is vouch for their own work: "all tests pass", from the agent that wrote the code, is a claim, not evidence.</p>
-        <p>Banks solved this long ago with maker-checker. The person who does the work never approves it; a checker verifies it against evidence, and the record stays. AsBuild applies the same control to AI. Your agent is the maker, AsBuild is the checker, and you sign off. Each pull request ends up showing what you approved before the build, that every agreed test failed before the change and passes after it, who built the change and who merged it.</p>
+        <p>Banks solved this long ago with maker-checker. The person who does the work never approves it; a checker verifies it against evidence, and the record stays. AsBuild applies the same control to AI. Your agent is the maker, AsBuild is the checker, and you sign off. Each pull request ends up showing what you approved before the build, and that every agreed test failed before the change and passes after it. Who built each change and who let it in, across a whole period, is what <a class="tap-inline" href="/asrecorded">AsRecorded</a> records.</p>
         <p>The name comes from construction, where an as-built drawing records what was actually built, not what was planned.</p>
       </div>
     </div>
@@ -210,7 +209,7 @@
         </li>
         <li>
           <strong>You read the receipt and merge</strong>
-          <p class="muted">when it says PROVEN. The receipt stays on the pull request.</p>
+          <p class="muted">when it says PROVEN; for a change that matters, after a second look with <a class="tap-inline" href="/asbuild-prompt">the check prompt</a>. The receipt stays on the pull request.</p>
         </li>
       </ol>
     </div>
@@ -225,7 +224,7 @@
             <tr><th scope="col">Verdict</th><th scope="col">What it means</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">PROVEN</th><td>Every test you approved failed before the change and passes now, none of them was changed, and none of your app's other tests that ran failed. Read it, and merge it if you want it.</td></tr>
+            <tr><th scope="row">PROVEN</th><td>Every test you approved failed before the change and passes now, none of them was changed, and none of your app's other tests that ran failed. Read it; for a change that matters, give it a second look with the check prompt; then merge it if you want it.</td></tr>
             <tr><th scope="row">NOT PROVEN</th><td>A test you approved still fails, or another of your app's tests failed. The receipt says what, in one line, and the work goes back to your agent.</td></tr>
             <tr><th scope="row">WAITING FOR YOU</th><td>A decision is yours: for example, new tests to approve, a locked test or a protected file was changed, or a test is missing.</td></tr>
             <tr><th scope="row">UNRESOLVED</th><td>The check could not finish, for example because the tests could not run. Nothing is claimed.</td></tr>
@@ -254,6 +253,25 @@
     </div>
   </section>
 
+  <section aria-labelledby="second-h">
+    <div class="wrap side">
+      <div class="section-head"><p class="label">With the check prompt</p><h2 id="second-h">A check on every change, and a second pair of eyes when it counts.</h2></div>
+      <div class="prose">
+        <p>AsBuild and the check prompt work as a pair. AsBuild runs by itself on every pull request; the prompt takes a second look when AsBuild says PROVEN on a change that matters. Together they gave the right answer on 71 of 73 hard cases (97%) in our tests.</p>
+        <p>Each is strong where the other is not. AsBuild's WAITING FOR YOU, NOT PROVEN and UNRESOLVED were right every time (29 of 29), and it runs out of the builder's reach, with fixed rules, a receipt and no model cost. The prompt, run in a fresh session that did not do the build, reads the code, tries the app and runs the other tests again, and it caught 15 of the 16 builds AsBuild passed but should not have.</p>
+        <ol class="loop">
+          <li>Your AI builder opens a pull request.</li>
+          <li>AsBuild gives its verdict and a receipt. NOT PROVEN goes back to the builder.</li>
+          <li>On a PROVEN that matters, you start the check prompt in a fresh session; it reads the code and tries the app.</li>
+          <li>If it finds a problem, you paste its text to your AI builder, which pushes a fix, and AsBuild checks again.</li>
+          <li>When both agree, you merge.</li>
+        </ol>
+        <p>The cases are small apps built for the test, two of them real pull requests, so the numbers show the pattern, not real-world rates. <a class="arrow tap" href="/asbuild-prompt">The prompt, how to run it with AsBuild, and every result</a></p>
+        <div class="under"><p class="muted"><strong>Under the hood.</strong> On these 73 cases the prompt alone was also right on 71: what AsBuild adds is a verdict that runs on every pull request by itself, out of the builder's reach, with fixed rules and a receipt, at no model cost. The prompt compares the branch with main, reads the code the change adds, runs the app outside the test runner with an input of its own, re-runs main's copy of the other tests, and ends with a fixed verdict block. Its verdict changed between runs on 3 of the 73 cases, which is why AsBuild's verdict stays the check you can repeat.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="not-h">
     <div class="wrap side">
       <div class="section-head"><p class="label">Limits</p><h2 id="not-h">What AsBuild does not do</h2></div>
@@ -261,6 +279,7 @@
         <ul class="points">
           <li>It does not write your code; your own agent does.</li>
           <li>It does not decide whether your requirements are the right ones; you do, when you approve the story.</li>
+          <li>It does not read your code or try your app. <a class="tap-inline" href="/asbuild-prompt">The check prompt</a> does, as a second look.</li>
           <li data-test="limits">It does not make code bug-free, secure or compliant. It shows that each test you approved failed before the change, passes after it and was not changed, and keeps the record. That is not a promise that the feature does everything you meant.</li>
           <li>It does not block a merge. The decision stays with you.</li>
           <li>It does not stop an agent that sets out to fake test results. It catches tests that were changed, skipped, weakened or never failed.</li>
@@ -291,7 +310,7 @@
         <div class="block">
           <div class="section-head flush"><p class="label">Status</p><h2 id="status-h">Status</h2></div>
           <p>AsBuild is free and open source under the MIT licence. The code, the install steps and the releases are <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild" target="_blank" rel="noopener">on GitHub</a>.</p>
-          <p>Two public demos show each verdict on a real pull request. <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo#readme" target="_blank" rel="noopener">A Python app</a>: <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/3" target="_blank" rel="noopener">PROVEN</a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/4" target="_blank" rel="noopener">NOT PROVEN</a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/5" target="_blank" rel="noopener">WAITING FOR YOU</a> and <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/6" target="_blank" rel="noopener">UNRESOLVED</a>. <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts#readme" target="_blank" rel="noopener">A React and TypeScript app</a>: <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/3" target="_blank" rel="noopener">PROVEN</a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/4" target="_blank" rel="noopener">NOT PROVEN</a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/5" target="_blank" rel="noopener">WAITING FOR YOU</a> and <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/6" target="_blank" rel="noopener">UNRESOLVED</a>. So far AsBuild has been used on those two demos and on one private project.</p>
+          <p>Two public demos show each verdict on a real pull request. <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo#readme" target="_blank" rel="noopener">A Python app</a>: <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/3" target="_blank" rel="noopener">PROVEN</a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/4" target="_blank" rel="noopener">NOT PROVEN</a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/5" target="_blank" rel="noopener">WAITING FOR YOU</a> and <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/6" target="_blank" rel="noopener">UNRESOLVED</a>. <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts#readme" target="_blank" rel="noopener">A React and TypeScript app</a>: <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/3" target="_blank" rel="noopener">PROVEN</a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/4" target="_blank" rel="noopener">NOT PROVEN</a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/5" target="_blank" rel="noopener">WAITING FOR YOU</a> and <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/6" target="_blank" rel="noopener">UNRESOLVED</a>. So far AsBuild has been used on those two demos, on one private project, and to build <a class="tap-inline" href="/asrecorded">AsRecorded</a>.</p>
         </div>
       </div>
     </div>
@@ -312,7 +331,7 @@
         <div class="prose">
           <p class="label">Contact</p>
           <h2 id="contact-h">Get in touch</h2>
-          <p>Write to us about AsBuild, AsChecked or advisory work. Replies come by email.</p>
+          <p>Write to us about AsBuild, AsChecked, AsRecorded or advisory work. Replies come by email.</p>
         </div>
         <div class="contact-card">
           <p class="email"><a class="tap" href="mailto:contact@heveliusai.com">contact@heveliusai.com</a></p>

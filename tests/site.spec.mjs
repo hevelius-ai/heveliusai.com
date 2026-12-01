@@ -6,11 +6,14 @@ import AxeBuilder from "@axe-core/playwright";
 import { readdirSync, readFileSync } from "node:fs";
 
 const EMAIL = "contact@heveliusai.com";
-// The six pages, in the header's order (CR-3, N1). Every check of section 6 runs on each of them.
-const PAGES = ["/", "/asbuild", "/aschecked", "/playbook", "/advisory", "/about"];
-// The header's links (CR3-2): the six pages, then Contact.
-const NAV_TEXT = ["Main", "AsBuild", "AsChecked", "Playbook", "Advisory", "About", "Contact"];
-const NAV_HREF = [...PAGES, "#contact"];
+// Every page, in the sitemap's order (CR-4): the header's pages with the three tool pages after the hub, then the
+// three prompt pages. Every check of section 6 runs on each of them.
+const PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/playbook", "/advisory", "/about",
+  "/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
+// The header's links (CR-4, structure C1): five pages, then Contact. The tool and prompt pages sit under Tools.
+const NAV_PAGES = ["/", "/tools", "/playbook", "/advisory", "/about"];
+const NAV_TEXT = ["Main", "Tools", "Playbook", "Advisory", "About", "Contact"];
+const NAV_HREF = [...NAV_PAGES, "#contact"];
 
 // Phones in portrait, the same phones in landscape, then tablet and desktop (section 6).
 const PHONES = [[320, 568], [360, 740], [375, 667], [390, 844], [412, 915], [430, 932]];
@@ -290,6 +293,8 @@ for (const path of PAGES) {
     test("E2-S3-1: no certification claim", async ({ page }) => {
       await open(page, path);
       // The one exception: the AsBuild page's "What AsBuild does not do" line names these words to deny them (CR-2, D).
+      // CR4-10: the prompts are shown exactly as tested and are quoted text, so their boxes are left out.
+      await page.evaluate(() => document.querySelectorAll("pre[data-prompt]").forEach((pre) => pre.remove()));
       const text = (await page.locator("body").innerText()).replace("It does not make code bug-free, secure or compliant.", "");
       expect(text).not.toMatch(/\b(certified|compliant|secure)\b/i);
     });
@@ -383,18 +388,29 @@ for (const path of PAGES) {
         "/playbook": ["Organization", "WebPage", "BreadcrumbList"],
         "/advisory": ["Organization", "Service", "Service", "Service", "Service", "BreadcrumbList"],
         "/about": ["ProfilePage", "Person", "Organization", "BreadcrumbList"],
+        "/tools": ["Organization", "BreadcrumbList"],
+        "/asrecorded": ["Organization", "SoftwareApplication", "BreadcrumbList"],
+        "/asbuild-prompt": ["Organization", "BreadcrumbList"],
+        "/aschecked-prompt": ["Organization", "BreadcrumbList"],
+        "/asrecorded-prompt": ["Organization", "BreadcrumbList"],
       }[path];
       expect(types).toEqual(expected);
     });
 
-    test("E5-S2-2 and CR3-2: the header reaches the six pages and Contact, in order, and marks the current page", async ({ page }) => {
+    test("E5-S2-2 and CR4-1: the header reaches its five pages and Contact, in order, and marks where you are", async ({ page }) => {
       await open(page, path);
       const nav = page.getByRole("navigation", { name: "Main" });
       const links = nav.getByRole("link");
       await expect(links).toHaveText(NAV_TEXT);
       expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual(NAV_HREF);
-      await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
-      await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", path);
+      if (NAV_PAGES.includes(path)) {
+        await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+        await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", path);
+      } else {
+        // A tool or prompt page: Tools is marked as the section you are in.
+        await expect(nav.locator("[aria-current]")).toHaveCount(1);
+        await expect(nav.locator('[aria-current="true"]')).toHaveAttribute("href", "/tools");
+      }
       for (const target of PAGES) expect((await page.request.get(target)).status(), target).toBe(200);
     });
 
@@ -438,7 +454,7 @@ test("E5-S2-2: header and footer are the same on every page", async ({ page }) =
   for (const path of PAGES) {
     await open(page, path);
     parts.push(await page.evaluate(() => ({
-      nav: document.querySelector(".site-nav").outerHTML.replace(/ aria-current="page"/g, ""),
+      nav: document.querySelector(".site-nav").outerHTML.replace(/ aria-current="(page|true)"/g, ""),
       footer: document.querySelector(".site-footer").outerHTML,
       logo: document.querySelector(".brand svg").outerHTML,
     })));
@@ -467,11 +483,11 @@ test("E2-S1-1 and E2-S1-2: the opening names both offers and its buttons lead on
   await open(page);
   await expect(page.locator("h1")).toHaveText("AI you can trust, because you can verify it.");
   const lede = page.locator(".lede");
-  await expect(lede).toContainText("We build free tools that check AI-built work.");
-  await expect(lede).toContainText("We help organizations adopt AI");
-  // CR-3: the two buttons open the two tools; Contact stays in the header.
-  await expect(page.locator(".hero .actions a")).toHaveText(["See AsBuild", "See AsChecked"]);
-  for (const [name, href, h1] of [["See AsBuild", "/asbuild", "AsBuild"], ["See AsChecked", "/aschecked", "AsChecked"]]) {
+  await expect(lede).toContainText("Our free tools check it, review it and record how it got in, so you decide with evidence, not with the AI's word.");
+  await expect(lede).toContainText("we help organizations adopt AI");
+  // CR-4: one primary action to the three tools, one secondary to talk to us.
+  await expect(page.locator(".hero .actions a")).toHaveText(["See the three tools", "Talk to us"]);
+  for (const [name, href, h1] of [["See the three tools", "/tools", "Three free tools that check, review and record what your AI builds."]]) {
     await open(page);
     await page.getByRole("link", { name }).click();
     await expect(page).toHaveURL(new RegExp(`${href}$`));
@@ -603,16 +619,16 @@ test("E5-S1-1: the main page keeps its title and description", async ({ page }) 
 
 // N2, rewritten for CR-3 (22 Nov 2026): the mission, the descriptions and the contact text name AsBuild and AsChecked.
 // The headline stays as it is (owner text).
-test("N2: the main page's mission, descriptions and contact text cover both tools", async ({ page }) => {
+test("N2 and CR4-5: the main page's mission, descriptions and contact text cover all three tools", async ({ page }) => {
   await open(page);
-  await expect(page.locator(".hero .lede")).toHaveText("We build free tools that check AI-built work. We help organizations adopt AI with structure, governance and evidence.");
+  await expect(page.locator(".hero .lede")).toHaveText("Your AI writes the code. Our free tools check it, review it and record how it got in, so you decide with evidence, not with the AI's word. And we help organizations adopt AI with structure, governance and evidence.");
   const mission = (await page.locator("#mission .prose").innerText()).replace(/\s+/g, " ");
   expect(mission).toContain('AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.');
-  expect(mission).toContain("So you keep your own AI builder and add two checks from outside it. AsBuild checks each change against tests you approved, before you merge. AsChecked reads the whole project and lists what a professional would fix first. The rules we build by are published as the Hevelius playbook.");
+  expect(mission).toContain("So keep the AI builder you like, and add three tools that work from outside it. AsBuild checks every change against the tests you approved, before you merge. AsChecked tells you what a professional would fix first, before real people use what you built. AsRecorded shows anyone how each change got in: who or what built it, who or what let it in, and what checked it.");
   expect(mission).not.toMatch(/records proof|until a program proves it/);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", "Hevelius AI Group builds AsBuild and AsChecked, free tools that check AI-built work, and helps organizations adopt AI with structure, governance and evidence.");
-  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", "AI you can trust, because you can verify it. AsBuild and AsChecked, free tools that check what AI builds, and advisory on AI adoption.");
-  await expect(page.locator("#contact")).toContainText("Write to us about AsBuild, AsChecked or advisory work. Tell us about your team and what you want to achieve. We reply by email.");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", "Hevelius AI Group builds AsBuild, AsChecked and AsRecorded, free tools that check and record AI-built work, and helps organizations adopt AI with structure, governance and evidence.");
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", "AI you can trust, because you can verify it. AsBuild, AsChecked and AsRecorded, free tools that check and record what AI builds, and advisory on AI adoption.");
+  await expect(page.locator("#contact")).toContainText("Write to us about AsBuild, AsChecked, AsRecorded or advisory work. Tell us about your team and what you want to achieve. We reply by email.");
 });
 
 // ---------------------------------------------------------------- the pages beside the main one (CR-1 to CR-3)
@@ -637,7 +653,6 @@ test("E5-S2-1: each page beside the main one has its own title, main heading, de
 // /aschecked and the three-phase moon path on /playbook. Each has a wide drawing and a phone drawing, shown from `wide`
 // pixels up: 720 for the rings, 1024 for the two CR-3 pictures (V1, owner, 22 Nov 2026).
 const PICTURES = [
-  { path: "/", figure: "#fit figure.diagram", wide: 720, name: /^Two checks from outside your AI builder A ring of four stops/ },
   { path: "/asbuild", figure: "figure.diagram-orbit", wide: 720, name: /^How a change travels through AsBuild A ring of three stops/ },
   { path: "/aschecked", figure: "figure.diagram-read", wide: 1024, name: /^What AsChecked reads, and what comes out A ring of twelve areas/ },
   { path: "/playbook", figure: "figure.diagram-read", wide: 1024, name: /^The playbook in three phases A rising path of five moons/ },
@@ -726,7 +741,7 @@ test("E5-S2-3: the about page carries the founder text, the photo, the company a
   const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
   expect(text).toContain(FOUNDER);
   expect(text).toContain(NAME_LINE);
-  expect(text).toContain("Hevelius AI Group LLC is an AI advisory and developer-tools company in Naples, Florida, founded in 2026 by Christopher Zaczek. It builds AsBuild, a Claude Code plugin, and AsChecked, a review method that runs in the AI tool you already use, and publishes the rules it builds by. It advises organizations on AI readiness, transformation and governance.");
+  expect(text).toContain("Hevelius AI Group LLC is an AI advisory and developer-tools company in Naples, Florida, founded in 2026 by Christopher Zaczek. It builds AsBuild, a Claude Code plugin; AsChecked, a review method that runs in the AI tool you already use; and AsRecorded, a command-line tool that records how each change reached a GitHub repository. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.");
   expect(text).toContain("Hevelius AI Group is a company in Naples, Florida, and has no connection to any astronomical institution.");
   const photo = page.getByRole("img", { name: "Christopher Zaczek, founder of Hevelius AI Group" });
   await expect(photo).toBeVisible();
@@ -780,7 +795,7 @@ test("E5-S3-1: robots.txt names the search crawlers and the sitemap", async ({ p
   expect(robots.trim().endsWith("Sitemap: https://heveliusai.com/sitemap.xml")).toBe(true);
 });
 
-test("E5-S3-2: the sitemap lists exactly the six pages, in the header's order, each with a date", async ({ page }) => {
+test("E5-S3-2 and CR4-8: the sitemap lists exactly the eleven pages, in order, each with a date", async ({ page }) => {
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
   const urls = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>\s*<\/url>/g)];
   expect(urls.map((m) => m[1])).toEqual(PAGES.map((p) => `https://heveliusai.com${p}`));
@@ -815,9 +830,12 @@ function lookOfEveryElement() {
   add("step title", q("main .steps li > strong"));
   add("step number", q("main .steps li"), sig, "::before");
   add("list item", outsideBands(q("main .points li, main .facts li")));
-  add("table header", q("main thead th"));
-  add("table role", q("main tbody th"));
-  add("table text", q("main tbody td"));
+  add("table header", q("main table:not(.plain) thead th"));
+  add("table role", q("main table:not(.plain) tbody th"));
+  add("table text", q("main table:not(.plain) tbody td"));
+  // CR-4: the plain tables on the hub, /asrecorded and the prompt pages are one look of their own.
+  add("plain table header", q("main table.plain thead th"));
+  add("plain table text", q("main table.plain tbody td"));
   add("primary button", q("main .btn-primary"));
   add("arrow link", q("main .arrow"));
   add("contact heading", q("main .band h2"));
@@ -976,10 +994,10 @@ test("CR2-9 and CR3-5: the AsBuild text names Claude Code as the only agent, and
   }
 });
 
-test("CR2-10 and CR-3: the main page's order is mission, picture, AsBuild, AsChecked, playbook, our own work, advisory, contact", async ({ page }) => {
+test("CR2-10 and CR-4: the main page's order is results, mission, the three questions, AsBuild, AsChecked, AsRecorded, playbook, our own work, advisory, contact", async ({ page }) => {
   await open(page, "/");
   const sections = await page.locator("main > section").evaluateAll((ss) => ss.map((s) => s.id));
-  expect(sections).toEqual(["mission", "fit", "asbuild", "aschecked", "playbook", "proof", "advisory", "contact"]);
+  expect(sections).toEqual(["results", "mission", "fit", "asbuild", "aschecked", "asrecorded", "playbook", "proof", "advisory", "contact"]);
   await page.locator("#asbuild").getByRole("link", { name: /^How AsBuild works/ }).click();
   await expect(page).toHaveURL(/\/asbuild$/);
   await expect(page.locator("h1")).toHaveText("AsBuild");
@@ -1039,7 +1057,7 @@ test("CR-2 M1: the PROVEN receipt sits under the verdicts table, word for word a
   expect(rows).toEqual(["PROVEN", "NOT PROVEN", "WAITING FOR YOU", "UNRESOLVED"]);
   // Verdict meanings follow the README; they never claim more than was checked (owner, AsBuild v0.3.4 wording).
   const meanings = (await section.locator("table tbody").innerText()).replace(/\s+/g, " ");
-  expect(meanings).toContain("Every test you approved failed before the change and passes now, none of them was changed, and none of your app's other tests that ran failed. Read it, and merge it if you want it.");
+  expect(meanings).toContain("Every test you approved failed before the change and passes now, none of them was changed, and none of your app's other tests that ran failed. Read it; for a change that matters, give it a second look with the check prompt; then merge it if you want it.");
   expect(meanings).toContain("A test you approved still fails, or another of your app's tests failed.");
   await expect(section.locator(".evidence figcaption")).toHaveText("A PROVEN receipt");
   const receipt = (await section.locator(".receipt").innerText()).replace(/\s+/g, " ");
@@ -1074,19 +1092,20 @@ test("Off-site links open in a new tab; links within the site and the email addr
 
 // ---------------------------------------------------------------- 14 Nov 2026: About and Advisory name AsBuild; the 404 page
 
-test("CR-3: About names AsBuild, AsChecked and the playbook; Advisory's approach names all three", async ({ page }) => {
+test("CR-4: About names the three tools and the playbook; Advisory's approach names all four", async ({ page }) => {
   await open(page, "/about");
-  await expect(page.locator("#do-h")).toHaveText("Two tools, a playbook, one practice");
+  await expect(page.locator("#do-h")).toHaveText("Three tools, a playbook, one practice");
   const products = page.locator("section", { has: page.locator("#do-h") });
-  await expect(products.locator("h3")).toHaveText(["AsBuild", "AsChecked", "The playbook", "Advisory"]);
+  await expect(products.locator("h3")).toHaveText(["AsBuild", "AsChecked", "AsRecorded", "The playbook", "Advisory"]);
+  await expect(products.getByRole("link", { name: /^Read about AsRecorded/ })).toHaveAttribute("href", "/asrecorded");
   await expect(products.getByRole("link", { name: /^Read about AsBuild/ })).toHaveAttribute("href", "/asbuild");
   await expect(products.getByRole("link", { name: /^Read about AsChecked/ })).toHaveAttribute("href", "/aschecked");
   await expect(products.getByRole("link", { name: /^Read the nine rules/ })).toHaveAttribute("href", "/playbook");
-  await expect(page.locator("#contact")).toContainText("About AsBuild, AsChecked, or to talk about an assessment or advisory work.");
+  await expect(page.locator("#contact")).toContainText("About AsBuild, AsChecked, AsRecorded, or to talk about an assessment or advisory work.");
   // The structured data carries the same company sentence as the page.
-  expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain("It builds AsBuild, a Claude Code plugin, and AsChecked, a review method that runs in the AI tool you already use, and publishes the rules it builds by.");
+  expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain("It builds AsBuild, a Claude Code plugin; AsChecked, a review method that runs in the AI tool you already use; and AsRecorded, a command-line tool that records how each change reached a GitHub repository. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.");
   await open(page, "/advisory");
-  await expect(page.locator("main")).toContainText("The principles behind AsBuild, AsChecked and our playbook apply to any process where AI does part of the work.");
+  await expect(page.locator("main")).toContainText("The principles behind AsBuild, AsChecked, AsRecorded and our playbook apply to any process where AI does part of the work.");
   await expect(page.locator("main").getByRole("link", { name: "our playbook" })).toHaveAttribute("href", "/playbook");
 });
 
@@ -1234,7 +1253,9 @@ test("CR3-3: the AsChecked lines say what the release says: T1 and T2 as rewritt
 });
 
 test("CR3-4: every AsChecked link on the site goes to its repository, its README or one of its two docs pages", async ({ page }) => {
-  const allowed = new Set([AC_REPO, `${AC_REPO}#readme`, `${AC_REPO}/blob/main/docs/how-we-tested.md`, `${AC_REPO}/blob/main/docs/other-tools.md`]);
+  const allowed = new Set([AC_REPO, `${AC_REPO}#readme`, `${AC_REPO}/blob/main/docs/how-we-tested.md`, `${AC_REPO}/blob/main/docs/other-tools.md`,
+    // CR4-7: the AsChecked prompt page links two more places in the same public repository.
+    `${AC_REPO}#in-the-claude-code-desktop-app`, `${AC_REPO}/blob/main/docs/git-safety.md#a-project-from-someone-else`, `${AC_REPO}/blob/main/docs/how-we-tested.md#plan-mode-and-auto-mode`]);
   for (const path of PAGES) {
     await open(page, path);
     const links = await page.locator("a[href*='hevelius-ai/aschecked']").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
@@ -1256,7 +1277,7 @@ test("CR3-5: /asbuild says nothing more is planned until a user asks, and points
   await expect(main).toContainText("AsBuild is complete as it stands. More is built when a real user asks for it: write to contact@heveliusai.com to say what you need.");
   // "not what was planned" (the story of the name) is the one "planned" left on the page.
   expect(await main.innerText()).not.toMatch(/\b(is|are) planned\b|planned for|coming soon|roadmap|More languages/i);
-  await expect(main).toContainText("So far AsBuild has been used on those two demos and on one private project.");
+  await expect(main).toContainText("So far AsBuild has been used on those two demos, on one private project, and to build AsRecorded.");
   const line = page.locator("li", { hasText: "It does not review a whole project." });
   await expect(line).toHaveText("It does not review a whole project. AsChecked does that.");
   await expect(line.getByRole("link", { name: "AsChecked" })).toHaveAttribute("href", "/aschecked");
@@ -1331,7 +1352,7 @@ test("CR3-7: the whole site drops the old wording", async ({ page }) => {
   }
 });
 
-test("CR3-8: the off-site links are exactly the reviewed list (each is opened by hand before the merge)", async ({ page }) => {
+test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is opened by hand before the merge)", async ({ page }) => {
   const found = new Set();
   for (const path of [...PAGES, "/no-such-page"]) {
     await page.goto(path);
@@ -1353,9 +1374,16 @@ test("CR3-8: the off-site links are exactly the reviewed list (each is opened by
     "https://github.com/hevelius-ai/asbuild-demo/pull/6",
     "https://github.com/hevelius-ai/asbuild/blob/main/docs/KNOWN-ISSUES.md",
     "https://github.com/hevelius-ai/aschecked",
+    "https://github.com/hevelius-ai/aschecked#in-the-claude-code-desktop-app",
     "https://github.com/hevelius-ai/aschecked#readme",
+    "https://github.com/hevelius-ai/aschecked/blob/main/docs/git-safety.md#a-project-from-someone-else",
     "https://github.com/hevelius-ai/aschecked/blob/main/docs/how-we-tested.md",
+    "https://github.com/hevelius-ai/aschecked/blob/main/docs/how-we-tested.md#plan-mode-and-auto-mode",
     "https://github.com/hevelius-ai/aschecked/blob/main/docs/other-tools.md",
+    "https://github.com/hevelius-ai/asrecorded",
+    "https://github.com/hevelius-ai/asrecorded#readme",
+    "https://github.com/hevelius-ai/asrecorded/blob/main/records/2026-11-10_to_2026-11-28/record.md",
+    "https://github.com/hevelius-ai/asrecorded/tree/main/records/2026-11-10_to_2026-11-28",
     "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
     "https://www.anthropic.com/engineering/harness-design-long-running-apps",
     "https://www.linkedin.com/in/christopher-zaczek-34b95375/",
@@ -1365,11 +1393,6 @@ test("CR3-8: the off-site links are exactly the reviewed list (each is opened by
 // CR3-9: the three new pictures. For each, the items its text alternative names, in the drawing's order; every key
 // must be found in that order in the text alternative and in each drawing's words.
 const NEW_PICTURES = [
-  {
-    path: "/", figure: "#fit figure.diagram",
-    keys: ["say what you want", "builds the change", "checks each change", "lists what to fix"],
-    roles: ["You", "Your AI builder", "AsBuild", "AsChecked"],
-  },
   {
     path: "/aschecked", figure: "figure.diagram-read",
     keys: ["what your project promises", "who can see or change what", "keys, input and outside code", "ai keys, spend, made-up output",
@@ -1483,7 +1506,7 @@ test("CR3-3 and CR3-6: the raw page files carry no claim words either", async ()
   expect(playbook.replace(claim, ""), "/playbook").not.toMatch(/\blatest\b|best practice(?!s for Claude Code)|industry standard|endorse/i);
 });
 
-test("CR3-2: the seven-link header stays tappable and unbroken from 640 to 1024px", async ({ page }) => {
+test("CR4-1: the six-link header stays tappable and unbroken from 640 to 1024px", async ({ page }) => {
   for (const width of [640, 700, 768, 800, 1024]) {
     await page.setViewportSize({ width, height: 800 });
     await open(page, "/aschecked");
@@ -1498,7 +1521,7 @@ test("CR3-2: the seven-link header stays tappable and unbroken from 640 to 1024p
       return { shown: links.length, minHeight: Math.min(...boxes.map((b) => b.height)), minWidth: Math.min(...boxes.map((b) => b.width)), overlaps,
         inside: boxes.every((b) => b.left >= 0 && b.right <= document.documentElement.clientWidth) };
     });
-    expect(m.shown, `${width}px: all seven links on screen, no Menu button`).toBe(7);
+    expect(m.shown, `${width}px: all six links on screen, no Menu button`).toBe(6);
     expect(m.minHeight, `${width}px`).toBeGreaterThanOrEqual(44);
     expect(m.minWidth, `${width}px`).toBeGreaterThanOrEqual(24);
     expect(m.overlaps, `${width}px`).toEqual([]);
@@ -1527,5 +1550,82 @@ test("CR3-9 and M3: each new picture's two drawings carry the same words, apart 
     const diff = DRAWING_DIFFERENCES[pic.path];
     expect(minus(wide, tall), `${pic.path}: words only in the wide drawing`).toEqual(words(diff.wideOnly.join(" ")).sort());
     expect(minus(tall, wide), `${pic.path}: words only in the phone drawing`).toEqual(words(diff.tallOnly.join(" ")).sort());
+  }
+});
+
+// ---------------------------------------------------------------- CR-4 (1 Dec 2026): three tools, the hub and the prompt pages
+// Codes CR4-1 to CR4-12 refer to docs/cr-4-design.html, section 10. CR4-1, CR4-5, CR4-7, CR4-8 and CR4-10 are folded
+// into the checks above (header, contact and description lines, outside links, sitemap, claim words).
+import { createHash } from "node:crypto";
+
+const sha = (text) => createHash("sha256").update(text, "utf8").digest("hex");
+const source = (name) => readFileSync(new URL(`../docs/cr-4-sources/${name}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const PROMPTS = [
+  ["/asbuild-prompt", "check-prompt", source("asbuild--docs_check-prompt.md").match(/^````\n([\s\S]*?)\n````$/m)[1]],
+  ["/aschecked-prompt", "quick-check-prompt", source("aschecked--paste_quick-check-prompt.md")],
+  ["/asrecorded-prompt", "gap-prompt", source("asrecorded--prompts_gap-prompt.md")],
+  ["/asrecorded-prompt", "full-prompt", source("asrecorded--prompts_full-prompt.md")],
+];
+
+test("CR4-9: each prompt on the site is the tested prompt, byte for byte", async ({ page }) => {
+  for (const [path, id, text] of PROMPTS) {
+    await open(page, path);
+    const shown = await page.locator(`pre[data-prompt="${id}"]`).textContent();
+    expect(sha(shown), `${path} ${id}`).toBe(sha(text));
+  }
+});
+
+test("CR4-11: each Copy prompt button copies the whole prompt, and the prompt stays on the page without scripts", async ({ browser }) => {
+  const context = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] });
+  const page = await context.newPage();
+  for (const [path, id, text] of PROMPTS) {
+    await open(page, path);
+    const box = page.locator(`pre[data-prompt="${id}"]`);
+    const bar = box.locator("xpath=preceding-sibling::div[1]");
+    await bar.getByRole("button", { name: "Copy prompt" }).click();
+    await expect(bar).toContainText("Prompt copied.");
+    // The system clipboard may turn line ends into CRLF; the text itself must be the same.
+    const copied = (await page.evaluate(() => navigator.clipboard.readText())).split("\r\n").join("\n");
+    expect(sha(copied), `${path} ${id}`).toBe(sha(text));
+  }
+  await context.close();
+  const off = await browser.newContext({ javaScriptEnabled: false });
+  const p2 = await off.newPage();
+  await p2.goto("/asrecorded-prompt");
+  await expect(p2.locator("pre[data-prompt]")).toHaveCount(2);
+  await expect(p2.getByRole("button", { name: "Copy prompt" })).toHaveCount(0);
+  await off.close();
+});
+
+test("CR4-2: /asrecorded shows the six patterns and its limits word for word, and the first record's counts", async ({ page }) => {
+  await open(page, "/asrecorded");
+  const patterns = page.locator("section", { has: page.locator("#patterns-h") }).locator("tbody td:first-child");
+  await expect(patterns).toHaveText(["No pull request", "Two people", "Agent and person", "AI reviewer only", "Automatic, no approval", "One account"]);
+  await expect(page.locator('[data-test="cannot-show"]')).toHaveText("AI use that leaves no trace in the history; whether an approver read or understood the change; whether the checks were good checks; which workflow posted a check of a given name; two accounts held by one person, unless declared; anything outside the listed repositories or outside GitHub; history that was rewritten.");
+  const main = (await page.locator("main").innerText()).replace(/\s+/g, " ");
+  for (const fact of ["128 changes: 119 through a pull request, 9 pushed directly", "125 with AI shown", "110 \"Agent and person\"", "9 \"One account\", 8 of them by our declared agent account"]) expect(main).toContain(fact);
+});
+
+test("CR4-3: /asrecorded keeps AsRecorded's own word rules, in its text and its raw file", async ({ page }) => {
+  await open(page, "/asrecorded");
+  const text = await page.locator("main").innerText();
+  const raw = readFileSync(new URL("../site/asrecorded.html", import.meta.url), "utf8");
+  for (const t of [text, raw]) {
+    expect(t).not.toMatch(/\b(approved|compliant|certified|secure|safe|audited|passed)\b/i);
+    expect(t).not.toMatch(/\bno AI\b/);
+  }
+});
+
+test("CR4-12: the hub links every tool page and prompt page, and each tool page and its prompt page link each other", async ({ page }) => {
+  await open(page, "/tools");
+  for (const href of ["/asbuild", "/aschecked", "/asrecorded", "/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"]) {
+    await expect(page.locator(`#tools-cards a[href="${href}"]`)).toHaveCount(1);
+  }
+  for (const [tool, prompt] of [["/asbuild", "/asbuild-prompt"], ["/aschecked", "/aschecked-prompt"], ["/asrecorded", "/asrecorded-prompt"]]) {
+    await open(page, tool);
+    expect(await page.locator(`main a[href="${prompt}"]`).count(), tool).toBeGreaterThan(0);
+    await open(page, prompt);
+    await expect(page.locator(`.crumb a[href="${tool}"]`)).toHaveCount(1);
+    await expect(page.locator('.crumb a[href="/tools"]')).toHaveCount(1);
   }
 });
