@@ -10,10 +10,12 @@ const EMAIL = "contact@heveliusai.com";
 // three prompt pages. Every check of section 6 runs on each of them.
 const PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/playbook", "/advisory", "/about",
   "/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
-// The header's links (CR-4, structure C1): five pages, then Contact. The tool and prompt pages sit under Tools.
-const NAV_PAGES = ["/", "/tools", "/playbook", "/advisory", "/about"];
-const NAV_TEXT = ["Main", "Tools", "Playbook", "Advisory", "About", "Contact"];
+// The header (CR-4 build, header E): Main, Tools, Playbook, Advisory, About, Contact. Tools is a disclosure (a summary,
+// not a link) that opens a menu with the hub and the three tools; so the header's links are the other five.
+const NAV_PAGES = ["/", "/playbook", "/advisory", "/about"];
+const NAV_TEXT = ["Main", "Playbook", "Advisory", "About", "Contact"];
 const NAV_HREF = [...NAV_PAGES, "#contact"];
+const NAV_ITEMS = ["Main", "Tools", "Playbook", "Advisory", "About", "Contact"];
 
 // Phones in portrait, the same phones in landscape, then tablet and desktop (section 6).
 const PHONES = [[320, 568], [360, 740], [375, 667], [390, 844], [412, 915], [430, 932]];
@@ -101,6 +103,7 @@ for (const path of PAGES) {
 
       const nav = page.getByRole("navigation", { name: "Main" }).getByRole("link");
       await expect(nav).toHaveText(NAV_TEXT);
+      await expect(page.locator(".site-nav summary")).toHaveText("Tools");
       await page.locator('nav a[href="#contact"]').click();
       await expect(page).toHaveURL(/#contact$/);
       await expect(page.locator("#contact")).toBeInViewport();
@@ -138,10 +141,10 @@ for (const path of PAGES) {
     test("E1-S2-6: every link and button is a 44px touch target, nothing needs hover", async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await open(page, path);
-      // Open the menu, and show the skip link as a keyboard user would see it.
-      await page.getByRole("button", { name: "Menu" }).click();
+      // Open the Tools menu (CR-4 header E), and show the skip link as a keyboard user would see it.
+      await page.locator(".site-nav summary").click();
       await page.locator(".skip").focus();
-      const targets = page.locator("a, button");
+      const targets = page.locator("a, button, summary");
       const count = await targets.count();
       expect(count).toBeGreaterThan(8);
       for (let i = 0; i < count; i++) {
@@ -201,7 +204,7 @@ for (const path of PAGES) {
     test("Section 6: keyboard order is sensible and focus is always visible", async ({ page }) => {
       await open(page, path);
       const expected = await page.evaluate(() =>
-        [...document.querySelectorAll('a[href], button, [tabindex="0"]')]
+        [...document.querySelectorAll('a[href], button, summary, [tabindex="0"]')]
           .filter((el) => el.offsetParent !== null || el.classList.contains("skip"))
           .map((el) => el.outerHTML.slice(0, 80)),
       );
@@ -397,42 +400,44 @@ for (const path of PAGES) {
       expect(types).toEqual(expected);
     });
 
-    test("E5-S2-2 and CR4-1: the header reaches its five pages and Contact, in order, and marks where you are", async ({ page }) => {
+    test("E5-S2-2 and CR4-1: the header reaches its pages, Tools and Contact, in order, and marks where you are", async ({ page }) => {
       await open(page, path);
       const nav = page.getByRole("navigation", { name: "Main" });
       const links = nav.getByRole("link");
       await expect(links).toHaveText(NAV_TEXT);
       expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual(NAV_HREF);
+      await expect(nav.locator(":scope > ul > li > a, :scope > ul > li > details > summary")).toHaveText(NAV_ITEMS);
       if (NAV_PAGES.includes(path)) {
         await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
         await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", path);
+        await expect(nav.locator('[aria-current="true"]')).toHaveCount(0);
       } else {
-        // A tool or prompt page: Tools is marked as the section you are in.
-        await expect(nav.locator("[aria-current]")).toHaveCount(1);
-        await expect(nav.locator('[aria-current="true"]')).toHaveAttribute("href", "/tools");
+        // The hub, a tool or a prompt page: the Tools summary is marked as the section you are in, and the menu marks
+        // the page itself when it is listed there (the hub and the three tool pages).
+        await expect(nav.locator('summary[aria-current="true"]')).toHaveCount(1);
+        const listed = ["/tools", "/asbuild", "/aschecked", "/asrecorded"].includes(path);
+        await expect(nav.locator('[aria-current="page"]')).toHaveCount(listed ? 1 : 0);
+        if (listed) await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", path);
       }
       for (const target of PAGES) expect((await page.request.get(target)).status(), target).toBe(200);
     });
 
-    test("E5-S2-2: on a phone the links fold behind a Menu button that works by keyboard", async ({ page }) => {
+    test("E5-S2-2 (header E): on a phone the links stay on screen, and the Tools menu works by keyboard", async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await open(page, path);
-      const btn = page.getByRole("button", { name: "Menu" });
       const nav = page.getByRole("navigation", { name: "Main" });
-      await expect(btn).toBeVisible();
-      await expect(btn).toHaveAttribute("aria-expanded", "false");
-      await expect(nav.getByRole("link", { name: "About" })).toBeHidden();
-      await btn.focus();
-      await page.keyboard.press("Enter");
-      await expect(btn).toHaveAttribute("aria-expanded", "true");
+      await expect(page.getByRole("button", { name: "Menu" })).toHaveCount(0);
       await expect(nav.getByRole("link", { name: "About" })).toBeVisible();
-      await page.keyboard.press("Tab");
-      await expect(nav.getByRole("link", { name: "Main" })).toBeFocused();
+      await expect(nav.getByRole("link", { name: "How the three fit" })).toBeHidden();
+      await nav.locator("summary").focus();
       await page.keyboard.press("Enter");
-      await expect(page).toHaveURL(/localhost:4173\/$/);
-      // Desktop: no button, the links are on screen.
+      await expect(nav.getByRole("link", { name: "How the three fit" })).toBeVisible();
+      await page.keyboard.press("Tab");
+      await expect(nav.getByRole("link", { name: "How the three fit" })).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(/localhost:4173\/tools$/);
+      // Desktop: the same header, every link on screen.
       await page.setViewportSize({ width: 1280, height: 800 });
-      await expect(btn).toBeHidden();
       await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About" })).toBeVisible();
     });
 
@@ -474,73 +479,101 @@ for (const path of PAGES) {
     expect(box.height).toBeGreaterThanOrEqual(44);
     await link.click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-    await expect(page.getByRole("button", { name: "Menu" })).toBeInViewport();
+    await expect(page.locator(".site-nav summary")).toBeInViewport();
   });
 }
 
 // ---------------------------------------------------------------- the main page
+// CR-4 build (M1 B): the eyebrow and the mission are the live text; the bridge line is D-B2; the buttons are main.M1.buttons.
+// The first build's opening sentence is gone (the approved copy wins), so the opening is held by C3 and this check.
 test("E2-S1-1 and E2-S1-2: the opening names both offers and its buttons lead on", async ({ page }) => {
   await open(page);
   await expect(page.locator("h1")).toHaveText("AI you can trust, because you can verify it.");
-  const lede = page.locator(".lede");
-  await expect(lede).toContainText("Our free tools check it, review it and record how it got in, so you decide with evidence, not with the AI's word.");
-  await expect(lede).toContainText("we help organizations adopt AI");
-  // CR-4: one primary action to the three tools, one secondary to talk to us.
-  await expect(page.locator(".hero .actions a")).toHaveText(["See the three tools", "Talk to us"]);
-  for (const [name, href, h1] of [["See the three tools", "/tools", "Three free tools that check, review and record what your AI builds."]]) {
-    await open(page);
-    await page.getByRole("link", { name }).click();
-    await expect(page).toHaveURL(new RegExp(`${href}$`));
-    await expect(page.locator("h1")).toHaveText(h1);
-  }
+  await expect(page.locator(".hero .eyebrow")).toHaveText("We build free tools that check AI-built work. We help organizations adopt AI with structure, governance and evidence.");
+  await expect(page.locator(".hero .lede")).toHaveText('AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.');
+  // One primary action to the tools, one secondary to talk to us.
+  await expect(page.locator(".hero .actions a")).toHaveText(["See the tools", "Talk to us"]);
+  await page.locator(".hero .actions").getByRole("link", { name: "See the tools" }).click();
+  await expect(page).toHaveURL(/\/tools$/);
+  await expect(page.locator("h1")).toHaveText("Three free tools for people who build with AI agents");
 });
 
+// CR-4 build: "See the offers in detail" (D-B5) on the main page; the "How … works" links moved with the cards to /tools T4.
 test("E5-S2-2: each main-page section leads to its own page", async ({ page }) => {
   await open(page);
-  for (const [name, href] of [["How AsBuild works", "/asbuild"], ["How AsChecked works", "/aschecked"], ["Read the nine rules", "/playbook"], ["See the four offers in detail", "/advisory"], ["More about Christopher", "/about"]]) {
-    await expect(page.getByRole("link", { name: new RegExp(`^${name}`) })).toHaveAttribute("href", href);
+  for (const [name, href] of [["Read the nine rules", "/playbook"], ["See the offers in detail", "/advisory"], ["More about Christopher", "/about"]]) {
+    await expect(page.locator("main").getByRole("link", { name: new RegExp(`^${name}`) })).toHaveAttribute("href", href);
+  }
+  await open(page, "/tools");
+  for (const [name, href] of [["How AsBuild works", "/asbuild"], ["How AsChecked works", "/aschecked"], ["How AsRecorded works", "/asrecorded"]]) {
+    await expect(page.locator('[data-section="T4"]').getByRole("link", { name: new RegExp(`^${name}`) })).toHaveAttribute("href", href);
   }
 });
 
+// E1-S1-1, re-measured on M1 B with the wrapped header (design section 7). The main hero shows the simplified mark on its
+// navy plate (mock-up v8) in place of the emblem image.
 test("E2-S1-1: on a small phone the headline and its sentence come before the emblem", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await open(page);
   const lede = await page.locator(".lede").boundingBox();
-  const emblem = await page.getByRole("img", { name: /Hevelius emblem/ }).boundingBox();
+  const emblem = await page.getByRole("img", { name: /Hevelius mark/ }).boundingBox();
   expect(lede.y + lede.height).toBeLessThanOrEqual(568);
   expect(emblem.y).toBeGreaterThan(lede.y + lede.height);
 });
 
+// CR-4 build: the main page's AsBuild and AsChecked sections are gone; their cards are on /tools T4 (CH1).
 test("E2-S2-1 and E2-S2-3: the tools' status lines, and the report illustration is labelled as one", async ({ page }) => {
-  await open(page);
-  await expect(page.locator("#asbuild .status")).toHaveText("Free and open source · MIT licence");
-  await expect(page.locator("#aschecked .status")).toHaveText("Free and open · CC BY 4.0");
-  // No version and no commands on the main page (owner, 28 Oct 2026; CR-2).
-  for (const id of ["#asbuild", "#aschecked", "#playbook"]) {
+  await open(page, "/tools");
+  await expect(page.locator("#card-asbuild")).toContainText("Free and open source, MIT licence.");
+  await expect(page.locator("#card-aschecked")).toContainText("Free, CC BY 4.0 licence.");
+  await expect(page.locator("#card-asrecorded")).toContainText("Free and open source, MIT licence.");
+  await expect(page.locator("#card-aschecked .evidence figcaption")).toHaveText("Illustration of a report, shortened");
+  // No version and no commands in the tool cards or the main page's playbook section (owner, 28 Oct 2026; CR-2).
+  for (const id of ["#card-asbuild", "#card-aschecked", "#card-asrecorded"]) {
     // The licence name "CC BY 4.0" is not a version.
     const text = (await page.locator(id).textContent()).replace("CC BY 4.0", "");
-    expect(text, id).not.toMatch(/\bv?\d+\.\d+(\.\d+)?\b|\/as(build|checked)\b|install/i);
+    expect(text, id).not.toMatch(/\bv?\d+\.\d+(\.\d+)?\b|\/as(build|checked|recorded)\b|install/i);
   }
+  await open(page);
+  expect(await page.locator("#playbook").textContent()).not.toMatch(/\bv?\d+\.\d+(\.\d+)?\b|\/as(build|checked)\b|install/i);
   await open(page, "/aschecked");
   await expect(page.locator(".opening .eyebrow")).toHaveText("Free and open · CC BY 4.0");
   await expect(page.locator(".evidence figcaption")).toHaveText("Illustration of a report, shortened");
 });
 
-// The main page no longer has a table (CR-3); the verdicts table on /asbuild is the site's table now.
+// CR-4 build: the verdicts table on /asbuild became four verdict cards (E2-S2-4 row of the design's table). The
+// scroll-box checks below now hold the hub's details table (T9), the widest table left on the site.
 const VERDICTS = "section.scroll";
+const TABLE_PAGE = "/tools";
 
-test("E2-S2-4: the verdicts table fits a small phone with the largest text, and scrolls in its own area, by keyboard, when it cannot", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
+test("E2-S2-4: /asbuild shows the four verdicts as cards, each with its fixed meaning word for word and what you do", async ({ page }) => {
   await open(page, "/asbuild");
+  const cards = page.locator('[data-section="S4"] .verdict');
+  await expect(cards.locator("h3")).toHaveText(["PROVEN", "NOT PROVEN", "WAITING FOR YOU", "UNRESOLVED"]);
+  const meanings = [
+    "Every test you approved failed before the change and passes now, none of them was changed, and none of your app's other tests that ran failed.",
+    "A test you approved still fails, or another of your app's tests failed. The receipt says what, in one line.",
+    "A decision is yours: for example, new tests to approve, a locked test or a protected file was changed, or a test is missing.",
+    "The check could not finish, for example because the tests could not run. Nothing is claimed.",
+  ];
+  const yours = ["Read it, and merge it if you want it.", "The work goes back to your agent.", "Look at what it names, and decide.", "Fix what it names, and push again."];
+  for (let i = 0; i < 4; i++) {
+    const text = (await cards.nth(i).innerText()).replace(/\s+/g, " ");
+    expect(text).toContain(meanings[i]);
+    expect(text).toContain(`You: ${yours[i]}`);
+    await expect(cards.nth(i).locator("a")).toHaveAttribute("href", `https://github.com/hevelius-ai/asbuild-demo/pull/${i + 3}`);
+  }
+});
+
+test("E2-S2-4: the details table fits a small phone with the largest text by scrolling in its own area, by keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await open(page, TABLE_PAGE);
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
   const area = page.locator(VERDICTS, { has: page.locator("table") });
   await expect(area).toHaveAttribute("aria-label", /.+/);
-  // Under 640px the rows become cards, so the table fits and needs no keyboard stop.
-  expect(await area.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(false);
-  await expect(area).not.toHaveAttribute("tabindex");
   expect(await page.evaluate(layoutProblems)).toEqual([]);
-  // Made wider than its area, the table scrolls inside it, and the keyboard reaches and scrolls it.
-  await page.addStyleTag({ content: ".scroll table { display: table !important; min-width: 60rem; }" });
+  // Wider than its area, the table scrolls inside it, and the keyboard reaches and scrolls it.
+  await page.addStyleTag({ content: ".scroll table { min-width: 60rem; }" });
   await expect(area).toHaveAttribute("tabindex", "0");
   await area.focus();
   await page.keyboard.press("ArrowRight");
@@ -551,7 +584,7 @@ test("E2-S2-4: the verdicts table fits a small phone with the largest text, and 
 test("E2-S2-4: a box that fits needs no keyboard stop; one that overflows gets it back", async ({ page }) => {
   // Desktop: the table fits, so Tab passes over it.
   await page.setViewportSize({ width: 1440, height: 900 });
-  await open(page, "/asbuild");
+  await open(page, TABLE_PAGE);
   await expect(page.locator(VERDICTS)).toHaveCount(1);
   const table = page.locator(VERDICTS, { has: page.locator("table") });
   await expect(table).not.toHaveAttribute("tabindex");
@@ -568,20 +601,20 @@ test("E2-S2-4: a box that fits needs no keyboard stop; one that overflows gets i
 test("E2-S2-4: with scripts off, the box keeps its keyboard stop", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
-  await page.goto("/asbuild");
+  await page.goto(TABLE_PAGE);
   const boxes = page.locator(VERDICTS);
   await expect(boxes).toHaveCount(1);
   for (const box of await boxes.all()) await expect(box).toHaveAttribute("tabindex", "0");
   await context.close();
 });
 
-test("E2-S3-1: advisory lists four offers and makes no certification claim", async ({ page }) => {
+// CR-4 build (CH2): three offers on the main page; the hand review stays on /tools (T10) and /aschecked (S9), and C4 holds it.
+test("E2-S3-1: advisory lists three offers and makes no certification claim", async ({ page }) => {
   await open(page);
   await expect(page.locator("#advisory .services h3")).toHaveText([
     "AI readiness assessment",
     "Transformation",
     "Strategy and governance",
-    "AsChecked hand review",
   ]);
   const text = await page.locator("body").innerText();
   expect(text).not.toMatch(/\b(certified|compliant|secure)\b/i);
@@ -603,7 +636,8 @@ test("E3-S1-1: the logo is in the header and is the browser icon, with a text al
   await open(page);
   await expect(page.getByRole("link", { name: /Hevelius AI Group/ }).locator("svg")).toBeVisible();
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "favicon.svg");
-  await expect(page.getByRole("img", { name: /Hevelius emblem/ })).toBeVisible();
+  // CR-4 build: the main hero shows the simplified mark on its navy plate (mock-up v8).
+  await expect(page.getByRole("img", { name: /Hevelius mark/ })).toBeVisible();
   for (const href of ["favicon.svg", "img/apple-touch-icon.png", "img/icon-192.png", "img/icon-512.png", "img/share.png"]) {
     expect((await page.request.get(`/${href}`)).status(), href).toBe(200);
   }
@@ -619,13 +653,14 @@ test("E5-S1-1: the main page keeps its title and description", async ({ page }) 
 
 // N2, rewritten for CR-3 (22 Nov 2026): the mission, the descriptions and the contact text name AsBuild and AsChecked.
 // The headline stays as it is (owner text).
+// CR-4 build: the opening is M1 B; its mission is the live text and its bridge line D-B2 (the first build's sentences are
+// replaced by the approved copy). The descriptions and the contact band are kept (D-B6).
 test("N2 and CR4-5: the main page's mission, descriptions and contact text cover all three tools", async ({ page }) => {
   await open(page);
-  await expect(page.locator(".hero .lede")).toHaveText("Your AI writes the code. Our free tools check it, review it and record how it got in, so you decide with evidence, not with the AI's word. And we help organizations adopt AI with structure, governance and evidence.");
-  const mission = (await page.locator("#mission .prose").innerText()).replace(/\s+/g, " ");
-  expect(mission).toContain('AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.');
-  expect(mission).toContain("So keep the AI builder you like, and add three tools that work from outside it. AsBuild checks every change against the tests you approved, before you merge. AsChecked tells you what a professional would fix first, before real people use what you built. AsRecorded shows anyone how each change got in: who or what built it, who or what let it in, and what checked it.");
-  expect(mission).not.toMatch(/records proof|until a program proves it/);
+  const opening = (await page.locator(".hero").innerText()).replace(/\s+/g, " ");
+  expect(opening).toContain('AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.');
+  expect(opening).toContain("So you keep your own AI builder and add three checks from outside it. AsBuild checks each change against tests you approved, before you merge. AsChecked reads the whole project and lists what a professional would fix first. AsRecorded records how each change got in. The rules we build by are published as the Hevelius playbook.");
+  expect(opening).not.toMatch(/records proof|until a program proves it/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", "Hevelius AI Group builds AsBuild, AsChecked and AsRecorded, free tools that check and record AI-built work, and helps organizations adopt AI with structure, governance and evidence.");
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", "AI you can trust, because you can verify it. AsBuild, AsChecked and AsRecorded, free tools that check and record what AI builds, and advisory on AI adoption.");
   await expect(page.locator("#contact")).toContainText("Write to us about AsBuild, AsChecked, AsRecorded or advisory work. Tell us about your team and what you want to achieve. We reply by email.");
@@ -654,6 +689,8 @@ test("E5-S2-1: each page beside the main one has its own title, main heading, de
 // pixels up: 720 for the rings, 1024 for the two CR-3 pictures (V1, owner, 22 Nov 2026).
 const PICTURES = [
   { path: "/asbuild", figure: "figure.diagram-orbit", wide: 720, name: /^How a change travels through AsBuild A ring of three stops/ },
+  // CR-4 build: AsRecorded's ring, in the same style (drawings.js).
+  { path: "/asrecorded", figure: "figure.diagram-orbit", wide: 720, name: /^How AsRecorded makes a record A ring of three stops/ },
   { path: "/aschecked", figure: "figure.diagram-read", wide: 1024, name: /^What AsChecked reads, and what comes out A ring of twelve areas/ },
   { path: "/playbook", figure: "figure.diagram-read", wide: 1024, name: /^The playbook in three phases A rising path of five moons/ },
 ];
@@ -921,19 +958,21 @@ const REPO = "https://github.com/hevelius-ai/asbuild";
 const DEMO = "https://github.com/hevelius-ai/asbuild-demo";
 const DEMO_TS = "https://github.com/hevelius-ai/asbuild-demo-ts";
 
-// The AsBuild text: the page's main content and the main page's AsBuild section.
+// The AsBuild text: the page's main content and, since CR-4 (CH1), the AsBuild card on /tools T4 in place of the main
+// page's AsBuild section (design section 7: the same rules read on /tools T4 and T7 and on each tool page).
 async function asbuildTexts(page) {
   await open(page, "/asbuild");
   const pageText = (await page.locator("main").innerText()).replace(/\s+/g, " ");
   const pageLinks = await page.locator("main a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  await open(page, "/");
-  const sectionText = (await page.locator("#asbuild").innerText()).replace(/\s+/g, " ");
-  const sectionLinks = await page.locator("#asbuild a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  return { "/asbuild": [pageText, pageLinks], "main page section": [sectionText, sectionLinks] };
+  await open(page, "/tools");
+  const sectionText = (await page.locator("#card-asbuild").innerText()).replace(/\s+/g, " ");
+  const sectionLinks = await page.locator("main a[href*='hevelius-ai/asbuild']").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  return { "/asbuild": [pageText, pageLinks], "/tools card": [sectionText, sectionLinks] };
 }
 
 test("CR2-3: the AsBuild text links to the repository, shows no version or install command, and claims nothing", async ({ page }) => {
   for (const [where, [text, links]] of Object.entries(await asbuildTexts(page))) {
+    // On /tools the repository link is the "AsBuild on GitHub" button (T10).
     expect(links, where).toContain(REPO);
     expect(text, where).not.toMatch(/\bv?\d+\.\d+(\.\d+)?\b/);
     expect(text, where).not.toMatch(/\/asbuild:|pip install|plugin install|marketplace add|gh auth|git clone/i);
@@ -959,14 +998,15 @@ test("CR2-7: the AsBuild text speaks of what exists today", async ({ page }) => 
   await open(page, "/asbuild");
   await expect(page.locator("main")).toContainText("To set it up, you add the plugin in Claude Code and run its setup, or paste one message from the README and let Claude Code take you through it. It asks before it installs anything, and stops when it needs you, for example to sign in to GitHub yourself. Setup ends with one pull request for you to merge.");
   await expect(page.locator(".opening .eyebrow")).toHaveText("Free and open source · MIT licence");
-  await open(page, "/");
-  await expect(page.locator("#asbuild .status")).toHaveText("Free and open source · MIT licence");
+  await open(page, "/tools");
+  await expect(page.locator("#card-asbuild")).toContainText("Free and open source, MIT licence.");
 });
 
 test("CR2-8: the GitHub links go to the repository, its install steps, both demos and their four pull requests", async ({ page }) => {
   const texts = await asbuildTexts(page);
   const github = (links) => links.filter((h) => h.startsWith("https://github.com/"));
-  expect(github(texts["main page section"][1])).toEqual([REPO]);
+  // /tools: the "AsBuild on GitHub" button and the README link (T9, T10).
+  expect(new Set(github(texts["/tools card"][1]))).toEqual(new Set([REPO, `${REPO}#readme`]));
   const prs = (demo) => [3, 4, 5, 6].map((n) => `${demo}/pull/${n}`);
   expect(new Set(github(texts["/asbuild"][1]))).toEqual(new Set([
     REPO, `${REPO}#install`, `${DEMO}#readme`, ...prs(DEMO), `${DEMO_TS}#readme`, ...prs(DEMO_TS),
@@ -985,20 +1025,29 @@ test("CR2-8: the GitHub links go to the repository, its install steps, both demo
 });
 
 test("CR2-9 and CR3-5: the AsBuild text names Claude Code as the only agent, and both kinds of project", async ({ page }) => {
-  for (const [where, [text]] of Object.entries(await asbuildTexts(page))) {
+  const texts = await asbuildTexts(page);
+  for (const [where, [text]] of Object.entries(texts)) {
     expect(text, where).not.toMatch(/\b(Cursor|Copilot|Codex|Gemini|Aider|Windsurf|Cline|Devin)\b|another (coding )?agent|any (coding )?agent/i);
     expect(text, where).not.toMatch(/\b(Java|Go|Rust|Ruby|PHP|Kotlin|Swift|C#|C\+\+|Next\.js|Jest)\b/);
-    expect(text, where).toContain("Claude Code");
-    expect(text, where).toMatch(/Python (project )?tested with pytest/);
-    expect(text, where).toMatch(/React app made with Vite|app made with React and Vite/);
   }
+  // The card on /tools (CR-4, approved copy) names no agent or project kind; the AsBuild page names both, and the hub's
+  // details table names Claude Code, pytest and Vite.
+  const [text] = texts["/asbuild"];
+  expect(text).toContain("Claude Code");
+  expect(text).toMatch(/Python (project )?tested with pytest/);
+  expect(text).toMatch(/React app made with Vite|app made with React and Vite/);
+  await open(page, "/tools");
+  await expect(page.locator('[data-section="T9"]')).toContainText("A GitHub repository, Claude Code, pytest or Vite");
 });
 
-test("CR2-10 and CR-4: the main page's order is results, mission, the three questions, AsBuild, AsChecked, AsRecorded, playbook, our own work, advisory, contact", async ({ page }) => {
+// CR-4 build (mock-up v8): Opening, How it fits, Advisory, Proof, Playbook, Closing, then the contact band (C2 holds the
+// sections of every page). The AsBuild card and its link are on /tools.
+test("CR2-10 and CR-4: the main page's order is how it fits, advisory, our own work, playbook, the two paths, contact", async ({ page }) => {
   await open(page, "/");
   const sections = await page.locator("main > section").evaluateAll((ss) => ss.map((s) => s.id));
-  expect(sections).toEqual(["results", "mission", "fit", "asbuild", "aschecked", "asrecorded", "playbook", "proof", "advisory", "contact"]);
-  await page.locator("#asbuild").getByRole("link", { name: /^How AsBuild works/ }).click();
+  expect(sections).toEqual(["fit", "advisory", "proof", "playbook", "paths", "contact"]);
+  await open(page, "/tools");
+  await page.locator("#card-asbuild").getByRole("link", { name: /^How AsBuild works/ }).click();
   await expect(page).toHaveURL(/\/asbuild$/);
   await expect(page.locator("h1")).toHaveText("AsBuild");
 });
@@ -1050,14 +1099,15 @@ test("CR-2 C: the orbit fits the screen, swaps to its phone drawing under 720px,
   for (const w of words) { expect(wide, w).toContain(w); expect(tall, w).toContain(w); }
 });
 
-test("CR-2 M1: the PROVEN receipt sits under the verdicts table, word for word as AsBuild writes it (engine/receipt.py)", async ({ page }) => {
+// CR-4 build: the verdicts are four cards (E2-S2-4 above); the receipt sits under them.
+test("CR-2 M1: the PROVEN receipt sits under the verdict cards, word for word as AsBuild writes it (engine/receipt.py)", async ({ page }) => {
   await open(page, "/asbuild");
   const section = page.locator("section", { has: page.locator("#verdicts-h") });
-  const rows = await section.locator("table tbody th").allTextContents();
+  const rows = await section.locator(".verdict h3").allTextContents();
   expect(rows).toEqual(["PROVEN", "NOT PROVEN", "WAITING FOR YOU", "UNRESOLVED"]);
   // Verdict meanings follow the README; they never claim more than was checked (owner, AsBuild v0.3.4 wording).
-  const meanings = (await section.locator("table tbody").innerText()).replace(/\s+/g, " ");
-  expect(meanings).toContain("Every test you approved failed before the change and passes now, none of them was changed, and none of your app's other tests that ran failed. Read it; for a change that matters, give it a second look with the check prompt; then merge it if you want it.");
+  const meanings = (await section.locator(".verdicts").innerText()).replace(/\s+/g, " ");
+  expect(meanings).toContain("Every test you approved failed before the change and passes now, none of them was changed, and none of your app's other tests that ran failed.");
   expect(meanings).toContain("A test you approved still fails, or another of your app's tests failed.");
   await expect(section.locator(".evidence figcaption")).toHaveText("A PROVEN receipt");
   const receipt = (await section.locator(".receipt").innerText()).replace(/\s+/g, " ");
@@ -1070,8 +1120,8 @@ test("CR-2 M1: the PROVEN receipt sits under the verdicts table, word for word a
     "Good to know: AsBuild checked only the lines on your list, nothing else, such as how fast it is or how it looks. The check ran on GitHub, separately from the AI.",
   ]) expect(receipt).toContain(line);
   // The demo's pull requests still show the older wording, so the receipt no longer links to one.
-  expect(await section.locator(".split a").count()).toBe(0);
-  const table = await section.locator("table").boundingBox();
+  expect(await section.locator(".evidence a").count()).toBe(0);
+  const table = await section.locator(".verdicts").boundingBox();
   const box = await section.locator(".receipt").boundingBox();
   expect(box.y).toBeGreaterThan(table.y + table.height);
 });
@@ -1148,9 +1198,10 @@ test("404: the page is left out of the sitemap, and its header matches every pag
 });
 
 test("AsBuild text never calls merging safe, and names what is not protected (owner, AsBuild v0.3.4 wording)", async ({ page }) => {
-  for (const path of ["/asbuild", "/"]) {
+  // CR-4 build: the main page's AsBuild section moved to /tools as the AsBuild card.
+  for (const path of ["/asbuild", "/tools"]) {
     await open(page, path);
-    const text = path === "/" ? await page.locator("#asbuild").innerText() : await page.locator("main").innerText();
+    const text = path === "/tools" ? await page.locator("#card-asbuild").innerText() : await page.locator("main").innerText();
     expect(text, path).not.toMatch(/\bsafe(ly)?\b/i);
     expect(text, path).not.toMatch(/Everything that worked before still works|nothing else broke|something that worked before broke/i);
   }
@@ -1194,14 +1245,20 @@ async function ascheckedTexts(page) {
   await open(page, "/aschecked");
   const full = clean(await page.locator("main").innerText());
   const allowed = clean(await page.locator("section", { has: page.locator("#not-h") }).locator("ul").innerText());
-  await open(page, "/");
-  const section = clean(await page.locator("#aschecked").innerText());
+  // CR-4 build: the main page's AsChecked section moved to /tools as the AsChecked card; T7's "Is this an audit?"
+  // answer is the one place there that names the limit words, to deny them.
+  await open(page, "/tools");
+  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
+  const t7 = clean(await page.locator('[data-section="T7"]').innerText());
+  const denial = "No. AsChecked is not an audit, a certificate or a security scan, and it never says a project is safe. It lists what a professional would fix first.";
+  const section = clean(await page.locator("#card-aschecked").innerText());
   await open(page, "/advisory");
   const offer = clean(await page.locator("#hand-review").innerText());
   const limits = "It is not an audit, a certificate or a security scan, and it does not say a project is safe: it lists the problems found in what was checked.";
   return {
     "/aschecked": [full, full.replace(allowed, "")],
-    "main page section": [section, section],
+    "/tools card": [section, section],
+    "/tools questions": [t7, t7.replace(denial, "")],
     "hand-review offer": [offer, offer.replace(limits, "")],
   };
 }
@@ -1210,6 +1267,7 @@ test("CR3-3: the AsChecked text names its limits only to deny them, and never cl
   const texts = await ascheckedTexts(page);
   expect(texts["/aschecked"][1].length, "the limits list was found and taken out").toBeLessThan(texts["/aschecked"][0].length);
   expect(texts["hand-review offer"][1].length, "the limits line was found and taken out").toBeLessThan(texts["hand-review offer"][0].length);
+  expect(texts["/tools questions"][1].length, "the denial was found and taken out").toBeLessThan(texts["/tools questions"][0].length);
   for (const [where, [full, rest]] of Object.entries(texts)) {
     expect(rest, where).not.toMatch(/\b(audits?|certificates?|security scans?|safe(ly|ty)?)\b/i);
     expect(full, where).not.toMatch(/\b(certified|compliant|secure)\b/i);
@@ -1237,10 +1295,11 @@ test("CR3-3: the AsChecked lines say what the release says: T1 and T2 as rewritt
   expect(main).not.toContain("the released version");
   expect(main).toContain("Hevelius runs AsChecked reviews by hand, and a person checks every finding against your code before the report reaches you.");
   expect(main).not.toContain("Tested in Claude Code and in a claude.ai chat");
-  await open(page, "/");
-  const section = (await page.locator("#aschecked").innerText()).replace(/\s+/g, " ");
+  // CR-4 build: the main page's AsChecked section moved to /tools (CH1); its card and the details table carry these.
+  await open(page, "/tools");
+  const section = (await page.locator("#card-aschecked").innerText()).replace(/\s+/g, " ");
   expect(section).toContain("It is written only to read your project.");
-  expect(section).toContain("The AI tool you already use. Tested in Claude Code. It also runs in a claude.ai chat, and other AI tools.");
+  await expect(page.locator('[data-section="T9"]')).toContainText("The AI tool you already use, a strong model");
   await open(page, "/advisory");
   const offer = (await page.locator("#hand-review").innerText()).replace(/\s+/g, " ");
   expect(offer).toContain("A person checks every finding against your code before the report reaches you.");
@@ -1352,6 +1411,8 @@ test("CR3-7: the whole site drops the old wording", async ({ page }) => {
   }
 });
 
+// CR-4 build (C7, D-B7): the new outside links (asrecorded #5 and #7, asbuild-in-practice.md, the AsBuild README) join
+// the list; the three AsChecked guide anchors of the first build's prompt page are no longer linked.
 test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is opened by hand before the merge)", async ({ page }) => {
   const found = new Set();
   for (const path of [...PAGES, "/no-such-page"]) {
@@ -1362,6 +1423,7 @@ test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is
     "https://code.claude.com/docs/en/best-practices",
     "https://github.com/hevelius-ai/asbuild",
     "https://github.com/hevelius-ai/asbuild#install",
+    "https://github.com/hevelius-ai/asbuild#readme",
     "https://github.com/hevelius-ai/asbuild-demo#readme",
     "https://github.com/hevelius-ai/asbuild-demo-ts#readme",
     "https://github.com/hevelius-ai/asbuild-demo-ts/pull/3",
@@ -1374,15 +1436,15 @@ test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is
     "https://github.com/hevelius-ai/asbuild-demo/pull/6",
     "https://github.com/hevelius-ai/asbuild/blob/main/docs/KNOWN-ISSUES.md",
     "https://github.com/hevelius-ai/aschecked",
-    "https://github.com/hevelius-ai/aschecked#in-the-claude-code-desktop-app",
     "https://github.com/hevelius-ai/aschecked#readme",
-    "https://github.com/hevelius-ai/aschecked/blob/main/docs/git-safety.md#a-project-from-someone-else",
     "https://github.com/hevelius-ai/aschecked/blob/main/docs/how-we-tested.md",
-    "https://github.com/hevelius-ai/aschecked/blob/main/docs/how-we-tested.md#plan-mode-and-auto-mode",
     "https://github.com/hevelius-ai/aschecked/blob/main/docs/other-tools.md",
     "https://github.com/hevelius-ai/asrecorded",
     "https://github.com/hevelius-ai/asrecorded#readme",
+    "https://github.com/hevelius-ai/asrecorded/blob/main/docs/asbuild-in-practice.md",
     "https://github.com/hevelius-ai/asrecorded/blob/main/records/2026-11-10_to_2026-11-28/record.md",
+    "https://github.com/hevelius-ai/asrecorded/pull/5",
+    "https://github.com/hevelius-ai/asrecorded/pull/7",
     "https://github.com/hevelius-ai/asrecorded/tree/main/records/2026-11-10_to_2026-11-28",
     "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
     "https://www.anthropic.com/engineering/harness-design-long-running-apps",
@@ -1481,9 +1543,10 @@ test("CR3-3 and CR3-6: the raw page files carry no claim words either", async ()
   // Never allowed: on the three CR-3 places, and anywhere on the main page's AsChecked section or the hand-review offer.
   const aschecked = rawPage("aschecked.html");
   const playbook = rawPage("playbook.html");
-  const index = rawPage("index.html");
+  const tools = rawPage("tools.html");
   const advisory = rawPage("advisory.html");
-  const section = index.match(/<section id="aschecked".*?<\/section>/)[0];
+  // CR-4 build: the main page's AsChecked section moved to /tools as the AsChecked card (CH1).
+  const section = tools.match(/<article class="tool-card" id="card-aschecked">.*?<\/article>/)[0];
   const offer = advisory.match(/<li class="offer" id="hand-review">.*?<\/li>/)[0];
   for (const [where, text] of Object.entries({ "/aschecked": aschecked, "/playbook": playbook, "main page section": section, "hand-review offer": offer })) {
     expect(text, where).not.toMatch(/\b(certified|compliant|secure)\b/i);
@@ -1511,7 +1574,8 @@ test("CR4-1: the six-link header stays tappable and unbroken from 640 to 1024px"
     await page.setViewportSize({ width, height: 800 });
     await open(page, "/aschecked");
     const m = await page.evaluate(() => {
-      const links = [...document.querySelectorAll(".site-nav a")].filter((a) => a.getClientRects().length);
+      // CR-4 build (header E): five links and the Tools disclosure's summary; the menu's links show only when it is open.
+      const links = [...document.querySelectorAll(".site-nav > ul > li > a, .site-nav summary")].filter((a) => a.getClientRects().length);
       const boxes = links.map((a) => a.getBoundingClientRect());
       const overlaps = [];
       for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
@@ -1597,13 +1661,15 @@ test("CR4-11: each Copy prompt button copies the whole prompt, and the prompt st
   await off.close();
 });
 
+// CR-4 build: the patterns and the limits stay word for word (now as the S7 list, mock-up v8); the first build's sentences
+// with the first record's counts are replaced by the approved asrecorded.* entries and the record excerpt, held by C3.
 test("CR4-2: /asrecorded shows the six patterns and its limits word for word, and the first record's counts", async ({ page }) => {
   await open(page, "/asrecorded");
-  const patterns = page.locator("section", { has: page.locator("#patterns-h") }).locator("tbody td:first-child");
+  const patterns = page.locator("#patterns tbody td:first-child");
   await expect(patterns).toHaveText(["No pull request", "Two people", "Agent and person", "AI reviewer only", "Automatic, no approval", "One account"]);
-  await expect(page.locator('[data-test="cannot-show"]')).toHaveText("AI use that leaves no trace in the history; whether an approver read or understood the change; whether the checks were good checks; which workflow posted a check of a given name; two accounts held by one person, unless declared; anything outside the listed repositories or outside GitHub; history that was rewritten.");
+  await expect(page.locator('[data-test="cannot-show"] li')).toHaveText(["AI use that leaves no trace in the history", "whether an approver read or understood the change", "whether the checks were good checks", "which workflow posted a check of a given name", "two accounts held by one person, unless declared", "anything outside the listed repositories or outside GitHub", "history that was rewritten"]);
   const main = (await page.locator("main").innerText()).replace(/\s+/g, " ");
-  for (const fact of ["128 changes: 119 through a pull request, 9 pushed directly", "125 with AI shown", "110 \"Agent and person\"", "9 \"One account\", 8 of them by our declared agent account"]) expect(main).toContain(fact);
+  for (const fact of ["128 changes · 119 through a pull request · 9 pushed directly · AI shown 125", "Agent and person 110 · One account 9 (8 by a declared agent account) · No pull request 9"]) expect(main).toContain(fact);
 });
 
 test("CR4-3: /asrecorded keeps AsRecorded's own word rules, in its text and its raw file", async ({ page }) => {
@@ -1616,16 +1682,19 @@ test("CR4-3: /asrecorded keeps AsRecorded's own word rules, in its text and its 
   }
 });
 
+// CR-4 build: the T4 cards link the tool pages and the T5 rows the prompt pages; the pair switch replaces .crumb.
 test("CR4-12: the hub links every tool page and prompt page, and each tool page and its prompt page link each other", async ({ page }) => {
   await open(page, "/tools");
-  for (const href of ["/asbuild", "/aschecked", "/asrecorded", "/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"]) {
-    await expect(page.locator(`#tools-cards a[href="${href}"]`)).toHaveCount(1);
-  }
+  for (const href of ["/asbuild", "/aschecked", "/asrecorded"]) await expect(page.locator(`[data-section="T4"] a[href="${href}"]`)).toHaveCount(1);
+  for (const href of ["/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"]) await expect(page.locator(`[data-section="T5"] a[href="${href}"]`)).toHaveCount(1);
   for (const [tool, prompt] of [["/asbuild", "/asbuild-prompt"], ["/aschecked", "/aschecked-prompt"], ["/asrecorded", "/asrecorded-prompt"]]) {
+    for (const [here, other] of [[tool, prompt], [prompt, tool]]) {
+      await open(page, here);
+      const pair = page.locator("main .pair");
+      await expect(pair.locator(`a[href="${other}"]`), here).toHaveCount(1);
+      await expect(pair.locator(`a[href="${here}"]`), here).toHaveAttribute("aria-current", "page");
+    }
     await open(page, tool);
-    expect(await page.locator(`main a[href="${prompt}"]`).count(), tool).toBeGreaterThan(0);
-    await open(page, prompt);
-    await expect(page.locator(`.crumb a[href="${tool}"]`)).toHaveCount(1);
-    await expect(page.locator('.crumb a[href="/tools"]')).toHaveCount(1);
+    expect(await page.locator(`[data-section="S5"] a[href="${prompt}"]`).count(), tool).toBe(1);
   }
 });
