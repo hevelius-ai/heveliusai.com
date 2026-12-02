@@ -682,3 +682,18 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
 .card .points li { min-width: 0; }
 /* The opening's grid places only its own eyebrow; the cards' labels stay in their cards. */
 .opening .wrap .cards .eyebrow { grid-area: auto; }
+
+/* Data tables on phones (under 640px): each row is a card, as the live roles table does, so nothing is cut at 360px.
+   A cell's column name shows above its text where the table has more than two columns. */
+.cell-label { display: none; }
+@media (max-width: 39.99rem) {
+  .stack-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stack-table, .stack-table tbody, .stack-table tr, .stack-table th, .stack-table td { display: block; border: 0; padding: 0; }
+  .stack-table tr {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin-top: 1rem;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem min(1.25rem, 4vw);
+  }
+  .stack-table .cell-label {
+    display: block; font-family: var(--mono); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+}

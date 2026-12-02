@@ -128,14 +128,14 @@
   <section id="why" data-section="P3" aria-labelledby="why-h">
     <div class="wrap stack">
       <div class="section-head section-head-full flush"><p class="label">Why</p><h2 id="why-h">Who does what</h2></div>
-      <div class="scroll" tabindex="0"><table class="plain">
+      <section class="scroll" tabindex="0" aria-label="Who, What it does"><table class="plain stack-table">
         <thead><tr><th scope="col">Who</th><th scope="col">What it does</th></tr></thead>
         <tbody>
           <tr><td>The tool</td><td>The record: every change and its facts, the same every time, at no model cost.</td></tr>
           <tr><td>The prompt</td><td>What the record cannot show but GitHub can, in plain words, with its sources.</td></tr>
           <tr><td>Neither</td><td>AI use that leaves no trace, whether an approver read the change, two accounts held by one person, anything outside GitHub.</td></tr>
         </tbody>
-      </table></div>
+      </table></section>
       <ul class="cards cards-3">
         <li class="card"><p>6 of 6 runs answered every question right, record in hand, on Sonnet 5.5; one period of our own repositories.</p></li>
         <li class="card"><p>Graded against the first record's truth: 20 check names, 9 direct pushes, one rewrite, 5 let in with a failed check.</p></li>
@@ -150,7 +150,7 @@
       <div class="section-head section-head-full flush"><p class="label">How</p><h2 id="how-h">How to run it</h2></div>
       <h3>From a terminal, read-only, with a cost cap</h3>
       <ol class="loop"><li>Make a folder that holds only record.json and the prompt.</li><li>Replace the three lines naming the repositories, the period and the declared accounts.</li><li>Run the command below in a terminal, from that folder.</li><li>Read gaps.json.</li></ol>
-      <div class="scroll code" tabindex="0" id="terminal"><pre class="cmd"><code>Get-Content gap-prompt.md -Raw | claude -p --model claude-sonnet-5-5 --effort low --permission-mode dontAsk --tools "Bash,Read,Write,Edit" --allowedTools "Bash(gh api --method GET:*)" "Read(./**)" "Edit(./**)" --disallowedTools "Bash(*-X*)" "Bash(*--method POST*)" "Bash(*--method PUT*)" "Bash(*--method PATCH*)" "Bash(*--method DELETE*)" "Bash(*graphql*)" "Bash(*--input*)" "Bash(*--method*--method*)" --max-budget-usd 6</code></pre></div>
+      <section class="scroll code" tabindex="0" aria-label="From a terminal, read-only, with a cost cap" id="terminal"><pre class="cmd"><code>Get-Content gap-prompt.md -Raw | claude -p --model claude-sonnet-5-5 --effort low --permission-mode dontAsk --tools "Bash,Read,Write,Edit" --allowedTools "Bash(gh api --method GET:*)" "Read(./**)" "Edit(./**)" --disallowedTools "Bash(*-X*)" "Bash(*--method POST*)" "Bash(*--method PUT*)" "Bash(*--method PATCH*)" "Bash(*--method DELETE*)" "Bash(*graphql*)" "Bash(*--input*)" "Bash(*--method*--method*)" --max-budget-usd 6</code></pre></section>
       <p class="muted">The command as tested, 27 to 28 November 2026.</p>
       <p><strong>The command's allow list is not a guarantee. In our tests, 24 commands in 15 of 33 runs did not begin with gh api --method GET; at least 8 ran; none was a write.</strong></p>
       <p>The desktop app has no allow list, so nothing limits the session to reading. Use the terminal command.</p>

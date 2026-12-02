@@ -546,9 +546,11 @@ test("E2-S2-1 and E2-S2-3: the tools' status lines, and the report illustration 
 });
 
 // CR-4 build: the verdicts table on /asbuild became four verdict cards (E2-S2-4 row of the design's table). The
-// scroll-box checks below now hold the hub's details table (T9), the widest table left on the site.
-const VERDICTS = "section.scroll";
+// scroll-box checks below now hold every scroll box (section or div) on the pages that have tables, and the hub's
+// details table (T9), the widest table left on the site, for the forced overflow.
+const VERDICTS = ".scroll";
 const TABLE_PAGE = "/tools";
+const TABLE_PAGES = ["/tools", "/asrecorded", "/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
 
 test("E2-S2-4: /asbuild shows the four verdicts as cards, each with its fixed meaning word for word and what you do", async ({ page }) => {
   await open(page, "/asbuild");
@@ -569,15 +571,27 @@ test("E2-S2-4: /asbuild shows the four verdicts as cards, each with its fixed me
   }
 });
 
-test("E2-S2-4: the details table fits a small phone with the largest text by scrolling in its own area, by keyboard", async ({ page }) => {
+test("E2-S2-4: every table fits a small phone with the largest text, and scrolls in its own area, by keyboard, when it cannot", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
+  // Under 640px the rows become cards, so every table fits and needs no keyboard stop; only code may scroll.
+  for (const path of TABLE_PAGES) {
+    await open(page, path);
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    const boxes = page.locator(`${VERDICTS}:not(.code)`);
+    expect(await boxes.count(), path).toBeGreaterThan(0);
+    for (const box of await boxes.all()) {
+      await expect(box, path).toHaveAttribute("aria-label", /.+/);
+      expect(await box.evaluate((el) => el.scrollWidth > el.clientWidth), path).toBe(false);
+      await expect(box, path).not.toHaveAttribute("tabindex");
+    }
+    expect(await page.evaluate(layoutProblems), path).toEqual([]);
+  }
   await open(page, TABLE_PAGE);
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
-  const area = page.locator(VERDICTS, { has: page.locator("table") });
-  await expect(area).toHaveAttribute("aria-label", /.+/);
-  expect(await page.evaluate(layoutProblems)).toEqual([]);
+  const area = page.locator("section.scroll", { has: page.locator("table") }).last();
+  await expect(area).toHaveAttribute("aria-label", "Details for engineers");
   // Wider than its area, the table scrolls inside it, and the keyboard reaches and scrolls it.
-  await page.addStyleTag({ content: ".scroll table { min-width: 60rem; }" });
+  await page.addStyleTag({ content: ".scroll table { display: table !important; min-width: 60rem; }" });
   await expect(area).toHaveAttribute("tabindex", "0");
   await area.focus();
   await page.keyboard.press("ArrowRight");
@@ -589,8 +603,8 @@ test("E2-S2-4: a box that fits needs no keyboard stop; one that overflows gets i
   // Desktop: the table fits, so Tab passes over it.
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page, TABLE_PAGE);
-  await expect(page.locator(VERDICTS)).toHaveCount(1);
-  const table = page.locator(VERDICTS, { has: page.locator("table") });
+  await expect(page.locator(VERDICTS)).toHaveCount(2);
+  const table = page.locator(VERDICTS, { has: page.locator("table") }).last();
   await expect(table).not.toHaveAttribute("tabindex");
   // A narrower window where the table is wider than its area: it can be reached by keyboard.
   await page.setViewportSize({ width: 700, height: 900 });
@@ -607,7 +621,7 @@ test("E2-S2-4: with scripts off, the box keeps its keyboard stop", async ({ brow
   const page = await context.newPage();
   await page.goto(TABLE_PAGE);
   const boxes = page.locator(VERDICTS);
-  await expect(boxes).toHaveCount(1);
+  await expect(boxes).toHaveCount(2);
   for (const box of await boxes.all()) await expect(box).toHaveAttribute("tabindex", "0");
   await context.close();
 });

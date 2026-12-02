@@ -158,14 +158,14 @@
   <section id="pairs" data-section="T5" aria-labelledby="pairs-h">
     <div class="wrap stack">
       <div class="section-head section-head-full flush"><p class="label">Tool and prompt</p><h2 id="pairs-h">Each tool with its prompt</h2></div>
-      <div class="scroll" tabindex="0"><table class="plain">
+      <section class="scroll" tabindex="0" aria-label="The tool adds, Its prompt adds, In our tests"><table class="plain stack-table">
         <thead><tr><td></td><th scope="col">The tool adds</th><th scope="col">Its prompt adds</th><th scope="col">In our tests</th></tr></thead>
         <tbody>
-          <tr><th scope="row">AsBuild<br><a class="tap" href="/asbuild-prompt">AsBuild's check prompt</a></th><td>every push, by itself, a receipt, no model cost.</td><td>reads the code, tries the app.</td><td>together 71 of 73 hard cases; the prompt alone also 71. Small apps built for the test.</td></tr>
-          <tr><th scope="row">AsChecked<br><a class="tap" href="/aschecked-prompt">AsChecked's quick-check prompt</a></th><td>fixed areas and rules per kind of project.</td><td>follows the data.</td><td>together found all 18 confirmed serious problems that any review found; AsChecked alone 17, the prompt alone 14. Two real projects of our own.</td></tr>
-          <tr><th scope="row">AsRecorded<br><a class="tap" href="/asrecorded-prompt">AsRecorded's gap prompt</a></th><td>complete, repeatable, no model cost.</td><td>what the record cannot show.</td><td>with the record in hand, it answered every question right in all 6 runs on Sonnet 5.5. One period of our own repositories.</td></tr>
+          <tr><th scope="row">AsBuild<br><a class="tap" href="/asbuild-prompt">AsBuild's check prompt</a></th><td><span class="cell-label">The tool adds</span>every push, by itself, a receipt, no model cost.</td><td><span class="cell-label">Its prompt adds</span>reads the code, tries the app.</td><td><span class="cell-label">In our tests</span>together 71 of 73 hard cases; the prompt alone also 71. Small apps built for the test.</td></tr>
+          <tr><th scope="row">AsChecked<br><a class="tap" href="/aschecked-prompt">AsChecked's quick-check prompt</a></th><td><span class="cell-label">The tool adds</span>fixed areas and rules per kind of project.</td><td><span class="cell-label">Its prompt adds</span>follows the data.</td><td><span class="cell-label">In our tests</span>together found all 18 confirmed serious problems that any review found; AsChecked alone 17, the prompt alone 14. Two real projects of our own.</td></tr>
+          <tr><th scope="row">AsRecorded<br><a class="tap" href="/asrecorded-prompt">AsRecorded's gap prompt</a></th><td><span class="cell-label">The tool adds</span>complete, repeatable, no model cost.</td><td><span class="cell-label">Its prompt adds</span>what the record cannot show.</td><td><span class="cell-label">In our tests</span>with the record in hand, it answered every question right in all 6 runs on Sonnet 5.5. One period of our own repositories.</td></tr>
         </tbody>
-      </table></div>
+      </table></section>
     </div>
   </section>
 
@@ -226,14 +226,14 @@
   <section id="details" data-section="T9" aria-labelledby="details-l details-h">
     <div class="wrap stack">
       <div class="section-head section-head-full flush"><p class="label" id="details-l">Details</p><h2 id="details-h">Details for engineers</h2></div>
-      <section class="scroll" tabindex="0" aria-label="Details for engineers"><table class="plain">
+      <section class="scroll" tabindex="0" aria-label="Details for engineers"><table class="plain stack-table">
         <thead><tr><td></td><th scope="col">AsBuild</th><th scope="col">AsChecked</th><th scope="col">AsRecorded</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Needs</th><td>A GitHub repository, Claude Code, pytest or Vite</td><td>The AI tool you already use, a strong model</td><td>Python 3.12+ and GitHub's gh, signed in</td></tr>
-          <tr><th scope="row">Runs</th><td>GitHub Actions</td><td>Your AI tool, read-only</td><td>Your computer</td></tr>
-          <tr><th scope="row">Calls an AI model</th><td>No</td><td>Yes</td><td>No</td></tr>
-          <tr><th scope="row">Cost</th><td>Nothing on public repositories; Actions minutes on private ones</td><td>Your model's usage</td><td>No model cost</td></tr>
-          <tr><th scope="row">Licence</th><td>MIT</td><td>CC BY 4.0, script MIT</td><td>MIT</td></tr>
+          <tr><th scope="row">Needs</th><td><span class="cell-label">AsBuild</span>A GitHub repository, Claude Code, pytest or Vite</td><td><span class="cell-label">AsChecked</span>The AI tool you already use, a strong model</td><td><span class="cell-label">AsRecorded</span>Python 3.12+ and GitHub's gh, signed in</td></tr>
+          <tr><th scope="row">Runs</th><td><span class="cell-label">AsBuild</span>GitHub Actions</td><td><span class="cell-label">AsChecked</span>Your AI tool, read-only</td><td><span class="cell-label">AsRecorded</span>Your computer</td></tr>
+          <tr><th scope="row">Calls an AI model</th><td><span class="cell-label">AsBuild</span>No</td><td><span class="cell-label">AsChecked</span>Yes</td><td><span class="cell-label">AsRecorded</span>No</td></tr>
+          <tr><th scope="row">Cost</th><td><span class="cell-label">AsBuild</span>Nothing on public repositories; Actions minutes on private ones</td><td><span class="cell-label">AsChecked</span>Your model's usage</td><td><span class="cell-label">AsRecorded</span>No model cost</td></tr>
+          <tr><th scope="row">Licence</th><td><span class="cell-label">AsBuild</span>MIT</td><td><span class="cell-label">AsChecked</span>CC BY 4.0, script MIT</td><td><span class="cell-label">AsRecorded</span>MIT</td></tr>
         </tbody>
       </table></section>
       <p>The full detail is in each README on GitHub. <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild#readme" target="_blank" rel="noopener">AsBuild README</a> · <a class="tap-inline" href="https://github.com/hevelius-ai/aschecked#readme" target="_blank" rel="noopener">AsChecked README</a> · <a class="tap-inline" href="https://github.com/hevelius-ai/asrecorded#readme" target="_blank" rel="noopener">AsRecorded README</a></p>

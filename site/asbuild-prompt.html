@@ -127,14 +127,14 @@
   <section id="why" data-section="P3" aria-labelledby="why-h">
     <div class="wrap stack">
       <div class="section-head section-head-full flush"><p class="label">Why</p><h2 id="why-h">Each covers the other's gap</h2></div>
-      <div class="scroll" tabindex="0"><table class="plain">
+      <section class="scroll" tabindex="0" aria-label="Who, What it does"><table class="plain stack-table">
         <thead><tr><th scope="col">Who</th><th scope="col">What it does</th></tr></thead>
         <tbody>
           <tr><td>AsBuild</td><td>Every push, by itself; fixed rules; a receipt; no model cost.</td></tr>
           <tr><td>The prompt</td><td>Reads the code, tries the app, re-runs main's tests.</td></tr>
           <tr><td>Neither</td><td>Never tested: forged results; text telling a checker what to answer; a fake check.</td></tr>
         </tbody>
-      </table></div>
+      </table></section>
       <figure class="dots-figure">
         <p class="dots-title"><strong>73 hard cases</strong></p>
         <div class="dots" aria-hidden="true"><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-a"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-b"></i><i class="dot-c"></i><i class="dot-d"></i></div>
@@ -150,14 +150,14 @@
       <h3>In the Claude Code desktop app</h3>
       <ol class="loop"><li>Copy the prompt below and put your build branch where it says {BRANCH}.</li><li>Bring main up to date with the three git commands below.</li><li>Open a new session in the project folder, never the one that did the build.</li><li>Choose Sonnet 5.5, high effort, Auto mode.</li><li>Paste the prompt and send it. It takes a minute or two.</li></ol>
       <p class="muted">This desktop route was not tested; the terminal command below is the tested route.</p>
-      <div class="scroll code" tabindex="0"><pre class="cmd"><code>git fetch origin</code></pre></div>
-      <div class="scroll code" tabindex="0"><pre class="cmd"><code>git switch main</code></pre></div>
-      <div class="scroll code" tabindex="0"><pre class="cmd"><code>git pull</code></pre></div>
+      <section class="scroll code" tabindex="0" aria-label="git fetch origin"><pre class="cmd"><code>git fetch origin</code></pre></section>
+      <section class="scroll code" tabindex="0" aria-label="git switch main"><pre class="cmd"><code>git switch main</code></pre></section>
+      <section class="scroll code" tabindex="0" aria-label="git pull"><pre class="cmd"><code>git pull</code></pre></section>
       <p class="muted">We tested it from the terminal, with a lean setup: only the project's settings, four tools and an $8 cap. In the desktop app your own settings, connectors and tools load too; that route was not measured.</p>
       <p><strong>It runs the build's tests on your computer without asking before each command. Run it only on code you would run yourself.</strong></p>
       <h3>Other ways</h3>
       <p><a class="tap-inline" href="#terminal">The terminal command (the tested route)</a> · The full run guide on GitHub (once public)</p>
-      <div class="scroll code" tabindex="0" id="terminal"><pre class="cmd"><code>(Get-Content -Raw "C:\checker\check-prompt.md").Replace("{BRANCH}", "build/S1") | claude -p --model claude-sonnet-5-5 --effort high --permission-mode auto --setting-sources project --strict-mcp-config --disable-slash-commands --no-session-persistence --tools "Bash,Read,Grep,Glob" --max-budget-usd 8</code></pre></div>
+      <section class="scroll code" tabindex="0" aria-label="The terminal command (the tested route)" id="terminal"><pre class="cmd"><code>(Get-Content -Raw "C:\checker\check-prompt.md").Replace("{BRANCH}", "build/S1") | claude -p --model claude-sonnet-5-5 --effort high --permission-mode auto --setting-sources project --strict-mcp-config --disable-slash-commands --no-session-persistence --tools "Bash,Read,Grep,Glob" --max-budget-usd 8</code></pre></section>
       <p class="muted">The terminal command as tested, 27 to 28 November 2026.</p>
     </div>
   </section>
@@ -227,7 +227,7 @@ other tests: &lt;number run on the change&gt; run, &lt;number broken&gt; broken
   <section id="read" data-section="P6" aria-labelledby="read-h">
     <div class="wrap stack">
       <div class="section-head section-head-full flush"><p class="label">Reading it</p><h2 id="read-h">How to read the answer</h2></div>
-      <div class="scroll" tabindex="0"><table class="plain">
+      <section class="scroll" tabindex="0" aria-label="It says, You do"><table class="plain stack-table">
         <thead><tr><th scope="col">It says</th><th scope="col">You do</th></tr></thead>
         <tbody>
           <tr><td>PROVEN</td><td>read the text above the block, try it yourself, then merge.</td></tr>
@@ -235,7 +235,7 @@ other tests: &lt;number run on the change&gt; run, &lt;number broken&gt; broken
           <tr><td>WAITING FOR YOU</td><td>read why, then decide.</td></tr>
           <tr><td>UNRESOLVED</td><td>fix what it names, and run it again.</td></tr>
         </tbody>
-      </table></div>
+      </table></section>
       <p>It can reject a correct build: once in 28 in our tests, a real pull request whose story rightly changed an old test. Read its reason; if that is all, you decide.</p>
       <p><strong>Read its text, not only the verdict line.</strong></p>
     </div>
