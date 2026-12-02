@@ -37,7 +37,7 @@ mock-up v8 on top of `cr-4-three-tools` (PR #29). Nothing is pushed; no pull req
 
 ## Departures from the mock-up or design, and why
 
-1. `/aschecked` S3: the h2 stays "Your project checks" (live, owner's late wording held by a CR-3 check); the label is
+1. `/aschecked` S3: the h2 was kept as "Your project checks"; changed to "How it works" by the owner on 2 Dec 2026 (B2) (live, owner's late wording held by a CR-3 check); the label is
    "How it works". The mock-up's h2 is "How it works".
 2. `/asrecorded` ring: the phone drawing gains the wide drawing's line "GitHub's history." so both carry the same
    words (C8, www-building graphics rule). drawings.js had it on the wide drawing only.

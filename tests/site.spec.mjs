@@ -1531,7 +1531,7 @@ test("CR3-9 and V1: the new pictures' phone drawings keep every word at 13px or 
 test("CR-3: the pictures on /aschecked and /playbook carry the owner's late wording (22 Nov 2026)", async ({ page }) => {
   await open(page, "/aschecked");
   const areas = page.locator("section", { has: page.locator("figure.diagram-read") });
-  await expect(areas.locator("h2")).toHaveText("Your project checks");
+  await expect(areas.locator("h2")).toHaveText("How it works"); // owner, 2 Dec 2026 (B2): as on the other tool pages
   const labels = await page.locator("figure.diagram-read .diagram-wide svg .dg-li").allTextContents();
   expect(labels[0]).toBe("What your project promises");
   await expect(areas.locator("figcaption")).toHaveText("AsChecked looks at up to twelve areas, takes the ones that apply to your project, and keeps the findings that matter most.");
