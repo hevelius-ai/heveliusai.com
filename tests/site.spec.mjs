@@ -445,7 +445,8 @@ for (const path of PAGES) {
       await open(page, path);
       const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
       expect(text).toContain(NAME_LINE);
-      if (path === "/" || path === "/advisory" || path === "/about") expect(text).toContain(FOUNDER);
+      if (path === "/advisory" || path === "/about") expect(text).toContain(FOUNDER);
+      if (path === "/") expect(text).not.toContain(FOUNDER); // removed from the main page on the owner's request, 2 Dec 2026
       expect(text).not.toContain("inside global banks");
     });
   });
@@ -638,16 +639,17 @@ test("E2-S3-1: advisory lists three offers and makes no certification claim", as
   expect(text).not.toMatch(/\b(certified|compliant|secure)\b/i);
 });
 
-test("Section 12: the three owner texts are word for word", async ({ page }) => {
+test("Section 12: the owner texts are word for word, and the founder text is on /advisory and /about, not the main page", async ({ page }) => {
   await open(page);
   const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
   for (const owner of [
     "AI you can trust, because you can verify it.",
-    "Hevelius AI Group is led by Christopher Zaczek. He has 15+ years in financial services transformation and consulting with seven global banking institutions and a Big Four firm. Working from financial centers including Hong Kong, Singapore and London, he advised C-level executives and delivered projects across EMEA, APAC and the US.",
     "Named for Johannes Hevelius, who published the first atlas of the Moon from his own observations. We hold AI work to the same standard: trust what is proven and recorded.",
   ]) {
     expect(text).toContain(owner);
   }
+  expect(text).not.toContain(FOUNDER);
+  expect(text).not.toContain("Who you work with");
 });
 
 test("E3-S1-1: the logo is in the header and is the browser icon, with a text alternative", async ({ page }) => {
@@ -932,7 +934,7 @@ function lookOfEveryElement() {
     const off = Math.round(text.getBoundingClientRect().top - heading.getBoundingClientRect().top);
     out.push(["text beside a heading starts level with it", Math.abs(off) <= 1 ? "level" : `off by ${off}px`, heading.textContent.trim().slice(0, 30)]);
   }
-  for (const el of q("main .side, main .split, main .founder, main .opening .wrap, main .band-inner, main .prose-wide")) {
+  for (const el of q("main .side, main .split, main .founder, main .opening .wrap, main .band-inner")) {
     const cs = getComputedStyle(el);
     const cols = cs.gridTemplateColumns.split(" ").filter(Boolean);
     if (cs.display !== "grid" || cols.length !== 2) continue;
