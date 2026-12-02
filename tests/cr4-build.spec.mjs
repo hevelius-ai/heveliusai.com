@@ -385,22 +385,55 @@ test("C8: the main page's ring keeps every word at 13px or more wherever it show
   expect(await page.evaluate(smallWords, '[data-section="S3"] .diagram-wide svg')).toEqual([]);
 });
 
-test("C8: D1 on /tools (the life of a change): the steps, the three lanes in order, the dashed link and the caption", async ({ page }) => {
-  for (const [width, row] of [[1280, true], [390, false]]) {
+// D1 v2, "Your line" (owner's pick of Fable's option B, 2 Dec 2026): a navy band is you; the change drops off it once to
+// the AI builder, and each tool's result lands back on it: the receipt before "You merge", the other two after.
+test("C8: D1 on /tools (the life of a change, your line): the same words in order, every result back on your line, 13px or more", async ({ page }) => {
+  const L = [
+    "A program on GitHub checks each change. AsBuild's check prompt: a second look at a PROVEN that matters. You get a receipt.",
+    "An AI model reviews the whole project, read-only. AsChecked's quick-check prompt: after each feature. You get what to fix first.",
+    "A program reads GitHub only. AsRecorded's gap prompt: answers what the record cannot show. You get a record.",
+  ];
+  for (const width of [1280, 1920, 1024, 390, 360]) {
     await page.setViewportSize({ width, height: 900 });
     await open(page, "/tools");
-    const fig = page.locator('[data-section="T3"] figure.life');
-    await expect(fig.locator(".life-top li")).toHaveText(["You agree the checks", "Your AI builder builds", "You merge"]);
-    await expect(fig.locator(".lanes > li .eyebrow")).toHaveText(["01 · Each change", "02 · Before real users", "03 · Each period"]);
-    await expect(fig.locator(".lanes > li h3")).toHaveText(["AsBuild", "AsChecked", "AsRecorded"]);
-    const boxes = await fig.locator(".lanes > li").evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect()).map((b) => ({ x: b.left, y: b.top })));
-    for (let i = 1; i < 3; i++) expect(row ? boxes[i].x : boxes[i].y, `${width}`).toBeGreaterThan(row ? boxes[i - 1].x : boxes[i - 1].y);
+    const fig = page.locator('[data-section="T3"] figure.life.your-line');
+    await expect(fig.locator(".yl-spine > li")).toHaveText(["You agree the checks", "Your AI builder builds", "You merge"]);
+    await expect(fig.locator(".yl-tools > li .eyebrow")).toHaveText(["01 · Each change", "02 · Before real users", "03 · Each period"]);
+    await expect(fig.locator(".yl-tools > li h3")).toHaveText(["AsBuild", "AsChecked", "AsRecorded"]);
+    expect((await fig.locator(".yl-tools > li .yl-l").allInnerTexts()).map(fold)).toEqual(L);
     await expect(fig.locator(".dash-link")).toHaveText("Through GitHub only: AsBuild's check appears in the record");
-    expect(await fig.locator(".dash-link").evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe("dashed");
+    // Wide, the link is a dashed bracket under the three tools (no top edge); narrow, a dashed box.
+    expect(await fig.locator(".dash-link").evaluate((el) => getComputedStyle(el).borderBottomStyle)).toBe("dashed");
     await expect(fig.locator("figcaption")).toHaveText("Every result comes back to you. No tool merges, blocks or lets anything in.");
-    // On phones the steps stack, each arrow pointing down to the next.
-    const tops = await fig.locator(".life-top li").evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().top));
-    if (!row) for (let i = 1; i < 3; i++) expect(tops[i]).toBeGreaterThan(tops[i - 1]);
+    // The drawing's grammar: AsChecked is an AI (shaded, solid edge); AsBuild and AsRecorded are programs (dashed).
+    const edges = await fig.locator(".yl-tools > li").evaluateAll((ls) => ls.map((l) => {
+      const w = getComputedStyle(l).borderTopStyle !== "none" ? getComputedStyle(l) : getComputedStyle(l, "::before");
+      return w.borderTopStyle;
+    }));
+    expect(edges, `${width}`).toEqual(["dashed", "solid", "dashed"]);
+    // Every word at 13px or more, and nothing outside the screen.
+    const small = await fig.evaluate((f) => [...f.querySelectorAll("*")].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+      .map((e) => [e.textContent.trim().slice(0, 30), parseFloat(getComputedStyle(e).fontSize)]).filter(([, px]) => px < 13));
+    expect(small, `${width}`).toEqual([]);
+    expect(await page.evaluate(layoutProblems), `${width}`).toEqual([]);
+    // Every result sits on your line, in the life's order.
+    const r = async (loc) => (await loc.boundingBox());
+    const agree = await r(fig.locator(".yl-spine > li").nth(0)), ai = await r(fig.locator(".yl-spine > li").nth(1)), merge = await r(fig.locator(".yl-spine > li").nth(2));
+    const got = [];
+    for (let i = 0; i < 3; i++) got.push(await r(fig.locator(".yl-tools > li .yl-get").nth(i)));
+    const band = await r(fig.locator(".yl-band"));
+    if (width >= 1280) {
+      // Wide: one band across; the steps and the three results all on it, left to right; the builder below it.
+      for (const b of [agree, merge, ...got]) { expect(b.y, `${width}`).toBeGreaterThanOrEqual(band.y - 1); expect(b.y + b.height, `${width}`).toBeLessThanOrEqual(band.y + band.height + 1); }
+      const xs = [agree, got[0], merge, got[1], got[2]].map((b) => b.x);
+      for (let i = 1; i < xs.length; i++) expect(xs[i], `${width}`).toBeGreaterThan(xs[i - 1]);
+      expect(ai.y, `${width}`).toBeGreaterThan(band.y + band.height);
+    } else {
+      // Narrow: the line is a rail down the left; each step and result is a tab on it, top to bottom.
+      const ys = [agree, ai, got[0], merge, got[1], got[2]].map((b) => b.y);
+      for (let i = 1; i < ys.length; i++) expect(ys[i], `${width}`).toBeGreaterThan(ys[i - 1]);
+      for (const b of [agree, merge, ...got]) expect(Math.abs(b.x - band.x - band.width), `${width}: tab touches the rail`).toBeLessThan(4);
+    }
   }
 });
 
@@ -530,5 +563,16 @@ test("C11: commands appear only on the three prompt pages; the tool pages name t
     await open(page, path);
     const links = await page.locator('[data-section="S9"] a').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     expect(links.some((h) => h.startsWith(`https://github.com/hevelius-ai${path}`)), path).toBe(true);
+  }
+});
+
+// Owner, 2 Dec 2026: the mark's right edge lines up with the right edge of the text and the cards below it.
+test("C8: the main page's mark lines up with the right edge of the content on wide screens", async ({ page }) => {
+  for (const width of [900, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, "/");
+    const plate = await page.locator(".hero .plate img").boundingBox();
+    const more = await page.locator(".hero .hero-more").boundingBox();
+    expect(Math.abs(plate.x + plate.width - (more.x + more.width)), `${width}px`).toBeLessThan(1.5);
   }
 });

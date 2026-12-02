@@ -21,6 +21,7 @@
   --silver: #C0C6CF;
   --focus: #1B4B8F;
   --agent: #E6EBF3; /* the fill for "an AI" in the drawings and their keys */
+  --you: #0B1F3A; --on-you: #FFFFFF; --you-edge: #0B1F3A; /* "you" in the drawings: a navy shape, white words */
   --display: "Montserrat", "Avenir Next", "Century Gothic", "Segoe UI", Arial, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -46,6 +47,7 @@
     --link: #AFC6F2;
     --focus: #FFD479;
     --agent: #1B355C;
+    --you-edge: #C0C6CF;
     color-scheme: dark;
   }
 }
@@ -279,7 +281,7 @@ tbody th { font-weight: 600; }
 /* Wider screens add columns. */
 @media (min-width: 52rem) {
   .hero .wrap { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-  .plate { justify-self: center; width: min(100%, 21rem); }
+  .plate { justify-self: end; /* right edge in line with the text and cards below (owner, 2 Dec 2026) */ width: min(100%, 21rem); }
   .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-card { max-width: none; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: center; }
   .contact-card > :first-child { grid-row: 1 / span 2; }
@@ -589,15 +591,6 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
 
 /* /tools, the life of a change (D1): the three steps, the three lanes, the dashed link through GitHub. */
 .life, .thread { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
-.life-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 2.25rem; }
-.life-top li { position: relative; border: 1px solid var(--fg); border-radius: 999px; padding: 0.3rem 0.9rem; font-weight: 600; }
-.life-top li + li::before { content: "\2192"; position: absolute; left: -1.6rem; color: var(--muted); }
-.life-top li.ai { background: var(--agent); }
-@media (max-width: 39.99rem) {
-  .life-top { flex-direction: column; align-items: flex-start; gap: 1.9rem; }
-  .life-top li + li::before { content: "\2193"; left: 1rem; top: -1.75rem; }
-}
-.lanes .card { border-top: 3px solid var(--fg); }
 .dash-link { border: 1px dashed var(--fg); border-radius: 6px; padding: 0.5rem 0.9rem; }
 .life figcaption { color: var(--muted); }
 
@@ -704,3 +697,65 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
 .diagram-record .diagram-wide svg { max-width: 65rem; }
 .diagram-record .diagram-wide .dg-num { font-size: 13px; }
 .diagram-record .diagram-wide .dg-act { font-size: 12.5px; }
+
+/* D1 v2, "Your line" (owner's pick, 2 Dec 2026): a navy band is you. The change drops off it once to the AI builder;
+   each tool's result lands back on it. Wide: one band across, the receipt before "You merge". Narrow: a rail down the left. */
+.your-line { container: life / inline-size; }
+.yl-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+.yl-spine, .yl-tools, .yl-l { display: contents; }
+.yl-band { background: var(--you); border: 2px solid var(--you-edge); }
+.yl-spine li { font-family: var(--display); font-weight: 600; line-height: 1.35; }
+.yl-tools > li { position: relative; display: flex; flex-direction: column; gap: 0.5rem; }
+.arw { display: none; position: absolute; }
+@container life (max-width: 1047.98px) {
+  .yl-grid { max-width: 34rem; }
+  .yl-band { position: absolute; left: 0; top: 0; bottom: 0; width: 7px; border-radius: 4px; }
+  .yl-spine li.you, .yl-tools .yl-get {
+    justify-self: start; align-self: flex-start; background: var(--you); color: var(--on-you);
+    border: 2px solid var(--you-edge); border-left: 0; border-radius: 0 999px 999px 0;
+    padding: 0.4rem 1.15rem 0.4rem 1.1rem; margin-left: 7px; font-weight: 600;
+  }
+  .yl-spine li.ai, .yl-tools > li, .your-line .dash-link { margin-left: 1.9rem; }
+  .yl-spine li.ai { position: relative; justify-self: start; background: var(--agent); border: 2px solid var(--fg); border-radius: 6px; padding: 0.5rem 0.9rem; }
+  .yl-spine li.yl-a { order: 1; } .yl-spine li.ai { order: 2; } .yl-tools .t1 { order: 3; } .yl-spine li.yl-m { order: 4; }
+  .yl-tools .t2 { order: 5; } .yl-tools .t3 { order: 6; } .your-line .dash-link { order: 7; }
+  .yl-tools > li { padding: 1rem; border-radius: 6px; background: var(--surface); border: 2px dashed var(--muted); }
+  .yl-tools > li.t2 { background: var(--agent); border: 2px solid var(--fg); }
+  .yl-spine li.ai::before, .yl-tools > li::after { content: ""; position: absolute; left: calc(-1.9rem + 7px); width: calc(1.9rem - 7px); top: 1.35rem; border-top: 1.8px solid var(--muted); }
+  .yl-tools .yl-get { margin: 0.35rem 0 0 calc(-1.9rem - 1rem - 2px + 7px); }
+  .your-line .dash-link { border: 1.5px dashed var(--fg); }
+}
+@container life (min-width: 1048px) {
+  .yl-grid {
+    --band: 4rem; --drop: 2.75rem;
+    grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr) minmax(0, 0.42fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: var(--band) auto auto; column-gap: 1.25rem; row-gap: 0;
+  }
+  .yl-band { grid-row: 1; grid-column: 1 / -1; border-radius: 12px; }
+  .yl-spine li.you { position: relative; grid-row: 1; align-self: center; color: var(--on-you); padding-left: 1.5rem; }
+  .yl-spine li.you::before { content: ""; position: absolute; left: 0.6rem; top: 50%; margin-top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--on-you); }
+  .yl-spine li.yl-a { grid-column: 1; }
+  .yl-spine li.yl-m { grid-column: 3; padding-left: 1.1rem; }
+  .yl-spine li.yl-m::before { left: 0.2rem; }
+  .yl-spine li.ai { position: relative; grid-row: 2; grid-column: 1; align-self: start; margin-top: var(--drop); background: var(--agent); border: 2px solid var(--fg); border-radius: 6px; padding: 0.9rem 1.1rem; }
+  .yl-tools > li { grid-row: 1 / 3; padding: 0 0.9rem 1.1rem; }
+  .yl-tools .t1 { grid-column: 2; } .yl-tools .t2 { grid-column: 4; } .yl-tools .t3 { grid-column: 5; }
+  .yl-tools > li::before { content: ""; position: absolute; inset: calc(var(--band) + var(--drop)) 0 0 0; border-radius: 6px; background: var(--surface); border: 2px dashed var(--muted); }
+  .yl-tools > li.t2::before { background: var(--agent); border: 2px solid var(--fg); }
+  .yl-tools > li > *, .yl-tools .yl-l > * { position: relative; }
+  .yl-tools .yl-get { order: -1; height: var(--band); display: flex; align-items: center; color: var(--on-you); font-weight: 600; margin-bottom: calc(var(--drop) + 1.1rem - 0.5rem); padding-left: 0.2rem; }
+  .arw { display: block; }
+  .arw-d, .arw-u { width: 0; border-left: 1.8px solid var(--muted); }
+  .arw-d::after { content: ""; position: absolute; left: -5.9px; bottom: -3px; border: 5px solid transparent; border-top: 7px solid var(--muted); border-bottom: 0; }
+  .arw-u::after { content: ""; position: absolute; left: -5.9px; top: -3px; border: 5px solid transparent; border-bottom: 7px solid var(--muted); border-top: 0; }
+  .arw-r { height: 0; border-top: 1.8px solid var(--muted); }
+  .arw-r::after { content: ""; position: absolute; right: -3px; top: -5.9px; border: 5px solid transparent; border-left: 7px solid var(--muted); border-right: 0; }
+  .yl-spine li.ai .arw-d { left: 1.4rem; top: calc(-1 * var(--drop) - 2px + 6px); height: calc(var(--drop) - 12px); }
+  .yl-spine li.ai .arw-r { left: calc(100% + 5px); top: 50%; width: calc(1.25rem - 10px); }
+  .yl-tools > li > .arw-u { position: absolute; left: 1.4rem; top: calc(var(--band) + 8px); height: calc(var(--drop) - 14px); }
+  .your-line .dash-link {
+    grid-row: 3; grid-column: 2 / 6; margin: 0 14.6%; position: relative;
+    border: 1.5px dashed var(--fg); border-top: 0; border-radius: 0 0 12px 12px; padding: 1.4rem 1rem 0.7rem; text-align: center;
+  }
+  .your-line .dash-link::after { content: ""; position: absolute; right: -6.75px; top: 0; border: 6px solid transparent; border-bottom: 9px solid var(--fg); border-top: 0; }
+}
