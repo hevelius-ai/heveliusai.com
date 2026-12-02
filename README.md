@@ -1,6 +1,6 @@
 # heveliusai.com
 
-The public website of Hevelius AI Group LLC: six static pages, plain HTML and CSS, no framework,
+The public website of Hevelius AI Group LLC: eleven static pages, plain HTML and CSS, no framework,
 and no build step a visitor depends on. The requirements are locked in the Notion page
 "Hevelius website: proposal and requirements"; [`REQUIREMENTS.md`](REQUIREMENTS.md) maps each story to its check.
 
@@ -10,15 +10,16 @@ and no build step a visitor depends on. The requirements are locked in the Notio
 | --- | --- |
 | `site/` | Everything that is published, and nothing else. |
 | `site/index.html` | The main page and all its text. |
-| `site/asbuild.html`, `site/aschecked.html`, `site/playbook.html`, `site/advisory.html`, `site/about.html` | The five other pages, served as `/asbuild`, `/aschecked`, `/playbook`, `/advisory` and `/about`. The header and footer are the same on every page (a check holds them equal). |
+| `site/tools.html`, `site/asbuild.html`, `site/aschecked.html`, `site/asrecorded.html`, `site/playbook.html`, `site/advisory.html`, `site/about.html` | The pages served as `/tools` (how the three tools fit), `/asbuild`, `/aschecked`, `/asrecorded`, `/playbook`, `/advisory` and `/about`. The header and footer are the same on every page (a check holds them equal). |
+| `site/asbuild-prompt.html`, `site/aschecked-prompt.html`, `site/asrecorded-prompt.html` | Each tool's tested prompt, shown byte for byte as in `docs/cr-4-sources/`, with how to run it. |
 | `site/404.html` | The page GitHub Pages shows for an address that does not exist (status 404). It is served at any address, so it names its files from the site root (`/styles.css`); it is left out of the sitemap and search. |
 | `site/styles.css` | Colors, type and layout. Colors are tokens at the top; dark follows the system. |
-| `site/site.js` | The copy-address button, the phone "Menu" button and the keyboard stops of the scrolling boxes. Every page works fully without it. |
+| `site/site.js` | The copy-address and copy-prompt buttons, closing the header's Tools menu on Escape or an outside click, and the keyboard stops of the scrolling boxes. Every page works fully without it. |
 | `site/fonts/` | Montserrat, IBM Plex Sans and IBM Plex Mono (Latin, WOFF2), with their open-font licences. |
-| `site/img/` | The emblem (the owner's detailed logo, cropped on a navy plate), icons, the founder's photo and one share image per page. |
+| `site/img/` | The emblem (the owner's detailed logo, cropped on a navy plate), the simplified mark on its navy plate (`mark-plate.svg`, the main page's opening), icons, the founder's photo and one share image per page. |
 | `site/robots.txt`, `site/sitemap.xml`, `site/<key>.txt` | Crawl files and the IndexNow key (CR-1, section 14 of the Notion page). Update `lastmod` in the sitemap when a page's text changes. |
-| `tests/` | Automated checks, run on every pull request. |
-| `tools/` | Local server, font copy and image generation. Not published. |
+| `tests/` | Automated checks, run on every pull request. `tests/cr4-copy.json` is made from `docs/cr-4-copy/` by `npm run copy`; a check holds the two equal. |
+| `tools/` | Local server, font copy, image generation and the copy data for the checks. Not published. |
 
 ## Changing the text
 

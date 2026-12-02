@@ -20,6 +20,7 @@
   --link: #1B4B8F;
   --silver: #C0C6CF;
   --focus: #1B4B8F;
+  --agent: #E6EBF3; /* the fill for "an AI" in the drawings and their keys */
   --display: "Montserrat", "Avenir Next", "Century Gothic", "Segoe UI", Arial, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -44,6 +45,7 @@
     --accent-fg: #0B1F3A;
     --link: #AFC6F2;
     --focus: #FFD479;
+    --agent: #1B355C;
     color-scheme: dark;
   }
 }
@@ -114,16 +116,36 @@ a:active { opacity: 0.7; }
 }
 .site-nav a:hover { color: var(--link); text-decoration: underline; }
 .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--fg); }
-/* Phones: the links fold behind a "Menu" button (a disclosure, no overlay). The script adds .js-menu
-   and shows the button; with scripts off the links stay on screen as a list. */
-.site-header .menu-btn { min-height: var(--tap); padding-block: 0.4rem; margin-left: auto; }
-@media (max-width: 39.99rem) {
-  .js-menu .wrap { column-gap: 1rem; }
-  .js-menu .site-nav { width: 100%; }
-  .js-menu .site-nav:not(.open) { display: none; }
-  .js-menu .site-nav ul { display: grid; }
+/* Header E (CR-4): one row of links; on phones they wrap to two lines, with no Menu button. Tools is a <details>
+   disclosure, so it opens by keyboard, tap and click without a script; the script only closes it on Escape or an
+   outside click. Its menu lists the hub and the three tools, each with its job line. */
+.site-header .wrap { position: relative; }
+@media (max-width: 39.99rem) { .site-nav > ul { column-gap: 1rem; } }
+.site-nav summary {
+  display: inline-flex; align-items: center; min-height: var(--tap); cursor: pointer; list-style: none;
+  color: var(--fg); font-weight: 500; font-size: var(--step--1); letter-spacing: 0.02em;
 }
-@media (min-width: 40rem) { .site-header .menu-btn { display: none; } }
+.site-nav summary::-webkit-details-marker { display: none; }
+.site-nav summary::after { content: "\00a0\25BE"; }
+.site-nav summary:hover { color: var(--link); }
+.site-nav summary[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--fg); }
+.tools-menu { position: relative; }
+.site-nav .menu-pop {
+  position: absolute; z-index: 5; top: 100%; left: 0; display: grid; gap: 0; width: max-content; max-width: 24rem;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 1rem;
+  box-shadow: 0 6px 18px rgba(11, 31, 58, 0.14);
+}
+.site-nav .menu-pop a { display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
+.site-nav .menu-pop strong { font-weight: 600; }
+.site-nav .menu-pop span { color: var(--muted); font-weight: 400; }
+/* Phones and small tablets: the menu runs the width of the header, inside its margins. */
+@media (max-width: 47.99rem) {
+  .tools-menu { position: static; }
+  .site-nav .menu-pop {
+    top: auto; width: auto; max-width: none;
+    left: max(var(--gutter), env(safe-area-inset-left)); right: max(var(--gutter), env(safe-area-inset-right));
+  }
+}
 .site-header { border-bottom: 1px solid var(--rule); }
 
 /* Opening */
@@ -518,3 +540,142 @@ main:has(.opening) .section-head > :not(.label) { max-width: 44rem; }
 .prompt-box { display: grid; gap: 0.5rem; margin: 0.75rem 0 1.5rem; }
 pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; max-height: 32rem; overflow-y: auto; }
 .prompt-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+
+/* CR-4 build (2 Dec 2026): the approved mock-up v8, in the site's own parts. Cards, the main page's ring with its
+   numbered list, the hub's drawing of a change, the tool cards, the S5 line, the details list, the pair switch and the
+   dots. Step numbers are drawn by CSS, so the words on the page are the approved ones. */
+.hero-more { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-width: 0; }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; align-content: start; min-width: 0;
+}
+@media (min-width: 52rem) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Three across only from 1024px, so a phone held sideways at the largest text keeps one card per row. */
+@media (min-width: 64rem) { .cards-3, .tool-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 80rem) { .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* P: a program (dashed ring) · AI: an AI model (filled), as in the drawings' keys. */
+.disc {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  font-family: var(--mono); font-weight: 500; border: 2px dashed var(--muted); color: var(--fg); background: var(--surface);
+}
+.disc-ai { border: 2px solid var(--fg); background: var(--agent); }
+.link-row { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+
+/* Main page, How it fits: the ring from 720px, the numbered list beside it at every width (D-B9). */
+.fit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
+.fit-figure { --dg-agent: var(--agent); }
+.fit-figure svg { max-width: 34rem; }
+.fit-figure .fit-role { font-size: 23px; }
+.fit-figure .fit-num { font-size: 17px; }
+.fit-figure .fit-mid { font-size: 36px; }
+.fit-figure .fit-cap { font-size: 20px; }
+@media (min-width: 45rem) { .fit { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
+@media (max-width: 44.99rem) { .fit-figure { display: none; } }
+.fit-list { display: grid; gap: 1.25rem; counter-reset: fit; }
+.fit-list li { counter-increment: fit; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.3rem; align-items: start; min-width: 0; }
+.fit-list li > * { grid-column: 2; }
+.fit-list li::before {
+  content: counter(fit, decimal-leading-zero); grid-column: 1; grid-row: 1 / span 3;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; box-sizing: border-box;
+  font-family: var(--mono); font-weight: 500; color: var(--fg); background: var(--agent); border: 2px solid var(--fg);
+}
+.fit-list .fit-you::before { background: #0B1F3A; color: #FFFFFF; border-color: #0B1F3A; }
+.fit-list .fit-prog::before { background: var(--surface); border: 2px dashed var(--muted); }
+.fit-list .fit-prompt::before { outline: 1.5px dashed var(--muted); outline-offset: 3px; }
+.fit-list strong { font-family: var(--display); font-weight: 600; }
+.pill {
+  justify-self: start; font-family: var(--mono); color: var(--muted);
+  border: 1px dashed var(--muted); border-radius: 999px; padding: 0.05rem 0.7rem; max-width: 100%; overflow-wrap: anywhere;
+}
+
+/* /tools, the life of a change (D1): the three steps, the three lanes, the dashed link through GitHub. */
+.life, .thread { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.life-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 2.25rem; }
+.life-top li { position: relative; border: 1px solid var(--fg); border-radius: 999px; padding: 0.3rem 0.9rem; font-weight: 600; }
+.life-top li + li::before { content: "\2192"; position: absolute; left: -1.6rem; color: var(--muted); }
+.life-top li.ai { background: var(--agent); }
+.lanes .card { border-top: 3px solid var(--fg); }
+.dash-link { border: 1px dashed var(--fg); border-radius: 6px; padding: 0.5rem 0.9rem; }
+.life figcaption { color: var(--muted); }
+
+/* /tools, the three tool cards (moved from the main page). */
+.tool-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.tool-card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.25rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; min-width: 0;
+}
+.slots { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+.slots dt, .details dt, .glance dt {
+  font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+.slots dt:not(:first-child) { margin-top: 0.5rem; }
+.slots dd, .details dd, .glance dd { margin: 0; }
+.tool-card .evidence { background: var(--bg); }
+
+/* Questions, and the full prompt: disclosures that work without a script. */
+.qa { display: grid; gap: 0.75rem; }
+.qa details, details.fold { border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: 0 1.1rem; }
+.qa summary, details.fold summary { display: flex; align-items: center; min-height: var(--tap); font-weight: 600; cursor: pointer; }
+.qa details p { padding-bottom: 1rem; }
+.tile .q { font-size: var(--step--1); color: var(--muted); }
+
+/* The tool pages: the pair switch (tool, its prompt), the jump links, the S5 line, the details list. */
+.pair { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pair a { color: var(--fg); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0 1.1rem; font-weight: 500; }
+.pair a[aria-current="page"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.jump { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; counter-reset: flow; }
+.flow li { counter-increment: flow; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; align-content: start; min-width: 0; border-top: 2px solid var(--fg); padding-top: 0.75rem; }
+.flow li::before { content: counter(flow); font-family: var(--mono); color: var(--muted); }
+/* The prompt step is the optional one: dashed, as the prompt rings in the drawings. */
+.flow .flow-prompt { border: 2px dashed var(--muted); border-radius: 6px; padding: 0.75rem; }
+.flow .flow-prompt::before { content: counter(flow) " \00b7 when it matters"; }
+@media (min-width: 52rem) { .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.details { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.details > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem 2rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+.details > div:last-child { border-bottom: 1px solid var(--rule); }
+@media (min-width: 52rem) { .details > div { grid-template-columns: 14rem minmax(0, 1fr); } }
+
+/* The prompt pages: the glance strip and the dots. */
+.glance { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+.glance > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: grid; gap: 0.3rem; align-content: start; min-width: 0; }
+.dots-figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dots i, .dot-legend li::before { display: block; width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; }
+.dot-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.dot-legend li { display: flex; align-items: center; gap: 0.5rem; }
+.dot-legend li::before { content: ""; flex: none; }
+.dots .dot-a, .dot-legend .dot-a::before { background: var(--fg); }
+.dots .dot-b, .dot-legend .dot-b::before { background: var(--link); }
+.dots .dot-c, .dot-legend .dot-c::before { border: 2px solid var(--fg); }
+.dots .dot-d, .dot-legend .dot-d::before { border: 2px dashed var(--muted); }
+.dots-figure figcaption { color: var(--muted); }
+
+/* Wide screens: the openings with a pair switch, a glance strip or cards place them across both columns. */
+@media (min-width: 64rem) {
+  .opening .wrap:has(.pair) { grid-template-areas: "pair pair" "eye ." "h1 lede" "act lede" "jump jump"; }
+  .opening .wrap:has(.glance) { grid-template-areas: "pair pair" "h1 lede" "glance glance"; }
+  .opening .wrap:has(.cards) { grid-template-areas: "eye ." "h1 lede" "cards cards"; }
+  .opening .wrap > .pair { grid-area: pair; }
+  .opening .wrap > .jump { grid-area: jump; }
+  .opening .wrap > .glance { grid-area: glance; }
+  .opening .wrap > .cards { grid-area: cards; }
+}
+@media (prefers-color-scheme: dark) {
+  .fit-list .fit-you::before { border-color: #C0C6CF; }
+}
+/* Links inside a navy band read in white, like the contact address. */
+.band .tap-inline { color: #F2F4F7; }
+/* A closed Tools menu takes no space and no keyboard stop. */
+.site-nav details:not([open]) .menu-pop { display: none; }
+/* A card's title where a heading would skip a level (the openings' cards): set as a sub-heading. */
+.card-title { display: block; font-weight: 600; font-size: var(--step-1); line-height: 1.3; }
+.go::after { content: "\00a0\2192"; }
+/* At the largest text on the smallest phones, cards give their width to the words. */
+.card, .tool-card, .dots-figure, .glance > div { padding-inline: min(1.25rem, 4vw); }
+.dot-legend li { display: block; min-width: 0; }
+.dot-legend li::before { display: inline-block; vertical-align: -0.1em; margin-right: 0.5rem; }
+.card .points li { min-width: 0; }
+/* The opening's grid places only its own eyebrow; the cards' labels stay in their cards. */
+.opening .wrap .cards .eyebrow { grid-area: auto; }
