@@ -187,6 +187,8 @@ async function pageWords(page, path) {
   await page.setViewportSize({ width: 1280, height: 900 });
   await open(page, path);
   await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
+  // Labels set in capitals by CSS are read as written.
+  await page.addStyleTag({ content: "* { text-transform: none !important; }" });
   return page.evaluate(() => ({
     text: document.body.innerText,
     drawn: [...document.querySelectorAll("svg text")].map((t) => t.textContent).join(" "),
@@ -312,6 +314,7 @@ test("C8: the main page's ring shows from 720px; under it the numbered list carr
     await expect(page.locator("#fit .fit-list > li"), `${width}`).toHaveCount(5);
     await expect(page.locator("#fit .fit-list"), `${width}`).toBeVisible();
   }
+  await page.setViewportSize({ width: 1280, height: 900 });
   const svg = page.locator("#fit figure svg");
   await expect(svg).toHaveAttribute("role", "img");
   await expect(svg).toHaveAccessibleName(/^Three tools, at three moments A ring of five stops/);
@@ -336,7 +339,8 @@ test("C8: /asrecorded's ring: two drawings with the same words, the text alterna
   const wide = (await fig.locator(".diagram-wide svg text").allTextContents()).join(" ");
   const tall = (await fig.locator(".diagram-tall svg text").allTextContents()).join(" ");
   expect(words(tall)).toEqual(words(wide));
-  for (const part of [".diagram-wide", ".diagram-tall"]) {
+  for (const [part, width] of [[".diagram-wide", 1280], [".diagram-tall", 360]]) {
+    await page.setViewportSize({ width, height: 900 });
     const svg = fig.locator(`${part} svg`);
     await expect(svg).toHaveAccessibleName(/^How AsRecorded makes a record A ring of three stops/);
     const desc = (await svg.locator("desc").textContent()).toLowerCase();

@@ -489,7 +489,7 @@ for (const path of PAGES) {
 test("E2-S1-1 and E2-S1-2: the opening names both offers and its buttons lead on", async ({ page }) => {
   await open(page);
   await expect(page.locator("h1")).toHaveText("AI you can trust, because you can verify it.");
-  await expect(page.locator(".hero .eyebrow")).toHaveText("We build free tools that check AI-built work. We help organizations adopt AI with structure, governance and evidence.");
+  await expect(page.locator(".hero-copy .eyebrow")).toHaveText("We build free tools that check AI-built work. We help organizations adopt AI with structure, governance and evidence.");
   await expect(page.locator(".hero .lede")).toHaveText('AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.');
   // One primary action to the tools, one secondary to talk to us.
   await expect(page.locator(".hero .actions a")).toHaveText(["See the tools", "Talk to us"]);
@@ -1005,8 +1005,8 @@ test("CR2-7: the AsBuild text speaks of what exists today", async ({ page }) => 
 test("CR2-8: the GitHub links go to the repository, its install steps, both demos and their four pull requests", async ({ page }) => {
   const texts = await asbuildTexts(page);
   const github = (links) => links.filter((h) => h.startsWith("https://github.com/"));
-  // /tools: the "AsBuild on GitHub" button and the README link (T9, T10).
-  expect(new Set(github(texts["/tools card"][1]))).toEqual(new Set([REPO, `${REPO}#readme`]));
+  // /tools: the "AsBuild on GitHub" button, the README link (T9, T10) and the known-issues record (T6).
+  expect(new Set(github(texts["/tools card"][1]))).toEqual(new Set([REPO, `${REPO}#readme`, `${REPO}/blob/main/docs/KNOWN-ISSUES.md`]));
   const prs = (demo) => [3, 4, 5, 6].map((n) => `${demo}/pull/${n}`);
   expect(new Set(github(texts["/asbuild"][1]))).toEqual(new Set([
     REPO, `${REPO}#install`, `${DEMO}#readme`, ...prs(DEMO), `${DEMO_TS}#readme`, ...prs(DEMO_TS),
@@ -1250,7 +1250,7 @@ async function ascheckedTexts(page) {
   await open(page, "/tools");
   await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
   const t7 = clean(await page.locator('[data-section="T7"]').innerText());
-  const denial = "No. AsChecked is not an audit, a certificate or a security scan, and it never says a project is safe. It lists what a professional would fix first.";
+  const denial = "Is this an audit? No. AsChecked is not an audit, a certificate or a security scan, and it never says a project is safe. It lists what a professional would fix first.";
   const section = clean(await page.locator("#card-aschecked").innerText());
   await open(page, "/advisory");
   const offer = clean(await page.locator("#hand-review").innerText());
