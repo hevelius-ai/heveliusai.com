@@ -226,6 +226,15 @@ test("C4: the main page has no tool cards and three offers; the cards and the ha
   await open(page, "/tools");
   await expect(page.locator('[data-section="T4"] h2')).toHaveText("Start where it worries you most.");
   await expect(page.locator('[data-section="T4"] .tool-card h3')).toHaveText(["AsBuild", "AsChecked", "AsRecorded"]);
+  // Three across from 1024px (mock-up v8), one under another on phones.
+  for (const [width, across] of [[1024, true], [1280, true], [390, false]]) {
+    await page.setViewportSize({ width, height: 900 });
+    const boxes = await page.locator('[data-section="T4"] .tool-card').evaluateAll((cs) => cs.map((c) => c.getBoundingClientRect()).map((b) => ({ x: b.left, y: b.top })));
+    for (let i = 1; i < 3; i++) {
+      if (across) { expect(Math.abs(boxes[i].y - boxes[0].y), `${width}`).toBeLessThan(2); expect(boxes[i].x, `${width}`).toBeGreaterThan(boxes[i - 1].x); }
+      else expect(boxes[i].y, `${width}`).toBeGreaterThan(boxes[i - 1].y);
+    }
+  }
   await expect(page.locator('[data-section="T10"]')).toContainText("Rather not run it yourself? We run AsChecked on your project for you.");
   await expect(page.locator('[data-section="T10"]').getByRole("link", { name: "Ask for a hand review" })).toHaveAttribute("href", "/advisory#hand-review");
   await open(page, "/aschecked");

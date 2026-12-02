@@ -552,7 +552,7 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
 }
 @media (min-width: 52rem) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Three across only from 1024px, so a phone held sideways at the largest text keeps one card per row. */
-@media (min-width: 64rem) { .cards-3, .tool-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 80rem) { .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* P: a program (dashed ring) · AI: an AI model (filled), as in the drawings' keys. */
 .disc {
@@ -605,6 +605,7 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
   background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.25rem;
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; min-width: 0;
 }
+@media (min-width: 64rem) { .tool-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .slots { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
 .slots dt, .details dt, .glance dt {
   font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
