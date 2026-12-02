@@ -242,7 +242,6 @@ test("C4: the main page has no tool cards and three offers; the cards and the ha
 });
 
 // ---------------------------------------------------------------- C5: numbers only from the approved sentences
-const numbers = (s) => s.match(/\d+(?:[.,]\d+)*/g) || [];
 test.describe("C5: every figure in a page's main text sits inside one of that page's approved entries", () => {
   for (const path of CR4_PAGES) {
     test(path, async ({ page }) => {
@@ -254,14 +253,21 @@ test.describe("C5: every figure in a page's main text sits inside one of that pa
         expect((await tile.locator(".q").innerText()).trim().length).toBeGreaterThan(5);
       }
       // The verbatim prompt and command blocks, and the drawings (their words are C8's), are left out.
+      // Labels set in capitals by CSS are read as written.
+      await page.addStyleTag({ content: "* { text-transform: none !important; }" });
       const text = await page.evaluate(() => {
         document.querySelectorAll("details").forEach((d) => { d.open = true; });
         document.querySelectorAll("main pre, main svg").forEach((e) => e.remove());
         return document.querySelector("main").innerText;
       });
-      const allowed = new Set(COPY.entries.filter((e) => e.page === path || e.page === "*").flatMap((e) => numbers(e.text)));
-      const stray = [...new Set(numbers(text))].filter((n) => !allowed.has(n));
-      expect(stray).toEqual([]);
+      // Every approved entry of the page is taken out of its text, longest first; no digit may be left. So no sentence
+      // outside the approved ones can carry a number, even one made of allowed digits.
+      let rest = fold(text);
+      const entries = COPY.entries.filter((e) => (e.page === path || e.page === "*") && !/^fixed:(title|description)$/.test(e.key))
+        .map((e) => fold(e.text)).sort((a, b) => b.length - a.length);
+      for (const t of entries) rest = rest.split(t).join(" | ");
+      const left = rest.split(" | ").filter((piece) => /\d/.test(piece)).map((piece) => piece.trim().slice(0, 80));
+      expect(left).toEqual([]);
     });
   }
 });
@@ -280,6 +286,26 @@ test("C6: claim words only to deny them, and no wiring words for the tools, on e
       if (/\b(certified|compliant|secure)\b/i.test(s)) expect(s, path).toMatch(/\bnot\b/);
     }
     expect(text, path).not.toMatch(/\b(connects|syncs|feeds|pipelines?|integrates)\b/i);
+  }
+});
+
+// A raw page file's words: its text, alt text, labels, titles and descriptions, meta tags and structured data, with
+// other scripts, styles and the verbatim prompt blocks taken out.
+const rawWords = (html) => withoutPrompts(html)
+  .replace(/<script(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, " ")
+  .replace(/<style[^>]*>[\s\S]*?<\/style>/g, " ")
+  .replace(/<[^>]*>/g, (tag) => " " + [...tag.matchAll(/\b(?:alt|content|aria-label|title)="([^"]*)"/g)].map((m) => m[1] + ".").join(" ") + " ")
+  .replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
+const PAGE_FILES = ["index.html", "tools.html", "asbuild.html", "aschecked.html", "asrecorded.html", "asbuild-prompt.html", "aschecked-prompt.html",
+  "asrecorded-prompt.html", "playbook.html", "advisory.html", "about.html", "404.html"];
+test("C6: the raw page files keep the same rules: claim words only to deny them, no wiring words", async () => {
+  for (const file of PAGE_FILES) {
+    const words = fold(rawWords(rawFile(file)));
+    expect(words.length, file).toBeGreaterThan(1000);
+    for (const s of words.split(/(?<=[.!?])\s+/)) {
+      if (/\b(certified|compliant|secure)\b/i.test(s)) expect(s, file).toMatch(/\bnot\b/);
+    }
+    expect(words, file).not.toMatch(/\b(connects|syncs|feeds|pipelines?|integrates)\b/i);
   }
 });
 

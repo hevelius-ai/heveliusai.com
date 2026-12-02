@@ -982,17 +982,31 @@ async function asbuildTexts(page) {
   await open(page, "/asbuild");
   const pageText = (await page.locator("main").innerText()).replace(/\s+/g, " ");
   const pageLinks = await page.locator("main a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  await open(page, "/tools");
-  const sectionText = (await page.locator("#card-asbuild").innerText()).replace(/\s+/g, " ");
+  const sectionText = await toolsMain(page);
   const sectionLinks = await page.locator("main a[href*='hevelius-ai/asbuild']").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  return { "/asbuild": [pageText, pageLinks], "/tools card": [sectionText, sectionLinks] };
+  return { "/asbuild": [pageText, pageLinks], "/tools": [sectionText, sectionLinks] };
+}
+
+// All of /tools' main text, every question open, with T7's "Is this an audit?" answer taken out: it names the limit
+// words only to deny them (CR-4 build review, item 6).
+const T7_DENIAL = "Is this an audit? No. AsChecked is not an audit, a certificate or a security scan, and it never says a project is safe. It lists what a professional would fix first.";
+async function toolsMain(page) {
+  await open(page, "/tools");
+  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
+  const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
+  expect(text, "T7's denial was found").toContain(T7_DENIAL);
+  return text.replace(T7_DENIAL, "");
 }
 
 test("CR2-3: the AsBuild text links to the repository, shows no version or install command, and claims nothing", async ({ page }) => {
   for (const [where, [text, links]] of Object.entries(await asbuildTexts(page))) {
     // On /tools the repository link is the "AsBuild on GitHub" button (T10).
     expect(links, where).toContain(REPO);
-    expect(text, where).not.toMatch(/\bv?\d+\.\d+(\.\d+)?\b/);
+    // No AsBuild version: on /tools the AsBuild card is read for it (the hub names models and Python by version).
+    if (where === "/tools") {
+      await open(page, "/tools");
+      expect(await page.locator("#card-asbuild").innerText(), where).not.toMatch(/\bv?\d+\.\d+(\.\d+)?\b/);
+    } else expect(text, where).not.toMatch(/\bv?\d+\.\d+(\.\d+)?\b/);
     expect(text, where).not.toMatch(/\/asbuild:|pip install|plugin install|marketplace add|gh auth|git clone/i);
     // The words appear only in the "What AsBuild does not do" line, which denies them.
     const rest = text.replace("It does not make code bug-free, secure or compliant.", "");
@@ -1024,7 +1038,7 @@ test("CR2-8: the GitHub links go to the repository, its install steps, both demo
   const texts = await asbuildTexts(page);
   const github = (links) => links.filter((h) => h.startsWith("https://github.com/"));
   // /tools: the "AsBuild on GitHub" button, the README link (T9, T10) and the known-issues record (T6).
-  expect(new Set(github(texts["/tools card"][1]))).toEqual(new Set([REPO, `${REPO}#readme`, `${REPO}/blob/main/docs/KNOWN-ISSUES.md`]));
+  expect(new Set(github(texts["/tools"][1]))).toEqual(new Set([REPO, `${REPO}#readme`, `${REPO}/blob/main/docs/KNOWN-ISSUES.md`]));
   const prs = (demo) => [3, 4, 5, 6].map((n) => `${demo}/pull/${n}`);
   expect(new Set(github(texts["/asbuild"][1]))).toEqual(new Set([
     REPO, `${REPO}#install`, `${DEMO}#readme`, ...prs(DEMO), `${DEMO_TS}#readme`, ...prs(DEMO_TS),
@@ -1219,7 +1233,7 @@ test("AsBuild text never calls merging safe, and names what is not protected (ow
   // CR-4 build: the main page's AsBuild section moved to /tools as the AsBuild card.
   for (const path of ["/asbuild", "/tools"]) {
     await open(page, path);
-    const text = path === "/tools" ? await page.locator("#card-asbuild").innerText() : await page.locator("main").innerText();
+    const text = path === "/tools" ? await toolsMain(page) : await page.locator("main").innerText();
     expect(text, path).not.toMatch(/\bsafe(ly)?\b/i);
     expect(text, path).not.toMatch(/Everything that worked before still works|nothing else broke|something that worked before broke/i);
   }
@@ -1265,18 +1279,13 @@ async function ascheckedTexts(page) {
   const allowed = clean(await page.locator("section", { has: page.locator("#not-h") }).locator("ul").innerText());
   // CR-4 build: the main page's AsChecked section moved to /tools as the AsChecked card; T7's "Is this an audit?"
   // answer is the one place there that names the limit words, to deny them.
-  await open(page, "/tools");
-  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
-  const t7 = clean(await page.locator('[data-section="T7"]').innerText());
-  const denial = "Is this an audit? No. AsChecked is not an audit, a certificate or a security scan, and it never says a project is safe. It lists what a professional would fix first.";
-  const section = clean(await page.locator("#card-aschecked").innerText());
+  const tools = clean(await toolsMain(page));
   await open(page, "/advisory");
   const offer = clean(await page.locator("#hand-review").innerText());
   const limits = "It is not an audit, a certificate or a security scan, and it does not say a project is safe: it lists the problems found in what was checked.";
   return {
     "/aschecked": [full, full.replace(allowed, "")],
-    "/tools card": [section, section],
-    "/tools questions": [t7, t7.replace(denial, "")],
+    "/tools": [tools, tools],
     "hand-review offer": [offer, offer.replace(limits, "")],
   };
 }
@@ -1285,7 +1294,6 @@ test("CR3-3: the AsChecked text names its limits only to deny them, and never cl
   const texts = await ascheckedTexts(page);
   expect(texts["/aschecked"][1].length, "the limits list was found and taken out").toBeLessThan(texts["/aschecked"][0].length);
   expect(texts["hand-review offer"][1].length, "the limits line was found and taken out").toBeLessThan(texts["hand-review offer"][0].length);
-  expect(texts["/tools questions"][1].length, "the denial was found and taken out").toBeLessThan(texts["/tools questions"][0].length);
   for (const [where, [full, rest]] of Object.entries(texts)) {
     expect(rest, where).not.toMatch(/\b(audits?|certificates?|security scans?|safe(ly|ty)?)\b/i);
     expect(full, where).not.toMatch(/\b(certified|compliant|secure)\b/i);
@@ -1563,10 +1571,13 @@ test("CR3-3 and CR3-6: the raw page files carry no claim words either", async ()
   const playbook = rawPage("playbook.html");
   const tools = rawPage("tools.html");
   const advisory = rawPage("advisory.html");
-  // CR-4 build: the main page's AsChecked section moved to /tools as the AsChecked card (CH1).
-  const section = tools.match(/<article class="tool-card" id="card-aschecked">.*?<\/article>/)[0];
+  // CR-4 build: the main page's AsChecked section moved to /tools (CH1); the whole raw /tools page is read, with
+  // T7's "Is this an audit?" question and answer taken out, which name the words only to deny them.
+  const t7 = /<summary>Is this an audit\?<\/summary><p>No\. AsChecked is not an audit[^<]*<\/p>/;
+  expect(tools, "T7's denial was found").toMatch(t7);
+  const section = tools.replace(t7, "");
   const offer = advisory.match(/<li class="offer" id="hand-review">.*?<\/li>/)[0];
-  for (const [where, text] of Object.entries({ "/aschecked": aschecked, "/playbook": playbook, "main page section": section, "hand-review offer": offer })) {
+  for (const [where, text] of Object.entries({ "/aschecked": aschecked, "/playbook": playbook, "/tools": section, "hand-review offer": offer })) {
     expect(text, where).not.toMatch(/\b(certified|compliant|secure)\b/i);
     expect(text, where).not.toMatch(/\b(AsChecked|It|The review)( also)? (verifies|proves|guarantees|certifies)\b/);
   }
@@ -1581,7 +1592,7 @@ test("CR3-3 and CR3-6: the raw page files carry no claim words either", async ()
   const limits = "It is not an audit, a certificate or a security scan, and it does not say a project is safe: it lists the problems found in what was checked.";
   expect(offer).toContain(limits);
   expect(offer.replace(limits, ""), "hand-review offer").not.toMatch(/\b(audits?|certificates?|security scans?|safe(ly|ty)?)\b/i);
-  expect(section, "main page section").not.toMatch(/\b(audits?|certificates?|security scans?|safe(ly|ty)?)\b/i);
+  expect(section, "/tools").not.toMatch(/\b(audits?|certificates?|security scans?|safe(ly|ty)?)\b/i);
   // The playbook's standing words only in "What this page does not claim" (the article title is the one exception).
   const claim = playbook.match(/<section aria-labelledby="claim-h">.*?<\/section>/)[0];
   expect(playbook.replace(claim, ""), "/playbook").not.toMatch(/\blatest\b|best practice(?!s for Claude Code)|industry standard|endorse/i);
