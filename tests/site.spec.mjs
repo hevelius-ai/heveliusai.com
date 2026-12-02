@@ -511,14 +511,18 @@ test("E5-S2-2: each main-page section leads to its own page", async ({ page }) =
 });
 
 // E1-S1-1, re-measured on M1 B with the wrapped header (design section 7). The main hero shows the simplified mark on its
-// navy plate (mock-up v8) in place of the emblem image.
-test("E2-S1-1: on a small phone the headline and its sentence come before the emblem", async ({ page }) => {
+// navy plate (mock-up v8) in place of the emblem image. Owner, 2 Dec 2026 (B1, "accept it"): with the wrapped header and
+// the long eyebrow, the mission sentence ends past the first screen of a 320 x 568 phone (716px); nothing is hidden to
+// make it fit. The check now holds what stays true: the headline is whole on the first screen, and the headline and its
+// sentence come before the mark.
+test("E2-S1-1: on a small phone the headline is on the first screen, and the headline and its sentence come before the mark", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await open(page);
+  const h1 = await page.locator(".hero h1").boundingBox();
   const lede = await page.locator(".lede").boundingBox();
-  const emblem = await page.getByRole("img", { name: /Hevelius mark/ }).boundingBox();
-  expect(lede.y + lede.height).toBeLessThanOrEqual(568);
-  expect(emblem.y).toBeGreaterThan(lede.y + lede.height);
+  const mark = await page.getByRole("img", { name: /Hevelius mark/ }).boundingBox();
+  expect(h1.y + h1.height).toBeLessThanOrEqual(568);
+  expect(mark.y).toBeGreaterThan(lede.y + lede.height);
 });
 
 // CR-4 build: the main page's AsBuild and AsChecked sections are gone; their cards are on /tools T4 (CH1).
