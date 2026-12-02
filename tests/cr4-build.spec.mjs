@@ -360,6 +360,87 @@ test("C8: the main page's ring shows from 720px; under it the numbered list carr
   let at = -1;
   for (const s of stops) { const i = desc.indexOf(s.toLowerCase(), at + 1); expect(i, s).toBeGreaterThan(at); at = i; }
   expect(await svg.locator(".dg-mid").textContent()).toBe("You decide.");
+  // The list names the ring's stops in the ring's order.
+  const listText = (await page.locator("#fit .fit-list").innerText()).replace(/\s+/g, " ");
+  let pos = -1;
+  for (const s of stops) { const i = listText.indexOf(s, pos + 1); expect(i, `list: ${s}`).toBeGreaterThan(pos); pos = i; }
+});
+
+// The smallest drawn word of a visible drawing, in screen pixels.
+const smallWords = (sel) => {
+  const svg = document.querySelector(sel);
+  const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+  return [...svg.querySelectorAll("text")].map((t) => [t.textContent, parseFloat(getComputedStyle(t).fontSize) * scale])
+    .filter(([, px]) => Math.round(px * 10) / 10 < 13).map(([t, px]) => `${t}: ${px.toFixed(1)}px`);
+};
+test("C8: the main page's ring keeps every word at 13px or more wherever it shows; so does /asrecorded's wide ring at 1280px", async ({ page }) => {
+  for (const width of [720, 768, 1024, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, "/");
+    await expect(page.locator("#fit figure svg"), `${width}`).toBeVisible();
+    expect(await page.evaluate(smallWords, "#fit figure svg"), `${width}px`).toEqual([]);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await open(page, "/asrecorded");
+  expect(await page.evaluate(smallWords, '[data-section="S3"] .diagram-wide svg')).toEqual([]);
+});
+
+test("C8: D1 on /tools (the life of a change): the steps, the three lanes in order, the dashed link and the caption", async ({ page }) => {
+  for (const [width, row] of [[1280, true], [390, false]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, "/tools");
+    const fig = page.locator('[data-section="T3"] figure.life');
+    await expect(fig.locator(".life-top li")).toHaveText(["You agree the checks", "Your AI builder builds", "You merge"]);
+    await expect(fig.locator(".lanes > li .eyebrow")).toHaveText(["01 · Each change", "02 · Before real users", "03 · Each period"]);
+    await expect(fig.locator(".lanes > li h3")).toHaveText(["AsBuild", "AsChecked", "AsRecorded"]);
+    const boxes = await fig.locator(".lanes > li").evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect()).map((b) => ({ x: b.left, y: b.top })));
+    for (let i = 1; i < 3; i++) expect(row ? boxes[i].x : boxes[i].y, `${width}`).toBeGreaterThan(row ? boxes[i - 1].x : boxes[i - 1].y);
+    await expect(fig.locator(".dash-link")).toHaveText("Through GitHub only: AsBuild's check appears in the record");
+    expect(await fig.locator(".dash-link").evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe("dashed");
+    await expect(fig.locator("figcaption")).toHaveText("Every result comes back to you. No tool merges, blocks or lets anything in.");
+    // On phones the steps stack, each arrow pointing down to the next.
+    const tops = await fig.locator(".life-top li").evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().top));
+    if (!row) for (let i = 1; i < 3; i++) expect(tops[i]).toBeGreaterThan(tops[i - 1]);
+  }
+});
+
+test("C8: D6 on /tools (one real change, three places): the three thread cards in order", async ({ page }) => {
+  await open(page, "/tools");
+  const cards = page.locator('[data-section="T6"] figure.thread li');
+  await expect(cards.locator(".eyebrow")).toHaveText(["1 · the story, asrecorded #5", "2 · the build, asrecorded #7", "3 · the first record"]);
+  await expect(cards.locator(".receipt")).toHaveText(["AsBuild: WAITING FOR YOU", "AsBuild: PROVEN", "#7 · Agent and person · AsBuild: success"]);
+  expect(await cards.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual([
+    "https://github.com/hevelius-ai/asrecorded/pull/5", "https://github.com/hevelius-ai/asrecorded/pull/7",
+    "https://github.com/hevelius-ai/asrecorded/blob/main/records/2026-11-10_to_2026-11-28/record.md"]);
+});
+
+// Review item 10: links that share their visible words but lead to different places are told apart by a label that
+// starts with those words.
+test("Links with the same words and different targets carry a label that starts with their words", async ({ page }) => {
+  for (const path of CR4_PAGES) {
+    await open(page, path);
+    const links = await page.locator("main a[href]").evaluateAll((as) => as.map((a) => ({ text: a.innerText.replace(/\s+/g, " ").trim(), href: a.getAttribute("href"), label: a.getAttribute("aria-label") })));
+    const byText = {};
+    for (const l of links) (byText[l.text] ??= []).push(l);
+    for (const [text, ls] of Object.entries(byText)) {
+      // The demo status line names the four verdicts for both demo apps, as on the live page (CR-2).
+      if (["PROVEN", "NOT PROVEN", "WAITING FOR YOU", "UNRESOLVED"].includes(text)) continue;
+      if (new Set(ls.map((l) => l.href)).size < 2) continue;
+      const names = ls.map((l) => l.label || l.text);
+      expect(new Set(names).size, `${path} "${text}"`).toBe(ls.length);
+      for (const n of names) expect(n.startsWith(text), `${path} "${n}"`).toBe(true);
+    }
+  }
+});
+
+test("Every scroll box is a region with a name", async ({ page }) => {
+  for (const path of ALL_PAGES) {
+    await open(page, path);
+    for (const box of await page.locator(".scroll").all()) {
+      expect(await box.evaluate((el) => el.tagName), path).toBe("SECTION");
+      await expect(box, path).toHaveAttribute("aria-label", /.+/);
+    }
+  }
 });
 
 test("C8: /asrecorded's ring: two drawings with the same words, the text alternative in the same order, 13px or more at 360px", async ({ page }) => {
