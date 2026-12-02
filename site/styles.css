@@ -657,7 +657,7 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
 .dot-legend li { display: flex; align-items: center; gap: 0.5rem; }
 .dot-legend li::before { content: ""; flex: none; }
 .dots .dot-a, .dot-legend .dot-a::before { background: var(--fg); }
-.dots .dot-b, .dot-legend .dot-b::before { background: var(--link); }
+.dots .dot-b, .dot-legend .dot-b::before { border: 2px solid var(--fg); background: linear-gradient(90deg, var(--fg) 50%, transparent 50%); }
 .dots .dot-c, .dot-legend .dot-c::before { border: 2px solid var(--fg); }
 .dots .dot-d, .dot-legend .dot-d::before { border: 2px dashed var(--muted); }
 .dots-figure figcaption { color: var(--muted); }
