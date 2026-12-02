@@ -175,7 +175,7 @@ test("C2: each page's sections appear in the mock-up's order, then the contact b
 });
 
 // ---------------------------------------------------------------- C3: every approved entry on its page
-const EXPECTED_ENTRIES = 546;
+const EXPECTED_ENTRIES = 549;
 test("C3: tests/cr4-copy.json is exactly what docs/cr-4-copy/ gives, with the expected number of entries", async () => {
   expect(build()).toEqual(COPY);
   expect(COPY.count).toBe(EXPECTED_ENTRIES);
@@ -384,6 +384,9 @@ test("C9: each tool page's S5 line has the same five steps on phone and desktop,
       }
       const marked = await steps.evaluateAll((lis) => lis.map((li) => li.classList.contains("flow-prompt") && getComputedStyle(li).borderTopStyle === "dashed"));
       expect(marked, path).toEqual([1, 2, 3, 4, 5].map((n) => n === dashed));
+      // Its label is text in the page (mock-up v8), not drawn by CSS.
+      await expect(steps.nth(dashed - 1).locator(".flow-when"), path).toHaveText("when it matters");
+      await expect(page.locator('[data-section="S5"] .flow-when'), path).toHaveCount(1);
     }
     expect(seen[390], path).toEqual(seen[1280]);
   }

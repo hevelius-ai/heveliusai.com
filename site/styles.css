@@ -631,7 +631,9 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
 .flow li::before { content: counter(flow); font-family: var(--mono); color: var(--muted); }
 /* The prompt step is the optional one: dashed, as the prompt rings in the drawings. */
 .flow .flow-prompt { border: 2px dashed var(--muted); border-radius: 6px; padding: 0.75rem; }
-.flow .flow-prompt::before { content: counter(flow) " \00b7 when it matters"; }
+.flow .flow-prompt::before { content: none; }
+.flow-when { font-family: var(--mono); color: var(--muted); }
+.flow-when::before { content: counter(flow) " \00b7 "; }
 @media (min-width: 52rem) { .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .details { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
 .details > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem 2rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
