@@ -20,6 +20,7 @@
   --link: #1B4B8F;
   --silver: #C0C6CF;
   --focus: #1B4B8F;
+  --agent: #E6EBF3; /* the fill for "an AI" in the drawings and their keys */
   --display: "Montserrat", "Avenir Next", "Century Gothic", "Segoe UI", Arial, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -44,6 +45,7 @@
     --accent-fg: #0B1F3A;
     --link: #AFC6F2;
     --focus: #FFD479;
+    --agent: #1B355C;
     color-scheme: dark;
   }
 }
@@ -114,16 +116,36 @@ a:active { opacity: 0.7; }
 }
 .site-nav a:hover { color: var(--link); text-decoration: underline; }
 .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--fg); }
-/* Phones: the links fold behind a "Menu" button (a disclosure, no overlay). The script adds .js-menu
-   and shows the button; with scripts off the links stay on screen as a list. */
-.site-header .menu-btn { min-height: var(--tap); padding-block: 0.4rem; margin-left: auto; }
-@media (max-width: 39.99rem) {
-  .js-menu .wrap { column-gap: 1rem; }
-  .js-menu .site-nav { width: 100%; }
-  .js-menu .site-nav:not(.open) { display: none; }
-  .js-menu .site-nav ul { display: grid; }
+/* Header E (CR-4): one row of links; on phones they wrap to two lines, with no Menu button. Tools is a <details>
+   disclosure, so it opens by keyboard, tap and click without a script; the script only closes it on Escape or an
+   outside click. Its menu lists the hub and the three tools, each with its job line. */
+.site-header .wrap { position: relative; }
+@media (max-width: 39.99rem) { .site-nav > ul { column-gap: 1rem; } }
+.site-nav summary {
+  display: inline-flex; align-items: center; min-height: var(--tap); cursor: pointer; list-style: none;
+  color: var(--fg); font-weight: 500; font-size: var(--step--1); letter-spacing: 0.02em;
 }
-@media (min-width: 40rem) { .site-header .menu-btn { display: none; } }
+.site-nav summary::-webkit-details-marker { display: none; }
+.site-nav summary::after { content: "\00a0\25BE"; }
+.site-nav summary:hover { color: var(--link); }
+.site-nav summary[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--fg); }
+.tools-menu { position: relative; }
+.site-nav .menu-pop {
+  position: absolute; z-index: 5; top: 100%; left: 0; display: grid; gap: 0; width: max-content; max-width: 24rem;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 1rem;
+  box-shadow: 0 6px 18px rgba(11, 31, 58, 0.14);
+}
+.site-nav .menu-pop a { display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
+.site-nav .menu-pop strong { font-weight: 600; }
+.site-nav .menu-pop span { color: var(--muted); font-weight: 400; }
+/* Phones and small tablets: the menu runs the width of the header, inside its margins. */
+@media (max-width: 47.99rem) {
+  .tools-menu { position: static; }
+  .site-nav .menu-pop {
+    top: auto; width: auto; max-width: none;
+    left: max(var(--gutter), env(safe-area-inset-left)); right: max(var(--gutter), env(safe-area-inset-right));
+  }
+}
 .site-header { border-bottom: 1px solid var(--rule); }
 
 /* Opening */
@@ -477,3 +499,213 @@ main:has(.opening) .section-head > :not(.label) { max-width: 44rem; }
 .diagram-read .diagram-tall .dg-you-t { font-size: 16px; }
 .diagram-read .diagram-tall .dg-you-s { font-size: 15.5px; }
 .diagram-read .diagram-tall .dg-mid { font-size: 18px; }
+
+/* CR-4: the /tools hub, the AsRecorded page and the prompt pages. */
+.crumb { margin: 0 0 0.5rem; }
+.intro { max-width: 44rem; margin: 0 0 1.5rem; }
+/* "Under the hood": the line for engineers, set smaller and apart. */
+.under { border: 1px dashed var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: grid; gap: 0.5rem; max-width: 48rem; margin-top: 1.25rem; }
+
+.under p { margin: 0; }
+.fineprint-note { max-width: 48rem; margin: 1rem 0 0; }
+/* Three result tiles: separate numbers, never one shared scale. */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.2rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+.tile .who { font-weight: 600; }
+.tile .big { font-family: var(--display); font-weight: 600; font-size: var(--step-3); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile .was { font-size: var(--step--1); color: var(--muted); }
+/* How a change moves: four moments, side by side on wide screens, stacked on phones. */
+.moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; counter-reset: moment; }
+.moments li { counter-increment: moment; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; display: grid; gap: 0.3rem; align-content: start; min-width: 0; }
+.moments .when { font-family: var(--display); font-weight: 600; font-size: var(--step-1); }
+.moments .when::before { content: counter(moment) " · "; color: var(--muted); }
+.moments .sub, .moments .d { color: var(--muted); font-size: var(--step--1); }
+.moments .t { font-weight: 600; margin-top: 0.4rem; }
+.moments .p { border-top: 1px dashed var(--rule); padding-top: 0.5rem; margin-top: 0.4rem; font-size: var(--step--1); }
+.decide { margin: 1rem 0 0; padding: 0.9rem 1.1rem; border-radius: 6px; background: var(--accent); color: var(--accent-fg); font-weight: 600; text-align: center; }
+/* A hand-off, as numbered steps. */
+.loop { display: grid; gap: 0.5rem; counter-reset: step; padding: 0; margin: 0.5rem 0 0; }
+.loop li { counter-increment: step; padding-left: 2rem; position: relative; }
+.loop li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid var(--rule); font-family: var(--mono); font-size: 0.85rem; display: grid; place-items: center; }
+.block h3 { margin: 0; }
+.tool-cards li { display: grid; gap: 0.6rem; align-content: start; }
+.tool-cards h3 { margin: 0; }
+/* The prompt pages: long documents, code and the prompts. */
+.doc h2 { margin-top: 2.5rem; }
+.doc h3 { margin-top: 1.75rem; }
+.doc h4 { margin-top: 1.25rem; }
+.doc table { margin: 0.5rem 0 1rem; }
+.code pre, pre.prompt { margin: 0; font-family: var(--mono); font-size: 1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; margin: 0.5rem 0 1rem; }
+.prompt-box { display: grid; gap: 0.5rem; margin: 0.75rem 0 1.5rem; }
+pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; max-height: 32rem; overflow-y: auto; }
+.prompt-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+
+/* CR-4 build (2 Dec 2026): the approved mock-up v8, in the site's own parts. Cards, the main page's ring with its
+   numbered list, the hub's drawing of a change, the tool cards, the S5 line, the details list, the pair switch and the
+   dots. Step numbers are drawn by CSS, so the words on the page are the approved ones. */
+.hero-more { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-width: 0; }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; align-content: start; min-width: 0;
+}
+@media (min-width: 52rem) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Three across only from 1024px, so a phone held sideways at the largest text keeps one card per row. */
+@media (min-width: 64rem) { .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 80rem) { .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* P: a program (dashed ring) · AI: an AI model (filled), as in the drawings' keys. */
+.disc {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  font-family: var(--mono); font-weight: 500; border: 2px dashed var(--muted); color: var(--fg); background: var(--surface);
+}
+.disc-ai { border: 2px solid var(--fg); background: var(--agent); }
+.link-row { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+
+/* Main page, How it fits: the ring from 720px, the numbered list beside it at every width (D-B9). */
+.fit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
+.fit-figure { --dg-agent: var(--agent); }
+.fit-figure svg { max-width: 34rem; }
+.fit-figure .fit-role { font-size: 23px; }
+.fit-figure .fit-num { font-size: 17px; }
+.fit-figure .fit-mid { font-size: 36px; }
+.fit-figure .fit-cap { font-size: 20px; }
+/* From 720px the ring shows above the list, at most 34rem wide; beside it only from 1280px, where the column is wide
+   enough to keep every word in the ring at 13px or more (the drawing is 680 units wide; its smallest text is 17). */
+.fit-figure { width: 100%; max-width: 37.25rem; justify-self: center; }
+@media (min-width: 80rem) { .fit { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } .fit-figure { max-width: none; } }
+@media (max-width: 44.99rem) { .fit-figure { display: none; } }
+.fit-list { display: grid; gap: 1.25rem; counter-reset: fit; }
+.fit-list li { counter-increment: fit; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.3rem; align-items: start; min-width: 0; }
+.fit-list li > * { grid-column: 2; }
+.fit-list li::before {
+  content: counter(fit, decimal-leading-zero); grid-column: 1; grid-row: 1 / span 3;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; box-sizing: border-box;
+  font-family: var(--mono); font-weight: 500; color: var(--fg); background: var(--agent); border: 2px solid var(--fg);
+}
+.fit-list .fit-you::before { background: #0B1F3A; color: #FFFFFF; border-color: #0B1F3A; }
+.fit-list .fit-prog::before { background: var(--surface); border: 2px dashed var(--muted); }
+.fit-list .fit-prompt::before { outline: 1.5px dashed var(--muted); outline-offset: 3px; }
+.fit-list strong { font-family: var(--display); font-weight: 600; }
+.pill {
+  justify-self: start; font-family: var(--mono); color: var(--muted);
+  border: 1px dashed var(--muted); border-radius: 999px; padding: 0.05rem 0.7rem; max-width: 100%; overflow-wrap: anywhere;
+}
+
+/* /tools, the life of a change (D1): the three steps, the three lanes, the dashed link through GitHub. */
+.life, .thread { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.life-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 2.25rem; }
+.life-top li { position: relative; border: 1px solid var(--fg); border-radius: 999px; padding: 0.3rem 0.9rem; font-weight: 600; }
+.life-top li + li::before { content: "\2192"; position: absolute; left: -1.6rem; color: var(--muted); }
+.life-top li.ai { background: var(--agent); }
+@media (max-width: 39.99rem) {
+  .life-top { flex-direction: column; align-items: flex-start; gap: 1.9rem; }
+  .life-top li + li::before { content: "\2193"; left: 1rem; top: -1.75rem; }
+}
+.lanes .card { border-top: 3px solid var(--fg); }
+.dash-link { border: 1px dashed var(--fg); border-radius: 6px; padding: 0.5rem 0.9rem; }
+.life figcaption { color: var(--muted); }
+
+/* /tools, the three tool cards (moved from the main page). */
+.tool-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.tool-card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.25rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; min-width: 0;
+}
+@media (min-width: 64rem) { .tool-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.slots { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+.slots dt, .details dt, .glance dt {
+  font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+.slots dt:not(:first-child) { margin-top: 0.5rem; }
+.slots dd, .details dd, .glance dd { margin: 0; }
+.tool-card .evidence { background: var(--bg); }
+
+/* Questions, and the full prompt: disclosures that work without a script. */
+.qa { display: grid; gap: 0.75rem; }
+.qa details, details.fold { border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: 0 1.1rem; }
+.qa summary, details.fold summary { display: flex; align-items: center; min-height: var(--tap); font-weight: 600; cursor: pointer; }
+.qa details p { padding-bottom: 1rem; }
+.tile .q { font-size: var(--step--1); color: var(--muted); }
+
+/* The tool pages: the pair switch (tool, its prompt), the jump links, the S5 line, the details list. */
+.pair { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pair a { color: var(--fg); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0 1.1rem; font-weight: 500; }
+.pair a[aria-current="page"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.jump { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; counter-reset: flow; }
+.flow li { counter-increment: flow; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; align-content: start; min-width: 0; border-top: 2px solid var(--fg); padding-top: 0.75rem; }
+.flow li::before { content: counter(flow); font-family: var(--mono); color: var(--muted); }
+/* The prompt step is the optional one: dashed, as the prompt rings in the drawings. */
+.flow .flow-prompt { border: 2px dashed var(--muted); border-radius: 6px; padding: 0.75rem; }
+.flow .flow-prompt::before { content: none; }
+.flow-when { font-family: var(--mono); color: var(--muted); }
+.flow-when::before { content: counter(flow) " \00b7 "; }
+@media (min-width: 52rem) { .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.details { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.details > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem 2rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+.details > div:last-child { border-bottom: 1px solid var(--rule); }
+@media (min-width: 52rem) { .details > div { grid-template-columns: 14rem minmax(0, 1fr); } }
+
+/* The prompt pages: the glance strip and the dots. */
+.glance { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+.glance > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: grid; gap: 0.3rem; align-content: start; min-width: 0; }
+.dots-figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dots i, .dot-legend li::before { display: block; width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; }
+.dot-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.dot-legend li { display: flex; align-items: center; gap: 0.5rem; }
+.dot-legend li::before { content: ""; flex: none; }
+.dots .dot-a, .dot-legend .dot-a::before { background: var(--fg); }
+.dots .dot-b, .dot-legend .dot-b::before { border: 2px solid var(--fg); background: linear-gradient(90deg, var(--fg) 50%, transparent 50%); }
+.dots .dot-c, .dot-legend .dot-c::before { border: 2px solid var(--fg); }
+.dots .dot-d, .dot-legend .dot-d::before { border: 2px dashed var(--muted); }
+.dots-figure figcaption { color: var(--muted); }
+
+/* Wide screens: the openings with a pair switch, a glance strip or cards place them across both columns. */
+@media (min-width: 64rem) {
+  .opening .wrap:has(.pair) { grid-template-areas: "pair pair" "eye ." "h1 lede" "act lede" "jump jump"; }
+  .opening .wrap:has(.glance) { grid-template-areas: "pair pair" "h1 lede" "glance glance"; }
+  .opening .wrap:has(.cards) { grid-template-areas: "eye ." "h1 lede" "cards cards"; }
+  .opening .wrap > .pair { grid-area: pair; }
+  .opening .wrap > .jump { grid-area: jump; }
+  .opening .wrap > .glance { grid-area: glance; }
+  .opening .wrap > .cards { grid-area: cards; }
+}
+@media (prefers-color-scheme: dark) {
+  .fit-list .fit-you::before { border-color: #C0C6CF; }
+}
+/* Links inside a navy band read in white, like the contact address. */
+.band .tap-inline { color: #F2F4F7; }
+/* A closed Tools menu takes no space and no keyboard stop. */
+.site-nav details:not([open]) .menu-pop { display: none; }
+/* A card's title where a heading would skip a level (the openings' cards): set as a sub-heading. */
+.card-title { display: block; font-weight: 600; font-size: var(--step-1); line-height: 1.3; }
+.go::after { content: "\00a0\2192"; }
+/* At the largest text on the smallest phones, cards give their width to the words. */
+.card, .tool-card, .dots-figure, .glance > div { padding-inline: min(1.25rem, 4vw); }
+.dot-legend li { display: block; min-width: 0; }
+.dot-legend li::before { display: inline-block; vertical-align: -0.1em; margin-right: 0.5rem; }
+.card .points li { min-width: 0; }
+/* The opening's grid places only its own eyebrow; the cards' labels stay in their cards. */
+.opening .wrap .cards .eyebrow { grid-area: auto; }
+
+/* Data tables on phones (under 640px): each row is a card, as the live roles table does, so nothing is cut at 360px.
+   A cell's column name shows above its text where the table has more than two columns. */
+.cell-label { display: none; }
+@media (max-width: 39.99rem) {
+  .stack-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stack-table, .stack-table tbody, .stack-table tr, .stack-table th, .stack-table td { display: block; border: 0; padding: 0; }
+  .stack-table tr {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin-top: 1rem;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem min(1.25rem, 4vw);
+  }
+  .stack-table .cell-label {
+    display: block; font-family: var(--mono); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+}
+/* /asrecorded's ring: wide enough on a desktop screen, with its numbers and small lines set larger in its own figure,
+   that every word stays at 13px or more (the AsBuild ring is the live drawing and stays as it is). */
+.diagram-record .diagram-wide svg { max-width: 65rem; }
+.diagram-record .diagram-wide .dg-num { font-size: 13px; }
+.diagram-record .diagram-wide .dg-act { font-size: 12.5px; }

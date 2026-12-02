@@ -55,25 +55,59 @@
   }
 })();
 
-// On phones the header links fold behind a "Menu" button. Without a script the button stays
-// hidden and the links stay on screen as a list.
+// The header's Tools menu is a <details> disclosure and works without a script. The script only closes it on Escape
+// (focus goes back to "Tools") or on a click or tap outside it.
 (function () {
-  var header = document.querySelector(".site-header");
-  var btn = header && header.querySelector(".menu-btn");
-  var nav = document.getElementById("site-nav");
-  if (!btn || !nav) return;
-
-  header.classList.add("js-menu");
-  btn.hidden = false;
-  btn.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  // A link inside the page (Contact) closes the list again.
-  nav.addEventListener("click", function (e) {
-    if (e.target.closest("a")) {
-      nav.classList.remove("open");
-      btn.setAttribute("aria-expanded", "false");
+  var menus = document.querySelectorAll(".site-nav details");
+  if (!menus.length) return;
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i].open) {
+        menus[i].open = false;
+        menus[i].querySelector("summary").focus();
+      }
     }
   });
+  document.addEventListener("click", function (e) {
+    for (var i = 0; i < menus.length; i++) if (menus[i].open && !menus[i].contains(e.target)) menus[i].open = false;
+  });
+})();
+
+// Each prompt on the prompt pages gets a "Copy prompt" button. Without a script the prompt stays on the page,
+// selectable, as the email address does.
+(function () {
+  var boxes = document.querySelectorAll("pre[data-prompt]");
+  for (var i = 0; i < boxes.length; i++) {
+    (function (pre) {
+      var bar = document.createElement("div");
+      bar.className = "prompt-tools";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-quiet";
+      btn.textContent = "Copy prompt";
+      var status = document.createElement("span");
+      status.setAttribute("aria-live", "polite");
+      bar.appendChild(btn);
+      bar.appendChild(status);
+      pre.parentNode.insertBefore(bar, pre);
+      btn.addEventListener("click", function () {
+        status.textContent = "";
+        function done() { status.textContent = "Prompt copied."; }
+        function fallback() {
+          var range = document.createRange();
+          range.selectNodeContents(pre);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          status.textContent = "Prompt selected. Copy it with your keyboard.";
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pre.textContent).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    })(boxes[i]);
+  }
 })();

@@ -8,7 +8,8 @@
     "test": "playwright test",
     "check": "npm run validate && npm test",
     "fonts": "node tools/copy-fonts.mjs",
-    "images": "node tools/make-images.mjs"
+    "images": "node tools/make-images.mjs",
+    "copy": "node tools/make-copy-json.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",
