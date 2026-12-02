@@ -19,7 +19,6 @@
     { "page": "/", "section": "MADV", "text": "AI readiness assessment", "source": "live site: offer title" },
     { "page": "/", "section": "MADV", "text": "Transformation", "source": "live site: offer title" },
     { "page": "/", "section": "MADV", "text": "Strategy and governance", "source": "live site: offer title" },
-    { "page": "/", "section": "MADV", "text": "Who you work with", "source": "live site" },
     { "page": "/", "section": "M5", "text": "Our own work", "source": "live site: section label" },
     { "page": "/", "section": "M6", "text": "The Hevelius playbook", "source": "live site" },
     { "page": "/", "section": "M6", "text": "Nine rules for building with AI agents, written down as three skills that an agent loads at the start of every session.", "source": "live site" },
