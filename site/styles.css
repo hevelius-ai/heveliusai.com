@@ -598,6 +598,10 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
 .life-top li { position: relative; border: 1px solid var(--fg); border-radius: 999px; padding: 0.3rem 0.9rem; font-weight: 600; }
 .life-top li + li::before { content: "\2192"; position: absolute; left: -1.6rem; color: var(--muted); }
 .life-top li.ai { background: var(--agent); }
+@media (max-width: 39.99rem) {
+  .life-top { flex-direction: column; align-items: flex-start; gap: 1.9rem; }
+  .life-top li + li::before { content: "\2193"; left: 1rem; top: -1.75rem; }
+}
 .lanes .card { border-top: 3px solid var(--fg); }
 .dash-link { border: 1px dashed var(--fg); border-radius: 6px; padding: 0.5rem 0.9rem; }
 .life figcaption { color: var(--muted); }
