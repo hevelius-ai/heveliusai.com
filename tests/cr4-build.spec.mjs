@@ -352,9 +352,14 @@ test("C8: the main page's ring: the wide ring from 720px, the tall ring under it
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   const svg = page.locator("#fit svg.fit-ring");
-  // Owner, 3 Dec 2026: phones get their own drawing, with the wide ring's words in the same order.
+  // Owner, 3 Dec 2026: phones get a small ring of the five numbered stops and "You decide."; the numbered list
+  // under it names each stop. The numbers and their shapes follow the wide ring's.
   const tall = page.locator("#fit svg.fit-ring-tall");
-  expect(await tall.locator("text").allTextContents()).toEqual(await svg.locator("text").allTextContents());
+  expect(await tall.locator("text").allTextContents()).toEqual(["You decide.", "01", "02", "03", "04", "05"]);
+  expect(await tall.locator(".dg-num").allTextContents()).toEqual(await svg.locator(".dg-num").allTextContents());
+  const shapes = (loc) => loc.locator("circle.dg-you:not(.dg-key), circle.dg-agent:not(.dg-key), circle.dg-prog:not(.dg-key)").evaluateAll((cs) => cs.map((c) => c.getAttribute("class")));
+  expect(await shapes(tall)).toEqual(await shapes(svg));
+  expect(await tall.locator("circle.dg-loop").count()).toBe(3);
   await expect(tall).toHaveAttribute("role", "img");
   expect(await tall.locator("desc").textContent()).toBe(await svg.locator("desc").textContent());
   await expect(svg).toHaveAttribute("role", "img");
