@@ -85,12 +85,34 @@ Changing an existing locked check is the owner's decision, recorded in the PR; n
    first, and one test fails unless each dropdown's text was read (more than 1,900 words each).
 5. A sentence on the page stops being true ("to be published", "before then", "follows this page"): CR5-4 and 3a.
 
-## 6. Parking list
+## 6. Design review, round 1 (Fable 5.2, high, fresh read-only session, 3 Dec 2026 18:34 to 18:41 UTC)
+
+CHANGES NEEDED: 1 HIGH, 5 MEDIUM, 3 LOW, 0 PARKED. Triage: every blocking finding confirmed.
+
+| Id | Grade | Finding | Done |
+| --- | --- | --- | --- |
+| H1 | HIGH | Check C11 (`tests/cr4-build.spec.mjs`: commands only on the prompt pages) is contradicted: the skill text holds commands (`claude -p ...`, `gh pr edit <n> --base main`, `reset --hard`). C11 stays green only because it reads the page with the dropdowns closed (proved: its pattern matches once they are open) | Owner decision (changing a locked check) |
+| M1 | MEDIUM | The generator restarted a numbered list after every item with bullets (section 1 was six lists) | Fixed; CR5-2 now checks each section is one list (18 and 4; 10; 7, 14 and 7 items) and no `start` attribute |
+| M2 | MEDIUM | 1.13's paragraph "Times in the control file ..." fell outside the list | Fixed: it sits inside item 13, after its two bullets (CR5-2 checks it) |
+| M3 | MEDIUM | The lede, page description, share description and structured data say "three skills that an agent loads at the start of every session"; the new section says skill 2 loads before any design or story and skill 3 at release | Owner decision (wording) |
+| M4 | MEDIUM | Nothing ties `pdf-overview.json` to the PDF, which is not in the repository | Stated limit: the file was typed from the PDF's text, compared by hand by the builder and by the reviewer (equal apart from 3a); the PDF stays the owner's file |
+| M5 | MEDIUM | The existing per-page checks run with the dropdowns closed; CR5-7 covered 9 widths | CR5-7 now runs all 15 sizes and the three 200% text sizes with every dropdown open |
+| L1 | LOW | The table's first header cell carries a hidden "Number" (the PDF's is empty) | Kept, for screen readers; recorded here |
+| L2 | LOW | The table note's "in this document" reads as written for the PDF | Owner's choice; kept word for word unless the owner asks |
+| L3 | LOW | The test's header comment overstated its independence from the generator | Fixed |
+
+Not verified by the reviewer, checked since: the page weight with the section is 266 KB uncompressed (limit 400 KB).
+CR5-5 counts the file's words as the PDF's Length figures do (2,635, 1,996 and 3,202 against "about 2,640, 2,000 and
+3,200"); the visible words are 2,590, 1,963 and 3,156.
+
+## 7. Parking list
 
 - Copy buttons or downloadable `SKILL.md` files: not asked for (owner: "That's all I want to do").
 - A Playbook menu in the header, separate skill pages: replaced by D1.
 
-## 7. Log
+## 8. Log
 
 - 2026-12-03 18:30 UTC: decisions recorded; sources copied (sha256 equal to the synced files); generator and mock-up
   built; the three dropdowns' words equal their sources (2590, 1963 and 3156 words).
+- 2026-12-03 18:41 UTC: design review round 1, CHANGES NEEDED (1 HIGH, 5 MEDIUM, 3 LOW); M1, M2, M5 and L3 fixed, M4
+  a stated limit; H1 and M3 wait for the owner.

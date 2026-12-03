@@ -63,13 +63,12 @@ function body(md) {
     } else if (ol || ul) {
       closePara();
       const tag = ol ? "ol" : "ul";
+      closeLists(indent + 1); // deeper lists end here
       const top = stack[stack.length - 1];
       if (top && top.indent === indent && top.tag === tag) {
-        out.push("</li>");
+        out.push("</li>"); // the next item of the same list: one list, never a restarted one
       } else {
-        closeLists(indent + 1);
-        const again = stack[stack.length - 1];
-        if (again && again.indent === indent) { out.push(`</li></${stack.pop().tag}>`); }
+        if (top && top.indent === indent) out.push(`</li></${stack.pop().tag}>`); // a different kind of list
         const start = ol && ol[1] !== "1" ? ` start="${ol[1]}"` : "";
         out.push(`<${tag}${start}>`);
         stack.push({ tag, indent });
@@ -77,13 +76,14 @@ function body(md) {
       out.push(`<li>${inline(ol ? ol[2] : ul[1])}`);
     } else if (quote) {
       closePara();
-      if (!stack.length || indent <= stack[stack.length - 1].indent) closeLists(indent);
+      closeLists(indent); // a quote indented under a list item stays inside that item
       out.push(`<blockquote><p>${inline(quote[1])}</p></blockquote>`);
     } else if (comment) {
       closePara(); closeLists(0);
       out.push(`<p><code>${esc(text)}</code></p>`);
-    } else if (stack.length && indent > stack[stack.length - 1].indent) {
-      // A paragraph inside the open list item (1.13's "Times in the control file ...").
+    } else if (stack.length && indent > stack[0].indent) {
+      // An indented paragraph after a blank line belongs to the outer item it is indented under: 1.13's "Times in the
+      // control file ..." sits at the indent of item 13's bullets, so those bullets end and the paragraph joins item 13.
       closePara();
       closeLists(indent);
       out.push(`<p>${inline(text)}</p>`);

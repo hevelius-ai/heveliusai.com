@@ -1,7 +1,8 @@
 // CR-5 checks CR5-1 to CR5-7 (docs/cr-5-build-plan.md, section 4): /playbook's "How they work together", the PDF's
 // nine-rules table and one dropdown per skill holding the PDF's content for it. Written before the build and seen
 // failing against the page as it was. The words come from docs/cr-5-sources/: the three SKILL.md files and
-// pdf-overview.json. This file reads the Markdown on its own, so it does not share the generator's mistakes.
+// pdf-overview.json. This file strips the Markdown marks on its own instead of calling the generator; its italic
+// pattern is the same as the generator's (no other use of * in the three files).
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
@@ -101,6 +102,12 @@ test("CR5-2: the skill text keeps the PDF's structure: headings, nested lists, t
   await expect(page.locator("#user-walkthrough-qa .skill-text li > blockquote")).toHaveCount(1);
   await expect(page.locator("#user-walkthrough-qa .skill-text > p > code")).toHaveText(["<!-- walker rules: start -->", "<!-- walker rules: end -->"]);
   await expect(page.locator("#engineering-build-loop .skill-text h6")).toHaveText(["2. How every story is built", "4. Lessons in tool use"]);
+  // Each numbered section is one list, as in the PDF: never restarted after an item with bullets.
+  const outer = (id) => page.locator(`#${id} .skill-text > ol`).evaluateAll((ols) => ols.map((ol) => ol.querySelectorAll(":scope > li").length));
+  expect(await outer("engineering-playbook")).toEqual([18, 4]);
+  expect(await outer("engineering-build-loop")).toEqual([10]);
+  expect(await outer("user-walkthrough-qa")).toEqual([7, 14, 7]);
+  expect(await page.locator("#together .skill-text ol[start]").count()).toBe(0);
 });
 
 test("CR5-3: the dropdowns open and close by keyboard, and with scripts off", async ({ page, browser }) => {
@@ -151,7 +158,9 @@ test("CR5-6: the section on the page is the generator's output (not edited by ha
 });
 
 test.describe("CR5-7: with every dropdown open, the page still fits, reads and passes its word rules", () => {
-  const widths = [[320, 568], [360, 740], [390, 844], [430, 932], [568, 320], [844, 390], [768, 1024], [1280, 800], [1920, 1080]];
+  // The same 15 sizes as tests/site.spec.mjs (section 6): six phones in portrait and landscape, tablet, two desktops.
+  const phones = [[320, 568], [360, 740], [375, 667], [390, 844], [412, 915], [430, 932]];
+  const widths = [...phones, ...phones.map(([w, h]) => [h, w]), [768, 1024], [1280, 800], [1920, 1080]];
   for (const [w, h] of widths) {
     test(`no sideways scrolling at ${w}x${h}`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
@@ -173,13 +182,15 @@ test.describe("CR5-7: with every dropdown open, the page still fits, reads and p
       expect(problems).toEqual([]);
     });
   }
-  test("200% text at 320px", async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 568 });
-    await open(page);
-    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
-    await openAll(page);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
-  });
+  for (const [w, h] of [[320, 568], [390, 844], [844, 390]]) {
+    test(`200% text at ${w}x${h}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await open(page);
+      await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+      await openAll(page);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    });
+  }
   for (const scheme of ["light", "dark"]) {
     test(`accessibility scan, ${scheme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
