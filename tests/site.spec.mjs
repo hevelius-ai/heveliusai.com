@@ -490,7 +490,7 @@ for (const path of PAGES) {
 test("E2-S1-1 and E2-S1-2: the opening names both offers and its buttons lead on", async ({ page }) => {
   await open(page);
   await expect(page.locator("h1")).toHaveText("AI you can trust, because you can verify it.");
-  await expect(page.locator(".hero-copy .eyebrow")).toHaveText("We build free tools that check AI-built work. We help organizations adopt AI with structure, governance and evidence.");
+  await expect(page.locator(".hero-copy .eyebrow")).toHaveText("We build tools that check AI-built work and help organizations adopt AI with structure, governance and evidence.");
   await expect(page.locator(".hero .lede")).toHaveText('AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.');
   // One primary action to the tools, one secondary to talk to us.
   await expect(page.locator(".hero .actions a")).toHaveText(["See the tools", "Talk to us"]);
