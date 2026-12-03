@@ -76,7 +76,7 @@ closed and open. Nothing scrolls sideways with every dropdown open, at 320px inc
 - The existing per-page checks (layout at 15 widths, both themes, accessibility scan, contrast, word rules) run on
   `/playbook` with every dropdown open; a check confirms the dropdowns' text was read.
 
-Changing an existing locked check is the owner's decision, recorded in the PR; none is planned.
+Changing an existing locked check is the owner's decision, recorded in the PR: one was made, C11 (H1-A, section 1).
 
 ## 5. Premortem
 
@@ -110,6 +110,9 @@ CR5-5 counts the file's words as the PDF's Length figures do (2,635, 1,996 and 3
 
 ## 7. Parking list
 
+- `REQUIREMENTS.md` lines from before CR-5 ("the six pages", "seven links", the Menu button; no CR-4 section, so C11 is
+  defined only in `tests/cr4-build.spec.mjs`): code review round 1, PARKED. Not designed, not reviewed, not built.
+
 - Copy buttons or downloadable `SKILL.md` files: not asked for (owner: "That's all I want to do").
 - A Playbook menu in the header, separate skill pages: replaced by D1.
 
@@ -125,3 +128,8 @@ CR5-5 counts the file's words as the PDF's Length figures do (2,635, 1,996 and 3
   site's `minmax(0, 1fr)` track (200% text at 320px); the summary heading keeps the site's sub-heading weight, and the
   quoted brief and the table's second column keep the body colour (one look across all pages); CR5-4 found the "Get
   them" paragraph in the wrong place (a fault in the test's locator, not in the page; the criterion is unchanged).
+- 2026-12-03 19:15 UTC: code review round 1 (Fable 5.2, high, fresh read-only session on d90c04c): APPROVE, 0 HIGH,
+  0 MEDIUM, 4 LOW, 1 PARKED. Taken: L3 (the sources README now says how a skill is replaced), L4 (this plan's line on
+  locked checks). Not taken (low): L1 (the dropdown's "+" and "-" are read with its name, as the header's Tools menu's
+  arrow is), L2 (the two italic phrases are slanted by the browser: the site has no italic font face). PARKED: one line
+  on the parking list. CI on d90c04c: checks green.

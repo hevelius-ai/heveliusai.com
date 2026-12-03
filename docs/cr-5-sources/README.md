@@ -1,6 +1,6 @@
 # CR-5 sources: the three skills and the PDF's overview
 
-Read-only copies, saved on 3 Dec 2026. The `/playbook` section "How they work together" is made from them by
+Copies saved on 3 Dec 2026. The `/playbook` section "How they work together" is made from them by
 `tools/make-playbook-skills.mjs`, and `tests/cr5-playbook.spec.mjs` holds the page equal to them.
 
 | File | Source |
@@ -12,3 +12,7 @@ Read-only copies, saved on 3 Dec 2026. The `/playbook` section "How they work to
 
 The skills' text matches the PDF's word for word; the only differences found were PDF extraction artefacts (emoji
 drawn as images, spacing around code).
+
+When a skill changes, replace its file here with the new `SKILL.md`, update its row above (date and sha256), and run
+`node tools/make-playbook-skills.mjs`; for the overview text, edit `pdf-overview.json`. A check fails until the page
+and these files agree.
