@@ -339,18 +339,29 @@ test("C7: the reports and guides not yet public show as plain text with \"(once 
 });
 
 // ---------------------------------------------------------------- C8: the new drawings
-test("C8: the main page's ring shows from 720px; under it the numbered list carries the same stops in the same order", async ({ page }) => {
+test("C8: the main page's ring: the wide ring from 720px, the tall ring under it, with the same words; the numbered list at every width", async ({ page }) => {
   const stops = ["You", "AI builder", "AsBuild", "AsChecked", "AsRecorded"];
   for (const [width, ring] of [[1280, true], [720, true], [719, false], [360, false]]) {
     await page.setViewportSize({ width, height: 900 });
     await open(page, "/");
-    const svg = page.locator("#fit figure svg");
-    if (ring) await expect(svg, `${width}`).toBeVisible(); else await expect(svg, `${width}`).toBeHidden();
+    const svg = page.locator("#fit svg.fit-ring"), tall = page.locator("#fit svg.fit-ring-tall");
+    if (ring) { await expect(svg, `${width}`).toBeVisible(); await expect(tall, `${width}`).toBeHidden(); }
+    else { await expect(svg, `${width}`).toBeHidden(); await expect(tall, `${width}`).toBeVisible(); }
     await expect(page.locator("#fit .fit-list > li"), `${width}`).toHaveCount(5);
     await expect(page.locator("#fit .fit-list"), `${width}`).toBeVisible();
   }
   await page.setViewportSize({ width: 1280, height: 900 });
-  const svg = page.locator("#fit figure svg");
+  const svg = page.locator("#fit svg.fit-ring");
+  // Owner, 3 Dec 2026: phones get a small ring of the five numbered stops and "You decide."; the numbered list
+  // under it names each stop. The numbers and their shapes follow the wide ring's.
+  const tall = page.locator("#fit svg.fit-ring-tall");
+  expect(await tall.locator("text").allTextContents()).toEqual(["You decide.", "01", "02", "03", "04", "05"]);
+  expect(await tall.locator(".dg-num").allTextContents()).toEqual(await svg.locator(".dg-num").allTextContents());
+  const shapes = (loc) => loc.locator("circle.dg-you:not(.dg-key), circle.dg-agent:not(.dg-key), circle.dg-prog:not(.dg-key)").evaluateAll((cs) => cs.map((c) => c.getAttribute("class")));
+  expect(await shapes(tall)).toEqual(await shapes(svg));
+  expect(await tall.locator("circle.dg-loop").count()).toBe(3);
+  await expect(tall).toHaveAttribute("role", "img");
+  expect(await tall.locator("desc").textContent()).toBe(await svg.locator("desc").textContent());
   await expect(svg).toHaveAttribute("role", "img");
   await expect(svg).toHaveAccessibleName(/^Three tools, at three moments A ring of five stops/);
   expect(await svg.locator(".dg-role").allTextContents()).toEqual(stops);
@@ -377,8 +388,15 @@ test("C8: the main page's ring keeps every word at 13px or more wherever it show
   for (const width of [720, 768, 1024, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await open(page, "/");
-    await expect(page.locator("#fit figure svg"), `${width}`).toBeVisible();
-    expect(await page.evaluate(smallWords, "#fit figure svg"), `${width}px`).toEqual([]);
+    await expect(page.locator("#fit svg.fit-ring"), `${width}`).toBeVisible();
+    expect(await page.evaluate(smallWords, "#fit svg.fit-ring"), `${width}px`).toEqual([]);
+  }
+  for (const width of [320, 360, 390, 600, 719]) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, "/");
+    await expect(page.locator("#fit svg.fit-ring-tall"), `${width}`).toBeVisible();
+    expect(await page.evaluate(smallWords, "#fit svg.fit-ring-tall"), `${width}px`).toEqual([]);
+    expect(await page.evaluate(layoutProblems), `${width}px`).toEqual([]);
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   await open(page, "/asrecorded");
