@@ -136,7 +136,7 @@ From the owner's PDF "The Hevelius playbook: three skills for building with AI a
 | CR5-4 | The agreed words; the old promises gone | Eyebrow "Three skills for Claude Code"; the owner's "Get them" sentence; "Skill text as updated on 3 December 2026."; no "to be published", "before then" or "follows this page" |
 | CR5-5 | Each Length figure is true | Within 1% of its source file's word count |
 | CR5-6 | The section is the generator's output | The generator run on a copy of the page changes nothing |
-| CR5-7 | With every dropdown open the page fits, reads and keeps the word rules | The 15 sizes and three 200% text sizes with no sideways scroll; accessibility scan in both themes; no claim or wiring words |
+| CR5-7 | With every dropdown open the page fits, reads and keeps the word rules | The 15 sizes and three 200% text sizes with no sideways scroll; accessibility scan in both themes; no claim words ("certified", "compliant", "secure", "latest", "best practice", "industry standard", "endorse") and no wiring words ("connects", "syncs", "feeds", "pipeline", "integrates") in the opened text |
 | C11 (changed, H1-A) | Commands only on the prompt pages | On `/playbook` the dropdowns are opened and only the quoted skill text is left out (owner, 3 Dec 2026) |
 
 The lede, description, share description and structured data keep "three skills that an agent loads at the start of

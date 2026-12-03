@@ -133,3 +133,9 @@ CR5-5 counts the file's words as the PDF's Length figures do (2,635, 1,996 and 3
   locked checks). Not taken (low): L1 (the dropdown's "+" and "-" are read with its name, as the header's Tools menu's
   arrow is), L2 (the two italic phrases are slanted by the browser: the site has no italic font face). PARKED: one line
   on the parking list. CI on d90c04c: checks green.
+- 2026-12-03 19:16 to 19:23 UTC: walkthrough (Fable 5.2, high, fresh session with no code, on 1874324): INCOMPLETE, 22
+  rows: 17 PASS, 0 FAIL, 3 NOT CHECKED (install, CR5-6, the accessibility scan: they need the repository, and CI checks
+  them), 1 NOT VISIBLE (CR5-5: it counts the source files), 1 UNCLEAR (CR5-7's "wiring words"); 0 HIGH, 0 MEDIUM, 3 LOW.
+  No blocker. Taken: F1 (REQUIREMENTS.md's CR5-7 line now lists the words). Not taken (low): F2 (the Length figures
+  count the files, as the PDF's do, and say "about"), F3 (at 200% text on a 320 px screen, words in the deepest nested
+  list break, and the nine-rules table scrolls inside its own box; nothing is cut off).
