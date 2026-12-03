@@ -120,3 +120,24 @@ From section 12 of "Website change request CR-3" (22 Nov 2026) and the owner's d
 | CR3-9 | The three new pictures' text alternatives match their drawings | The items in the same order in the text alternative and in both drawings (the moon path's three drawn phase titles are not in its text alternative: owner, P4; the main-page ring's text alternative is CR-3's wording and names the four stops: owner, M3); the two drawings carry the same words apart from three recorded shortenings and one phone heading (M3); every word in the phone drawings at 13px or more at 360px, and at 1023px where `/aschecked` and `/playbook` still show them (V1); fit and dark theme as E5-S2-6 |
 | CR3-10 | The existing checks pass | `npm run check` on the pull request |
 | CR-3 late wording | The owner's changes of 22 Nov 2026 | "Your project checks" heading and "What your project promises" first on the `/aschecked` ring; no caption under the `/playbook` picture |
+
+## CR-5: the three skills in full on /playbook (3 Dec 2026)
+
+From the owner's PDF "The Hevelius playbook: three skills for building with AI agents" (skill text as updated on
+3 December 2026) and the decisions in [`docs/cr-5-build-plan.md`](docs/cr-5-build-plan.md). The words come from
+[`docs/cr-5-sources/`](docs/cr-5-sources/); `tools/make-playbook-skills.mjs` writes the section. The checks are in
+`tests/cr5-playbook.spec.mjs`.
+
+| Code | Criterion (short) | How it is checked |
+| --- | --- | --- |
+| CR5-1 | "How they work together" and "The nine rules and where each one lives" follow "The skills", word for word | Section order; the three steps, the nine rows and the note equal `pdf-overview.json` |
+| CR5-2 | One closed dropdown per skill holds the PDF's content for it, the whole skill word for word | Three dropdowns, closed, in order; summary, intro, "When it is loaded", "Length", "What it covers" equal `pdf-overview.json`; the whole-skill text equal to its `SKILL.md`, word for word (more than 1,900 words each); one list per numbered section and 1.13's paragraph inside item 13 |
+| CR5-3 | The dropdowns work by keyboard and with scripts off | Enter opens and closes each; a click opens one with scripts off |
+| CR5-4 | The agreed words; the old promises gone | Eyebrow "Three skills for Claude Code"; the owner's "Get them" sentence; "Skill text as updated on 3 December 2026."; no "to be published", "before then" or "follows this page" |
+| CR5-5 | Each Length figure is true | Within 1% of its source file's word count |
+| CR5-6 | The section is the generator's output | The generator run on a copy of the page changes nothing |
+| CR5-7 | With every dropdown open the page fits, reads and keeps the word rules | The 15 sizes and three 200% text sizes with no sideways scroll; accessibility scan in both themes; no claim words ("certified", "compliant", "secure", "latest", "best practice", "industry standard", "endorse") and no wiring words ("connects", "syncs", "feeds", "pipeline", "integrates") in the opened text |
+| C11 (changed, H1-A) | Commands only on the prompt pages | On `/playbook` the dropdowns are opened and only the quoted skill text is left out (owner, 3 Dec 2026) |
+
+The lede, description, share description and structured data keep "three skills that an agent loads at the start of
+every session" (owner, M3, 3 Dec 2026).

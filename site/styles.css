@@ -763,3 +763,44 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
   }
   .your-line .dash-link::after { content: ""; position: absolute; right: -6.75px; top: 0; border: 6px solid transparent; border-bottom: 9px solid var(--fg); border-top: 0; }
 }
+
+/* CR-5 (3 Dec 2026): /playbook's "How they work together", the PDF's page 2, and one dropdown per skill holding the
+   PDF's pages for it: the overview, what it covers and the whole skill. The words come from docs/cr-5-sources/. */
+.together { display: grid; gap: 1rem; max-width: 48rem; padding-left: 1.6rem; list-style: decimal; }
+.together li { padding-left: 0.3rem; }
+.together li::marker { font-weight: 600; }
+.together strong, .skill-covers strong { font-weight: 600; }
+.where { max-width: 48rem; }
+.where th[scope="row"] { width: 2.5rem; }
+.skills-full { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+details.skill { padding: 0; }
+details.skill summary { display: block; list-style: none; min-height: var(--tap); padding: 1.1rem 3rem 1.1rem 1.1rem; position: relative; }
+details.skill summary::-webkit-details-marker { display: none; }
+details.skill summary::after { content: "+"; position: absolute; right: 1.1rem; top: 1rem; font-family: var(--mono); font-size: 1.5rem; line-height: 1; color: var(--muted); }
+details.skill[open] summary::after { content: "\2212"; }
+details.skill summary:hover .skill-name { color: var(--link); }
+.skill-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; margin: 0; }
+.skill-eyebrow { font-family: var(--mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.skill-name { font-family: var(--display); font-weight: 600; font-size: var(--step-3); line-height: 1.15; overflow-wrap: anywhere; }
+.skill-sub { font-weight: 500; min-width: 0; }
+.skill-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 0 1.1rem 1.5rem; max-width: 48rem; min-width: 0; }
+.skill-body h4 { font-family: var(--display); font-weight: 600; font-size: var(--step-1); margin: 1.25rem 0 0; padding-bottom: 0.5rem; hyphens: manual; border-bottom: 1px solid var(--rule); }
+.skill-note { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; background: var(--bg); border-left: 4px solid var(--fg); padding: 0.9rem 1rem; }
+.skill-covers { display: grid; grid-template-columns: minmax(0, 1fr); }
+.skill-covers li { padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+.skill-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; min-width: 0; }
+.skill-meta { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; }
+.skill-meta div { display: block; }
+.skill-meta dt { display: inline; font-family: var(--mono); color: var(--link); }
+.skill-meta dd { display: inline; margin: 0; }
+.skill-text h5 { font-family: var(--display); font-weight: 600; font-size: var(--step-1); line-height: 1.3; margin: 1rem 0 0; hyphens: manual; }
+.skill-text h6 { font-family: var(--display); font-weight: 600; font-size: 1.125rem; margin: 0.75rem 0 0; hyphens: manual; }
+.skill-text ol, .skill-text ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding-left: 1.6rem; min-width: 0; }
+.skill-text ol { list-style: decimal; }
+.skill-text ul { list-style: disc; }
+.skill-text li ul { list-style: circle; margin-top: 0.6rem; }
+.skill-text li > p, .skill-text li > blockquote { margin-top: 0.6rem; }
+.skill-text li { min-width: 0; }
+.skill-text blockquote { margin: 0; border-left: 4px solid var(--rule); padding: 0.4rem 0 0.4rem 1rem; }
+.skill-text strong { font-weight: 600; }
+.skill-text code, .skill-head, .skill-body p, .skill-body li { overflow-wrap: anywhere; }

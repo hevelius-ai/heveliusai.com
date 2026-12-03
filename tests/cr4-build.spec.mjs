@@ -570,6 +570,13 @@ const COMMAND = /\bgh api\b|\bclaude -p\b|\bgit fetch\b|\bpython -m\b|(^|\s)--[a
 test("C11: commands appear only on the three prompt pages; the tool pages name the mechanism in plain words, linked to GitHub", async ({ page }) => {
   for (const path of ["/", "/tools", ...TOOL_PAGES, "/playbook", "/advisory", "/about"]) {
     await open(page, path);
+    // CR-5, H1-A (owner, 3 Dec 2026): /playbook's dropdowns quote the three skills word for word, commands included,
+    // like the prompt boxes of CR4-10. They are opened, so the rest of each dropdown is read, and only the quoted skill
+    // text is left out.
+    await page.evaluate(() => {
+      document.querySelectorAll("details.skill").forEach((d) => { d.open = true; });
+      document.querySelectorAll("details.skill .skill-text").forEach((t) => t.remove());
+    });
     expect(await page.locator("main").innerText(), path).not.toMatch(COMMAND);
   }
   // /aschecked-prompt's run steps use the desktop app only (mock-up v8), so it shows no command.
