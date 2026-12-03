@@ -131,7 +131,7 @@ ${steps}
       </ol>
       <div class="block">
         <h3 id="where-h">${esc(overview.rulesTitle)}</h3>
-        <section class="scroll" tabindex="0" aria-labelledby="where-h"><table class="where">
+        <section class="scroll" tabindex="0" aria-label="${esc(overview.rulesTitle)}"><table class="where">
           <thead><tr><th scope="col"><span class="visually-hidden">Number</span></th><th scope="col">Rule</th><th scope="col">Skill and section</th></tr></thead>
           <tbody>
 ${rows}

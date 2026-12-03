@@ -19,12 +19,16 @@ and no build step a visitor depends on. The requirements are locked in the Notio
 | `site/img/` | The emblem (the owner's detailed logo, cropped on a navy plate), the simplified mark on its navy plate (`mark-plate.svg`, the main page's opening), icons, the founder's photo and one share image per page. |
 | `site/robots.txt`, `site/sitemap.xml`, `site/<key>.txt` | Crawl files and the IndexNow key (CR-1, section 14 of the Notion page). Update `lastmod` in the sitemap when a page's text changes. |
 | `tests/` | Automated checks, run on every pull request. `tests/cr4-copy.json` is made from `docs/cr-4-copy/` by `npm run copy`; a check holds the two equal. |
-| `tools/` | Local server, font copy, image generation and the copy data for the checks. Not published. |
+| `tools/` | Local server, font copy, image generation, the copy data for the checks, and `make-playbook-skills.mjs`, which writes `/playbook`'s section "How they work together" (the three skills in full) from `docs/cr-5-sources/`. Not published. |
 
 ## Changing the text
 
 Open the page's file in `site/` on GitHub, click the pencil, edit the words between the tags, and choose
 "Create a new branch and start a pull request". The checks run on the pull request; merge it when they are green.
+
+One exception: `/playbook`'s section "How they work together", with the three skills in full, is written by a program.
+Change its words in `docs/cr-5-sources/` (a skill's `.md` file, or `pdf-overview.json` for the overview text), then run
+`node tools/make-playbook-skills.mjs`; a check fails if the page and those files differ.
 
 ## Running the checks locally
 

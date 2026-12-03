@@ -133,8 +133,9 @@ test("CR5-4: the eyebrow, 'Get them' and the date line are the agreed words; the
   await open(page);
   await openAll(page);
   await expect(page.locator(".opening .eyebrow")).toHaveText(EYEBROW, { useInnerText: false });
-  expect(fold(await page.locator("#get-h").locator("xpath=following-sibling::p[1]").textContent())).toBe(GET_THEM);
-  await expect(page.locator('#get-h ~ p a[href="mailto:contact@heveliusai.com"]')).toHaveCount(1);
+  const getThem = page.locator("#get-h").locator("xpath=ancestor::div[contains(@class,'section-head')]/following-sibling::p[1]");
+  expect(fold(await getThem.textContent())).toBe(GET_THEM);
+  await expect(getThem.locator('a[href="mailto:contact@heveliusai.com"]')).toHaveCount(1);
   const text = await page.locator("main").innerText();
   expect(text).not.toMatch(/to be published|before then|follows this page/i);
   expect(fold(text)).toContain(OVERVIEW.updated);

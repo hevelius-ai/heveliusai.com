@@ -17,6 +17,9 @@ updated on 3 December 2026). Branch `claude/practical-allen-7yoa6i`. Times UTC.
 | 3c | Eyebrow "Three skills for Claude Code · to be published" becomes "Three skills for Claude Code" | |
 | 3d | "Skill text as updated on 3 December 2026." goes under the three dropdowns | |
 | QA | Walkthrough: Fable 5.2 (`claude-fable-5-2`), high effort, $10 cap | |
+| H1 | H1-A (3 Dec 2026): check C11 opens `/playbook`'s dropdowns and leaves out only the quoted skill text, as the prompt boxes are in CR4-10 | Changes a locked check; recorded in the PR |
+| M3 | Keep the lede, description, share description and structured data as they are ("three skills that an agent loads at the start of every session") | Owner: "no changes, keep the way it is" |
+| Design | Approved ("design yes", 3 Dec 2026) | |
 
 Reviewer (2.5): Fable 5.2 at high effort, as in CR-4; the builder is Opus 5.5.
 
@@ -116,3 +119,9 @@ CR5-5 counts the file's words as the PDF's Length figures do (2,635, 1,996 and 3
   built; the three dropdowns' words equal their sources (2590, 1963 and 3156 words).
 - 2026-12-03 18:41 UTC: design review round 1, CHANGES NEEDED (1 HIGH, 5 MEDIUM, 3 LOW); M1, M2, M5 and L3 fixed, M4
   a stated limit; H1 and M3 wait for the owner.
+- 2026-12-03: owner: H1-A, M3 kept, design yes. Built (c65b6bd). First full run: 12 failures, 2 of them the known
+  layout-shift checks on /aschecked and /aschecked-prompt (failing here before the change, green in CI). The other 10,
+  all in the new code, fixed: the table's scroll box takes an `aria-label` (the site's rule); the new grids take the
+  site's `minmax(0, 1fr)` track (200% text at 320px); the summary heading keeps the site's sub-heading weight, and the
+  quoted brief and the table's second column keep the body colour (one look across all pages); CR5-4 found the "Get
+  them" paragraph in the wrong place (a fault in the test's locator, not in the page; the criterion is unchanged).
