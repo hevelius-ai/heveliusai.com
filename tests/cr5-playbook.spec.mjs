@@ -139,6 +139,11 @@ test("CR5-4: the eyebrow, 'Get them' and the date line are the agreed words; the
   const text = await page.locator("main").innerText();
   expect(text).not.toMatch(/to be published|before then|follows this page/i);
   expect(fold(text)).toContain(OVERVIEW.updated);
+  // Owner, 3 Dec 2026, after going live: no "In full" label above "How they work together"; the section keeps the
+  // hairline that opens every section.
+  await expect(page.locator("#together .label")).toHaveCount(0);
+  const rule = await page.locator("#together .section-head").evaluate((h) => getComputedStyle(h).borderTopStyle);
+  expect(rule).toBe("solid");
 });
 
 test("CR5-5: each Length figure is within 1% of its source file's word count", () => {
