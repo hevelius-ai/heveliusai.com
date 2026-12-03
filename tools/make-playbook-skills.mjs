@@ -125,7 +125,7 @@ function section() {
   return `${START}
   <section id="together" aria-labelledby="together-h">
     <div class="wrap stack">
-      <div class="section-head flush"><p class="label">In full</p><h2 id="together-h">How they work together</h2></div>
+      <div class="section-head flush"><h2 id="together-h">How they work together</h2></div>
       <ol class="together">
 ${steps}
       </ol>

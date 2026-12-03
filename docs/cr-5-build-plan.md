@@ -139,3 +139,9 @@ CR5-5 counts the file's words as the PDF's Length figures do (2,635, 1,996 and 3
   No blocker. Taken: F1 (REQUIREMENTS.md's CR5-7 line now lists the words). Not taken (low): F2 (the Length figures
   count the files, as the PDF's do, and say "about"), F3 (at 200% text on a 320 px screen, words in the deepest nested
   list break, and the nine-rules table scrolls inside its own box; nothing is cut off).
+- 2026-12-03 19:27 UTC: PR #35 merged (d7ab4b7); deploy green 19:31. Live smoke test (publish checklist step 9): every page
+  200 on HTTPS, `http://` and `www` redirect with 301, gzip, the release's stylesheet, key file and `robots.txt` served;
+  the live `/playbook` equals main's file apart from the deploy's version tags.
+- 2026-12-03, after going live: owner: remove the "In full" label above "How they work together". Done in the
+  generator; the section keeps the hairline that opens every section (CR5-4 checks both). Full suite: 612 passed, the
+  2 known layout-shift failures.
