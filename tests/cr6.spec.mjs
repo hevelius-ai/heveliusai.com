@@ -75,6 +75,25 @@ test.describe("CR6-3: the header on every page", () => {
     }
   });
 
+  // Review S1 round 2, note A (owner, 4 Dec 2026: fix): the open Tools menu stays on screen with large text on tablets.
+  test("the open Tools menu stays on screen with text at 100% to 200% from 640 to 1023px", async ({ page }) => {
+    for (const scale of [100, 160, 200]) {
+      for (const width of [640, 768, 900, 1000]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto("/tools");
+        await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+        await page.locator(".site-nav details > summary").click();
+        const m = await page.evaluate(() => {
+          const r = document.querySelector(".site-nav .menu-pop").getBoundingClientRect();
+          return { left: r.left, right: r.right, vw: document.documentElement.clientWidth, sw: document.documentElement.scrollWidth };
+        });
+        expect(m.right, `${scale}% text at ${width}px: menu right edge`).toBeLessThanOrEqual(m.vw);
+        expect(m.left, `${scale}% text at ${width}px: menu left edge`).toBeGreaterThanOrEqual(0);
+        expect(m.sw, `${scale}% text at ${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
+      }
+    }
+  });
+
   // Review S1-2 and S1-3: the logo is part of the row; from 768px the header is one row; from 640px Contact ends at the
   // right edge of the content.
   test("from 768px the header (logo and links) is one row; from 640px Contact is at the right end", async ({ page }) => {
