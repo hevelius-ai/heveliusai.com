@@ -157,7 +157,7 @@ test.describe("C12: the Tools menu on small phones and at 200% text", () => {
 
 // ---------------------------------------------------------------- C2: sections in the mock-up's order
 const ORDER = {
-  "/": ["M1", "M3", "MADV", "M5", "M6", "M8"],
+  "/": ["M1", "MADV", "MTOOLS", "M5", "M6"], // CR-6 S3 (C3): Advisory second, then the tools; the ring and the two paths gone
   "/tools": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10"],
   "/asbuild": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9"],
   "/aschecked": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9"],
@@ -175,7 +175,9 @@ test("C2: each page's sections appear in the mock-up's order, then the contact b
 });
 
 // ---------------------------------------------------------------- C3: every approved entry on its page
-const EXPECTED_ENTRIES = 547; // 549 at CR-4; "Who you work with" left the main page on 2 Dec 2026
+const EXPECTED_ENTRIES = 525; // 549 at CR-4; "Who you work with" left the main page on 2 Dec 2026 (547); CR-6 S3 changes the
+// homepage's texts through docs/cr-6-copy-changes.json: 30 off (the ring, the two paths, the bridge line, the old cards
+// and legend), 8 new (the founder card, the tools section), one link changed (525).
 test("C3: tests/cr4-copy.json is exactly what docs/cr-4-copy/ gives, with the expected number of entries", async () => {
   expect(build()).toEqual(COPY);
   expect(COPY.count).toBe(EXPECTED_ENTRIES);
@@ -339,43 +341,8 @@ test("C7: the reports and guides not yet public show as plain text with \"(once 
 });
 
 // ---------------------------------------------------------------- C8: the new drawings
-test("C8: the main page's ring: the wide ring from 720px, the tall ring under it, with the same words; the numbered list at every width", async ({ page }) => {
-  const stops = ["You", "AI builder", "AsBuild", "AsChecked", "AsRecorded"];
-  for (const [width, ring] of [[1280, true], [720, true], [719, false], [360, false]]) {
-    await page.setViewportSize({ width, height: 900 });
-    await open(page, "/");
-    const svg = page.locator("#fit svg.fit-ring"), tall = page.locator("#fit svg.fit-ring-tall");
-    if (ring) { await expect(svg, `${width}`).toBeVisible(); await expect(tall, `${width}`).toBeHidden(); }
-    else { await expect(svg, `${width}`).toBeHidden(); await expect(tall, `${width}`).toBeVisible(); }
-    await expect(page.locator("#fit .fit-list > li"), `${width}`).toHaveCount(5);
-    await expect(page.locator("#fit .fit-list"), `${width}`).toBeVisible();
-  }
-  await page.setViewportSize({ width: 1280, height: 900 });
-  const svg = page.locator("#fit svg.fit-ring");
-  // Owner, 3 Dec 2026: phones get a small ring of the five numbered stops and "You decide."; the numbered list
-  // under it names each stop. The numbers and their shapes follow the wide ring's.
-  const tall = page.locator("#fit svg.fit-ring-tall");
-  expect(await tall.locator("text").allTextContents()).toEqual(["You decide.", "01", "02", "03", "04", "05"]);
-  expect(await tall.locator(".dg-num").allTextContents()).toEqual(await svg.locator(".dg-num").allTextContents());
-  const shapes = (loc) => loc.locator("circle.dg-you:not(.dg-key), circle.dg-agent:not(.dg-key), circle.dg-prog:not(.dg-key)").evaluateAll((cs) => cs.map((c) => c.getAttribute("class")));
-  expect(await shapes(tall)).toEqual(await shapes(svg));
-  expect(await tall.locator("circle.dg-loop").count()).toBe(3);
-  await expect(tall).toHaveAttribute("role", "img");
-  expect(await tall.locator("desc").textContent()).toBe(await svg.locator("desc").textContent());
-  await expect(svg).toHaveAttribute("role", "img");
-  await expect(svg).toHaveAccessibleName(/^Three tools, at three moments A ring of five stops/);
-  expect(await svg.locator(".dg-role").allTextContents()).toEqual(stops);
-  const titles = await page.locator("#fit .fit-list > li strong").allTextContents();
-  titles.forEach((t, i) => expect(t, `list item ${i + 1}`).toContain(stops[i]));
-  const desc = (await svg.locator("desc").textContent()).toLowerCase();
-  let at = -1;
-  for (const s of stops) { const i = desc.indexOf(s.toLowerCase(), at + 1); expect(i, s).toBeGreaterThan(at); at = i; }
-  expect(await svg.locator(".dg-mid").textContent()).toBe("You decide.");
-  // The list names the ring's stops in the ring's order.
-  const listText = (await page.locator("#fit .fit-list").innerText()).replace(/\s+/g, " ");
-  let pos = -1;
-  for (const s of stops) { const i = listText.indexOf(s, pos + 1); expect(i, `list: ${s}`).toBeGreaterThan(pos); pos = i; }
-});
+// CR-6 S3: the main page's ring and its numbered list left the site (decision R, owner 4 Dec 2026); their check went
+// with them. Changed with S3, not named by the spec (owner's decision in the S3 pull request).
 
 // The smallest drawn word of a visible drawing, in screen pixels.
 const smallWords = (sel) => {
@@ -384,18 +351,11 @@ const smallWords = (sel) => {
   return [...svg.querySelectorAll("text")].map((t) => [t.textContent, parseFloat(getComputedStyle(t).fontSize) * scale])
     .filter(([, px]) => Math.round(px * 10) / 10 < 13).map(([t, px]) => `${t}: ${px.toFixed(1)}px`);
 };
-test("C8: the main page's ring keeps every word at 13px or more wherever it shows; so does /asrecorded's wide ring at 1280px", async ({ page }) => {
-  for (const width of [720, 768, 1024, 1280, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    await open(page, "/");
-    await expect(page.locator("#fit svg.fit-ring"), `${width}`).toBeVisible();
-    expect(await page.evaluate(smallWords, "#fit svg.fit-ring"), `${width}px`).toEqual([]);
-  }
+// CR-6 S3: the main page's ring is gone (decision R); the main page keeps the layout check at phone widths.
+test("C8: /asrecorded's wide ring keeps every word at 13px or more at 1280px; the main page has no layout problems on phones", async ({ page }) => {
   for (const width of [320, 360, 390, 600, 719]) {
     await page.setViewportSize({ width, height: 900 });
     await open(page, "/");
-    await expect(page.locator("#fit svg.fit-ring-tall"), `${width}`).toBeVisible();
-    expect(await page.evaluate(smallWords, "#fit svg.fit-ring-tall"), `${width}px`).toEqual([]);
     expect(await page.evaluate(layoutProblems), `${width}px`).toEqual([]);
   }
   await page.setViewportSize({ width: 1280, height: 900 });

@@ -446,7 +446,9 @@ for (const path of PAGES) {
       const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
       expect(text).toContain(NAME_LINE);
       if (path === "/advisory" || path === "/about") expect(text).toContain(FOUNDER);
-      if (path === "/") expect(text).not.toContain(FOUNDER); // removed from the main page on the owner's request, 2 Dec 2026
+      // Removed from the main page on the owner's request, 2 Dec 2026; back in the founder card by decision P-A (CR-6 S3,
+      // 4 Dec 2026): once, word for word. Changed with S3, not named by the spec (owner's decision in the S3 pull request).
+      if (path === "/") expect(text.split(FOUNDER).length - 1).toBe(1);
       expect(text).not.toContain("inside global banks");
     });
   });
@@ -642,7 +644,9 @@ test("E2-S3-1: advisory lists three offers and makes no certification claim", as
   expect(text).not.toMatch(/\b(certified|compliant|secure)\b/i);
 });
 
-test("Section 12: the owner texts are word for word, and the founder text is on /advisory and /about, not the main page", async ({ page }) => {
+// CR-6 S3 (C3, decision P-A): the founder card puts the founder paragraph on the main page too, under the Advisory offers.
+// Changed with S3, not named by the spec (owner's decision in the S3 pull request).
+test("Section 12: the owner texts are word for word, and the founder text is on the main page only in the founder card", async ({ page }) => {
   await open(page);
   const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
   for (const owner of [
@@ -651,7 +655,8 @@ test("Section 12: the owner texts are word for word, and the founder text is on 
   ]) {
     expect(text).toContain(owner);
   }
-  expect(text).not.toContain(FOUNDER);
+  await expect(page.locator("#advisory .founder-strip p")).toHaveText(FOUNDER);
+  expect(text.split(FOUNDER).length - 1).toBe(1);
   expect(text).not.toContain("Who you work with");
 });
 
@@ -680,10 +685,11 @@ test("E5-S1-1: the main page keeps its title and description", async ({ page }) 
 // replaced by the approved copy). The descriptions and the contact band are kept (D-B6).
 test("N2 and CR4-5: the main page's mission, descriptions and contact text cover all three tools", async ({ page }) => {
   await open(page);
-  // CR-6 S2 (C1): the mission and the bridge line left the opening; until S3 they sit just under it.
+  // CR-6 S2 (C1): the mission left the opening. CR-6 S3 (C3): it opens the tools section; the bridge line is gone and
+  // the three tool cards name the tools. Changed with S3, not named by the spec (owner's decision in the S3 pull request).
   const opening = (await page.locator("main").innerText()).replace(/\s+/g, " ");
   expect(opening).toContain('AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.');
-  expect(opening).toContain("So you keep your own AI builder and add three checks from outside it. AsBuild checks each change against tests you approved, before you merge. AsChecked reads the whole project and lists what a professional would fix first. AsRecorded records how each change got in. The rules we build by are published as the Hevelius playbook.");
+  await expect(page.locator("#tools .card-title")).toHaveText(["AsBuild", "AsChecked", "AsRecorded"]);
   expect(opening).not.toMatch(/records proof|until a program proves it/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", "Hevelius AI Group builds AsBuild, AsChecked and AsRecorded, free tools that check and record AI-built work, and helps organizations adopt AI with structure, governance and evidence.");
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", "AI you can trust, because you can verify it. AsBuild, AsChecked and AsRecorded, free tools that check and record what AI builds, and advisory on AI adoption.");
@@ -1091,11 +1097,13 @@ test("CR2-9 and CR3-5: the AsBuild text names Claude Code as the only agent, and
 });
 
 // CR-4 build (mock-up v8): Opening, How it fits, Advisory, Proof, Playbook, Closing, then the contact band (C2 holds the
-// sections of every page). The AsBuild card and its link are on /tools.
-test("CR2-10 and CR-4: the main page's order is how it fits, advisory, our own work, playbook, the two paths, contact", async ({ page }) => {
+// sections of every page). The AsBuild card and its link are on /tools. CR-6 S3 (C3): Opening, Advisory, Tools, Proof,
+// Playbook, then the contact band; the ring (decision R) and the two paths are gone. Changed with S3, not named by the
+// spec (owner's decision in the S3 pull request).
+test("CR2-10 and CR-6: the main page's order is advisory, tools, our own work, playbook, contact", async ({ page }) => {
   await open(page, "/");
   const sections = await page.locator("main > section").evaluateAll((ss) => ss.map((s) => s.id));
-  expect(sections).toEqual(["fit", "advisory", "proof", "playbook", "paths", "contact"]);
+  expect(sections).toEqual(["advisory", "tools", "proof", "playbook", "contact"]);
   await open(page, "/tools");
   await page.locator("#card-asbuild").getByRole("link", { name: /^How AsBuild works/ }).click();
   await expect(page).toHaveURL(/\/asbuild$/);

@@ -332,3 +332,18 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-04: S2 review round 2 (Fable 5.2, high, fresh session; review-s2-r2/REVIEW.md): APPROVE, M1 and M2 closed,
   0 HIGH; new C8 caught 7 of 7 deliberate misplacements. Full suite 640 passed, 1 local-only CR5-6. Pushed; PR opened
   with N2/CR4-5 and C8 put to the owner.
+- 2026-12-04 12:37 UTC: PR #38 (S2) merged by the owner (bbc5cc8, chrisz-glitch noreply); the merge is the owner's yes
+  to the two unnamed check changes (N2/CR4-5, C8), recorded as S2-checks in `docs/cr-6-decisions.md` (goes into the S3
+  branch). Branch deleted on both sides. Deploy green (checks, deploy). Live: 11 pages 200, 404 page 404, http and www
+  301, gzip (emblem.svg 71,876 bytes on the wire), key file and robots 200, stylesheet ?v=bbc5cc86, sitemap 11 x
+  2026-12-04; opening on navy in light, page ground with the line in dark; primary button bottom at 482 of 900 (1440)
+  and 431 of 812 (375); homepage 218 kB; no sideways scroll.
+- 2026-12-04 13:00 UTC: S3 (homepage order) started on `cr-6/s3-homepage-order` from bbc5cc8. CR6-4 and nine more S3
+  checks written first: 11 of 11 failing on main. Built: Advisory second with the founder card (240 x 300 photo made by
+  `npm run images`), the tools section (three whole-card links, "How the three fit"), D4 sentence; the ring (decision R,
+  CSS removed), the two paths, the bridge line, the old cards and legend gone. Homepage 3,698 px at 1024 (was 5,272;
+  A1 limit 3,916). Checks changed, named by the spec: the CR-4 copy (525 entries, via docs/cr-6-copy-changes.json, now
+  able to remove and add texts). Not named, forced by C3 and decisions P-A and R (owner's decision in the PR): CR-4 C2
+  order, CR2-10, the ring's C8 checks, Section 12 and E5-S2-8 (founder text now on the homepage once), N2/CR4-5 (bridge
+  line). The dev server now serves .jpg as image/jpeg (tools/serve.mjs). Full suite: 648 passed, 1 local-only CR5-6,
+  1 fixed after the run (E5-S2-8); rerun: 649 passed, 1 local-only CR5-6.

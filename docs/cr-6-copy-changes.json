@@ -1,11 +1,43 @@
 {
- "about": "CR-6: owner-approved changes to the CR-4 copy (docs/cr-4-copy/), applied by tools/make-copy-json.mjs on top of it. One entry per changed field, with its story and source. The CR-4 files stay as approved.",
+ "about": "CR-6: owner-approved changes to the CR-4 copy (docs/cr-4-copy/), applied by tools/make-copy-json.mjs on top of it. Each entry is one of: { key, text } a field's new words; { key, remove } a field taken off its page; { fixed, page, text, remove } a fixed text taken off its page; { add, page, section, text } a new text on a page. Each names its story and source. The CR-4 files stay as approved.",
  "changes": [
-  {
-   "key": "main.M1.buttons",
-   "text": "Get in touch · See the tools",
-   "story": "S2",
-   "source": "docs/cr-6-redesign-spec.md C1; the owner approved the final design (the mock-up) on 4 Dec 2026"
-  }
+  { "story": "S2", "key": "main.M1.buttons", "text": "Get in touch · See the tools", "source": "docs/cr-6-redesign-spec.md C1; the owner approved the final design (the mock-up) on 4 Dec 2026" },
+
+  { "story": "S3", "key": "main.M1.bridge", "remove": true, "source": "spec C3: the paragraph that names all three tools leaves the homepage" },
+  { "story": "S3", "key": "main.M1.card1", "remove": true, "source": "spec C3: the old cards are replaced by the tool cards" },
+  { "story": "S3", "key": "main.M1.card2", "remove": true, "source": "spec C3" },
+  { "story": "S3", "key": "main.M1.card3", "remove": true, "source": "spec C3" },
+  { "story": "S3", "key": "main.M3.heading", "remove": true, "source": "spec C3 and decision R: the ring leaves the site" },
+  { "story": "S3", "key": "main.M3.centre", "remove": true, "source": "decision R" },
+  { "story": "S3", "key": "main.M3.c1", "remove": true, "source": "decision R" },
+  { "story": "S3", "key": "main.M3.c2", "remove": true, "source": "decision R" },
+  { "story": "S3", "key": "main.M3.c3", "remove": true, "source": "decision R" },
+  { "story": "S3", "key": "main.M3.c4", "remove": true, "source": "decision R" },
+  { "story": "S3", "key": "main.M3.c5", "remove": true, "source": "decision R" },
+  { "story": "S3", "key": "main.M3.caption", "remove": true, "source": "decision R" },
+  { "story": "S3", "key": "main.M8.p1", "remove": true, "source": "spec C3: #paths leaves the homepage" },
+  { "story": "S3", "key": "main.M8.p2", "remove": true, "source": "spec C3" },
+  { "story": "S3", "key": "main.MADV.actions", "text": "See the offers in detail · More about Christopher · Get in touch", "source": "spec C3: the founder card's links replace the old links row" },
+  { "story": "S3", "key": "main.M5.s2", "text": "AsRecorded was built with AsBuild: AsBuild said PROVEN on all 16 versions of its four builds that it judged. The independent review still found real defects after one of them.", "source": "spec C3 and decision D4-B (owner, 3 Dec 2026)" },
+
+  { "story": "S3", "fixed": true, "page": "/", "text": "P: a program · AI: an AI model", "remove": true, "source": "spec C3: no legend" },
+  { "story": "S3", "fixed": true, "page": "/", "text": "How it fits", "remove": true, "source": "decision R" },
+  { "story": "S3", "fixed": true, "page": "/", "text": "You", "remove": true, "source": "decision R" },
+  { "story": "S3", "fixed": true, "page": "/", "text": "Your AI builder", "remove": true, "source": "decision R" },
+  { "story": "S3", "fixed": true, "page": "/", "text": "AsBuild · each change", "remove": true, "source": "decision R" },
+  { "story": "S3", "fixed": true, "page": "/", "text": "AsChecked · before real users", "remove": true, "source": "decision R" },
+  { "story": "S3", "fixed": true, "page": "/", "text": "AsRecorded · each period", "remove": true, "source": "decision R" },
+  { "story": "S3", "fixed": true, "page": "/", "text": "+ AsBuild's check prompt", "remove": true, "source": "decision R" },
+  { "story": "S3", "fixed": true, "page": "/", "text": "+ AsChecked's quick-check prompt", "remove": true, "source": "decision R" },
+  { "story": "S3", "fixed": true, "page": "/", "text": "+ AsRecorded's gap prompt", "remove": true, "source": "decision R" },
+
+  { "story": "S3", "add": true, "page": "/", "section": "MADV", "text": "Christopher Zaczek, founder", "source": "spec C3, decision P-A" },
+  { "story": "S3", "add": true, "page": "/", "section": "MADV", "text": "Hevelius AI Group is led by Christopher Zaczek. He has 15+ years in financial services transformation and consulting with seven global banking institutions and a Big Four firm. Working from financial centers including Hong Kong, Singapore and London, he advised C-level executives and delivered projects across EMEA, APAC and the US.", "source": "spec C3: the first founder paragraph of site/about.html, word for word" },
+  { "story": "S3", "add": true, "page": "/", "section": "MTOOLS", "text": "Free tools", "source": "spec C3" },
+  { "story": "S3", "add": true, "page": "/", "section": "MTOOLS", "text": "Three free tools that check AI-built work.", "source": "spec C3" },
+  { "story": "S3", "add": true, "page": "/", "section": "MTOOLS", "text": "A program on GitHub checks each change against tests you approved, before you merge. You get a receipt.", "source": "spec C3" },
+  { "story": "S3", "add": true, "page": "/", "section": "MTOOLS", "text": "Your own AI model reads the whole project, read-only, and lists what a professional would fix first.", "source": "spec C3" },
+  { "story": "S3", "add": true, "page": "/", "section": "MTOOLS", "text": "A program reads GitHub's history and records how each change got in: who built it, who let it in, what checked it.", "source": "spec C3" },
+  { "story": "S3", "add": true, "page": "/", "section": "MTOOLS", "text": "How the three fit", "source": "spec C3" }
  ]
 }
