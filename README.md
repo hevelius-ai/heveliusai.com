@@ -14,7 +14,7 @@ and no build step a visitor depends on. The requirements are locked in the Notio
 | `site/asbuild-prompt.html`, `site/aschecked-prompt.html`, `site/asrecorded-prompt.html` | Each tool's tested prompt, shown byte for byte as in `docs/cr-4-sources/`, with how to run it. |
 | `site/404.html` | The page GitHub Pages shows for an address that does not exist (status 404). It is served at any address, so it names its files from the site root (`/styles.css`); it is left out of the sitemap and search. |
 | `site/styles.css` | Colors, type and layout. Colors are tokens at the top; dark follows the system. |
-| `site/site.js` | The copy-address and copy-prompt buttons, closing the header's Tools menu on Escape or an outside click, and the keyboard stops of the scrolling boxes. Every page works fully without it. |
+| `site/site.js` | The copy-address, copy-prompt and copy-command buttons, closing the header's Tools menu on Escape or an outside click, and the keyboard stops of the scrolling boxes. Every page works fully without it. |
 | `site/fonts/` | Montserrat, IBM Plex Sans and IBM Plex Mono (Latin, WOFF2), with their open-font licences. |
 | `site/img/` | The emblem (the owner's detailed logo, cropped on a navy plate), the simplified mark on its navy plate (`mark-plate.svg`; no page has used it since CR-6 S2, when the emblem became the main page's opening again), icons, the founder's photo (`founder-640x800.jpg`, and `founder-240x300.jpg` for the homepage's founder card, made from it by `npm run images`) and one share image per page. |
 | `site/robots.txt`, `site/sitemap.xml`, `site/<key>.txt` | Crawl files and the IndexNow key (CR-1, section 14 of the Notion page). Update `lastmod` in the sitemap when a page's text changes. |

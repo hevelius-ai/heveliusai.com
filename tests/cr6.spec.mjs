@@ -947,3 +947,124 @@ test.describe("S6: footer links, no booking link, links that open a new tab (C10
     await expect(page.locator("#proof li a").first()).toHaveAccessibleName("AsBuild's known issues (opens in a new tab)");
   });
 });
+
+// ---------------------------------------------------------------- S7: a Copy button for every command; the family pills (spec 6.1; CR6-7 in its two-pill form until S8 to S10, CR6-9)
+const CMD_PAGES = ["/asbuild-prompt", "/asrecorded-prompt"];
+const FAMILIES = [["/asbuild", "AsBuild", "/asbuild-prompt", "Its check prompt"], ["/aschecked", "AsChecked", "/aschecked-prompt", "Its quick-check prompt"],
+  ["/asrecorded", "AsRecorded", "/asrecorded-prompt", "Its gap prompt"]];
+
+test.describe("S7: commands and the family pills (spec 6.1)", () => {
+  test("CR6-9: the command blocks are where the site has them: four on /asbuild-prompt, one on /asrecorded-prompt, none elsewhere", async ({ page }) => {
+    const counts = {};
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      counts[path] = await page.locator("pre.cmd").count();
+    }
+    expect(counts).toEqual(Object.fromEntries(ALL_PAGES.map((p) => [p, p === "/asbuild-prompt" ? 4 : p === "/asrecorded-prompt" ? 1 : 0])));
+  });
+
+  test("CR6-9: every command block has one Copy button right above it, named after the command, 44px tall; the prompts keep their own", async ({ page }) => {
+    for (const path of CMD_PAGES) {
+      await page.goto(path);
+      const boxes = page.locator("section.scroll:has(> pre.cmd)");
+      const n = await boxes.count();
+      expect(n, path).toBeGreaterThan(0);
+      await expect(page.locator(".cmd-tools button"), path).toHaveCount(n);
+      for (let i = 0; i < n; i++) {
+        const box = boxes.nth(i);
+        const label = await box.getAttribute("aria-label");
+        const btn = box.locator("xpath=preceding-sibling::*[1][contains(concat(' ', @class, ' '), ' cmd-tools ')]").getByRole("button");
+        await expect(btn, `${path} ${label}`).toHaveText("Copy");
+        await expect(btn).toHaveAccessibleName(`Copy: ${label}`);
+        await expect(btn).toHaveAttribute("type", "button");
+        expect((await btn.boundingBox()).height, `${path} ${label}`).toBeGreaterThanOrEqual(44);
+      }
+      // The prompt blocks keep their "Copy prompt" button and get no command button.
+      await expect(page.locator(".prompt-tools button")).toHaveCount(await page.locator("pre[data-prompt]").count());
+      expect(await page.locator("pre[data-prompt]").evaluateAll((ps) => ps.filter((p) => (p.closest("section.scroll") || p).previousElementSibling?.classList.contains("cmd-tools")).length)).toBe(0);
+    }
+  });
+
+  test("CR6-9: Copy puts the exact command on the clipboard and says so", async ({ browser }) => {
+    const context = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] });
+    const page = await context.newPage();
+    for (const path of CMD_PAGES) {
+      await page.goto(path);
+      const boxes = page.locator("section.scroll:has(> pre.cmd)");
+      for (let i = 0; i < await boxes.count(); i++) {
+        const box = boxes.nth(i);
+        const want = await box.locator("pre.cmd").textContent();
+        const bar = box.locator("xpath=preceding-sibling::*[1]");
+        await bar.getByRole("button").click();
+        await expect(bar.locator("[aria-live=polite]")).toHaveText("Copied.");
+        expect(await page.evaluate(() => navigator.clipboard.readText()), `${path} ${i}`).toBe(want);
+      }
+    }
+    await context.close();
+  });
+
+  test("CR6-9: the page's link to a command lands on its Copy button: in view, and next in Tab order", async ({ page }) => {
+    // Without smooth scrolling, so "in view" is read where the jump ends, not before it moves.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const [width, height] of [[1280, 800], [375, 812]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/asbuild-prompt");
+      await page.getByRole("link", { name: "The terminal command (the tested route)" }).click();
+      const btn = page.getByRole("button", { name: "Copy: The terminal command (the tested route)" });
+      await expect(btn, `${width}`).toBeInViewport();
+      await page.keyboard.press("Tab");
+      await expect(btn, `${width}`).toBeFocused();
+      await page.goto("/asrecorded-prompt#terminal");
+      await expect(page.getByRole("button", { name: "Copy: From a terminal, read-only, with a cost cap" }), `${width}`).toBeInViewport();
+    }
+  });
+
+  test("CR6-9: when the clipboard refuses, Copy selects the command and says how to copy it", async ({ page }) => {
+    await page.addInitScript(() => { Object.defineProperty(navigator, "clipboard", { value: { writeText: () => Promise.reject(new Error("no")) } }); });
+    await page.goto("/asrecorded-prompt");
+    const box = page.locator("section.scroll:has(> pre.cmd)").first();
+    const bar = box.locator("xpath=preceding-sibling::*[1]");
+    await bar.getByRole("button").click();
+    await expect(bar.locator("[aria-live=polite]")).toHaveText("Selected. Copy it with your keyboard.");
+    expect(await page.evaluate(() => window.getSelection().toString())).toBe(await box.locator("pre.cmd").textContent());
+  });
+
+  test("CR6-9: with scripts off every command is on the page in full, shown, in a box the keyboard can reach and scroll, and there is no Copy button", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    for (const [path, width] of CMD_PAGES.flatMap((p) => [[p, 1280], [p, 320]])) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      await expect(page.locator(".cmd-tools")).toHaveCount(0);
+      const html = siteFile(path.slice(1) + ".html");
+      const boxes = page.locator("section.scroll:has(> pre.cmd)");
+      for (let i = 0; i < await boxes.count(); i++) {
+        const box = boxes.nth(i);
+        await expect(box).toHaveAttribute("tabindex", "0");
+        expect(await box.evaluate((b) => getComputedStyle(b).overflowX), path).toBe("auto");
+        // Shown, and not cut: the command's whole height is inside its box, and the box is on the page.
+        await expect(box.locator("pre.cmd"), `${path} ${width}`).toBeVisible();
+        const fit = await box.evaluate((b) => { const pre = b.querySelector("pre.cmd"), p = pre.getBoundingClientRect(), r = b.getBoundingClientRect(); return { cut: b.scrollHeight > b.clientHeight + 1 || pre.scrollHeight > pre.clientHeight + 1, inside: p.top >= r.top - 1 && p.bottom <= r.bottom + 1, h: p.height }; });
+        expect(fit, `${path} ${width}`).toEqual({ cut: false, inside: true, h: fit.h });
+        expect(fit.h).toBeGreaterThan(10);
+        if (path === "/asbuild-prompt" && i === 3) await expect(box, "the anchor stays on the box without a script").toHaveAttribute("id", "terminal");
+        const text = await box.locator("pre.cmd").textContent();
+        expect(text.length).toBeGreaterThan(5);
+        expect(html.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')).toContain(text);
+      }
+    }
+    await context.close();
+  });
+
+  test("CR6-7 (two-pill form until S8 to S10): each tool family shows its pills, in order, on both its pages, with the current page marked", async ({ page }) => {
+    for (const [tool, toolName, prompt, promptName] of FAMILIES) {
+      for (const here of [tool, prompt]) {
+        await page.goto(here);
+        const pills = page.locator("main .opening .pair a");
+        await expect(pills, here).toHaveText([toolName, promptName]);
+        expect(await pills.evaluateAll((as) => as.map((a) => [a.getAttribute("href"), a.getAttribute("aria-current")])), here)
+          .toEqual([[tool, here === tool ? "page" : null], [prompt, here === prompt ? "page" : null]]);
+      }
+    }
+  });
+});
