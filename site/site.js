@@ -132,6 +132,8 @@
       bar.appendChild(btn);
       bar.appendChild(status);
       box.parentNode.insertBefore(bar, box);
+      // A link to the command (such as #terminal) lands on its bar, so the Copy button is in view and next in Tab order.
+      if (box.id) { bar.id = box.id; box.removeAttribute("id"); }
       btn.addEventListener("click", function () {
         status.textContent = "";
         function done() { status.textContent = "Copied."; }

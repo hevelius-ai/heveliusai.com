@@ -1003,6 +1003,20 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
     await context.close();
   });
 
+  test("CR6-9: the page's link to a command lands on its Copy button: in view, and next in Tab order", async ({ page }) => {
+    for (const [width, height] of [[1280, 800], [375, 812]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/asbuild-prompt");
+      await page.getByRole("link", { name: "The terminal command (the tested route)" }).click();
+      const btn = page.getByRole("button", { name: "Copy: The terminal command (the tested route)" });
+      await expect(btn, `${width}`).toBeInViewport();
+      await page.keyboard.press("Tab");
+      await expect(btn, `${width}`).toBeFocused();
+      await page.goto("/asrecorded-prompt#terminal");
+      await expect(page.getByRole("button", { name: "Copy: From a terminal, read-only, with a cost cap" }), `${width}`).toBeInViewport();
+    }
+  });
+
   test("CR6-9: when the clipboard refuses, Copy selects the command and says how to copy it", async ({ page }) => {
     await page.addInitScript(() => { Object.defineProperty(navigator, "clipboard", { value: { writeText: () => Promise.reject(new Error("no")) } }); });
     await page.goto("/asrecorded-prompt");
@@ -1013,10 +1027,11 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
     expect(await page.evaluate(() => window.getSelection().toString())).toBe(await box.locator("pre.cmd").textContent());
   });
 
-  test("CR6-9: with scripts off every command is on the page in full, in a box the keyboard can reach and scroll, and there is no Copy button", async ({ browser }) => {
+  test("CR6-9: with scripts off every command is on the page in full, shown, in a box the keyboard can reach and scroll, and there is no Copy button", async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    for (const path of CMD_PAGES) {
+    for (const [path, width] of CMD_PAGES.flatMap((p) => [[p, 1280], [p, 320]])) {
+      await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
       await expect(page.locator(".cmd-tools")).toHaveCount(0);
       const html = siteFile(path.slice(1) + ".html");
@@ -1025,6 +1040,12 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
         const box = boxes.nth(i);
         await expect(box).toHaveAttribute("tabindex", "0");
         expect(await box.evaluate((b) => getComputedStyle(b).overflowX), path).toBe("auto");
+        // Shown, and not cut: the command's whole height is inside its box, and the box is on the page.
+        await expect(box.locator("pre.cmd"), `${path} ${width}`).toBeVisible();
+        const fit = await box.evaluate((b) => { const p = b.querySelector("pre.cmd").getBoundingClientRect(), r = b.getBoundingClientRect(); return { cut: b.scrollHeight > b.clientHeight + 1, inside: p.top >= r.top - 1 && p.bottom <= r.bottom + 1, h: p.height }; });
+        expect(fit, `${path} ${width}`).toEqual({ cut: false, inside: true, h: fit.h });
+        expect(fit.h).toBeGreaterThan(10);
+        if (path === "/asbuild-prompt" && i === 3) await expect(box, "the anchor stays on the box without a script").toHaveAttribute("id", "terminal");
         const text = await box.locator("pre.cmd").textContent();
         expect(text.length).toBeGreaterThan(5);
         expect(html.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')).toContain(text);

@@ -473,3 +473,9 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   two-pill rows, CR6-7's form until S8 to S10). Built from the mock-up: site.js adds "Copy" above every pre.cmd (named
   "Copy: " and the command's label; clipboard, or select and say so), two CSS rules. CR-4 parking item 14 (a copy
   button for commands) done; its other half (breadcrumbs' Tools level) was done in S4. No existing check changed.
+- 2026-12-04: S7 review round 1 (Fable 5.2, high, fresh session; review-s7/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  2 MEDIUM, 1 LOW, 2 PARKED. M1: the page's link to the terminal command (#terminal) scrolled its new Copy button out
+  of view and Tab skipped it (the mock-up does the same): the script moves the box's anchor to its bar, so the link
+  lands on the button; check added, seen failing first. M2: the scripts-off check passed with every command hidden:
+  it now holds each command shown and not cut, at 1280 and 320px, and the anchor on the box. L1: README's site.js row
+  names the copy-command buttons.
