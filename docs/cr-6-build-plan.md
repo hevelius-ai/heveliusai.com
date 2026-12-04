@@ -411,8 +411,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   decision and the build plan copied into docs/. Ten S5 checks written first: 8 failing on main, 2 holding already
   (no gradients or shadows on sections; labels stay IBM Plex Mono, D6). Built from the mock-up: section padding
   clamp(4rem, 8vw, 6rem) on every page; 2rem under a section heading (1rem plus the column's 1rem gap in a paired
-  column); the homepage's Advisory and our own work on the raised ground, the founder card and any card on a raised
-  section on the page ground; h3 and card titles Montserrat 600 24px on 30px (--step-2, capped at 7vw); /advisory's
+  column); the homepage's Advisory and our own work on the raised ground, the founder card on the page ground; h3 and card titles Montserrat 600 24px on 30px (--step-2, capped at 7vw); /advisory's
   title across the container (5 lines to 3 at 1024px); W-B: the line-length limits on introductions, section heads,
   prose and the intro removed, and our own work in the two-column layout. C7 items 1 and 2 not applied (D6, W-B).
   No existing check changed. Full suite: 693 passed, 1 local-only CR5-6.
@@ -424,3 +423,9 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   3: the cards-and-tiles rule on raised sections acted on nothing: removed until a story needs it; the check names the
   founder card. LOW: the count (ten checks, 2 holding on main); the 7vw limit in the requirement row. PARKED:
   sub-headings capped at 7vw with 200% text (decided in the mock-up).
+- 2026-12-04: S5 review round 2 (fresh session; review-s5-r2/REVIEW.md): APPROVE, MEDIUM 1 to 3 and LOW 1 and 2
+  closed, no HIGH. Notes below HIGH: the W-B check reads paragraphs, list items, headings and introductions at 1440px
+  only (its name and the requirement row now say so; the nine-rules table, the diagram captions and /tools' life-cycle
+  list keep their widths, as on main and in the mock-up); the skill-line check now runs at 1440, 1024 and 390px; two
+  faults by `width` or a narrow-only limit still pass (in the pull request); keeping /playbook's two limits as the
+  mock-up has them is shown to the owner in the pull request.

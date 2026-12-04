@@ -736,9 +736,12 @@ test.describe("S5: type (C7; decisions D6, W)", () => {
   });
 
   test("C7 item 3 does not reach the line under each skill name on /playbook: IBM Plex Sans 400, 20px on 28px (mock-up)", async ({ page }) => {
-    await page.goto("/playbook");
-    const looks = await page.locator(".skill-sub").evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return [c.fontFamily.split(",")[0].replace(/"/g, ""), c.fontWeight, c.fontSize, c.lineHeight].join(" "); }));
-    expect(looks).toEqual(Array(3).fill("IBM Plex Sans 400 20px 28px"));
+    for (const [width, height] of WIDTHS) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/playbook");
+      const looks = await page.locator(".skill-sub").evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return [c.fontFamily.split(",")[0].replace(/"/g, ""), c.fontWeight, c.fontSize, c.lineHeight].join(" "); }));
+      expect(looks, `${width}`).toEqual(Array(3).fill("IBM Plex Sans 400 20px 28px"));
+    }
   });
 
   test("C7 item 4: /advisory's title spans the container in three lines or fewer at 1024 and 1440px, the introduction under it", async ({ page }) => {
@@ -757,7 +760,7 @@ test.describe("S5: type (C7; decisions D6, W)", () => {
   // text (48rem), the quotes on /advisory and /about (40rem) and /about's facts (48rem). Nothing else holds text.
   const KEPT = { "/playbook": ["ol.together 768px", "div.skill-body 768px"], "/advisory": ["blockquote.quote 640px"],
     "/about": ["blockquote.quote 640px", "blockquote.quote.quote-lead 640px", "ul.facts 768px"] };
-  test("W-B: no text in main is held to a width, by itself or by a box around it inside its section, but the five boxes the mock-up keeps", async ({ page }) => {
+  test("W-B: at 1440px no paragraph, list item, heading or introduction in main is held to a width, by itself or by a box around it inside its section, but by the five boxes the mock-up keeps", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     for (const path of ALL_PAGES) {
       await page.goto(path);
