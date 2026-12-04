@@ -460,3 +460,16 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   narrowed to answers that hold a link (only /advisory's "Who does the work?"), so /tools is back to the mock-up; the
   new check reads and clicks over the link's first line at every width (at 480px it read beside the link) and holds
   /tools' spacing; the CR6-5 row's third cell restored.
+- 2026-12-04 18:04 UTC: PR #42 (S6) merged by the owner (113b22e, chrisz-glitch noreply); the merge is the owner's yes
+  to the listed check changes, the homepage limit of 3,921 px among them, recorded as S6-checks in
+  `docs/cr-6-decisions.md` (goes into the S7 branch). Branch deleted on both sides. Deploy green (checks 18:08, deploy
+  18:08 UTC). Live: 11 pages 200 and the 404 page 404, each with the footer's row of eight links, the footer identical
+  on all; 74 outside links open a new tab and say so; /advisory's three steps and five questions, "15+ years", the
+  founder line cut, a click on the open question's lower edge over its link closes it; /about's title; the homepage's
+  record links in their own words; homepage 3,921 px at 1024 px; no sideways scroll at 320 px; GitHub and LinkedIn 200.
+- 2026-12-04 18:25 UTC: S7 (Copy button for commands; family pills) started on `cr-6/s7-copy-commands` from
+  113b22e. The S6-checks decision and the build plan copied into docs/. Six S7 checks written first: 3 failing on main,
+  3 holding already (where the five command blocks are; with scripts off every command is whole and scrollable; the
+  two-pill rows, CR6-7's form until S8 to S10). Built from the mock-up: site.js adds "Copy" above every pre.cmd (named
+  "Copy: " and the command's label; clipboard, or select and say so), two CSS rules. CR-4 parking item 14 (a copy
+  button for commands) done; its other half (breadcrumbs' Tools level) was done in S4. No existing check changed.

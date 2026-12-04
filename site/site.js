@@ -111,3 +111,44 @@
     })(boxes[i]);
   }
 })();
+
+// CR-6 S7 (spec 6.1): each command block gets a "Copy" button, the same way the prompts do. Without a script the
+// commands stay on the page, selectable, in a box the keyboard can reach and scroll.
+(function () {
+  var blocks = document.querySelectorAll("pre.cmd");
+  for (var i = 0; i < blocks.length; i++) {
+    (function (pre) {
+      var box = pre.closest("section.scroll") || pre;
+      var bar = document.createElement("div");
+      bar.className = "cmd-tools";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-quiet";
+      btn.textContent = "Copy";
+      var label = box.getAttribute("aria-label");
+      if (label) btn.setAttribute("aria-label", "Copy: " + label);
+      var status = document.createElement("span");
+      status.setAttribute("aria-live", "polite");
+      bar.appendChild(btn);
+      bar.appendChild(status);
+      box.parentNode.insertBefore(bar, box);
+      btn.addEventListener("click", function () {
+        status.textContent = "";
+        function done() { status.textContent = "Copied."; }
+        function fallback() {
+          var range = document.createRange();
+          range.selectNodeContents(pre);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          status.textContent = "Selected. Copy it with your keyboard.";
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pre.textContent).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    })(blocks[i]);
+  }
+})();
