@@ -848,7 +848,9 @@ test.describe("S6: /advisory and /about (C8, C9)", () => {
     expect(await page.content()).not.toMatch(/FAQPage|itemtype="[^"]*Question/);
   });
 
-  test("C8 item 3: a link in an open answer never covers its question's row: a click on the row's lower edge closes the question", async ({ page }) => {
+  test("C8 item 3: a link in an open answer never covers its question's row: a click on the row's lower edge, over the link, closes the question; /tools' answers keep the mock-up's spacing", async ({ page }) => {
+    await page.goto("/tools");
+    for (const p of await page.locator(".qa summary + p").all()) expect(await p.evaluate((e) => getComputedStyle(e).paddingTop)).toBe("0px");
     for (const width of [480, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/advisory");
@@ -858,11 +860,13 @@ test.describe("S6: /advisory and /about (C8, C9)", () => {
       const hit = await page.evaluate(([s, a]) => {
         const row = s.getBoundingClientRect(), l = a.getBoundingClientRect();
         // Over the link's first line, 2px above the row's bottom edge: the link's 44px touch area must not reach there.
-        const el = document.elementFromPoint(Math.min(l.right - 2, l.left + 10), row.bottom - 2);
-        return { onRow: !!el && (el === s || s.contains(el)) };
+        const first = a.getClientRects()[0];
+        const x = first.left + Math.min(10, first.width / 2);
+        const el = document.elementFromPoint(x, row.bottom - 2);
+        return { x, y: row.bottom - 2, onRow: !!el && (el === s || s.contains(el)) };
       }, [await q.locator("summary").elementHandle(), await link.elementHandle()]);
       expect(hit.onRow, `${width}: the element 2px above the row's bottom edge, over the link, is the question`).toBe(true);
-      await page.mouse.click(...(await q.locator("summary").evaluate((s) => { const r = s.getBoundingClientRect(); return [r.left + 60, r.bottom - 2]; })));
+      await page.mouse.click(hit.x, hit.y); // the same point, over the link's first line
       await expect(page).toHaveURL(/\/advisory$/);
       expect(await q.evaluate((d) => d.open), `${width}: the question closed`).toBe(false);
     }

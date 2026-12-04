@@ -455,3 +455,8 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   (Q) repeats it: the check opens the questions and holds the two places, and goes on the owner's list. LOW: the note
   count (43 outside the footer, 24 in footers, 74 in all); two changed checks added to REQUIREMENTS. PARKED: the
   question rows show no open marker (as in the mock-up).
+- 2026-12-04: S6 review round 2 (fresh session; review-s6-r2/REVIEW.md): APPROVE, HIGH 1, MEDIUM 2, LOW 3 and 4
+  closed, no HIGH. Noted: the room above an answer reached /tools' five answers too (60px taller than the mock-up):
+  narrowed to answers that hold a link (only /advisory's "Who does the work?"), so /tools is back to the mock-up; the
+  new check reads and clicks over the link's first line at every width (at 480px it read beside the link) and holds
+  /tools' spacing; the CR6-5 row's third cell restored.
