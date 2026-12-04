@@ -833,10 +833,16 @@ test("E5-S2-3: the about page carries the founder text, the photo, the company a
   expect(org.founder["@id"]).toBe(person["@id"]);
 });
 
-test("E5-S2-4: the Southwest Florida sentence appears once on the advisory page, and there are no city pages", async ({ page }) => {
+// CR-6 S6 (decision Q; owner's decision in the S6 pull request): the approved answer to "Where do you work?" repeats the
+// sentence, so it is on the page twice: in the introduction and in that answer, nowhere else.
+test("E5-S2-4: the Southwest Florida sentence is in the advisory page's introduction and in the answer to \"Where do you work?\", and there are no city pages", async ({ page }) => {
   await open(page, "/advisory");
+  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
   const text = await page.locator("main").innerText();
-  expect(text.match(/Southwest Florida/g)).toHaveLength(1);
+  expect(text.match(/Southwest Florida/g)).toHaveLength(2);
+  const sentence = "We work in person across Southwest Florida and remotely with clients anywhere.";
+  await expect(page.locator(".opening .lede")).toContainText(sentence);
+  await expect(page.locator("#questions details", { hasText: "Where do you work?" }).locator("p")).toHaveText(sentence);
   await expect(page.locator(".offer h3")).toHaveText(["AI readiness assessment", "Transformation", "Strategy and governance", "AsChecked hand review"]);
   expect(text).toContain("We have spent 15+ years on those programs with global banks"); // CR-6 S6 (decision A3)
   for (const city of ["/southwest-florida", "/naples", "/fort-myers"]) expect((await page.request.get(city)).status(), city).toBe(404);

@@ -591,6 +591,8 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
 .qa details, details.fold { border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: 0 1.1rem; }
 .qa summary, details.fold summary { display: flex; align-items: center; min-height: var(--tap); font-weight: 600; cursor: pointer; }
 .qa details p { padding-bottom: 1rem; }
+/* CR-6 S6, review: room above an answer, so a link's 44px touch area on its first line stops at the question's row. */
+.qa summary + p { padding-top: 0.75rem; }
 .tile .q { font-size: var(--step--1); color: var(--muted); }
 
 /* The tool pages: the pair switch (tool, its prompt), the jump links, the S5 line, the details list. */

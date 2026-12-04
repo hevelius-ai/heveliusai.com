@@ -848,6 +848,26 @@ test.describe("S6: /advisory and /about (C8, C9)", () => {
     expect(await page.content()).not.toMatch(/FAQPage|itemtype="[^"]*Question/);
   });
 
+  test("C8 item 3: a link in an open answer never covers its question's row: a click on the row's lower edge closes the question", async ({ page }) => {
+    for (const width of [480, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/advisory");
+      const q = page.locator("#questions .qa > details").nth(3);
+      await q.locator("summary").click();
+      const link = q.getByRole("link", { name: "More about Christopher" });
+      const hit = await page.evaluate(([s, a]) => {
+        const row = s.getBoundingClientRect(), l = a.getBoundingClientRect();
+        // Over the link's first line, 2px above the row's bottom edge: the link's 44px touch area must not reach there.
+        const el = document.elementFromPoint(Math.min(l.right - 2, l.left + 10), row.bottom - 2);
+        return { onRow: !!el && (el === s || s.contains(el)) };
+      }, [await q.locator("summary").elementHandle(), await link.elementHandle()]);
+      expect(hit.onRow, `${width}: the element 2px above the row's bottom edge, over the link, is the question`).toBe(true);
+      await page.mouse.click(...(await q.locator("summary").evaluate((s) => { const r = s.getBoundingClientRect(); return [r.left + 60, r.bottom - 2]; })));
+      await expect(page).toHaveURL(/\/advisory$/);
+      expect(await q.evaluate((d) => d.open), `${width}: the question closed`).toBe(false);
+    }
+  });
+
   test("C8 items 4 and 5 and A3: the founder paragraph keeps its first sentence and the link; no price and no durations (D2); 15+ years", async ({ page }) => {
     await page.goto("/advisory");
     const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");

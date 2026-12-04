@@ -440,9 +440,18 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   booking link, D5). Built from the mock-up: /advisory's three next steps (raised ground) and five questions (Q), the
   founder paragraph cut to its first sentence and the link, "15+ years" (A3), no price (D2), no "who it is for" (no
   answer; the spec's default); /about's title (C9); the footer's row of eight links on all 12 pages (C10; GitHub and
-  LinkedIn opened: 200); no booking link (D5); every outside link says it opens a new tab (N-B: 41 notes added, the
-  homepage's three links with their own words). Small additions: the two new /advisory links get the inline touch
+  LinkedIn opened: 200); no booking link (D5); every outside link says it opens a new tab (N-B: 43 notes added outside the
+  footer, 40 hidden and 3 in labels, plus 2 in each footer; all 74 outside links carry it; the homepage's three
+  links with their own words). Small additions: the two new /advisory links get the inline touch
   target (E1-S2-6). The homepage is 3,921px at 1024px, the mock-up's own height, 5px over A1's 3,916: the limit goes to
   the owner in the pull request. Existing checks changed, not named by the spec (owner's list in the PR): E1-S2-1,
   Section 6 keyboard order, E5-S2-8, E5-S2-1, E5-S2-4, CR3-8/CR4-7, CR-4 C3, C5 and the same-words check, CR3-3, CR3-6,
   CR2-8, CR-4 C8 D6, CR6-4 height, CR6-5's search; S5's W-B list loses /advisory's quote.
+- 2026-12-04: S6 review round 1 (Fable 5.2, high, fresh session; review-s6/REVIEW.md): CHANGES NEEDED, 1 HIGH,
+  1 MEDIUM, 2 LOW, 1 PARKED. HIGH: on /advisory, with "Who does the work?" open, the link's 44px touch area reached
+  12px into the question's row (480px and wider), so a click there opened /about: the answer now starts 0.75rem under
+  its question (a 12px gap the mock-up does not have); new check clicks the row's edge at four widths, seen failing
+  first. MEDIUM: E5-S2-4 held "Southwest Florida once" only because the questions start closed; the approved answer
+  (Q) repeats it: the check opens the questions and holds the two places, and goes on the owner's list. LOW: the note
+  count (43 outside the footer, 24 in footers, 74 in all); two changed checks added to REQUIREMENTS. PARKED: the
+  question rows show no open marker (as in the mock-up).
