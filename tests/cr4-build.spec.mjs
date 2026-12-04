@@ -8,7 +8,7 @@ import { build } from "../tools/make-copy-json.mjs";
 
 const COPY = JSON.parse(readFileSync(new URL("./cr4-copy.json", import.meta.url), "utf8"));
 const CR4_PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
-const ALL_PAGES = [...CR4_PAGES, "/playbook", "/advisory", "/about"];
+const ALL_PAGES = [...CR4_PAGES, "/playbook", "/advisory", "/about", "/asbuild-technical"]; // CR-6 S8: + the technical page
 const TOOL_PAGES = ["/asbuild", "/aschecked", "/asrecorded"];
 const PROMPT_PAGES = ["/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -175,10 +175,11 @@ test("C2: each page's sections appear in the mock-up's order, then the contact b
 });
 
 // ---------------------------------------------------------------- C3: every approved entry on its page
-const EXPECTED_ENTRIES = 522; // 549 at CR-4; "Who you work with" left the main page on 2 Dec 2026 (547); CR-6 S3 changes the
+const EXPECTED_ENTRIES = 525; // 549 at CR-4; "Who you work with" left the main page on 2 Dec 2026 (547); CR-6 S3 changes the
 // homepage's texts through docs/cr-6-copy-changes.json: 30 off (the ring, the two paths, the bridge line, the old cards
 // and legend), 8 new (the founder card, the tools section), one link changed (525). CR-6 S4 takes AsBuild's S5 tile off
-// (3 entries) and changes six texts in place (522).
+// (3 entries) and changes six texts in place (522). CR-6 S8 (spec 6.1, 6.2): /asbuild loses its details rows (5) and three
+// fixed texts, and gains 11 (the type sentence, glossary, receipt lines and link, quickstart, the technical page link) (525).
 test("C3: tests/cr4-copy.json is exactly what docs/cr-4-copy/ gives, with the expected number of entries", async () => {
   expect(build()).toEqual(COPY);
   expect(COPY.count).toBe(EXPECTED_ENTRIES);
@@ -556,7 +557,11 @@ test("C11: commands appear only on the three prompt pages; the tool pages name t
   for (const path of TOOL_PAGES) {
     await open(page, path);
     const links = await page.locator('[data-section="S9"] a').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-    expect(links.some((h) => h.startsWith(`https://github.com/hevelius-ai${path}`)), path).toBe(true);
+    // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): AsBuild's details section points to its technical page, which links the repository.
+    if (links.includes(`${path}-technical`)) {
+      await open(page, `${path}-technical`);
+      expect(await page.locator(`main a[href^="https://github.com/hevelius-ai${path}"]`).count(), path).toBeGreaterThan(0);
+    } else expect(links.some((h) => h.startsWith(`https://github.com/hevelius-ai${path}`)), path).toBe(true);
   }
 });
 

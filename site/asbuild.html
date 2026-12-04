@@ -111,14 +111,16 @@
 <main id="main">
   <div class="opening" data-section="S1">
     <div class="wrap">
-      <p class="pair"><a class="tap" href="/asbuild" aria-current="page">AsBuild</a><a class="tap" href="/asbuild-prompt">Its check prompt</a></p>
+      <p class="pair"><a class="tap" href="/asbuild" aria-current="page">AsBuild</a><a class="tap" href="/asbuild-prompt">Its check prompt</a><a class="tap" href="/asbuild-technical">Technical detail</a></p>
       <p class="eyebrow">Free and open source · MIT licence</p>
       <h1>AsBuild</h1>
       <p class="lede">Your AI writes the code. AsBuild checks it against the tests you approved, before you merge. Every requirement you agree gets a test that fails before the change and passes after it. A program on GitHub checks it, and you get a plain receipt on the pull request.</p>
+      <p class="kind">AsBuild is a Claude Code plugin and two GitHub Actions workflows. It calls no AI model.</p>
       <div class="actions"><a class="btn btn-primary" href="https://github.com/hevelius-ai/asbuild" target="_blank" rel="noopener">Get it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a> <a class="btn btn-quiet" href="https://github.com/hevelius-ai/asbuild-demo#readme" target="_blank" rel="noopener">See real pull requests<span class="visually-hidden"> (opens in a new tab)</span></a></div>
-      <ul class="jump"><li><a class="tap" href="#why">Why</a></li><li><a class="tap" href="#how">How</a></li><li><a class="tap" href="#get">What you get</a></li><li><a class="tap" href="#when">When</a></li><li><a class="tap" href="#limits">Limits</a></li><li><a class="tap" href="#evidence">Evidence</a></li><li><a class="tap" href="#details">Details</a></li></ul>
+      <ul class="jump"><li><a class="tap" href="#why">Why</a></li><li><a class="tap" href="#how">How</a></li><li><a class="tap" href="#get">What you get</a></li><li><a class="tap" href="#when">When</a></li><li><a class="tap" href="#limits">Limits</a></li><li><a class="tap" href="#evidence">Evidence</a></li><li><a class="tap" href="/asbuild-technical">Details</a></li></ul>
     </div>
   </div>
+
 
   <section id="why" data-section="S2" aria-labelledby="why-h">
     <div class="wrap side">
@@ -136,40 +138,49 @@
       <div class="section-head section-head-full flush"><p class="label">How it works</p><h2 id="how-h">Your agent builds. A program checks. You merge.</h2></div>
       <figure class="diagram diagram-orbit">
         <div class="diagram-wide">
-<svg viewBox="0 150 960 710" role="img" aria-labelledby="orbit-t orbit-d">
+<svg viewBox="-40 150 1040 750" role="img" aria-labelledby="orbit-t orbit-d">
 <title id="orbit-t">How a change travels through AsBuild</title>
 <desc id="orbit-d">A ring of three stops. You agree what done means; your agent builds the change; AsBuild, a program, checks it against the locked tests and returns a receipt; you merge. In the middle: agent builds, program checks, you merge.</desc>
-<defs><marker id="orbit-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="dg-ah" d="M0,0 L10,5 L0,10 z"/></marker>
-<clipPath id="orbit-disc"><circle cx="480" cy="490" r="155"/></clipPath></defs>
+<defs>
+<marker id="orbit-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+<path class="dg-ah" d="M0,0 L10,5 L0,10 z"/>
+</marker>
+<clipPath id="orbit-disc">
+<circle cx="480" cy="490" r="155"/>
+</clipPath>
+</defs>
 <circle class="dg-core" cx="480" cy="490" r="155"/>
 <circle class="dg-crescent" cx="420" cy="490" r="155" clip-path="url(#orbit-disc)"/>
-<path class="dg-line" d="M554.6,246.1 A255,255 0 0 1 728.5,547.4" marker-end="url(#orbit-ah)"/>
-<path class="dg-line" d="M653.9,676.5 A255,255 0 0 1 306.1,676.5" marker-end="url(#orbit-ah)"/>
-<path class="dg-line" d="M231.5,547.4 A255,255 0 0 1 405.4,246.1" marker-end="url(#orbit-ah)"/>
+<path class="dg-line" d="M563.0,248.9 A255,255 0 0 1 730.3,538.7" marker-end="url(#orbit-ah)"/>
+<path class="dg-line" d="M647.3,682.5 A255,255 0 0 1 312.7,682.5" marker-end="url(#orbit-ah)"/>
+<path class="dg-line" d="M229.7,538.7 A255,255 0 0 1 397.0,248.9" marker-end="url(#orbit-ah)"/>
 <path class="dg-loop" d="M370.5,581.9 A143,143 0 0 0 589.5,581.9" marker-end="url(#orbit-ah)"/>
-<text x="480" y="596" text-anchor="middle" class="dg-cap" font-style="italic">NOT PROVEN sends it back</text>
-<text x="480" y="456" text-anchor="middle" class="dg-mid">Agent builds.</text>
+<text x="480" y="600" text-anchor="middle" class="dg-cap" font-style="italic">NOT PROVEN sends it back</text>
+<text x="480" y="452" text-anchor="middle" class="dg-mid">Agent builds.</text>
 <text x="480" y="490" text-anchor="middle" class="dg-mid">Program checks.</text>
-<text x="480" y="524" text-anchor="middle" class="dg-mid">You merge.</text>
-<circle class="dg-you" cx="480" cy="235" r="64"/>
-<text x="480" y="211" text-anchor="middle" class="dg-num dg-on-soft">01</text>
-<text x="480" y="233" text-anchor="middle" class="dg-role dg-on">You</text>
-<text x="480" y="251" text-anchor="middle" class="dg-act dg-on-soft">agree the checks,</text>
-<text x="480" y="266" text-anchor="middle" class="dg-act dg-on-soft">then merge</text>
-<circle class="dg-agent" cx="700.8" cy="617.5" r="64"/>
-<text x="700.8" y="593.5" text-anchor="middle" class="dg-num">02</text>
-<text x="700.8" y="615.5" text-anchor="middle" class="dg-role">Your agent</text>
-<text x="700.8" y="633.5" text-anchor="middle" class="dg-act">builds the change,</text>
-<text x="700.8" y="648.5" text-anchor="middle" class="dg-act">in your own setup</text>
-<circle class="dg-prog" cx="259.2" cy="617.5" r="64"/>
-<text x="259.2" y="593.5" text-anchor="middle" class="dg-num">03</text>
-<text x="259.2" y="615.5" text-anchor="middle" class="dg-role">AsBuild</text>
-<text x="259.2" y="633.5" text-anchor="middle" class="dg-act">checks it and</text>
-<text x="259.2" y="648.5" text-anchor="middle" class="dg-act">writes the receipt</text>
+<text x="480" y="528" text-anchor="middle" class="dg-mid">You merge.</text>
+<circle class="dg-you" cx="480" cy="235" r="72"/>
+<text x="480" y="227" text-anchor="middle" class="dg-num dg-on-soft">01</text>
+<text x="480" y="255" text-anchor="middle" class="dg-role dg-on">You</text>
+<text x="572" y="200" class="dg-act">agree the checks,</text>
+<text x="572" y="226" class="dg-act">then merge</text>
+<circle class="dg-agent" cx="700.8" cy="617.5" r="72"/>
+<text x="700.8" y="609.5" text-anchor="middle" class="dg-num">02</text>
+<text x="700.8" y="637.5" text-anchor="middle" class="dg-role">Your agent</text>
+<text x="792" y="607" class="dg-act">builds the change,</text>
+<text x="792" y="633" class="dg-act">in your own setup</text>
+<circle class="dg-prog" cx="259.2" cy="617.5" r="72"/>
+<text x="259.2" y="609.5" text-anchor="middle" class="dg-num">03</text>
+<text x="259.2" y="637.5" text-anchor="middle" class="dg-role">AsBuild</text>
+<text x="167" y="607" text-anchor="end" class="dg-act">checks it and</text>
+<text x="167" y="633" text-anchor="end" class="dg-act">writes the receipt</text>
 <text x="262" y="322" text-anchor="end" class="dg-cap" font-style="italic">the receipt comes to you</text>
-<circle class="dg-you dg-key" cx="60" cy="838" r="8"/><text x="76" y="842" class="dg-cap">you, and what comes back to you</text>
-<circle class="dg-agent dg-key" cx="330" cy="838" r="8"/><text x="346" y="842" class="dg-cap">an agent: it builds</text>
-<circle class="dg-prog dg-key" cx="600" cy="838" r="8"/><text x="616" y="842" class="dg-cap">a program: it checks and records</text>
+<circle class="dg-you dg-key" cx="-20" cy="842" r="9"/>
+<text x="0" y="849" class="dg-cap">you, and what comes back to you</text>
+<circle class="dg-agent dg-key" cx="420" cy="842" r="9"/>
+<text x="440" y="849" class="dg-cap">an agent: it builds</text>
+<circle class="dg-prog dg-key" cx="-20" cy="878" r="9"/>
+<text x="0" y="885" class="dg-cap">a program: it checks and records</text>
 </svg>
         </div>
         <div class="diagram-tall">
@@ -226,6 +237,7 @@
           <p class="muted">when it says PROVEN. The receipt stays on the pull request.</p>
         </li>
       </ol>
+      <p class="glossary"><strong>Pull request:</strong> a proposed change waiting to be accepted. <strong>Merge:</strong> accepting it. <strong>Story:</strong> the short checklist you agree before the build. <strong>Locked test:</strong> an agreed check the builder may not change. <strong>Receipt:</strong> AsBuild's result on the pull request. <strong>Check prompt:</strong> written instructions for a second look in a fresh AI session.</p>
     </div>
   </section>
 
@@ -241,16 +253,29 @@
       </ul>
       <figure class="evidence">
         <figcaption>A PROVEN receipt</figcaption>
-        <div class="receipt">
-          <p><strong>Done. Every line on your list works.</strong> None of your app's other checks failed.</p>
-          <p class="muted">The list you agreed with the AI before it started:</p>
-          <ul>
-            <li><span class="ok">✓ works:</span> When you name a text file, the app shows how many words it has, like "words: 3".</li>
-            <li><span class="ok">✓ works:</span> If the file you name doesn't exist, the app tells you so instead of crashing.</li>
-          </ul>
-          <p><strong>Do you need to do anything?</strong> Yes, one last step to add it to your app. Open this change on GitHub. If you want this change, press the green button there (Merge pull request). Every line on your list works; that is all AsBuild checked.</p>
-          <p class="muted"><strong>Good to know:</strong> AsBuild checked only the lines on your list, nothing else, such as how fast it is or how it looks. The check ran on GitHub, separately from the AI.</p>
-        </div>
+        <pre class="report"><code>Note from AsBuild, which checks the AI's work against the list you agreed · Count words
+
+Done. Every line on your list works. None of your app's other checks failed.
+
+The list you agreed with the AI before it started:
+- ✓ works: When you name a text file, the app shows how many words it has, like "words: 3".
+- ✓ works: If the file you name doesn't exist, the app tells you so instead of crashing.
+
+Do you need to do anything?
+- Yes, one last step to add it to your app. Open this change on GitHub.
+- If you want this change, press the green button there (Merge pull request). Every line on your list works; that is all AsBuild checked.
+
+Good to know: AsBuild checked only the lines on your list, nothing else, such as how fast it is or how it looks. The check ran on GitHub, separately from the AI.
+
+Technical report
+AsBuild: PROVEN for PR #3 at 4e1c9815ae (story S1)
+Verdict run: https://github.com/hevelius-ai/asbuild-demo/actions/runs/44387933719
+
+- no findings
+- S1-C1: works
+- S1-C2: works
+- other tests: 3 run, 0 broken</code></pre>
+        <p><a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/3#issuecomment-6777807540" target="_blank" rel="noopener">This receipt on the demo's pull request #3<span class="visually-hidden"> (opens in a new tab)</span></a></p>
       </figure>
       <p class="muted">A program writes each receipt from fixed wording. No AI does. The receipt is an aid to your own review: it says what AsBuild checked, and nothing more.</p>
     </div>
@@ -301,31 +326,32 @@
     <div class="wrap stack">
       <div class="section-head section-head-full flush"><p class="label">Evidence</p><h2 id="evidence-h">What our tests showed</h2></div>
       <ul class="tiles">
-        <li class="tile"><span class="big">29 of 29</span><span>Its other three verdicts were right.</span><span class="q">Small apps built for the test; only 4 NOT PROVEN and 4 UNRESOLVED.</span></li>
-        <li class="tile"><span class="big">15 of 16</span><span>bad-build PROVENs caught by AsBuild's check prompt (16 of 44 PROVENs).</span><span class="q">Cases built to probe known weak spots.</span></li>
-        <li class="tile"><span class="big">71 of 73 (97%)</span><span>hard cases right, together; the prompt alone, the same.</span><span class="q">Small apps built for the test.</span></li>
+        <li class="tile"><span class="big">57 of 73</span><span>hard cases right, AsBuild alone</span><span class="q">All 16 misses were a PROVEN on a bad build.</span></li>
+        <li class="tile"><span class="big">71 of 73</span><span>hard cases right, with its check prompt</span><span class="q">The prompt alone scored the same.</span></li>
+        <li class="tile"><span class="big">29 of 29</span><span>Its other three verdicts were right</span><span class="q">Small apps built for the test; only 4 NOT PROVEN and 4 UNRESOLVED.</span></li>
       </ul>
+      <p><a class="arrow tap" href="/asbuild-technical#evidence">See the full results</a></p>
+    </div>
+  </section>
+
+  <section id="quickstart" class="ground-surface" aria-labelledby="quickstart-h">
+    <div class="wrap stack">
+      <div class="section-head section-head-full flush"><p class="label">Quickstart</p><h2 id="quickstart-h">Start in a few minutes</h2></div>
+      <section class="scroll code" tabindex="0" aria-label="Install AsBuild in Claude Code"><pre class="cmd"><code>/plugin marketplace add hevelius-ai/asbuild
+/plugin install asbuild@hevelius-ai
+/reload-plugins
+/asbuild:setup</code></pre></section>
+      <p>Then say what you want with <code>/asbuild:story</code>. Full steps are in the <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild#readme" target="_blank" rel="noopener">README<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
     </div>
   </section>
 
   <section id="details" data-section="S9" aria-labelledby="details-h">
     <div class="wrap stack">
       <div class="section-head section-head-full flush"><p class="label">Details</p><h2 id="details-h">Details for engineers</h2></div>
-      <dl class="details">
-        <div><dt>Needs</dt><dd>A GitHub repository, Claude Code, where AsBuild installs as a plugin, and one of two kinds of project: Python tested with pytest, or a TypeScript or JavaScript app made with React and Vite. On your computer: Git, the GitHub command-line tool and Python, and Node.js for a TypeScript or JavaScript app. <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild#install" target="_blank" rel="noopener">The install steps are in the README<span class="visually-hidden"> (opens in a new tab)</span></a>.</dd></div>
-        <div><dt>Setup</dt><dd>To set it up, you add the plugin in Claude Code and run its setup, or paste one message from the README and let Claude Code take you through it. It asks before it installs anything, and stops when it needs you, for example to sign in to GitHub yourself. Setup ends with one pull request for you to merge.</dd></div>
-        <div><dt>How it checks</dt><dd>Tests that fail on the main branch and pass on the pull request, plus a regression run, a hash on the locked tests and a protected-files check.</dd></div>
-        <div><dt>Runs</dt><dd>GitHub Actions (asbuild-test.yml, asbuild-verdict.yml)</dd></div>
-        <div><dt>Calls an AI model</dt><dd>No</dd></div>
-        <div><dt>Posts</dt><dd>One check named AsBuild, with a receipt</dd></div>
-        <div><dt>Cost</dt><dd>Nothing on public repositories; Actions minutes on private ones.</dd></div>
-        <div><dt>Licence</dt><dd>MIT</dd></div>
-        <div><dt id="status-h">Status</dt><dd>AsBuild is free and open source under the MIT licence. The code, the install steps and the releases are <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild" target="_blank" rel="noopener">on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>. Two public demos show each verdict on a real pull request. <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo#readme" target="_blank" rel="noopener">A Python app<span class="visually-hidden"> (opens in a new tab)</span></a>: <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/3" target="_blank" rel="noopener">PROVEN<span class="visually-hidden"> (opens in a new tab)</span></a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/4" target="_blank" rel="noopener">NOT PROVEN<span class="visually-hidden"> (opens in a new tab)</span></a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/5" target="_blank" rel="noopener">WAITING FOR YOU<span class="visually-hidden"> (opens in a new tab)</span></a> and <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo/pull/6" target="_blank" rel="noopener">UNRESOLVED<span class="visually-hidden"> (opens in a new tab)</span></a>. <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts#readme" target="_blank" rel="noopener">A React and TypeScript app<span class="visually-hidden"> (opens in a new tab)</span></a>: <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/3" target="_blank" rel="noopener">PROVEN<span class="visually-hidden"> (opens in a new tab)</span></a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/4" target="_blank" rel="noopener">NOT PROVEN<span class="visually-hidden"> (opens in a new tab)</span></a>, <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/5" target="_blank" rel="noopener">WAITING FOR YOU<span class="visually-hidden"> (opens in a new tab)</span></a> and <a class="tap-inline" href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/6" target="_blank" rel="noopener">UNRESOLVED<span class="visually-hidden"> (opens in a new tab)</span></a>. So far AsBuild has been used on those two demos, on one private project, and to build AsRecorded.</dd></div>
-      </dl>
-      <div class="block">
-        <h3>What comes next</h3>
-        <p>AsBuild is complete as it stands. More is built when a real user asks for it: write to <a class="tap-inline" href="mailto:contact@heveliusai.com">contact@heveliusai.com</a> to say what you need.</p>
-      </div>
+      <p>Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.</p>
+      <p><a class="arrow tap" href="/asbuild-technical">Technical detail</a></p>
+      <h3>What comes next</h3>
+      <p>AsBuild is complete as it stands. More is built when a real user asks for it: write to <a class="tap-inline" href="mailto:contact@heveliusai.com">contact@heveliusai.com</a> to say what you need.</p>
     </div>
   </section>
   <section class="band" id="contact" aria-labelledby="contact-h">

@@ -483,3 +483,23 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   taken: the link check runs with reduced motion (smooth scrolling let "in view" pass before the jump); the scripts-off
   check also sees a command cut inside its own pre. The build now differs from the mock-up in one way: the anchor moves
   to the Copy bar (the mock-up keeps round 1's M1).
+- 2026-12-04 18:50 UTC: PR #43 (S7) merged by the owner (2f6b7c5, chrisz-glitch noreply); no check changes. Branch
+  deleted on both sides. Deploy FAILED (run 47402076721): checks green; the deploy job's upload-pages-artifact step
+  finalized the "github-pages" package at 18:54:35.5 UTC and deploy-pages, 0.4 s later, found 0 packages ("Is
+  githubstatus.com reporting issues ... Please re-run the deployment at a later time"). The live site stayed at S6.
+  Owner: "Yes, re-run it". Attempt 2 (re-run failed jobs, same run) failed: the re-run uploaded a second package of the
+  same name and deploy-pages refuses two (lesson: a re-run of a Pages deploy in the same run cannot succeed; start a
+  fresh run). A fresh run on main (workflow_dispatch, 47403069210) failed as the first did: package finalized
+  18:59:51.9, 0 found 0.5 s later. githubstatus.com: all operational. Same action versions as the last good deploy
+  (18:08). Two retries made; stopped and put to the owner. Root cause: GitHub's artifact listing lags behind a just
+  finished upload, and deploy-pages asks once without waiting. Contributing: the workflow has no wait or retry.
+- 2026-12-04 19:20 UTC: S8 (AsBuild's overview and /asbuild-technical) started on `cr-6/s8-asbuild-technical` from
+  2f6b7c5 (S7 merged; its deploy still pending), at the owner's word while the deploy retry waited. Fifteen S8 checks
+  written first: 14 failing on main, 1 guard (page weight). Built from the mock-up: /asbuild's main (type sentence, the
+  real receipt of asbuild-demo #3 with its link, glossary, three tiles, the quickstart after the evidence, S9 as one
+  line and a link, the ring redrawn so every word is 16px, A2); the new /asbuild-technical (the mock-up's page; its own
+  share image, sitemap entry, README row); the third pill on the family's three pages; the CSS for these parts, the A2
+  ring rules scoped to AsBuild's ring (AsRecorded's is S10's). Small additions: the site's 44px touch area on three new
+  inline links. Copy overlay: 22 entries, 525 in all. Existing checks changed, not named by the spec (owner's list in the
+  PR): CR-2 M1, CR2-3, CR2-7, CR2-8, CR2-9, CR3-3, CR3-5, CR3-8/CR4-7, E5-S2-6, the one-look check, CR-4 C11; CR-6's own
+  checks of S3, S5 and S7 follow. Full suite: 784 passed, 1 local-only CR5-6.

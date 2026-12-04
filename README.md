@@ -12,6 +12,7 @@ and no build step a visitor depends on. The requirements are locked in the Notio
 | `site/index.html` | The main page and all its text. |
 | `site/tools.html`, `site/asbuild.html`, `site/aschecked.html`, `site/asrecorded.html`, `site/playbook.html`, `site/advisory.html`, `site/about.html` | The pages served as `/tools` (how the three tools fit), `/asbuild`, `/aschecked`, `/asrecorded`, `/playbook`, `/advisory` and `/about`. The header and footer are the same on every page (a check holds them equal). |
 | `site/asbuild-prompt.html`, `site/aschecked-prompt.html`, `site/asrecorded-prompt.html` | Each tool's tested prompt, shown byte for byte as in `docs/cr-4-sources/`, with how to run it. |
+| `site/asbuild-technical.html` | `/asbuild-technical`: how AsBuild is built, its verdict rules, what it protects, its security model and the full test results, for version 0.4.2 (CR-6). |
 | `site/404.html` | The page GitHub Pages shows for an address that does not exist (status 404). It is served at any address, so it names its files from the site root (`/styles.css`); it is left out of the sitemap and search. |
 | `site/styles.css` | Colors, type and layout. Colors are tokens at the top; dark follows the system. |
 | `site/site.js` | The copy-address, copy-prompt and copy-command buttons, closing the header's Tools menu on Escape or an outside click, and the keyboard stops of the scrolling boxes. Every page works fully without it. |

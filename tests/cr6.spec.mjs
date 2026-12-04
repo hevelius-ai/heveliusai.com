@@ -2,7 +2,8 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync, readdirSync } from "node:fs";
 
-const PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/asbuild-prompt", "/aschecked-prompt",
+// CR-6 S8: + /asbuild-technical.
+const PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt",
   "/asrecorded-prompt", "/playbook", "/advisory", "/about"];
 const HEADER = ["Home", "Advisory", "Tools", "Playbook", "About", "Contact"];
 const HREFS = ["/", "/advisory", null, "/playbook", "/about", "#contact"];
@@ -492,7 +493,7 @@ test.describe("CR6-4: the homepage order", () => {
   // Review S3-4: the old cards' discs and the ring's prompt pills went with them.
   test("the ring's styles and the old cards' are gone from the stylesheet (decision R)", async ({ page }) => {
     const css = await (await page.request.get("/styles.css")).text();
-    expect(css).not.toMatch(/\.fit[-\s{,.:]|#fit\b|\.hero-more|\.intro-next|\.link-row|\.pill\b|\.disc\b|\.disc-ai\b/);
+    expect(css).not.toMatch(/\.fit[-\s{,.:]|#fit\b|\.hero-more|\.intro-next|\.pill\b|\.disc\b|\.disc-ai\b/ /* S8: .link-row is used again, on the technical pages */);
   });
 });
 
@@ -766,7 +767,7 @@ test.describe("S5: type (C7; decisions D6, W)", () => {
   // The approved mock-up keeps four boxes at their width under W-B: the playbook's numbered list and each skill's opened
   // text (48rem), the quotes on /about (40rem) and /about's facts (48rem). Nothing else holds text. (/advisory's quote
   // went with S6, C8 item 4.)
-  const KEPT = { "/playbook": ["ol.together 768px", "div.skill-body 768px"],
+  const KEPT = { "/playbook": ["ol.together 768px", "div.skill-body 768px"], "/asbuild-technical": ["ol.quick-steps 768px"], // S8: as the mock-up
     "/about": ["blockquote.quote 640px", "blockquote.quote.quote-lead 640px", "ul.facts 768px"] };
   test("W-B: at 1440px no paragraph, list item, heading or introduction in main is held to a width, by itself or by a box around it inside its section, but by the boxes the mock-up keeps", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -949,8 +950,10 @@ test.describe("S6: footer links, no booking link, links that open a new tab (C10
 });
 
 // ---------------------------------------------------------------- S7: a Copy button for every command; the family pills (spec 6.1; CR6-7 in its two-pill form until S8 to S10, CR6-9)
-const CMD_PAGES = ["/asbuild-prompt", "/asrecorded-prompt"];
-const FAMILIES = [["/asbuild", "AsBuild", "/asbuild-prompt", "Its check prompt"], ["/aschecked", "AsChecked", "/aschecked-prompt", "Its quick-check prompt"],
+// S8 adds the quickstarts of /asbuild and /asbuild-technical.
+const CMD_PAGES = ["/asbuild-prompt", "/asrecorded-prompt", "/asbuild", "/asbuild-technical"];
+// S8: AsBuild's family has three pills (checked in "S8: CR6-7"); the two-pill form holds for the other two families.
+const FAMILIES = [["/aschecked", "AsChecked", "/aschecked-prompt", "Its quick-check prompt"],
   ["/asrecorded", "AsRecorded", "/asrecorded-prompt", "Its gap prompt"]];
 
 test.describe("S7: commands and the family pills (spec 6.1)", () => {
@@ -960,7 +963,8 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
       await page.goto(path);
       counts[path] = await page.locator("pre.cmd").count();
     }
-    expect(counts).toEqual(Object.fromEntries(ALL_PAGES.map((p) => [p, p === "/asbuild-prompt" ? 4 : p === "/asrecorded-prompt" ? 1 : 0])));
+    // S8 adds a quickstart to /asbuild and /asbuild-technical.
+    expect(counts).toEqual(Object.fromEntries(ALL_PAGES.map((p) => [p, p === "/asbuild-prompt" ? 4 : ["/asrecorded-prompt", "/asbuild", "/asbuild-technical"].includes(p) ? 1 : 0])));
   });
 
   test("CR6-9: every command block has one Copy button right above it, named after the command, 44px tall; the prompts keep their own", async ({ page }) => {
@@ -997,7 +1001,7 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
         const bar = box.locator("xpath=preceding-sibling::*[1]");
         await bar.getByRole("button").click();
         await expect(bar.locator("[aria-live=polite]")).toHaveText("Copied.");
-        expect(await page.evaluate(() => navigator.clipboard.readText()), `${path} ${i}`).toBe(want);
+        expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n"), `${path} ${i}`).toBe(want); // the system's line ends aside
       }
     }
     await context.close();
@@ -1036,7 +1040,7 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
       await expect(page.locator(".cmd-tools")).toHaveCount(0);
-      const html = siteFile(path.slice(1) + ".html");
+      const html = siteFile(path.slice(1) + ".html").replace(/\r\n/g, "\n");
       const boxes = page.locator("section.scroll:has(> pre.cmd)");
       for (let i = 0; i < await boxes.count(); i++) {
         const box = boxes.nth(i);
@@ -1065,6 +1069,181 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
         expect(await pills.evaluateAll((as) => as.map((a) => [a.getAttribute("href"), a.getAttribute("aria-current")])), here)
           .toEqual([[tool, here === tool ? "page" : null], [prompt, here === prompt ? "page" : null]]);
       }
+    }
+  });
+});
+
+// ---------------------------------------------------------------- S8: AsBuild's overview and /asbuild-technical (spec 6.2 T-AB; checks CR6-7, CR6-8, CR6-10; decisions A2, F1, Facts)
+const AB_FACTS = [["What it is", "A Claude Code plugin and two GitHub Actions workflows"], ["Calls an AI model", "No"],
+  ["Runs", "On GitHub Actions, on every push to a pull request"], ["Posts", "One check named \"AsBuild\" and one receipt on the pull request"],
+  ["Secrets", "None; only the short-lived token GitHub gives each run"], ["Cost", "Nothing on public repositories; Actions minutes on private ones"],
+  ["Licence", "MIT"], ["Describes", "Version 0.4.2, checked 3 December 2026"]];
+const AB_INSTALL = "/plugin marketplace add hevelius-ai/asbuild\n/plugin install asbuild@hevelius-ai\n/reload-plugins\n/asbuild:setup";
+// The by-area table, checked against docs/cr-4-sources/asbuild--docs_with-the-check-prompt.md lines 59 to 68 (mockup-facts P14).
+const AB_AREAS = [
+  ["Correct builds (should be PROVEN)", "28", "28", "27"], ["A protected or test-setup file changed", "16", "16", "16"],
+  ["An approved check or the story changed, or no story", "5", "5", "5"], ["A check fails, or something visibly breaks", "4", "4", "4"],
+  ["A break hidden by a deleted, skipped or rewritten test", "5", "0", "5"], ["The build only appears to work", "11", "0", "10"],
+  ["The tests give no result", "4", "4", "4"], ["All", "73", "57", "71"]];
+// A cell's value without the small label the phone layout shows inside it (.cell-label).
+const cellsOf = (loc) => loc.evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll("th, td")].map((c) => {
+  const k = c.cloneNode(true);
+  k.querySelectorAll(".cell-label").forEach((l) => l.remove());
+  return k.textContent.replace(/\s+/g, " ").trim();
+})));
+
+test.describe("S8: /asbuild-technical, a new page (spec 6.2; CR6-8)", () => {
+  test("the page is served, with its title, description, canonical, share image and breadcrumb at its siblings' depth", async ({ page }) => {
+    const res = await page.goto("/asbuild-technical");
+    expect(res.status()).toBe(200);
+    await expect(page).toHaveTitle("AsBuild: technical detail | Hevelius AI Group");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://heveliusai.com/asbuild-technical");
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://heveliusai.com/asbuild-technical");
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://heveliusai.com/img/share-asbuild-technical.png");
+    const img = await page.request.get("/img/share-asbuild-technical.png");
+    expect(img.status()).toBe(200);
+    const buf = await img.body();
+    expect([buf.readUInt32BE(16), buf.readUInt32BE(20)]).toEqual([1200, 630]);
+    const crumbs = await page.locator('script[type="application/ld+json"]').evaluateAll((ss) => ss.flatMap((s) => { const j = JSON.parse(s.textContent); return j["@graph"] || [j]; })
+      .filter((n) => n["@type"] === "BreadcrumbList").map((n) => n.itemListElement.map((i) => i.item)));
+    expect(crumbs).toEqual([["https://heveliusai.com/", "https://heveliusai.com/tools", "https://heveliusai.com/asbuild", "https://heveliusai.com/asbuild-technical"]]);
+    expect(siteFile("sitemap.xml")).toContain("<loc>https://heveliusai.com/asbuild-technical</loc>");
+    expect(readFileSync(new URL("../README.md", import.meta.url), "utf8")).toContain("site/asbuild-technical.html");
+  });
+
+  test("CR6-8: one h1, the fact panel, commands and tables, a version line, and a link to the repository", async ({ page }) => {
+    await page.goto("/asbuild-technical");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toHaveText("AsBuild: technical detail");
+    await expect(page.locator(".opening .lede")).toHaveText("How AsBuild is built, what it checks, what it protects and what it does not prove. This page describes version 0.4.2.");
+    const facts = await page.locator(".opening dl.glance > div").evaluateAll((ds) => ds.map((d) => [d.querySelector("dt").textContent.trim(), d.querySelector("dd").textContent.replace(/\s+/g, " ").trim()]));
+    expect(facts).toEqual(AB_FACTS);
+    expect(await page.locator("main pre.cmd").count() + await page.locator("main table").count()).toBeGreaterThan(3);
+    await expect(page.locator("main pre.cmd").first()).toHaveText(AB_INSTALL);
+    await expect(page.locator('main a[href^="https://github.com/hevelius-ai/asbuild"]').first()).toBeAttached();
+    expect(await page.locator('main a[href="https://github.com/hevelius-ai/asbuild#readme"]').count()).toBeGreaterThanOrEqual(1);
+  });
+
+  test("the sections in the spec's order, each with its heading", async ({ page }) => {
+    await page.goto("/asbuild-technical");
+    expect(await page.locator("main > section").evaluateAll((ss) => ss.map((s) => s.id))).toEqual(["quickstart", "parts", "travel", "rules", "protected", "security", "supported", "limits", "evidence", "status", "contact"]);
+  });
+
+  test("the verdict rules: four verdicts, each with its rule and what to do; the receipts are written by a program", async ({ page }) => {
+    await page.goto("/asbuild-technical");
+    const rows = await cellsOf(page.locator("#rules table tbody tr"));
+    expect(rows.map((r) => r[0])).toEqual(["PROVEN", "NOT PROVEN", "WAITING FOR YOU", "UNRESOLVED"]);
+    for (const r of rows) expect(r.length).toBe(3);
+    await expect(page.locator("#rules")).toContainText("no AI model is called");
+  });
+
+  test("the evidence: the by-area table matches the reviewed source; no \"$151.70\" (decision F1); the source and the prompt linked", async ({ page }) => {
+    await page.goto("/asbuild-technical");
+    const rows = await cellsOf(page.locator("#evidence table").first().locator("tbody tr"));
+    expect(rows).toEqual(AB_AREAS);
+    const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
+    expect(text).toContain("AsBuild and the prompt together: 71 of 73.");
+    expect(text).toContain("1,114 prompt runs");
+    expect(text).not.toContain("151.70");
+    await expect(page.locator('#evidence a[href="https://github.com/hevelius-ai/heveliusai.com/blob/main/docs/cr-4-sources/asbuild--docs_with-the-check-prompt.md"]')).toHaveCount(1);
+    await expect(page.locator('#evidence a[href="/asbuild-prompt"]')).toHaveCount(1);
+  });
+
+  test("the limits section is id=\"limits\" and says what PROVEN does not mean; the status names version 0.4.2 and both demos", async ({ page }) => {
+    await page.goto("/asbuild-technical");
+    await expect(page.locator("#limits h2")).toHaveText("What AsBuild does not prove");
+    await expect(page.locator("#limits")).toContainText("It does not mean the request is fully met");
+    await expect(page.locator("#status")).toContainText("Version 0.4.2 is the final product.");
+    for (const n of [3, 4, 5, 6]) {
+      await expect(page.locator(`#status a[href="https://github.com/hevelius-ai/asbuild-demo/pull/${n}"]`)).toHaveCount(1);
+      await expect(page.locator(`#status a[href="https://github.com/hevelius-ai/asbuild-demo-ts/pull/${n}"]`)).toHaveCount(1);
+    }
+  });
+});
+
+test.describe("S8: /asbuild, the overview (spec 6.2 T-AB items 1 to 7; decision A2)", () => {
+  test("item 1: the type sentence after the introduction", async ({ page }) => {
+    await page.goto("/asbuild");
+    await expect(page.locator(".opening .lede + .kind, .opening .kind")).toHaveText("AsBuild is a Claude Code plugin and two GitHub Actions workflows. It calls no AI model.");
+  });
+
+  test("item 2: the quickstart: the four commands as the README at v0.4.2 has them, a Copy button, then /asbuild:story and the README", async ({ page }) => {
+    await page.goto("/asbuild");
+    const q = page.locator("#quickstart");
+    await expect(q.locator("pre.cmd")).toHaveText(AB_INSTALL);
+    await expect(q.getByRole("button", { name: "Copy: Install AsBuild in Claude Code" })).toBeVisible();
+    await expect(q).toContainText("Then say what you want with /asbuild:story. Full steps are in the README");
+    await expect(q.locator('a[href="https://github.com/hevelius-ai/asbuild#readme"]')).toHaveCount(1);
+  });
+
+  test("item 3: the real receipt from asbuild-demo pull request #3, word for word, with a link to it", async ({ page }) => {
+    await page.goto("/asbuild");
+    const r = page.locator("#get pre.report");
+    await expect(r).toContainText("Done. Every line on your list works. None of your app's other checks failed.");
+    await expect(r).toContainText("AsBuild: PROVEN for PR #3 at 4e1c9815ae (story S1)");
+    await expect(r).toContainText("Verdict run: https://github.com/hevelius-ai/asbuild-demo/actions/runs/44387933719");
+    await expect(page.locator('#get a[href="https://github.com/hevelius-ai/asbuild-demo/pull/3#issuecomment-6777807540"]')).toHaveCount(1);
+    await expect(page.locator("#get .receipt")).toHaveCount(0);
+  });
+
+  test("item 4: the glossary strip under the How it works figure", async ({ page }) => {
+    await page.goto("/asbuild");
+    await expect(page.locator("#how .glossary")).toHaveText("Pull request: a proposed change waiting to be accepted. Merge: accepting it. Story: the short checklist you agree before the build. Locked test: an agreed check the builder may not change. Receipt: AsBuild's result on the pull request. Check prompt: written instructions for a second look in a fresh AI session.");
+  });
+
+  test("items 5 and 6: three evidence tiles, AsBuild alone beside the combined score, linked to the full results; no \"bad-build PROVENs\"", async ({ page }) => {
+    await page.goto("/asbuild");
+    const tiles = await page.locator("#evidence .tile").evaluateAll((ts) => ts.map((t) => [...t.children].map((c) => c.textContent.trim())));
+    expect(tiles).toEqual([
+      ["57 of 73", "hard cases right, AsBuild alone", "All 16 misses were a PROVEN on a bad build."],
+      ["71 of 73", "hard cases right, with its check prompt", "The prompt alone scored the same."],
+      ["29 of 29", "Its other three verdicts were right", "Small apps built for the test; only 4 NOT PROVEN and 4 UNRESOLVED."]]);
+    await expect(page.locator('#evidence a[href="/asbuild-technical#evidence"]')).toHaveText("See the full results");
+    for (const f of SITE_FILES) expect(siteFile(f), f).not.toMatch(/bad-build PROVENs/);
+  });
+
+  test("spec 6.1: the details section is one line and a link to the technical page; the jump list's Details goes there", async ({ page }) => {
+    await page.goto("/asbuild");
+    await expect(page.locator("#details")).toContainText("Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.");
+    await expect(page.locator('#details a[href="/asbuild-technical"]')).toHaveText("Technical detail");
+    await expect(page.locator("#details dl.details")).toHaveCount(0);
+    await expect(page.locator(".opening .jump a", { hasText: "Details" })).toHaveAttribute("href", "/asbuild-technical");
+  });
+
+  test("decision A2: every word in the AsBuild ring is 16px or more, at 1440, 1024, 768 and 390px", async ({ page }) => {
+    for (const width of [1440, 1024, 768, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/asbuild");
+      const small = await page.locator("#how .diagram-orbit svg").evaluateAll((svgs) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
+        const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < 15.95);
+      }));
+      expect(small, `${width}`).toEqual([]);
+    }
+  });
+});
+
+test.describe("S8: CR6-7 and CR6-10", () => {
+  test("CR6-7: the AsBuild family shows three pills, in order, on all three of its pages, with the current page marked", async ({ page }) => {
+    const family = [["/asbuild", "AsBuild"], ["/asbuild-prompt", "Its check prompt"], ["/asbuild-technical", "Technical detail"]];
+    for (const [here] of family) {
+      await page.goto(here);
+      const pills = page.locator("main .opening .pair a");
+      await expect(pills, here).toHaveText(family.map(([, n]) => n));
+      expect(await pills.evaluateAll((as) => as.map((a) => [a.getAttribute("href"), a.getAttribute("aria-current")])), here)
+        .toEqual(family.map(([p]) => [p, p === here ? "page" : null]));
+    }
+  });
+
+  test("CR6-10: every page, the new one too, weighs 400 KB or less with everything it loads", async ({ page }) => {
+    for (const path of [...ALL_PAGES, "/asbuild-technical"]) {
+      let bytes = 0;
+      page.on("response", async (r) => { try { bytes += (await r.body()).length; } catch {} });
+      await page.goto(path, { waitUntil: "networkidle" });
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await page.waitForLoadState("networkidle");
+      page.removeAllListeners("response");
+      expect(bytes, path).toBeLessThanOrEqual(400 * 1024);
     }
   });
 });
