@@ -510,3 +510,5 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   on the prompt pages; on the owner's list. L1: the loop's label 14 units up, clear of the loop. L2: twelve pages.
   L3: the receipt's link clear of the box. PARKED: the four-line Copy (as decided); /tools' line linking the three
   technical pages (mock-up line 248) has no story yet: after S10.
+- 2026-12-04: owner: S8-1A (A2's 16 px from 375 px; checked at 375 px, recorded) and S8-2B (the quickstart heading
+  "Install it and agree your first story"; copy entry and check updated). Recorded in docs/cr-6-decisions.md.

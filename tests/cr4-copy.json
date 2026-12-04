@@ -3307,8 +3307,8 @@
    "page": "/asbuild",
    "section": "QS",
    "key": "cr6:S8",
-   "text": "Start in a few minutes",
-   "source": "spec 6.2 T-AB item 2; decision QS (after the evidence)"
+   "text": "Install it and agree your first story",
+   "source": "spec 6.2 T-AB item 2; decision QS (after the evidence); owner S8-2B (no time claim)"
   },
   {
    "page": "/asbuild",

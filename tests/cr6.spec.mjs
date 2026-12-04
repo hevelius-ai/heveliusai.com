@@ -1172,6 +1172,7 @@ test.describe("S8: /asbuild, the overview (spec 6.2 T-AB items 1 to 7; decision 
     expect(await page.locator("main > section").evaluateAll((ss) => ss.map((s) => s.id)))
       .toEqual(["why", "how", "get", "when", "with", "limits", "evidence", "quickstart", "details", "contact"]);
     const q = page.locator("#quickstart");
+    await expect(q.locator("h2")).toHaveText("Install it and agree your first story"); // owner S8-2B: no time claim
     await expect(q.locator("pre.cmd")).toHaveText(AB_INSTALL);
     await expect(q.getByRole("button", { name: "Copy: Install AsBuild in Claude Code" })).toBeVisible();
     await expect(q).toContainText("Then say what you want with /asbuild:story. Full steps are in the README");
@@ -1212,8 +1213,9 @@ test.describe("S8: /asbuild, the overview (spec 6.2 T-AB items 1 to 7; decision 
     await expect(page.locator(".opening .jump a", { hasText: "Details" })).toHaveAttribute("href", "/asbuild-technical");
   });
 
-  test("decision A2: every word in the AsBuild ring is 16px or more, at 1440, 1024, 768 and 390px", async ({ page }) => {
-    for (const width of [1440, 1024, 768, 390]) {
+  // Owner S8-1A (4 Dec 2026): from 375px wide; below it the phone drawing's smallest words are 13.5 to 16px.
+  test("decision A2 and S8-1A: every word in the AsBuild ring is 16px or more, at 1440, 1024, 768, 390 and 375px", async ({ page }) => {
+    for (const width of [1440, 1024, 768, 390, 375]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/asbuild");
       const small = await page.locator("#how .diagram-orbit svg").evaluateAll((svgs) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
