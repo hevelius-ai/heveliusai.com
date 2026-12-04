@@ -1,11 +1,11 @@
 # The two prompts, as tested
 
-Two prompts for an AI model, tested beside AsRecorded on its first real record. What they did in the tests, and when to use each, is in [Using AsRecorded with the gap prompt](../docs/with-the-gap-prompt.md).
+Two prompts for an AI model, tested beside AsRecorded on its first real record. What they did in the tests, and when to use each, is in [Using AsRecorded with the gap prompt](asrecorded--docs_with-the-gap-prompt.md).
 
 | File | What it asks the model | When to use it |
 | --- | --- | --- |
-| [gap-prompt.md](gap-prompt.md) (prompt S) | Read the tool's `record.json` and answer only what the record cannot show, in `gaps.json` | Beside the tool, for the questions the record cannot show but GitHub can |
-| [full-prompt.md](full-prompt.md) (prompt F) | Write the whole record itself (`changes.csv`) and the same answers (`gaps.json`), with no tool | Only where the tool cannot be installed; run the tool later, where possible, to check it |
+| [gap-prompt.md](asrecorded--prompts_gap-prompt.md) (prompt S) | Read the tool's `record.json` and answer only what the record cannot show, in `gaps.json` | Beside the tool, for the questions the record cannot show but GitHub can |
+| [full-prompt.md](asrecorded--prompts_full-prompt.md) (prompt F) | Write the whole record itself (`changes.csv`) and the same answers (`gaps.json`), with no tool | Only where the tool cannot be installed; run the tool later, where possible, to check it |
 
 Each file holds the prompt exactly as tested, byte for byte, and nothing else. AsRecorded itself does not use them: the tool never calls an AI model when it runs.
 

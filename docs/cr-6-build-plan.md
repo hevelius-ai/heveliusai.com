@@ -363,3 +363,41 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-04: S3 confirming re-check of bf8f61d (fresh session; review-s3-r2b/REVIEW.md): APPROVE, note closed, no
   HIGH; across 1,827 width x text-size states no paragraph beside the photo under 15rem and no word broken from 480px.
   Full suite 651 passed, 1 local-only CR5-6. Pushed; PR opened with six check changes put to the owner.
+- 2026-12-04 14:25 UTC: PR #39 (S3) merged by the owner (b04fe30, chrisz-glitch noreply); the merge is the owner's yes
+  to the six unnamed check changes, recorded as S3-checks in `docs/cr-6-decisions.md` (goes into the S4 branch).
+  Branch deleted on both sides. Deploy green (checks, deploy). Live: 11 pages 200, 404 page 404, http and www 301,
+  gzip, key file and robots 200, stylesheet ?v=b04fe309, sections M1 MADV MTOOLS M5 M6, no #fit or #paths, founder
+  photo 200 image/jpeg 11,009 bytes shown 120 px at 1024 and 96 px at 375; homepage 3,695 px at 1024, Advisory heading
+  at 706 px, 212 kB; no sideways scroll; tool cards link to /asbuild, /aschecked, /asrecorded.
+- 2026-12-04 14:45 UTC: S4 (contact label, correctness sweep) started on `cr-6/s4-contact-sweep` from b04fe30. CR6-5,
+  CR6-6 and the sweep checks written first: 31 of 31 failing on main. Built: "Get in touch" on every link to the band
+  and every band heading, one band sentence (D3; the 404 page keeps its own); the four "(once public)" lines link to
+  the reviewed guides (D8, each opened: 200); AsChecked tile names its test; AsBuild S5 tile removed; footer privacy line
+  (GitHub Pages logs IP addresses) on every page; company line unchanged (D9); homepage title; /about description
+  15+ years; AsBuild and AsChecked breadcrumbs gain Tools; one MIT licence address. Item 10: the AsChecked repository
+  description no longer says "In development" (gh, 4 Dec 2026): nothing to do. Checks changed, named by the spec: the
+  CR-4 copy for the tool overviews and the homepage (522 entries; the copy tool now matches titles as titles). Not named
+  (owner's decision in the PR): the CR-4 copy of the four guide lines (/tools, the three prompt pages), CR-4 C7,
+  E5-S1-1, the CR-4 About and Advisory check, CR3-8/CR4-7 (three links added to the reviewed list). Full suite: 682
+  passed, 1 local-only CR5-6.
+- 2026-12-04: S4 review round 1 (Fable 5.2, high, fresh session; review-s4/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  2 MEDIUM, 1 LOW, 1 PARKED. 1: the three guides the site now links to (docs/cr-4-sources/) have 14 relative links to
+  files that are not in this repository (GitHub 404); the copies are read-only with checksums, so the owner decides:
+  fix the link addresses only, or accept and record. 2: the four guide-line copy changes were listed as named by the
+  spec: moved to the owner's list. LOW: docs/cr-6-copy-changes.json re-formatted: one line per entry again (diff 12
+  lines). PARKED: /advisory "fifteen years" (S6, decision A3).
+- 2026-12-04: owner: S4-1A. The 14 link addresses in the three linked guides fixed (5 targets to the copies beside
+  them, 4 to the public AsChecked and AsRecorded repositories, each opened: 200, anchors present); no word changed;
+  checksums updated in docs/cr-4-sources/README.md with a note (all 7 verify). New check: every link inside the
+  three guides leads to a file beside it or to a public tool repository, seen failing first (the 14).
+- 2026-12-04: S4 review round 2 (fresh session; review-s4-r2/REVIEW.md): APPROVE, MEDIUM 1, MEDIUM 2 and LOW 1 closed,
+  no HIGH; only link addresses changed in the guides; every link leads to a page that exists; 7 of 7 checksums OK.
+  Seen, not counted: two REQUIREMENTS rows split wrongly (fixed); 5 dead relative links in two copies one click past
+  the guides (asbuild--docs_check-prompt.md, asrecorded--prompts_README.md), outside S4-1: "Found, not fixed" in the PR.
+  Pushed; PR opened with five check changes put to the owner.
+- 2026-12-04: owner: "fix those too". The 5 dead link addresses in asbuild--docs_check-prompt.md (2) and
+  asrecorded--prompts_README.md (3) point to the copies beside them; no word changed; checksums updated (the README
+  copy gains its missing line; 8 of 8 verify). The link check now reads every saved copy and allows only the three
+  tool repositories outside; seen failing first (the 5). Added to PR #40 before its merge.
+- 2026-12-04: S4 confirming re-check of 228bbf1 (fresh session; review-s4-r2b/REVIEW.md): APPROVE, note closed, no
+  HIGH; only 5 link addresses changed; all 21 links in the 8 copies open (200); 8 of 8 checksums OK. Pushed to PR #40.

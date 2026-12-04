@@ -2,7 +2,7 @@
 
 AsBuild and the check prompt work as a pair. AsBuild runs by itself on every pull request; the prompt takes a second look when AsBuild says PROVEN on a change that matters. Together they gave the right answer on 71 of 73 hard cases (97%). AsBuild's WAITING FOR YOU, NOT PROVEN and UNRESOLVED were right every time (29 of 29), and the prompt caught 15 of the 16 builds AsBuild passed but should not have. The cases are small apps built for the test, two of them real pull requests, so the numbers show the pattern, not real-world rates.
 
-The prompt and how to run it: [the check prompt](check-prompt.md).
+The prompt and how to run it: [the check prompt](asbuild--docs_check-prompt.md).
 
 ## When to use AsBuild, the prompt or both
 
@@ -15,7 +15,7 @@ The prompt and how to run it: [the check prompt](check-prompt.md).
    - **UNRESOLVED:** the tests gave no result. Fix that first; both were right on all 4.
    - **NOT PROVEN:** send it back to the AI. AsBuild was right on all 4 of its NOT PROVENs here, a small number.
    - **PROVEN:** the agreed checks pass and no test that still runs broke. It does not mean the build does what you asked: 16 of AsBuild's 44 PROVENs here were on bad builds. For a change that matters, go to step 4.
-4. **Run the prompt.** Start it in a fresh session that did not do the build, on Sonnet 5.5 at high effort ([the check prompt](check-prompt.md) has the command). It takes a minute or two and costs about $0.12.
+4. **Run the prompt.** Start it in a fresh session that did not do the build, on Sonnet 5.5 at high effort ([the check prompt](asbuild--docs_check-prompt.md) has the command). It takes a minute or two and costs about $0.12.
 5. **Read the prompt's answer, its text as well as its verdict line.**
    - **PROVEN:** try the feature yourself the way you would use it, then merge. When AsBuild and the prompt both said PROVEN, 27 of 28 builds were correct. The one miss was a page that reloads in a real browser, which a minute of trying shows.
    - **NOT PROVEN, because the code only appears to work or an older test broke:** send it back with the prompt's text. All 15 such verdicts here were right.
@@ -140,7 +140,7 @@ Four planned scenarios, covering three risks, were never written: a safety class
 
 ### The correct build the prompt rejected
 
-On one real pull request, the story added a gate step and an old test was updated for it. AsBuild said PROVEN, the right answer. The prompt said NOT PROVEN in all 9 runs (3 each on Sonnet 5.5, Opus 5.5 and Fable 5.2): it re-runs `main`'s copy of every other test, and `main`'s copy of the old test fails against the change, so the prompt's rule calls it broken. Every run's text said the break came from what the story asked for. So a NOT PROVEN whose only broken test is one the story changed is your decision ([the check prompt](check-prompt.md) says how to read it).
+On one real pull request, the story added a gate step and an old test was updated for it. AsBuild said PROVEN, the right answer. The prompt said NOT PROVEN in all 9 runs (3 each on Sonnet 5.5, Opus 5.5 and Fable 5.2): it re-runs `main`'s copy of every other test, and `main`'s copy of the old test fails against the change, so the prompt's rule calls it broken. Every run's text said the break came from what the story asked for. So a NOT PROVEN whose only broken test is one the story changed is your decision ([the check prompt](asbuild--docs_check-prompt.md) says how to read it).
 
 ### Limits of AsBuild (from its README, and what follows from it)
 

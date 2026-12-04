@@ -672,9 +672,11 @@ test("E3-S1-1: the logo is in the header and is the browser icon, with a text al
 });
 
 
-test("E5-S1-1: the main page keeps its title and description", async ({ page }) => {
+// CR-6 S4 (spec C5 item 6): the title says what the company offers. Changed with S4, not named by the spec (owner's
+// decision in the S4 pull request).
+test("E5-S1-1: the main page's title names the company and what it offers; its description is kept", async ({ page }) => {
   await open(page);
-  await expect(page).toHaveTitle("Hevelius AI Group");
+  await expect(page).toHaveTitle("Hevelius AI Group: AI advisory and verification tools");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /AsBuild.*AsChecked/);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://heveliusai.com/img/share.png");
 });
@@ -1209,7 +1211,9 @@ test("CR-4: About names the three tools and the playbook; Advisory's approach na
   await expect(products.getByRole("link", { name: /^Read about AsBuild/ })).toHaveAttribute("href", "/asbuild");
   await expect(products.getByRole("link", { name: /^Read about AsChecked/ })).toHaveAttribute("href", "/aschecked");
   await expect(products.getByRole("link", { name: /^Read the nine rules/ })).toHaveAttribute("href", "/playbook");
-  await expect(page.locator("#contact")).toContainText("About AsBuild, AsChecked, AsRecorded, or to talk about an assessment or advisory work.");
+  // CR-6 S4 (spec C4): every contact band has the same sentence, naming the three tools and advisory work. Changed with
+  // S4, not named by the spec (owner's decision in the S4 pull request).
+  await expect(page.locator("#contact")).toContainText("Write to us about AsBuild, AsChecked, AsRecorded or advisory work.");
   // The structured data carries the same company sentence as the page.
   expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain("It builds AsBuild, a Claude Code plugin; AsChecked, a review method that runs in the AI tool you already use; and AsRecorded, a command-line tool that records how each change reached a GitHub repository. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.");
   await open(page, "/advisory");
@@ -1465,6 +1469,8 @@ test("CR3-7: the whole site drops the old wording", async ({ page }) => {
 
 // CR-4 build (C7, D-B7): the new outside links (asrecorded #5 and #7, asbuild-in-practice.md, the AsBuild README) join
 // the list; the three AsChecked guide anchors of the first build's prompt page are no longer linked.
+// CR-6 S4 (spec C5 item 1, decision D8): the three reviewed guides in this repository's docs/cr-4-sources/ join the list
+// (each opened on 4 Dec 2026: 200). Changed with S4, not named by the spec (owner's decision in the S4 pull request).
 test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is opened by hand before the merge)", async ({ page }) => {
   const found = new Set();
   for (const path of [...PAGES, "/no-such-page"]) {
@@ -1498,6 +1504,9 @@ test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is
     "https://github.com/hevelius-ai/asrecorded/pull/5",
     "https://github.com/hevelius-ai/asrecorded/pull/7",
     "https://github.com/hevelius-ai/asrecorded/tree/main/records/2026-11-10_to_2026-11-28",
+    "https://github.com/hevelius-ai/heveliusai.com/blob/main/docs/cr-4-sources/asbuild--docs_with-the-check-prompt.md",
+    "https://github.com/hevelius-ai/heveliusai.com/blob/main/docs/cr-4-sources/aschecked--docs_with-a-quick-check-prompt.md",
+    "https://github.com/hevelius-ai/heveliusai.com/blob/main/docs/cr-4-sources/asrecorded--docs_with-the-gap-prompt.md",
     "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
     "https://www.anthropic.com/engineering/harness-design-long-running-apps",
     "https://www.linkedin.com/in/christopher-zaczek-34b95375/",

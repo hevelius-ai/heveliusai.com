@@ -38,6 +38,17 @@
   { "story": "S3", "add": true, "page": "/", "section": "MTOOLS", "text": "A program on GitHub checks each change against tests you approved, before you merge. You get a receipt.", "source": "spec C3" },
   { "story": "S3", "add": true, "page": "/", "section": "MTOOLS", "text": "Your own AI model reads the whole project, read-only, and lists what a professional would fix first.", "source": "spec C3" },
   { "story": "S3", "add": true, "page": "/", "section": "MTOOLS", "text": "A program reads GitHub's history and records how each change got in: who built it, who let it in, what checked it.", "source": "spec C3" },
-  { "story": "S3", "add": true, "page": "/", "section": "MTOOLS", "text": "How the three fit", "source": "spec C3" }
+  { "story": "S3", "add": true, "page": "/", "section": "MTOOLS", "text": "How the three fit", "source": "spec C3" },
+
+  { "story": "S4", "key": "asbuild.S5.tile", "remove": true, "source": "spec C5 item 3: the S5 tile repeated S8's 71 of 73" },
+  { "story": "S4", "key": "aschecked.S8.t2", "text": "39 of 39 runs\nfound the most serious problem. 9 runs, 3 correct apps: no false alarm.\nIn the comparison with a plain prompt: 13 sample apps with planted problems, 3 rounds each.", "source": "spec C5 item 2" },
+  { "story": "S4", "key": "hub.T8.links", "text": "The full results on GitHub: AsBuild · AsChecked · AsRecorded", "source": "spec C5 item 1, decision D8" },
+  { "story": "S4", "key": "bprompt.P4.other", "text": "The terminal command (the tested route) · The full guide on GitHub", "source": "spec C5 item 1, decision D8" },
+  { "story": "S4", "key": "cprompt.P4.other", "text": "The full guide on GitHub", "source": "spec C5 item 1, decision D8" },
+  { "story": "S4", "key": "rprompt.P4.other", "text": "The full guide on GitHub", "source": "spec C5 item 1, decision D8" },
+
+  { "story": "S4", "fixed": true, "kind": "title", "page": "/", "text": "Hevelius AI Group", "remove": true, "source": "spec C5 item 6" },
+
+  { "story": "S4", "add": true, "kind": "title", "page": "/", "section": "head", "text": "Hevelius AI Group: AI advisory and verification tools", "source": "spec C5 item 6" }
  ]
 }
