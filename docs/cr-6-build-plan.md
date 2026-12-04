@@ -390,3 +390,8 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   them, 4 to the public AsChecked and AsRecorded repositories, each opened: 200, anchors present); no word changed;
   checksums updated in docs/cr-4-sources/README.md with a note (all 7 verify). New check: every link inside the
   three guides leads to a file beside it or to a public tool repository, seen failing first (the 14).
+- 2026-12-04: S4 review round 2 (fresh session; review-s4-r2/REVIEW.md): APPROVE, MEDIUM 1, MEDIUM 2 and LOW 1 closed,
+  no HIGH; only link addresses changed in the guides; every link leads to a page that exists; 7 of 7 checksums OK.
+  Seen, not counted: two REQUIREMENTS rows split wrongly (fixed); 5 dead relative links in two copies one click past
+  the guides (asbuild--docs_check-prompt.md, asrecorded--prompts_README.md), outside S4-1: "Found, not fixed" in the PR.
+  Pushed; PR opened with five check changes put to the owner.
