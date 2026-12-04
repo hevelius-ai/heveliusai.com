@@ -141,3 +141,14 @@ From the owner's PDF "The Hevelius playbook: three skills for building with AI a
 
 The lede, description, share description and structured data keep "three skills that an agent loads at the start of
 every session" (owner, M3, 3 Dec 2026).
+
+## CR-6: the redesign and the technical pages (4 Dec 2026)
+
+The design is the owner-approved mock-up (docs/cr-6-build-plan.md, docs/cr-6-decisions.md); the words and values are in
+docs/cr-6-redesign-spec.md. Checks are in tests/cr6.spec.mjs unless named otherwise. Each story adds its rows.
+
+| Id | Requirement | How it is checked |
+| --- | --- | --- |
+| CR6-3 (S1, C2) | Header on every page: Home, Advisory, Tools, Playbook, About, then Contact as a button at the right end; "Main" gone from the header, the logo name, the breadcrumbs and the 404 page; at 375 x 812 the header is 110px tall or less; on phones the five links share one row and Contact sits beside the logo (decision H); keyboard order Home to Contact; every link works with scripts off | Item texts and addresses on all pages and the 404 page; header height at 375; rows and positions at 320 to 430; one row from 1024; Tab order at 375 and 1280; links clicked with scripts off |
+| CR3-2 (changed by C2) | The header links in the new order | NAV_TEXT and NAV_ITEMS in tests/site.spec.mjs, ITEMS in tests/cr4-build.spec.mjs |
+| Consistency (changed, owner 4 Dec 2026) | The Contact button in the header is its own kind of element ("header button"), the same on every page; the other header links stay one kind | tests/site.spec.mjs, Consistency: one look across all pages |

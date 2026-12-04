@@ -1,0 +1,309 @@
+# CR-6 build plan (draft for the owner): heveliusai.com re-design and tool-page depth
+
+Draft, 3 December 2026. Sources: `cr-6-handover.md`, `cr-6-redesign-spec.md` and `sources\` in this folder. Builder:
+Opus 5.5. Skills: `engineering-playbook`, `engineering-build-loop`, `user-walkthrough-qa` (and `www-building` only if
+the owner says so, see W1). Times UTC in records.
+
+Nothing is built and nothing is changed in any repository until the owner answers section 3. Once answered, this file
+moves to `docs/cr-6-build-plan.md` on the S1 branch, beside the handover and the spec (the handover's first step), and
+from then on it is the control file: decisions, merge order, open items, log.
+
+## 1. What I checked before writing this
+
+- The spec was written against `2cbfc72`. That is `origin/main` today (PR #36, CR-5). My local `main` was 9 commits
+  behind; it is now fast-forwarded to `2cbfc72`. No open pull requests.
+- Site: 12 pages in `site/`, header and footer identical on each. Tests: `tests/site.spec.mjs`,
+  `tests/cr4-build.spec.mjs`, `tests/cr5-playbook.spec.mjs`, copy held by `tests/cr4-copy.json`.
+- Spec numbers I re-measured: `emblem.svg` is 252,086 bytes (matches). "once public" appears on 4 pages (matches C5).
+- D4's meaning, from `hevelius-ai/asrecorded` `docs/asbuild-in-practice.md` (read-only): the four build pull requests
+  got PROVEN at 6 + 3 + 3 + 4 = 16 heads. So "16 heads" means the 16 pushed versions AsBuild judged. The spec's default
+  reading is right.
+- No project skill or `CLAUDE.md` exists for this repository. CR-5 used its build plan as the record; I do the same.
+
+## 2. "Done" and budget
+
+"Done" (handover section 2, unchanged):
+
+1. On the homepage, a visitor sees what the company does and a button inside the first screen, at 1024 x 768 and at
+   375 x 812, and the Advisory heading starts inside the second screen.
+2. Each tool has an overview with a real output and a copyable quickstart, and a "Technical detail" page with its
+   parts, rules, protections, limits and evidence, reached from the pill row.
+3. `npm run check` is green, every page stays under 400 KB, and every sentence on the site is true on the day of the
+   merge.
+
+Proposed budget (the owner sets it, decision B):
+
+| Story | Agent hours | Notes |
+| --- | --- | --- |
+| Set-up: copy docs, decisions recorded, spec design review | 2 | One Fable review of the whole spec before S1 |
+| S1 Header | 3 | 12 pages, phone layout, 3 test files |
+| S2 Homepage opening | 3 | Navy band, emblem, buttons |
+| S3 Homepage order | 4 | Biggest homepage change; moves `#fit` to `/tools` |
+| S4 Contact label, correctness sweep | 3 | 10 sweep items, all pages |
+| S5 Rhythm and type | 3 | Site-wide CSS; consistency checks |
+| S6 Advisory, About, footer, booking, links | 4 | Draft Q&A answers for the owner |
+| S7 Copy button, third pill | 2 | `site.js`, 9 pages |
+| S8 AsBuild technical page | 5 | The template for S9 and S10 |
+| S9 AsChecked technical page | 4 | |
+| S10 AsRecorded technical page | 4 | |
+| Walkthrough and close | 2 | |
+| **Total (S1 to S10)** | **39** | S11 and S12 are not in this figure (section 3, W2 and S12) |
+
+Owner time: about 4 hours (decisions, one look at screenshots per story, 10 merges, own try). Calendar: 5 working
+days. Proposed hard stop: 50 agent hours. If time runs short, the handover's own cut applies: ship S1 to S4 and S8, and
+park the rest.
+
+## 3a. Decided (owner, 3 Dec 2026)
+
+| Id | Decision |
+| --- | --- |
+| D0 | D0-1: build |
+| W1 | W1-A: no `www-building` picker or briefs; the spec is the design; its truth rules and full-text wording questions stay |
+| W2 | W2-A: S11 parked; the tool repositories are only read |
+| W3 | W3-A: "Home" stays visible on phones; measure the header against 110 px at 375 px |
+| B | Budget ok as proposed (39 agent hours for S1 to S10, hard stop 50) — to be re-agreed for the mock-up, section 3b |
+| Gate | **Nothing is built until the owner approves the final design, and the owner sees a full mock-up before that approval.** No branch, commit or pull request in the site repository before then. |
+
+| D1 | D1-M: the mock-up shows both (detailed emblem / simplified mark, each on the navy band); decided on the mock-up |
+| D2 | D2-A: no price, no durations |
+| D3 | D3-A: keep "We reply by email." |
+| D4 | D4-B: "AsBuild said PROVEN on all 16 versions of its four builds that it judged." |
+| D5 | D5-A: no booking link |
+| D6 | D6-M: the mock-up shows both label fonts; decided on the mock-up |
+| D7 | D7-B: account names replaced by their role ("an agent account", "the owner's account") |
+| D8 | D8-A: link to the reviewed copies in `docs/cr-4-sources/` |
+| D9 | D9-B: footer company line unchanged |
+| M | Mock-up budget ok: total now about 45 agent hours (was 39), hard stop 56 (was 50) |
+| Small | All five smaller inputs take their defaults |
+
+Decided 3 Dec 2026 by the owner in chat.
+
+## 3b. Design gate: the full mock-up
+
+- **What it is.** A complete copy of the site with every CR-6 change in place (S1 to S10, with the owner's D1 to D9
+  answers), in a design folder outside the repository (`Desktop\Hevelius\cr6-2026-12-03\mockup\`). Not a branch, not
+  a pull request, not published to heveliusai.com.
+- **What the owner sees.** Every page, viewable in the browser pane, plus screenshots at 1440, 1024 and 375 wide in
+  light and dark; the measured numbers ("done" line 1, header height, homepage height, page weights); a list of every
+  changed text, old and new in full; the filled `[[REPO: ...]]` facts with their sources.
+- **Then.** An independent design review of the mock-up (Fable 5.2, high, fresh read-only session); findings fixed;
+  the owner approves the final design. Only then does S1 start, and each story's pull request carries over the
+  approved mock-up's pages for that story, with its checks written first.
+- **Cost.** About 12 agent hours. The build then reuses the mock-up's pages, saving about 6. Total was 39 agent hours,
+  now about 45; hard stop was 50, proposed 56. This is more than the usual design time box (a fifth of the build), so
+  it needs the owner's yes.
+
+## 3. 🔴 Decisions for the owner (D0, W1 to W3 and B answered: see 3a)
+
+Answer in one line, for example: `D0-1, W1-B, W2-A, W3-A, B ok, D1 yes, D2 default, ... D9 yes`. Anything not answered
+takes the default shown.
+
+**D0. Build or no-code (asked once per release).** The no-code option would be to publish the spec's tool-page texts as
+documents in the repository and link them, and leave the homepage as it is. It covers none of "done" line 1 and only
+part of line 2 (no pill row, no copy button). Cost about 3 hours. The build covers all three lines for about 39 hours.
+D0-1 build / D0-2 no-code. Lean: **D0-1 build**.
+
+**W1. Which process.** The memory from CR-4 says site work follows `www-building` fully (research, a structure picker,
+the owner writes the copy from briefs). For CR-5 you set that aside ("just use other skills"), and today you named
+the same three skills. CR-6's spec already fixes the structure and most words, and much of its copy is taken from your
+product documents.
+- W1-A: no `www-building` steps 1 to 5. The spec is the design. Keep its truth rules: every number checked against its
+  source before publishing, and wording questions shown with the full current and new text.
+- W1-B: run `www-building` fully (picker and briefs per page) before building. Adds about 8 to 12 hours and moves the
+  first PR by 2 to 3 days.
+- Lean: **W1-A**. Either way you see screenshots of every story before its pull request (your 1 Dec rule: never ship a
+  design you have not seen).
+
+**W2. S11, the one-line links in the tool READMEs.** Your rule of 29 Nov: AsBuild, AsChecked and AsRecorded are
+finalized; nothing is added to them without your approval of that exact change. S11 opens one pull request in each
+of `asbuild`, `aschecked`, `asrecorded` (and checks `asbuild-demo`, `asbuild-demo-ts`).
+- W2-A: park S11. I only read those repositories. Default.
+- W2-B: approve S11 now. I would still show you each README line before opening anything.
+- Lean: **W2-A**.
+
+**W3. "Home" hidden on phones (spec C2).** The spec hides the "Home" link below 40 rem. Your 1 Dec rule: the phone
+shows the same content as desktop, nothing hidden. Hiding it also breaks two checks the spec does not name as changes
+(`tests/site.spec.mjs` line 1619, "all six links on screen"; the header list in `tests/cr4-build.spec.mjs`).
+- W3-A: keep "Home" visible on phones; row two becomes Home, Advisory, Tools, Playbook, About. I measure whether the
+  header still fits in 110 px at 375 px. If it does not, I bring you the measured height and two layouts.
+- W3-B: hide "Home" on phones as the spec says, and approve changing those two checks.
+- Lean: **W3-A**.
+
+**B. Budget.** 39 agent hours for S1 to S10, hard stop 50; about 4 owner hours; 5 working days. Reply "B ok" or your
+figures.
+
+**The nine decisions from the handover** (each with its default; my lean in brackets):
+
+| Id | Question | Default | Lean |
+| --- | --- | --- | --- |
+| D1 | Replace the simplified mark in the homepage opening with the detailed emblem on a navy band? | Yes | Yes |
+| D2 | `/advisory`: a price, a "from" figure or durations? | No price, no durations | Default |
+| D3 | Reply time in the contact band | Keep "We reply by email." | Default, unless you will keep a time every time |
+| D4 | Plain words for "PROVEN at all 16 heads" | Leave as it is | Reword (see below) |
+| D5 | "Book a 30-minute call" link, and to which address? | Leave out | Default unless you have a booking page |
+| D6 | Labels from IBM Plex Mono to IBM Plex Sans 600, uppercase, site-wide | Leave as they are | Yes |
+| D7 | Show the two GitHub account names in the sample record rows | Show them | Default (the record is public) |
+| D8 | Link the three prompt-results documents in this repository, or publish them in the product repos | Link here | Default (also keeps W2) |
+| D9 | Footer: "Hevelius AI Group LLC, Naples, Florida, USA." | Leave as it is | Yes, if Naples is correct |
+
+D4 in full. The bullet now:
+
+> AsRecorded was built with AsBuild: PROVEN at all 16 heads of its four builds. The independent review still found
+> real defects after one of them. The notes
+
+D4-A (spec default):
+
+> AsRecorded was built with AsBuild: AsBuild said PROVEN on every one of the 16 pushed versions of its four builds.
+> The independent review still found real defects after one of them. The notes
+
+D4-B (more exact: one pushed commit, a8e2d6d, was never judged because it went up with two later commits):
+
+> AsRecorded was built with AsBuild: AsBuild said PROVEN on all 16 versions of its four builds that it judged. The
+> independent review still found real defects after one of them. The notes
+
+Lean: **D4-B**; source: `asbuild-in-practice.md` lines 22 to 37 (6 + 3 + 3 + 4 heads).
+
+**The smaller owner inputs** (default used until you answer):
+
+| Where | Question | Default |
+| --- | --- | --- |
+| Handover 3 | Copy the four product PDFs into `docs/cr-6-sources/` of the public repository? | No |
+| C8.1 | One sentence: who the advisory is for, and who it is not for | Leave out |
+| C8.2 | Is the first call free, and how long? | Say only "and arrange a first call" |
+| C9 | Years for each career entry on `/about`, matching LinkedIn exactly | Leave out |
+| T-AB | Offer the AsBuild product description PDF as a download? | No |
+
+## 4. How every story runs
+
+The same loop for S1 to S10, one branch and one pull request per story, in the handover's order, one at a time
+(every story touches the shared header or footer or `styles.css`, so parallel tracks would collide):
+
+1. Branch from `main` (`cr-6/s<n>-<short-name>`). Fill the story's `[[REPO: ...]]` items by reading the named file or
+   repository read-only; record each with the commit or tag read.
+2. Write the story's checks first (spec section 7 ids, plus any the story needs), run them, and record that they fail.
+   Change only the existing checks the spec names for that story; any other check change is your decision.
+3. Build. Local: `npm run validate`, the tests for the changed pages, then `npm run check` in full.
+4. Screenshots for you: 1440, 1024 and 375 wide, light and dark, of every changed page.
+5. Independent review: Fable 5.2 at high effort, in a fresh read-only session, briefed with the checklist, the scope,
+   the decisions and the known issues, nothing about what was hard. At most three rounds; HIGH and MEDIUM block.
+6. Pull request: what changed, the checks changed and why, the placeholders filled and from where, the measured
+   numbers, the review rounds, "Found, not fixed". CI is the verdict. You merge.
+7. After the merge: `docs/publish-checklist.md`, `lastmod` for every changed page, the live page on a phone and a
+   desktop in both schemes, branch deleted, this file updated.
+
+Every number on a new page is checked against its named source on merge day (the spec names the source for each
+table). Where a product document and the repository on `main` disagree, the repository wins and I report the
+difference to you rather than choosing silently.
+
+## 5. The stories
+
+| # | Story | Spec | Checks added (spec 7) | Existing checks changed (named in the spec) |
+| --- | --- | --- | --- | --- |
+| S1 | Header: Home, new order, Contact button, compact phone layout | C2 | CR6-3 | CR3-2 header list (`site.spec.mjs` NAV_TEXT and NAV_ITEMS; `cr4-build.spec.mjs` ITEMS) |
+| S2 | Homepage opening: navy band, emblem, lede, two buttons | C1 | CR6-1, CR6-2 | E2-S1-1, E3-S1-1, CR-4 copy (eyebrow, lede, "Talk to us"), opening consistency |
+| S3 | Homepage order: Advisory second with founder strip, compact Tools, `#fit` to `/tools`, `#paths` out, D4 | C3 | CR6-4 | CR-4 copy for the homepage |
+| S4 | One contact label; correctness sweep (10 items) | C4, C5 | CR6-5, CR6-6 | CR-4 copy where labels change |
+| S5 | Section rhythm and type, site-wide | C6, C7 | (consistency checks) | Consistency: labels, `h3`, section padding |
+| S6 | `/advisory`, `/about`, footer links, booking link, link hygiene | C8 to C11, C13 | footer links on all pages | none expected |
+| S7 | Copy button for every `pre.cmd`; third pill on the tool families | 6.1 | CR6-7 (two-pill form until S8 to S10), CR6-9 | none |
+| S8 | AsBuild overview changes and `/asbuild-technical` | T-AB | CR6-8, CR6-10 | CR-4 copy for `/asbuild` |
+| S9 | AsChecked overview changes and `/aschecked-technical` | T-AC | CR6-8 | CR-4 copy for `/aschecked` |
+| S10 | AsRecorded overview changes and `/asrecorded-technical` | T-AR | CR6-8 | CR-4 copy for `/asrecorded` |
+| S11 | One-line links in the tool READMEs | C12 | in those repos | parked unless W2-B |
+| S12 | `favicon.ico`, `security.txt`, AVIF photo, `docs/design.md` | C14, C15 | | only with your yes; not in the budget |
+
+S6's Q&A answers (C8.3) are drafted only from sentences already on `/advisory` and `/about`, and shown to you in full
+before they are published.
+
+S7 adds the third pill only once its technical page exists, or the pill would point to a missing page. So S7 builds
+the Copy button and the pill markup's place; S8, S9 and S10 each add their family's third pill with their page.
+
+Each new page (S8 to S10) gets the shared header and footer, canonical, Open Graph tags, a share image
+(`npm run images`), breadcrumb data at the same depth as its siblings, a `sitemap.xml` entry, a README row and a CR-6
+section in `REQUIREMENTS.md`.
+
+## 6. S1 in detail (the first story)
+
+**Files.** All 12 `site/*.html` (nav markup, logo `aria-label` "Hevelius AI Group, home page", JSON-LD breadcrumb
+name "Main" to "Home"), `site/404.html` text ("Go to the home page"), `site/styles.css` (header layout under 40 rem),
+`tests/site.spec.mjs`, `tests/cr4-build.spec.mjs`, `REQUIREMENTS.md` (CR-6 section started), `docs/` (handover and
+spec copied).
+
+**New order.** Home, Advisory, Tools (the existing disclosure, unchanged), Playbook, About, Contact (a primary button
+at the right end). The nav landmark keeps its name "Main" (it names the navigation, not the link).
+
+**Checks first (seen failing).** CR6-3: the six labels in order on every page, with and without scripts, each address
+200; Contact is a button; at 375 px wide the header is 110 px tall or less; no link alone on a row; focus order equals
+visual order at 1440, 1024, 390 and 320 px. Then CR3-2's lists updated to the new labels.
+
+**Premortem.**
+1. Contact in row one on phones makes focus order differ from visual order: the test compares them; if it cannot hold,
+   Contact goes last in both and the PR says so (spec C2's own fallback).
+2. The 110 px target is not met at 320 px with five links in row two (W3-A): measured, and brought to you with two
+   layouts rather than squeezed below 16 px text or 44 px rows.
+3. One of the 12 pages keeps old markup: the existing "header identical on every page" check catches it; I also run it
+   on the 404 page.
+4. A check silently does not run: the header test asserts it visited 12 pages and counted 6 links on each.
+5. "Main" stays somewhere a visitor sees it (breadcrumbs in search results, the 404 page): a search of `site/` for
+   `>Main<` and `"name": "Main"` must find nothing.
+
+**Estimate.** 3 agent hours; stop and report at 4.5.
+
+## 7. Walkthrough (release step)
+
+One walkthrough for CR-6, after S10 merges (or after the last story built, if the budget cut applies): Fable 5.2 at
+high effort, $10 cap, fresh session in an empty folder with only `REQUIREMENTS.md`, the README and the walker rules,
+no access to the repository, the live site as the product. It covers the CR-6 rows in the order a visitor meets them.
+HIGH and MEDIUM findings are handled like review findings. Your own try comes last.
+
+## 8. Parking list (starts here)
+
+- S11, the tool README links (unless W2-B).
+- S12, the optional small files and design rules (unless you say yes).
+- C16, the five-reader test: your step, not a build step.
+- From CR-5: `REQUIREMENTS.md` lines older than CR-5 ("six pages", "seven links", the Menu button). CR-6 rewrites the
+  header rows anyway; the rest stays parked.
+
+## 9. Found on the way (not fixed)
+
+- The handover and START-HERE give the folder as `Desktop\Hevelius\handover\cr6-2026-12-03\`; it is
+  `Desktop\Hevelius\cr6-2026-12-03\`. I read it from there; the copies in `docs/` will say where it is.
+- Spec C2's phone layout hides "Home", against your 1 Dec rule and two checks the spec does not list: W3.
+- Spec C12 (S11) would touch the finalized product repositories: W2.
+- Known issues open: none recorded for this repository.
+
+## 10. Log
+
+- 2026-12-03: owner answered D0-1, W1-A, W2-A, W3-A, B ok; then D1-M, D2-A, D3-A, D4-B, D5-A, D6-M, D7-B, D8-A, D9-B,
+  M ok. Rule: nothing is built until the owner approves the final design, after seeing a full mock-up.
+- 2026-12-04 ~00:50 UTC: full mock-up built in `mockup\` (scripts in `mock-tools\`, run in order: shared, home, sweep,
+  tech x3, fix-facts, overviews). Read-only fact check of all 19 `[[REPO]]` placeholders and 157 numbers
+  (`mockup-facts.md`): 18 filled, 1 not found (no published AsChecked finding), 10 spec lines untrue against the
+  repositories (put right in the mock-up), 2 numbers only in the owner's PDFs. Review page for the owner:
+  `cr-6-mockup-review.md`; screenshots and measurements in `screenshots\`. No repository touched.
+- 2026-12-04: owner: H-B, D1-A, D6-B, F1 drop, F2 drop, F3-B, Q ok; N "explain more"; P not yet answered. Owner found
+  text-only sections leaving half the screen empty (the 65-character cap of C7.2 in one-column sections): fixed in the
+  mock-up with the two-column "side" layout (homepage "Our own work", six sections of the technical pages) and a
+  full-width founder card. New decision W (W-A short lines with layout / W-B full-width text). Found: off-site links
+  in a new tab were the owner's decision of 13 Nov 2026, so the lean for N is corrected to N-B. Before/after page:
+  https://claude.ai/artifact/6mxn6vZjYhYZ84J2sLNbzD (version 2).
+- 2026-12-04: owner: P-A, W-B, N-B. All mock-up choices decided; applied (77 off-site links now open a new tab and say
+  so to screen readers; line-length limits removed). Before/after page version 3. Independent design review started
+  2026-12-04T01:21:31Z: Fable 5.2, high effort, fresh headless session in `review-1`, cap $15, read-only on
+  the mock-up and the repository; output `review-1/REVIEW.md`.
+- 2026-12-04: owner: remove the ring ("How it fits / Three tools, at three moments") from /tools as well (decision R). Done in the mock-up; before/after page version 4; DECISIONS.md for the review updated (the review may have started reading before this row).
+- 2026-12-04: owner: on each tool page, Quickstart moves after the evidence section ("How it was tested" / "What our tests showed"). Done in the mock-up.
+- 2026-12-04: owner: /playbook, the line under each skill name in the dropdowns not bold. Done: IBM Plex Sans 400 (it had picked up the new Montserrat h3 style).
+- 2026-12-04: owner: "no more changes on my side". Waiting on the design review, then the final design approval.
+- 2026-12-04 01:40 UTC: design review round 1 (Fable 5.2, high, fresh headless session; review-1/REVIEW.md): CHANGES
+  NEEDED, 1 HIGH, 10 MEDIUM, 7 LOW, 2 PARKED, 7 proposals. Triage: 2 and 3 closed (owner decisions QS and R, made
+  while the review ran); 10 (diagram text under 16 px) is on today's site too: "Found, not fixed", owner decides;
+  11 (homepage 3,916 px, spec "about 3,500"): owner to accept the measured height; 16 (/advisory "fifteen years"):
+  outside CR-6, owner decides. Fixed in the mock-up: 1, 4, 5, 6, 7, 8, 9 and LOW 12, 13, 14, 15, 17, 18; measured:
+  header 100 px at 320 and 390, founder card stacks on phones, fact panels four across at 1024. PARKED 19, 20 recorded.
+- 2026-12-04: owner: A1 yes (homepage 3,916 px accepted), A3 fix (done), proposals 2 and 4 (done), A2: show 16 px in the mock-up (two options built: A2-A same drawings with every word 16 px; A2-B one-column drawings for the AsBuild ring, AsRecorded ring and playbook drawing). Owner asked for every change shown today beside the redesign: before/after page version 8 has a change-by-change view (44 changes) and the A2 pictures. Waiting on A2 and final design approval.
+- 2026-12-04: owner: all changes approved EXCEPT the diagrams: AsBuild and AsRecorded rings get their descriptions outside the circles (owner's picture); playbook drawing: try removing both "You" circles, and a redesigned graphic; owner picks.
+- 2026-12-04: diagrams redrawn: AsBuild and AsRecorded rings with descriptions outside the circles (wide from 64rem at 52rem, 16 px; one-column below); AsChecked 16 px (approved A2-A); playbook options A (no You circles) and B (new graphic in page text) built. All at 16 px or more at 375, 390, 1024, 1440 px. Before/after page version 9. Waiting: playbook A or B, and design approval of the redrawn rings.
+- 2026-12-04: owner: playbook option B; redrawn rings approved. **Final design approved** (the mock-up in mockup/ as it stands is the design). Build starts with S1.
+- 2026-12-04: S1 full check: 624 passed, 7 failed: 6 the consistency check groups the Contact button with header links (owner decision asked: change the check, shown on the before/after page with the plain-link alternative); 1 CR5-6 local-only path bug (Windows), CI decides.
+- 2026-12-04: owner: keep the Contact button; the consistency check groups it as "header button" (approved check change).

@@ -806,3 +806,20 @@ details.skill summary:hover .skill-name { color: var(--link); }
 .skill-text blockquote { margin: 0; border-left: 4px solid var(--rule); padding: 0.4rem 0 0.4rem 1rem; }
 .skill-text strong { font-weight: 600; }
 .skill-text code, .skill-head, .skill-body p, .skill-body li { overflow-wrap: anywhere; }
+
+/* CR-6 S1 (spec C2; owner's decisions W3 and H, 4 Dec 2026): Home, Advisory, Tools, Playbook, About, then Contact as a
+   button at the right end. On phones: row one is the logo with Contact beside it, row two the five links; the keyboard
+   order stays Home ... About, Contact. */
+.site-nav ul { align-items: center; }
+.site-nav .nav-cta .btn { min-height: var(--tap); padding: 0.35rem 1.1rem; font-size: var(--step--1); color: var(--accent-fg); }
+.site-nav .nav-cta .btn:hover { color: var(--accent-fg); }
+@media (max-width: 39.99rem) {
+  .site-header .wrap { padding-top: max(0.4rem, env(safe-area-inset-top)); padding-bottom: 0.3rem; row-gap: 0; }
+  .brand svg { height: 2.6rem; }
+  .site-nav { width: 100%; }
+  .site-nav > ul { column-gap: 0.65rem; }
+  .site-nav a, .site-nav summary { letter-spacing: 0; }
+  .site-nav .nav-cta { position: absolute; top: max(0.4rem, env(safe-area-inset-top)); right: max(var(--gutter), env(safe-area-inset-right)); }
+}
+/* At 320px the five links of row two share one row. */
+@media (max-width: 22.49rem) { .site-nav > ul { column-gap: 0; justify-content: space-between; } }

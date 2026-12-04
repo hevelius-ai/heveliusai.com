@@ -40,7 +40,7 @@ function layoutProblems() {
 }
 
 // ---------------------------------------------------------------- C1 and C12: header E with the Tools disclosure
-const ITEMS = ["Main", "Tools", "Playbook", "Advisory", "About", "Contact"];
+const ITEMS = ["Home", "Advisory", "Tools", "Playbook", "About", "Contact"]; // CR-6, spec C2
 const MENU = [["/tools", "How the three fit"], ["/asbuild", "AsBuild"], ["/aschecked", "AsChecked"], ["/asrecorded", "AsRecorded"]];
 const items = (page) => page.locator(".site-nav > ul > li > a, .site-nav > ul > li > details > summary");
 
