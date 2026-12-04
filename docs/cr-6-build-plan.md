@@ -355,3 +355,8 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   checked (120 x 150; 96 x 120 under 480px), seen failing with the phone size removed. 4 (LOW): `.disc`, `.disc-ai`,
   `.pill` unused: removed, the stylesheet check covers them (seen failing first). PARKED 5: arrows drawn by CSS are read
   in link names (site-wide pattern, mock-up).
+- 2026-12-04: S3 review round 2 (fresh session; review-s3-r2/REVIEW.md): APPROVE, findings 1-4 closed, no HIGH; normal
+  text pixel-identical before and after the fixes (48 comparisons). Seen, not graded: the same squeeze with larger text
+  at 480-770px (photo beside the text; the mock-up too). Fixed in S3 (its own card): the photo sits beside the text
+  only when the section has 27.6rem at the visitor's text size (normal text keeps the change at 480px); check from 480
+  to 1023px at 125-200% text, seen failing at 125% on 480 first. Confirming re-check below.

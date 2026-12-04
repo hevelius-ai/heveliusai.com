@@ -447,6 +447,31 @@ test.describe("CR6-4: the homepage order", () => {
     }
   });
 
+  // Review S3 round 2 (seen, not graded): the same squeeze from 480 to about 770px, with the photo beside the text. With
+  // larger text the photo moves above the paragraph whenever the paragraph would get under 15rem beside it; then the
+  // paragraph takes the card's whole width.
+  test("with text at 125% to 200% from 480 to 1023px the founder paragraph keeps 15rem beside the photo, or takes the whole width under it", async ({ page }) => {
+    for (const scale of [125, 150, 175, 200]) {
+      for (const width of [480, 560, 640, 768, 900, 1023]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto("/");
+        await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+        const m = await page.locator("#advisory .founder-strip").evaluate((s) => {
+          const r = (e) => e.getBoundingClientRect(), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+          const c = getComputedStyle(s), p = r(s.querySelector(".prose p")), img = r(s.querySelector("img")), card = r(s);
+          return { col: p.width / rem, beside: p.left > img.right, inner: (card.width - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - parseFloat(c.borderLeftWidth) - parseFloat(c.borderRightWidth)) / rem,
+            under: p.top >= img.bottom - 1, sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth };
+        });
+        if (m.beside) expect(m.col, `${scale}% text at ${width}px: paragraph beside the photo, in rem`).toBeGreaterThanOrEqual(15);
+        else {
+          expect(m.under, `${scale}% text at ${width}px: paragraph under the photo`).toBe(true);
+          expect(Math.abs(m.col - m.inner), `${scale}% text at ${width}px: paragraph takes the card's width`).toBeLessThanOrEqual(0.1);
+        }
+        expect(m.sw, `${scale}% text at ${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
+      }
+    }
+  });
+
   test("our own work: the AsBuild sentence in the owner's words (decision D4)", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#proof")).toContainText("AsRecorded was built with AsBuild: AsBuild said PROVEN on all 16 versions of its four builds that it judged. The independent review still found real defects after one of them.");

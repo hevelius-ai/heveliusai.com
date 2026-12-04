@@ -821,7 +821,7 @@ details.skill summary:hover .skill-name { color: var(--link); }
 /* CR-6 S3 (C3): the founder card under the Advisory offers: photo, name and paragraph, then the section's links; from
    64rem the links take a third column with a line before it; on small phones the photo sits above the text. */
 .founder-strip {
-  display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 1rem 1.5rem; align-items: start; min-width: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 1.5rem; align-items: start; min-width: 0;
   background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: clamp(1rem, 3vw, 1.5rem);
 }
 .founder-strip img { display: block; width: 120px; height: 150px; object-fit: cover; border-radius: 6px; }
@@ -837,7 +837,10 @@ details.skill summary:hover .skill-name { color: var(--link); }
     .strip-links { grid-column: 3; display: grid; justify-items: start; border-left: 1px solid var(--rule); padding-left: 2rem; }
   }
 }
-@media (max-width: 29.99rem) { .founder-strip { grid-template-columns: minmax(0, 1fr); } .founder-strip img { width: 96px; height: 120px; } }
+@media (max-width: 29.99rem) { .founder-strip img { width: 96px; height: 120px; } }
+/* The photo beside the text only when the section has room at the visitor's text size: 27.6rem is the section's width
+   at a 480px screen with normal text, so normal text keeps the mock-up's change at 480px (review S3, round 2 note). */
+@container (min-width: 27.6rem) { .founder-strip { grid-template-columns: 120px minmax(0, 1fr); } }
 /* CR-6 S3 (C3): the homepage tool cards; each whole card is one link to its tool page. */
 .card-links > li { display: grid; min-width: 0; }
 a.card { color: var(--fg); text-decoration: none; }
