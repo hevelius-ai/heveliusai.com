@@ -49,6 +49,29 @@
 
   { "story": "S4", "fixed": true, "kind": "title", "page": "/", "text": "Hevelius AI Group", "remove": true, "source": "spec C5 item 6" },
 
-  { "story": "S4", "add": true, "kind": "title", "page": "/", "section": "head", "text": "Hevelius AI Group: AI advisory and verification tools", "source": "spec C5 item 6" }
+  { "story": "S4", "add": true, "kind": "title", "page": "/", "section": "head", "text": "Hevelius AI Group: AI advisory and verification tools", "source": "spec C5 item 6" },
+
+  { "story": "S8", "key": "asbuild.S8.t1", "text": "57 of 73\nhard cases right, AsBuild alone\nAll 16 misses were a PROVEN on a bad build.", "source": "spec 6.2 T-AB item 5; CR4-AB lines 68, 90 (mockup-facts AB1)" },
+  { "story": "S8", "key": "asbuild.S8.t2", "text": "71 of 73\nhard cases right, with its check prompt\nThe prompt alone scored the same.", "source": "spec 6.2 T-AB item 5" },
+  { "story": "S8", "key": "asbuild.S8.t3", "text": "29 of 29\nIts other three verdicts were right\nSmall apps built for the test; only 4 NOT PROVEN and 4 UNRESOLVED.", "source": "spec 6.2 T-AB item 5" },
+  { "story": "S8", "key": "asbuild.S9.needs", "remove": true, "source": "spec 6.1: section S9's rows move to the technical page" },
+  { "story": "S8", "key": "asbuild.S9.setup", "remove": true, "source": "spec 6.1" },
+  { "story": "S8", "key": "asbuild.S9.tech", "remove": true, "source": "spec 6.1" },
+  { "story": "S8", "key": "asbuild.S9.status", "remove": true, "source": "spec 6.1" },
+  { "story": "S8", "key": "asbuild.S9.cost", "remove": true, "source": "spec 6.1" },
+  { "story": "S8", "fixed": true, "page": "/asbuild", "text": "GitHub Actions (asbuild-test.yml, asbuild-verdict.yml)", "remove": true, "source": "spec 6.1" },
+  { "story": "S8", "fixed": true, "page": "/asbuild", "text": "One check named AsBuild, with a receipt", "remove": true, "source": "spec 6.1" },
+  { "story": "S8", "fixed": true, "page": "/asbuild", "text": "Do you need to do anything? Yes, one last step to add it to your app. Open this change on GitHub. If you want this change, press the green button there (Merge pull request). Every line on your list works; that is all AsBuild checked.", "remove": true, "source": "spec 6.2 T-AB item 3: the real receipt sets this in its own lines" },
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "S4", "text": "Do you need to do anything?", "source": "spec 6.2 T-AB item 3: the receipt on asbuild-demo pull request #3 (mockup-facts P13)" },
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "S4", "text": "Yes, one last step to add it to your app. Open this change on GitHub.", "source": "the same receipt" },
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "S4", "text": "If you want this change, press the green button there (Merge pull request). Every line on your list works; that is all AsBuild checked.", "source": "the same receipt" },
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "S4", "text": "This receipt on the demo's pull request #3", "source": "spec 6.2 T-AB item 3: a link to the receipt" },
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "S1", "text": "AsBuild is a Claude Code plugin and two GitHub Actions workflows. It calls no AI model.", "source": "spec 6.2 T-AB item 1" },
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "S1", "text": "Technical detail", "source": "spec 6.1, the third pill" },
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "S3", "text": "Pull request: a proposed change waiting to be accepted. Merge: accepting it. Story: the short checklist you agree before the build. Locked test: an agreed check the builder may not change. Receipt: AsBuild's result on the pull request. Check prompt: written instructions for a second look in a fresh AI session.", "source": "spec 6.2 T-AB item 4" },
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "S8", "text": "See the full results", "source": "spec 6.2 T-AB item 5" },
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "QS", "text": "Install it and agree your first story", "source": "spec 6.2 T-AB item 2; decision QS (after the evidence); owner S8-2B (no time claim)" },
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "QS", "text": "Then say what you want with /asbuild:story. Full steps are in the README.", "source": "spec 6.2 T-AB item 2" },
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "S9", "text": "Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.", "source": "spec 6.1" }
  ]
 }

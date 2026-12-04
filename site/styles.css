@@ -866,3 +866,40 @@ a.card:hover .card-title { text-decoration: underline; }
 /* CR-6 S7 (spec 6.1): the Copy button above every command block; without a script the commands stay on the page. */
 .cmd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 -0.25rem; }
 .cmd-tools .btn { min-height: var(--tap); padding: 0.3rem 0.9rem; }
+
+/* CR-6 S8 (spec 6.1, 6.2): the tool pages' new parts: the type sentence in the opening, the glossary strip, a real
+   receipt, the quick steps, the technical pages' fact panel and tables, and a row of links. */
+.opening .kind { font-weight: 500; }
+@media (min-width: 64rem) {
+  .opening .wrap:has(.pair):has(.kind) { grid-template-areas: "pair pair" "eye ." "h1 lede" "act kind" "jump jump"; }
+  .opening .wrap > .kind { grid-area: kind; }
+}
+.glossary { border-top: 1px solid var(--rule); padding-top: 1rem; color: var(--muted); }
+.glossary strong { color: var(--fg); font-weight: 600; }
+/* Review S8 L3: the link under a receipt stands clear of the box, inside the frame's padding. */
+.evidence pre.report + p { margin: 0; padding: 0.75rem 1rem 0.9rem; }
+pre.report { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; font-family: var(--mono); font-size: 1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.quick-steps { display: grid; gap: 0.75rem; max-width: 48rem; padding-left: 1.6rem; list-style: decimal; }
+.quick-steps strong { font-weight: 600; }
+.glance-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+@media (min-width: 64rem) { .glance-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tech-table { max-width: 64rem; }
+.tech-table td code { overflow-wrap: anywhere; }
+.link-row { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+/* Decision A2 (owner, 4 Dec 2026): AsBuild's ring keeps every word at 16px or more. The ring shows from 64rem at a fixed
+   52rem (1 unit = 0.8px), each description outside its circle; below 64rem the one-column drawing. */
+.diagram.diagram-orbit:not(.diagram-record) .diagram-wide { display: none; }
+.diagram.diagram-orbit:not(.diagram-record) .diagram-tall { display: block; }
+@media (min-width: 64rem) {
+  .diagram.diagram-orbit:not(.diagram-record) .diagram-wide { display: block; }
+  .diagram.diagram-orbit:not(.diagram-record) .diagram-tall { display: none; }
+}
+.diagram.diagram-orbit:not(.diagram-record) .diagram-wide svg { max-width: 52rem; }
+.diagram.diagram-orbit:not(.diagram-record) .diagram-wide .dg-num { font-size: 20px; }
+.diagram.diagram-orbit:not(.diagram-record) .diagram-wide .dg-role { font-size: 21px; }
+.diagram.diagram-orbit:not(.diagram-record) .diagram-wide .dg-act, .diagram.diagram-orbit:not(.diagram-record) .diagram-wide .dg-cap { font-size: 21px; }
+.diagram.diagram-orbit:not(.diagram-record) .diagram-wide .dg-mid { font-size: 28px; }
+.diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-num { font-size: 18px; }
+.diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-role { font-size: 20px; }
+.diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-act, .diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-cap { font-size: 18px; }
+.diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-mid { font-size: 18.5px; }

@@ -37,7 +37,7 @@ await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: fileURLToPath(new URL("img/share.png", site)) });
 
 // One share image per page beside the main one: navy, the simplified mark, the page's name.
-for (const [name, title] of [["asbuild", "AsBuild"], ["aschecked", "AsChecked"], ["playbook", "The Hevelius playbook"], ["advisory", "AI advisory"], ["about", "About Hevelius AI Group"], ["asrecorded", "AsRecorded"], ["tools", "Three tools, one way of working"]]) {
+for (const [name, title] of [["asbuild", "AsBuild"], ["aschecked", "AsChecked"], ["playbook", "The Hevelius playbook"], ["advisory", "AI advisory"], ["about", "About Hevelius AI Group"], ["asrecorded", "AsRecorded"], ["tools", "Three tools, one way of working"], ["asbuild-technical", "AsBuild: technical detail"]]) {
   await page.setContent(`<style>
 @font-face{font-family:M;font-weight:600;src:url(${montserrat}) format("woff2")}
 @font-face{font-family:P;font-weight:500;src:url(${plexMono}) format("woff2")}

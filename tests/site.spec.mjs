@@ -8,8 +8,9 @@ import { readdirSync, readFileSync } from "node:fs";
 const EMAIL = "contact@heveliusai.com";
 // Every page, in the sitemap's order (CR-4): the header's pages with the three tool pages after the hub, then the
 // three prompt pages. Every check of section 6 runs on each of them.
+// CR-6 S8: /asbuild-technical joins every site-wide check, in the sitemap's order.
 const PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/playbook", "/advisory", "/about",
-  "/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
+  "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/asrecorded-prompt"];
 // The header (CR-6, spec C2; CR3-2 updated): Home, Advisory, Tools, Playbook, About, Contact. Tools is a disclosure (a summary,
 // not a link) that opens a menu with the hub and the three tools; so the header's links are the other five.
 const NAV_PAGES = ["/", "/advisory", "/playbook", "/about"];
@@ -389,6 +390,7 @@ for (const path of PAGES) {
       const expected = {
         "/": ["WebSite", "Organization"],
         "/asbuild": ["Organization", "SoftwareApplication", "BreadcrumbList"],
+        "/asbuild-technical": ["Organization", "BreadcrumbList"], // CR-6 S8
         "/aschecked": ["Organization", "SoftwareApplication", "BreadcrumbList"],
         "/playbook": ["Organization", "WebPage", "BreadcrumbList"],
         "/advisory": ["Organization", "Service", "Service", "Service", "Service", "BreadcrumbList"],
@@ -560,7 +562,7 @@ test("E2-S2-1 and E2-S2-3: the tools' status lines, and the report illustration 
 // details table (T9), the widest table left on the site, for the forced overflow.
 const VERDICTS = ".scroll";
 const TABLE_PAGE = "/tools";
-const TABLE_PAGES = ["/tools", "/asrecorded", "/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
+const TABLE_PAGES = ["/tools", "/asrecorded", "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/asrecorded-prompt"]; // CR-6 S8: + the technical page
 
 test("E2-S2-4: /asbuild shows the four verdicts as cards, each with its fixed meaning word for word and what you do", async ({ page }) => {
   await open(page, "/asbuild");
@@ -724,7 +726,8 @@ test("E5-S2-1: each page beside the main one has its own title, main heading, de
 // /aschecked and the three-phase moon path on /playbook. Each has a wide drawing and a phone drawing, shown from `wide`
 // pixels up: 720 for the rings, 1024 for the two CR-3 pictures (V1, owner, 22 Nov 2026).
 const PICTURES = [
-  { path: "/asbuild", figure: "figure.diagram-orbit", wide: 720, name: /^How a change travels through AsBuild A ring of three stops/ },
+  // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request) and decision A2: the ring keeps every word at 16px, so it shows from 1024px.
+  { path: "/asbuild", figure: "figure.diagram-orbit", wide: 1024, name: /^How a change travels through AsBuild A ring of three stops/ },
   // CR-4 build: AsRecorded's ring, in the same style (drawings.js).
   { path: "/asrecorded", figure: "figure.diagram-orbit", wide: 720, name: /^How AsRecorded makes a record A ring of three stops/ },
   { path: "/aschecked", figure: "figure.diagram-read", wide: 1024, name: /^What AsChecked reads, and what comes out A ring of twelve areas/ },
@@ -874,7 +877,7 @@ test("E5-S3-1: robots.txt names the search crawlers and the sitemap", async ({ p
   expect(robots.trim().endsWith("Sitemap: https://heveliusai.com/sitemap.xml")).toBe(true);
 });
 
-test("E5-S3-2 and CR4-8: the sitemap lists exactly the eleven pages, in order, each with a date", async ({ page }) => {
+test("E5-S3-2 and CR4-8: the sitemap lists exactly the site's pages (twelve since CR-6 S8), in order, each with a date", async ({ page }) => {
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
   const urls = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>\s*<\/url>/g)];
   expect(urls.map((m) => m[1])).toEqual(PAGES.map((p) => `https://heveliusai.com${p}`));
@@ -912,7 +915,10 @@ function lookOfEveryElement() {
   add("sub-heading", outsideBands(q("main h3")));
   add("section label", outsideBands(q("main .label, main .eyebrow")));
   add("introduction", offNavy(q("main .lede, main .quote-lead")));
-  add("body text", outsideBands(q("main p")).filter((p) => !p.matches(".muted, .lede, .label, .eyebrow, .email, .status") && !p.closest(".copy-row, .offer, .quote-lead") && !p.querySelector(".arrow, .tap")));
+  // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): the tool pages' type sentence and glossary strip are kinds of their own.
+  add("body text", outsideBands(q("main p")).filter((p) => !p.matches(".muted, .lede, .label, .eyebrow, .email, .status, .kind, .glossary") && !p.closest(".copy-row, .offer, .quote-lead") && !p.querySelector(".arrow, .tap")));
+  add("type sentence", q("main .opening .kind"));
+  add("glossary strip", q("main .glossary"));
   add("secondary text", outsideBands(q("main p.muted")));
   add("step title", q("main .steps li > strong"));
   add("step number", q("main .steps li"), sig, "::before");
@@ -1014,13 +1020,17 @@ const DEMO_TS = "https://github.com/hevelius-ai/asbuild-demo-ts";
 
 // The AsBuild text: the page's main content and, since CR-4 (CH1), the AsBuild card on /tools T4 in place of the main
 // page's AsBuild section (design section 7: the same rules read on /tools T4 and T7 and on each tool page).
+// CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): the AsBuild text is also on /asbuild-technical, where the details moved.
 async function asbuildTexts(page) {
   await open(page, "/asbuild");
   const pageText = (await page.locator("main").innerText()).replace(/\s+/g, " ");
   const pageLinks = await page.locator("main a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  await open(page, "/asbuild-technical");
+  const techText = (await page.locator("main").innerText()).replace(/\s+/g, " ");
+  const techLinks = await page.locator("main a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   const sectionText = await toolsMain(page);
   const sectionLinks = await page.locator("main a[href*='hevelius-ai/asbuild']").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  return { "/asbuild": [pageText, pageLinks], "/tools": [sectionText, sectionLinks] };
+  return { "/asbuild": [pageText, pageLinks], "/asbuild-technical": [techText, techLinks], "/tools": [sectionText, sectionLinks] };
 }
 
 // All of /tools' main text, every question open, with T7's "Is this an audit?" answer taken out: it names the limit
@@ -1037,13 +1047,22 @@ async function toolsMain(page) {
 test("CR2-3: the AsBuild text links to the repository, shows no version or install command, and claims nothing", async ({ page }) => {
   for (const [where, [text, links]] of Object.entries(await asbuildTexts(page))) {
     // On /tools the repository link is the "AsBuild on GitHub" button (T10).
-    expect(links, where).toContain(REPO);
+    // CR-6 S8: the technical page links the repository's README (spec 6.2, Status).
+    expect(links.some((h) => h === REPO || h === `${REPO}#readme`), where).toBe(true);
     // No AsBuild version: on /tools the AsBuild card is read for it (the hub names models and Python by version).
     if (where === "/tools") {
       await open(page, "/tools");
       expect(await page.locator("#card-asbuild").innerText(), where).not.toMatch(/\bv?\d+\.\d+(\.\d+)?\b/);
-    } else expect(text, where).not.toMatch(/\bv?\d+\.\d+(\.\d+)?\b/);
-    expect(text, where).not.toMatch(/\/asbuild:|pip install|plugin install|marketplace add|gh auth|git clone/i);
+    } else if (where === "/asbuild") expect(text, where).not.toMatch(/\bv?\d+\.\d+(\.\d+)?\b/);
+    // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): the version is named only on the technical page (its version stamp), and the install commands only in a
+    // quickstart; elsewhere the AsBuild text still shows none.
+    let rest0 = text;
+    if (where !== "/tools") {
+      await open(page, where);
+      rest0 = await page.evaluate(() => { const m = document.querySelector("main").cloneNode(true); m.querySelectorAll("#quickstart").forEach((q) => q.remove()); return m.textContent.replace(/\s+/g, " "); });
+    }
+    if (where !== "/asbuild-technical") expect(rest0, where).not.toMatch(/\/asbuild:|pip install|plugin install|marketplace add|gh auth|git clone/i);
+    else expect(rest0, where).not.toMatch(/pip install|plugin install|marketplace add|gh auth|git clone/i);
     // The words appear only in the "What AsBuild does not do" line, which denies them.
     const rest = text.replace("It does not make code bug-free, secure or compliant.", "");
     expect(rest, where).not.toMatch(/bug-free|\bsecure\b|\bcompliant\b|\bcertified\b|\bguaranteed?\b/i);
@@ -1064,7 +1083,10 @@ test("CR2-7: the AsBuild text speaks of what exists today", async ({ page }) => 
     expect(text, where).not.toMatch(/in development|at release|when it is out|hear when/i);
   }
   await open(page, "/asbuild");
-  await expect(page.locator("main")).toContainText("To set it up, you add the plugin in Claude Code and run its setup, or paste one message from the README and let Claude Code take you through it. It asks before it installs anything, and stops when it needs you, for example to sign in to GitHub yourself. Setup ends with one pull request for you to merge.");
+  // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): the setup line moved to the technical page's quick steps.
+  await open(page, "/asbuild-technical");
+  await expect(page.locator("#quickstart")).toContainText("It checks Git, the GitHub sign-in and the repository, puts AsBuild's two workflow files on a branch and opens GitHub's pull request page");
+  await open(page, "/asbuild");
   await expect(page.locator(".opening .eyebrow")).toHaveText("Free and open source · MIT licence");
   await open(page, "/tools");
   await expect(page.locator("#card-asbuild")).toContainText("Free and open source, MIT licence.");
@@ -1076,10 +1098,15 @@ test("CR2-8: the GitHub links go to the repository, its install steps, both demo
   // /tools: the "AsBuild on GitHub" button, the README link (T9, T10) and the known-issues record (T6).
   expect(new Set(github(texts["/tools"][1]))).toEqual(new Set([REPO, `${REPO}#readme`, `${REPO}/blob/main/docs/KNOWN-ISSUES.md`]));
   const prs = (demo) => [3, 4, 5, 6].map((n) => `${demo}/pull/${n}`);
+  // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): the overview links the repository, its README, the Python demo, its four pull requests and the real receipt;
+  // the status line, with both demos, moved to the technical page.
   expect(new Set(github(texts["/asbuild"][1]))).toEqual(new Set([
-    REPO, `${REPO}#install`, `${DEMO}#readme`, ...prs(DEMO), `${DEMO_TS}#readme`, ...prs(DEMO_TS),
+    REPO, `${REPO}#readme`, `${DEMO}#readme`, ...prs(DEMO), `${DEMO}/pull/3#issuecomment-6777807540`,
   ]));
-  await open(page, "/asbuild");
+  expect(new Set(github(texts["/asbuild-technical"][1]).filter((h) => h.includes("/hevelius-ai/asbuild")))).toEqual(new Set([
+    `${REPO}#readme`, `${DEMO}#readme`, ...prs(DEMO), `${DEMO_TS}#readme`, ...prs(DEMO_TS),
+  ]));
+  await open(page, "/asbuild-technical");
   const status = page.locator("section", { has: page.locator("#status-h") });
   for (const demo of [DEMO, DEMO_TS]) {
     for (const [name, n] of [["PROVEN", 3], ["NOT PROVEN", 4], ["WAITING FOR YOU", 5], ["UNRESOLVED", 6]]) {
@@ -1088,22 +1115,28 @@ test("CR2-8: the GitHub links go to the repository, its install steps, both demo
   }
   await expect(status.getByRole("link", { name: "A Python app" })).toHaveAttribute("href", `${DEMO}#readme`);
   await expect(status.getByRole("link", { name: "A React and TypeScript app" })).toHaveAttribute("href", `${DEMO_TS}#readme`);
+  await open(page, "/asbuild");
   await expect(page.getByRole("link", { name: "Get it on GitHub" })).toHaveAttribute("href", REPO);
   await expect(page.getByRole("link", { name: "See real pull requests" })).toHaveAttribute("href", `${DEMO}#readme`);
 });
 
 test("CR2-9 and CR3-5: the AsBuild text names Claude Code as the only agent, and both kinds of project", async ({ page }) => {
   const texts = await asbuildTexts(page);
-  for (const [where, [text]] of Object.entries(texts)) {
+  // CR-6 S8: the technical page names Next.js and Jest only in its "Not yet" row (spec 6.2, Supported projects).
+  const NOT_YET = "Next.js, an app in a subfolder, Jest tests Not yet Setup says so in plain words. In a TypeScript or JavaScript app only Vitest tests are counted.";
+  expect(texts["/asbuild-technical"][0]).toContain(NOT_YET);
+  for (const [where, [full]] of Object.entries(texts)) {
+    const text = full.replace(NOT_YET, "");
     expect(text, where).not.toMatch(/\b(Cursor|Copilot|Codex|Gemini|Aider|Windsurf|Cline|Devin)\b|another (coding )?agent|any (coding )?agent/i);
     expect(text, where).not.toMatch(/\b(Java|Go|Rust|Ruby|PHP|Kotlin|Swift|C#|C\+\+|Next\.js|Jest)\b/);
   }
   // The card on /tools (CR-4, approved copy) names no agent or project kind; the AsBuild page names both, and the hub's
   // details table names Claude Code, pytest and Vite.
-  const [text] = texts["/asbuild"];
-  expect(text).toContain("Claude Code");
-  expect(text).toMatch(/Python (project )?tested with pytest/);
-  expect(text).toMatch(/React app made with Vite|app made with React and Vite/);
+  // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): the kinds of project are named in the technical page's table.
+  const [text] = texts["/asbuild-technical"];
+  expect(texts["/asbuild"][0]).toContain("Claude Code");
+  expect(text).toMatch(/Tests run with pytest on Python 3\.12/);
+  expect(text).toMatch(/A React app made with Vite/);
   await open(page, "/tools");
   await expect(page.locator('[data-section="T9"]')).toContainText("A GitHub repository, Claude Code, pytest or Vite");
 });
@@ -1180,19 +1213,21 @@ test("CR-2 M1: the PROVEN receipt sits under the verdict cards, word for word as
   expect(meanings).toContain("Every test you approved failed before the change and passes now, none of them was changed, and none of your app's other tests that ran failed.");
   expect(meanings).toContain("A test you approved still fails, or another of your app's tests failed.");
   await expect(section.locator(".evidence figcaption")).toHaveText("A PROVEN receipt");
-  const receipt = (await section.locator(".receipt").innerText()).replace(/\s+/g, " ");
+  // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): the receipt is the real one from asbuild-demo pull request #3, in its own lines, linked (spec 6.2 item 3).
+  const receipt = (await section.locator("pre.report").innerText()).replace(/\s+/g, " ").replace(/ - /g, " ");
   for (const line of [
     "Done. Every line on your list works. None of your app's other checks failed.",
     "The list you agreed with the AI before it started:",
     '✓ works: When you name a text file, the app shows how many words it has, like "words: 3".',
     "✓ works: If the file you name doesn't exist, the app tells you so instead of crashing.",
     "Do you need to do anything? Yes, one last step to add it to your app. Open this change on GitHub. If you want this change, press the green button there (Merge pull request). Every line on your list works; that is all AsBuild checked.",
+    "AsBuild: PROVEN for PR #3 at 4e1c9815ae (story S1)",
     "Good to know: AsBuild checked only the lines on your list, nothing else, such as how fast it is or how it looks. The check ran on GitHub, separately from the AI.",
   ]) expect(receipt).toContain(line);
-  // The demo's pull requests still show the older wording, so the receipt no longer links to one.
-  expect(await section.locator(".evidence a").count()).toBe(0);
+  // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): the receipt links to where it is on the demo's pull request.
+  await expect(section.locator(".evidence a")).toHaveAttribute("href", "https://github.com/hevelius-ai/asbuild-demo/pull/3#issuecomment-6777807540");
   const table = await section.locator(".verdicts").boundingBox();
-  const box = await section.locator(".receipt").boundingBox();
+  const box = await section.locator("pre.report").boundingBox(); // CR-6 S8: the real receipt
   expect(box.y).toBeGreaterThan(table.y + table.height);
 });
 
@@ -1377,8 +1412,9 @@ test("CR3-3: the AsChecked lines say what the release says: T1 and T2 as rewritt
   expect(offer).toContain("We review a copy of your project, so nothing in your project is changed.");
   expect(offer).not.toContain("The review only reads");
   expect(offer).toContain("with the Anthropic model that scored best in AsChecked's published tests; as of November 2026, that is Claude Fable 5.2.");
-  await open(page, "/asbuild");
-  await expect(page.locator("main")).toContainText("On your computer: Git, the GitHub command-line tool and Python, and Node.js for a TypeScript or JavaScript app.");
+  // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): the line moved to the technical page's quickstart.
+  await open(page, "/asbuild-technical");
+  await expect(page.locator("#quickstart")).toContainText("You need Git, the GitHub command-line tool and Python 3.12, plus Node.js 24 for a TypeScript or JavaScript app.");
 });
 
 test("CR3-4: every AsChecked link on the site goes to its repository, its README or one of its two docs pages", async ({ page }) => {
@@ -1406,7 +1442,10 @@ test("CR3-5: /asbuild says nothing more is planned until a user asks, and points
   await expect(main).toContainText("AsBuild is complete as it stands. More is built when a real user asks for it: write to contact@heveliusai.com to say what you need.");
   // "not what was planned" (the story of the name) is the one "planned" left on the page.
   expect(await main.innerText()).not.toMatch(/\b(is|are) planned\b|planned for|coming soon|roadmap|More languages/i);
-  await expect(main).toContainText("So far AsBuild has been used on those two demos, on one private project, and to build AsRecorded.");
+  // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): the status line moved to the technical page.
+  await open(page, "/asbuild-technical");
+  await expect(page.locator("#status")).toContainText("So far AsBuild has been used on those two demos, on one private project, and to build AsRecorded.");
+  await open(page, "/asbuild");
   const line = page.locator("li", { hasText: "It does not review a whole project." });
   await expect(line).toHaveText("It does not review a whole project. AsChecked does that.");
   await expect(line.getByRole("link", { name: "AsChecked" })).toHaveAttribute("href", "/aschecked");
@@ -1497,7 +1536,6 @@ test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is
     "https://code.claude.com/docs/en/best-practices",
     "https://github.com/hevelius-ai", // CR-6 S6 (C10): the footer's row, opened 4 Dec 2026: 200
     "https://github.com/hevelius-ai/asbuild",
-    "https://github.com/hevelius-ai/asbuild#install",
     "https://github.com/hevelius-ai/asbuild#readme",
     "https://github.com/hevelius-ai/asbuild-demo#readme",
     "https://github.com/hevelius-ai/asbuild-demo-ts#readme",
@@ -1506,6 +1544,7 @@ test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is
     "https://github.com/hevelius-ai/asbuild-demo-ts/pull/5",
     "https://github.com/hevelius-ai/asbuild-demo-ts/pull/6",
     "https://github.com/hevelius-ai/asbuild-demo/pull/3",
+    "https://github.com/hevelius-ai/asbuild-demo/pull/3#issuecomment-6777807540", // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request): the real receipt, opened 4 Dec 2026: 200
     "https://github.com/hevelius-ai/asbuild-demo/pull/4",
     "https://github.com/hevelius-ai/asbuild-demo/pull/5",
     "https://github.com/hevelius-ai/asbuild-demo/pull/6",
