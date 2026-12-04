@@ -376,6 +376,13 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   (GitHub Pages logs IP addresses) on every page; company line unchanged (D9); homepage title; /about description
   15+ years; AsBuild and AsChecked breadcrumbs gain Tools; one MIT licence address. Item 10: the AsChecked repository
   description no longer says "In development" (gh, 4 Dec 2026): nothing to do. Checks changed, named by the spec: the
-  CR-4 copy (522 entries; the copy tool now matches titles as titles). Not named (owner's decision in the PR): CR-4 C7,
+  CR-4 copy for the tool overviews and the homepage (522 entries; the copy tool now matches titles as titles). Not named
+  (owner's decision in the PR): the CR-4 copy of the four guide lines (/tools, the three prompt pages), CR-4 C7,
   E5-S1-1, the CR-4 About and Advisory check, CR3-8/CR4-7 (three links added to the reviewed list). Full suite: 682
   passed, 1 local-only CR5-6.
+- 2026-12-04: S4 review round 1 (Fable 5.2, high, fresh session; review-s4/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  2 MEDIUM, 1 LOW, 1 PARKED. 1: the three guides the site now links to (docs/cr-4-sources/) have 14 relative links to
+  files that are not in this repository (GitHub 404); the copies are read-only with checksums, so the owner decides:
+  fix the link addresses only, or accept and record. 2: the four guide-line copy changes were listed as named by the
+  spec: moved to the owner's list. LOW: docs/cr-6-copy-changes.json re-formatted: one line per entry again (diff 12
+  lines). PARKED: /advisory "fifteen years" (S6, decision A3).
