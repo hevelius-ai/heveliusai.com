@@ -479,12 +479,14 @@ test.describe("CR6-4: the homepage order", () => {
     await expect(page.locator("main")).not.toContainText("16 heads");
   });
 
-  test("the homepage is at most 3,916px tall at 1024px wide (decision A1; it was 5,272px)", async ({ page }) => {
+  // CR-6 S6 (owner's decision in the S6 pull request): 3,921px, the approved mock-up's own height with the footer's row
+  // of links (C10); decision A1 accepted 3,916px, measured before that row.
+  test("the homepage is at most 3,921px tall at 1024px wide (decision A1 and the S6 pull request; it was 5,272px)", async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 768 });
     await page.goto("/");
     const h = await page.evaluate(() => document.documentElement.scrollHeight);
     console.log(`homepage height at 1024px: ${h}px`);
-    expect(h).toBeLessThanOrEqual(3916);
+    expect(h).toBeLessThanOrEqual(3921);
   });
 
   // Review S3-4: the old cards' discs and the ring's prompt pills went with them.
@@ -508,11 +510,12 @@ const SITE_FILES = readdirSync(new URL("../site/", import.meta.url)).filter((f) 
 
 test.describe("CR6-5: one contact label", () => {
   for (const path of ALL_PAGES) {
-    test(`${path}: every link to the contact band reads "Get in touch" (the header's "Contact" aside); the band's heading is "Get in touch"`, async ({ page }) => {
+    test(`${path}: every link to the contact band reads "Get in touch" (the header's and, since S6 (C10), the footer's "Contact" aside); the band's heading is "Get in touch"`, async ({ page }) => {
       await page.goto(path);
-      const labels = await page.locator('a[href$="#contact"]').evaluateAll((as) => as.filter((a) => !a.closest(".site-nav")).map((a) => a.textContent.replace(/\s+/g, " ").trim()));
+      const labels = await page.locator('a[href$="#contact"]').evaluateAll((as) => as.filter((a) => !a.closest(".site-nav, .footer-nav")).map((a) => a.textContent.replace(/\s+/g, " ").trim()));
       for (const l of labels) expect(l, path).toBe("Get in touch");
       await expect(page.locator(".site-nav a[href$='#contact']")).toHaveText("Contact");
+      await expect(page.locator(".footer-nav a[href$='#contact']")).toHaveText("Contact");
       await expect(page.locator("#contact h2")).toHaveText("Get in touch");
       const text = (await page.locator("#contact").innerText()).replace(/\s+/g, " ");
       expect(text, path).toContain(path === "/no-such-page" ? BAND_404 : BAND);
@@ -520,13 +523,17 @@ test.describe("CR6-5: one contact label", () => {
     });
   }
 
-  test("CR6-5: a search of site/ finds no other label on a link to #contact than the header's Contact", async () => {
+  test("CR6-5: a search of site/ finds no other label on a link to #contact than Contact in the header and (since S6, C10) the footer's row", async () => {
     const found = [];
     for (const f of SITE_FILES) {
-      for (const m of siteFile(f).matchAll(/<a\b([^>]*)href="[^"]*#contact"([^>]*)>([\s\S]*?)<\/a>/g)) {
+      const text = siteFile(f);
+      const footerNav = (text.match(/<nav class="footer-nav"[\s\S]*?<\/nav>/) || [""])[0];
+      const contactInRow = (footerNav.match(/<a class="tap" href="#contact">Contact<\/a>/g) || []).length;
+      for (const m of text.replace(footerNav, "").matchAll(/<a\b([^>]*)href="[^"]*#contact"([^>]*)>([\s\S]*?)<\/a>/g)) {
         const label = m[3].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
         if (label !== "Get in touch" && !(label === "Contact" && /\bbtn\b/.test(m[1] + m[2]))) found.push(`${f}: ${label}`);
       }
+      if (contactInRow !== 1 || (footerNav.match(/#contact/g) || []).length !== 1) found.push(`${f}: the footer's row has ${contactInRow} Contact links`);
       const h2 = siteFile(f).match(/id="contact-h"[^>]*>([^<]*)</);
       if (h2 && h2[1] !== "Get in touch") found.push(`${f}: band heading ${h2[1]}`);
     }
@@ -756,11 +763,12 @@ test.describe("S5: type (C7; decisions D6, W)", () => {
     }
   });
 
-  // The approved mock-up keeps five boxes at their width under W-B: the playbook's numbered list and each skill's opened
-  // text (48rem), the quotes on /advisory and /about (40rem) and /about's facts (48rem). Nothing else holds text.
-  const KEPT = { "/playbook": ["ol.together 768px", "div.skill-body 768px"], "/advisory": ["blockquote.quote 640px"],
+  // The approved mock-up keeps four boxes at their width under W-B: the playbook's numbered list and each skill's opened
+  // text (48rem), the quotes on /about (40rem) and /about's facts (48rem). Nothing else holds text. (/advisory's quote
+  // went with S6, C8 item 4.)
+  const KEPT = { "/playbook": ["ol.together 768px", "div.skill-body 768px"],
     "/about": ["blockquote.quote 640px", "blockquote.quote.quote-lead 640px", "ul.facts 768px"] };
-  test("W-B: at 1440px no paragraph, list item, heading or introduction in main is held to a width, by itself or by a box around it inside its section, but by the five boxes the mock-up keeps", async ({ page }) => {
+  test("W-B: at 1440px no paragraph, list item, heading or introduction in main is held to a width, by itself or by a box around it inside its section, but by the boxes the mock-up keeps", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     for (const path of ALL_PAGES) {
       await page.goto(path);
@@ -796,5 +804,146 @@ test.describe("S5: type (C7; decisions D6, W)", () => {
         .map((e) => { const c = getComputedStyle(e); return [c.fontFamily.split(",")[0].replace(/"/g, ""), c.fontWeight, c.textTransform, c.fontSize].join(" "); }));
       for (const l of looks) expect(l, path).toBe("IBM Plex Mono 500 uppercase 16px");
     }
+  });
+});
+
+// ---------------------------------------------------------------- S6: /advisory, /about, footer links, booking link, links (spec C8 to C11, C13; decisions D2, D3, D5, N-B, Q, A3)
+const NEXT_STEPS = [
+  "You write to contact@heveliusai.com with a few lines about your organization and what you want from AI.",
+  "We reply by email and arrange a first call.",
+  "After the call you receive a short written proposal: the scope, what you receive, and the price.",
+];
+const QUESTIONS = [
+  ["Do you certify compliance?", "No. We provide evidence and advice, not certification. The governance structure is mapped to published frameworks so an auditor or insurer can follow it."],
+  ["Where do you work?", "We work in person across Southwest Florida and remotely with clients anywhere."],
+  ["Which frameworks do you map to?", "Published frameworks, such as the NIST AI Risk Management Framework."],
+  ["Who does the work?", "Hevelius AI Group is led by Christopher Zaczek. More about Christopher"],
+  ["What is an AsChecked hand review?", "We run the AsChecked review on your project for you. We review a copy of your project, so nothing in your project is changed. A person checks every finding against your code before the report reaches you. It is not an audit, a certificate or a security scan, and it does not say a project is safe: it lists the problems found in what was checked."],
+];
+const FOOTER_LINKS = [["Home", "/"], ["Advisory", "/advisory"], ["Tools", "/tools"], ["Playbook", "/playbook"], ["About", "/about"], ["Contact", "#contact"],
+  ["GitHub (opens in a new tab)", "https://github.com/hevelius-ai"], ["LinkedIn (opens in a new tab)", "https://www.linkedin.com/company/hevelius-ai-group-llc/"]];
+
+test.describe("S6: /advisory and /about (C8, C9)", () => {
+  test("C8 item 2: /advisory says what happens after you write, in three steps, on the raised ground, before the contact band", async ({ page }) => {
+    await page.goto("/advisory");
+    const next = page.locator("main > section#next");
+    await expect(next.locator("h2")).toHaveText("What happens after you write");
+    await expect(next.locator("ol.steps > li")).toHaveText(NEXT_STEPS);
+    await expect(next.locator('a[href="mailto:contact@heveliusai.com"]')).toHaveText("contact@heveliusai.com");
+    await expect(next).toHaveClass(/\bground-surface\b/);
+    const ids = await page.locator("main > section").evaluateAll((ss) => ss.map((s) => s.id).filter(Boolean));
+    expect(ids.slice(-3)).toEqual(["next", "questions", "contact"]);
+  });
+
+  test("C8 item 3: five questions with the approved answers (decision Q), in plain HTML: no FAQ markup", async ({ page }) => {
+    await page.goto("/advisory");
+    const qa = page.locator("#questions .qa > details");
+    await expect(page.locator("#questions h2")).toHaveText("Questions people ask");
+    await expect(qa.locator("summary")).toHaveText(QUESTIONS.map(([q]) => q));
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      await qa.nth(i).locator("summary").click();
+      await expect(qa.nth(i).locator("p")).toHaveText(QUESTIONS[i][1]);
+    }
+    await expect(qa.nth(3).getByRole("link", { name: "More about Christopher" })).toHaveAttribute("href", "/about");
+    expect(await page.content()).not.toMatch(/FAQPage|itemtype="[^"]*Question/);
+  });
+
+  test("C8 item 3: a link in an open answer never covers its question's row: a click on the row's lower edge, over the link, closes the question; /tools' answers keep the mock-up's spacing", async ({ page }) => {
+    await page.goto("/tools");
+    for (const p of await page.locator(".qa summary + p").all()) expect(await p.evaluate((e) => getComputedStyle(e).paddingTop)).toBe("0px");
+    for (const width of [480, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/advisory");
+      const q = page.locator("#questions .qa > details").nth(3);
+      await q.locator("summary").click();
+      const link = q.getByRole("link", { name: "More about Christopher" });
+      const hit = await page.evaluate(([s, a]) => {
+        const row = s.getBoundingClientRect(), l = a.getBoundingClientRect();
+        // Over the link's first line, 2px above the row's bottom edge: the link's 44px touch area must not reach there.
+        const first = a.getClientRects()[0];
+        const x = first.left + Math.min(10, first.width / 2);
+        const el = document.elementFromPoint(x, row.bottom - 2);
+        return { x, y: row.bottom - 2, onRow: !!el && (el === s || s.contains(el)) };
+      }, [await q.locator("summary").elementHandle(), await link.elementHandle()]);
+      expect(hit.onRow, `${width}: the element 2px above the row's bottom edge, over the link, is the question`).toBe(true);
+      await page.mouse.click(hit.x, hit.y); // the same point, over the link's first line
+      await expect(page).toHaveURL(/\/advisory$/);
+      expect(await q.evaluate((d) => d.open), `${width}: the question closed`).toBe(false);
+    }
+  });
+
+  test("C8 items 4 and 5 and A3: the founder paragraph keeps its first sentence and the link; no price and no durations (D2); 15+ years", async ({ page }) => {
+    await page.goto("/advisory");
+    const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
+    expect(text).toContain("Hevelius AI Group is led by Christopher Zaczek.");
+    expect(text).not.toContain("He has 15+ years in financial services transformation");
+    await expect(page.locator("#lead-h ~ p a, #lead-h + * a, .block:has(#lead-h) a").filter({ hasText: "More about Christopher" })).toHaveAttribute("href", "/about");
+    expect(text).toContain("We have spent 15+ years on those programs with global banks");
+    expect(text).not.toMatch(/fifteen|\$\s?\d|\bper (hour|day)\b|fixed scope|fixed price|\d+\s?(-|to)\s?\d+\s?(weeks|days)|\b\d+ (weeks|days|pages)\b/i);
+  });
+
+  test("C9: /about's title follows the other pages' pattern", async ({ page }) => {
+    await page.goto("/about");
+    await expect(page).toHaveTitle("About Christopher Zaczek and Hevelius AI Group | Hevelius AI Group");
+  });
+});
+
+test.describe("S6: footer links, no booking link, links that open a new tab (C10, C11, C13; decisions D5, N-B)", () => {
+  for (const path of ALL_PAGES) {
+    test(`C10: ${path}: one row of links at the top of the footer, outside ones in a new tab and saying so`, async ({ page }) => {
+      await page.goto(path);
+      const nav = page.getByRole("navigation", { name: "Footer" });
+      const links = nav.getByRole("link");
+      await expect(links).toHaveCount(FOOTER_LINKS.length);
+      for (let i = 0; i < FOOTER_LINKS.length; i++) {
+        await expect(links.nth(i)).toHaveAccessibleName(FOOTER_LINKS[i][0]);
+        await expect(links.nth(i)).toHaveAttribute("href", FOOTER_LINKS[i][1]);
+        if (FOOTER_LINKS[i][1].startsWith("https:")) await expect(links.nth(i)).toHaveAttribute("target", "_blank");
+        else expect(await links.nth(i).getAttribute("target")).toBeNull();
+      }
+      // Above the three text blocks, and at the body text size.
+      const navTop = await nav.evaluate((n) => n.getBoundingClientRect().bottom);
+      const firstBlock = await page.locator(".site-footer h2").first().evaluate((h) => h.getBoundingClientRect().top);
+      expect(navTop).toBeLessThanOrEqual(firstBlock);
+      for (const size of await links.evaluateAll((as) => as.map((a) => getComputedStyle(a).fontSize))) expect(size).toBe("16px");
+    });
+  }
+
+  test("C10: the footer's links are one row at 1280px and stay on screen at 320px", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    const tops = await page.locator(".footer-nav a").evaluateAll((as) => as.map((a) => Math.round(a.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/");
+    const rights = await page.locator(".footer-nav a").evaluateAll((as) => as.map((a) => a.getBoundingClientRect().right));
+    for (const r of rights) expect(r).toBeLessThanOrEqual(320);
+  });
+
+  test("C11 and D5: no booking link anywhere; nothing loads from a booking provider", async () => {
+    for (const f of SITE_FILES) expect(siteFile(f), f).not.toMatch(/Book a|calendly|cal\.com|savvycal|tidycal|youcanbook/i);
+  });
+
+  test("C13 and N-B: every link to another website, on every page, opens a new tab and says so to screen readers", async ({ page }) => {
+    let count = 0;
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      const out = await page.locator('a[href^="http"]').evaluateAll((as) => as.map((a) => ({ href: a.getAttribute("href"), target: a.getAttribute("target"), rel: a.getAttribute("rel") })));
+      const names = [];
+      for (const a of await page.locator('a[href^="http"]').all()) names.push(await a.evaluate((el) => el.getAttribute("aria-label") || el.textContent.replace(/\s+/g, " ").trim()));
+      for (let i = 0; i < out.length; i++) {
+        expect([out[i].target, out[i].rel], `${path} ${out[i].href}`).toEqual(["_blank", "noopener"]);
+        expect(names[i], `${path} ${out[i].href}`).toMatch(/\(opens in a new tab\)$/);
+      }
+      count += out.length;
+    }
+    expect(count).toBeGreaterThan(60);
+  });
+
+  test("C13: the homepage's three links under \"our own work\" have their own visible words", async ({ page }) => {
+    await page.goto("/");
+    const words = await page.locator("#proof li a").evaluateAll((as) => as.map((a) => a.childNodes[0].textContent.trim()));
+    expect(words).toEqual(["AsBuild's known issues", "The notes", "The first record"]);
+    await expect(page.locator("#proof li a").first()).toHaveAccessibleName("AsBuild's known issues (opens in a new tab)");
   });
 });

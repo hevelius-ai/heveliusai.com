@@ -192,12 +192,15 @@ async function pageWords(page, path) {
   await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
   // Labels set in capitals by CSS are read as written.
   await page.addStyleTag({ content: "* { text-transform: none !important; }" });
-  return page.evaluate(() => ({
+  return page.evaluate(() => {
+    // CR-6 S6 (C13, N-B): the screen-reader note on links to other websites is not page copy.
+    document.querySelectorAll("a > .visually-hidden").forEach((n) => { if (n.textContent.trim() === "(opens in a new tab)") n.remove(); });
+    return {
     text: document.body.innerText,
     drawn: [...document.querySelectorAll("svg text")].map((t) => t.textContent).join(" "),
     title: document.title,
     description: document.querySelector('meta[name="description"]').getAttribute("content"),
-  }));
+  }; });
 }
 
 test.describe("C3: every entry of tests/cr4-copy.json is on its page, word for word", () => {
@@ -264,6 +267,8 @@ test.describe("C5: every figure in a page's main text sits inside one of that pa
       const text = await page.evaluate(() => {
         document.querySelectorAll("details").forEach((d) => { d.open = true; });
         document.querySelectorAll("main pre, main svg").forEach((e) => e.remove());
+        // CR-6 S6 (C13, N-B): the screen-reader note on links to other websites is not page copy.
+        document.querySelectorAll("a > .visually-hidden").forEach((n) => { if (n.textContent.trim() === "(opens in a new tab)") n.remove(); });
         return document.querySelector("main").innerText;
       });
       // Every approved entry of the page is taken out of its text, longest first; no digit may be left. So no sentence
@@ -420,7 +425,8 @@ test("C8: D1 on /tools (the life of a change, your line): the same words in orde
 test("C8: D6 on /tools (one real change, three places): the three thread cards in order", async ({ page }) => {
   await open(page, "/tools");
   const cards = page.locator('[data-section="T6"] figure.thread li');
-  await expect(cards.locator(".eyebrow")).toHaveText(["1 · the story, asrecorded #5", "2 · the build, asrecorded #7", "3 · the first record"]);
+  // CR-6 S6 (C13, N-B): each card's link ends with the screen-reader note.
+  await expect(cards.locator(".eyebrow")).toHaveText(["1 · the story, asrecorded #5 (opens in a new tab)", "2 · the build, asrecorded #7 (opens in a new tab)", "3 · the first record (opens in a new tab)"]);
   await expect(cards.locator(".receipt")).toHaveText(["AsBuild: WAITING FOR YOU", "AsBuild: PROVEN", "#7 · Agent and person · AsBuild: success"]);
   expect(await cards.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual([
     "https://github.com/hevelius-ai/asrecorded/pull/5", "https://github.com/hevelius-ai/asrecorded/pull/7",
@@ -432,7 +438,8 @@ test("C8: D6 on /tools (one real change, three places): the three thread cards i
 test("Links with the same words and different targets carry a label that starts with their words", async ({ page }) => {
   for (const path of CR4_PAGES) {
     await open(page, path);
-    const links = await page.locator("main a[href]").evaluateAll((as) => as.map((a) => ({ text: a.innerText.replace(/\s+/g, " ").trim(), href: a.getAttribute("href"), label: a.getAttribute("aria-label") })));
+    // CR-6 S6 (C13, N-B): a link's words are read without its screen-reader note "(opens in a new tab)".
+    const links = await page.locator("main a[href]").evaluateAll((as) => as.map((a) => ({ text: a.innerText.replace(/\s*\(opens in a new tab\)$/, "").replace(/\s+/g, " ").trim(), href: a.getAttribute("href"), label: a.getAttribute("aria-label") })));
     const byText = {};
     for (const l of links) (byText[l.text] ??= []).push(l);
     for (const [text, ls] of Object.entries(byText)) {
