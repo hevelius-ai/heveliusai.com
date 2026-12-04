@@ -10,7 +10,7 @@ const EMAIL = "contact@heveliusai.com";
 // three prompt pages. Every check of section 6 runs on each of them.
 // CR-6 S8: /asbuild-technical joins every site-wide check, in the sitemap's order.
 const PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/playbook", "/advisory", "/about",
-  "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/aschecked-technical", "/asrecorded-prompt"]; // + S9
+  "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/aschecked-technical", "/asrecorded-prompt", "/asrecorded-technical"]; // + S9, S10
 // The header (CR-6, spec C2; CR3-2 updated): Home, Advisory, Tools, Playbook, About, Contact. Tools is a disclosure (a summary,
 // not a link) that opens a menu with the hub and the three tools; so the header's links are the other five.
 const NAV_PAGES = ["/", "/advisory", "/playbook", "/about"];
@@ -394,6 +394,7 @@ for (const path of PAGES) {
         "/asbuild": ["Organization", "SoftwareApplication", "BreadcrumbList"],
         "/asbuild-technical": ["Organization", "BreadcrumbList"], // CR-6 S8
         "/aschecked-technical": ["Organization", "BreadcrumbList"], // CR-6 S9
+        "/asrecorded-technical": ["Organization", "BreadcrumbList"], // CR-6 S10
         "/aschecked": ["Organization", "SoftwareApplication", "BreadcrumbList"],
         "/playbook": ["Organization", "WebPage", "BreadcrumbList"],
         "/advisory": ["Organization", "Service", "Service", "Service", "Service", "BreadcrumbList"],
@@ -565,7 +566,7 @@ test("E2-S2-1 and E2-S2-3: the tools' status lines, and the report illustration 
 // details table (T9), the widest table left on the site, for the forced overflow.
 const VERDICTS = ".scroll";
 const TABLE_PAGE = "/tools";
-const TABLE_PAGES = ["/tools", "/asrecorded", "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/aschecked-technical", "/asrecorded-prompt"]; // CR-6 S8, S9: + the technical pages
+const TABLE_PAGES = ["/tools", "/asrecorded", "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/aschecked-technical", "/asrecorded-prompt", "/asrecorded-technical"]; // CR-6 S8 to S10: + the technical pages
 
 test("E2-S2-4: /asbuild shows the four verdicts as cards, each with its fixed meaning word for word and what you do", async ({ page }) => {
   await open(page, "/asbuild");
@@ -732,7 +733,8 @@ const PICTURES = [
   // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request) and decision A2: the ring keeps every word at 16px, so it shows from 1024px.
   { path: "/asbuild", figure: "figure.diagram-orbit", wide: 1024, name: /^How a change travels through AsBuild A ring of three stops/ },
   // CR-4 build: AsRecorded's ring, in the same style (drawings.js).
-  { path: "/asrecorded", figure: "figure.diagram-orbit", wide: 720, name: /^How AsRecorded makes a record A ring of three stops/ },
+  // CR-6 S10 and decision A2: the ring shows from 1024px, as AsBuild's.
+  { path: "/asrecorded", figure: "figure.diagram-orbit", wide: 1024, name: /^How AsRecorded makes a record A ring of three stops/ },
   { path: "/aschecked", figure: "figure.diagram-read", wide: 1024, name: /^What AsChecked reads, and what comes out A ring of twelve areas/ },
   { path: "/playbook", figure: "figure.diagram-read", wide: 1024, name: /^The playbook in three phases A rising path of five moons/ },
 ];
@@ -880,7 +882,7 @@ test("E5-S3-1: robots.txt names the search crawlers and the sitemap", async ({ p
   expect(robots.trim().endsWith("Sitemap: https://heveliusai.com/sitemap.xml")).toBe(true);
 });
 
-test("E5-S3-2 and CR4-8: the sitemap lists exactly the site's pages (thirteen since CR-6 S9), in order, each with a date", async ({ page }) => {
+test("E5-S3-2 and CR4-8: the sitemap lists exactly the site's pages (fourteen since CR-6 S10), in order, each with a date", async ({ page }) => {
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
   const urls = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>\s*<\/url>/g)];
   expect(urls.map((m) => m[1])).toEqual(PAGES.map((p) => `https://heveliusai.com${p}`));
@@ -1558,6 +1560,8 @@ test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is
     "https://github.com/hevelius-ai/asbuild-demo/pull/5",
     "https://github.com/hevelius-ai/asbuild-demo/pull/6",
     "https://github.com/hevelius-ai/asbuild/blob/main/docs/KNOWN-ISSUES.md",
+    "https://github.com/hevelius-ai/asbuild/commit/b5c7b260087458dd2b169eafe278d8c4b2f6ccff", // CR-6 S10 (spec 6.4; owner's decision in the S10 pull request): the record's row, opened 4 Dec 2026: 200
+    "https://github.com/hevelius-ai/asbuild/pull/1", // CR-6 S10 (spec 6.4; owner's decision in the S10 pull request): the record's row, opened 4 Dec 2026: 200
     "https://github.com/hevelius-ai/aschecked",
     "https://github.com/hevelius-ai/aschecked#readme",
     "https://github.com/hevelius-ai/aschecked/blob/main/docs/how-we-tested.md",

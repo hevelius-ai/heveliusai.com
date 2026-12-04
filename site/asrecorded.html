@@ -111,14 +111,16 @@
 <main id="main">
   <div class="opening" data-section="S1">
     <div class="wrap">
-      <p class="pair"><a class="tap" href="/asrecorded" aria-current="page">AsRecorded</a><a class="tap" href="/asrecorded-prompt">Its gap prompt</a></p>
+      <p class="pair"><a class="tap" href="/asrecorded" aria-current="page">AsRecorded</a><a class="tap" href="/asrecorded-prompt">Its gap prompt</a><a class="tap" href="/asrecorded-technical">Technical detail</a></p>
       <p class="eyebrow">Free and open source · MIT licence</p>
       <h1>AsRecorded</h1>
       <p class="lede">AsRecorded reads your repositories' history on GitHub and writes a record of how each change reached the default branch. It only reads, and never calls an AI model when it runs.</p>
+      <p class="kind">AsRecorded is a small command-line tool written in Python. It reads GitHub, never writes to it, and never calls an AI model.</p>
       <div class="actions"><a class="btn btn-primary" href="https://github.com/hevelius-ai/asrecorded" target="_blank" rel="noopener">Get it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a> <a class="btn btn-quiet" href="https://github.com/hevelius-ai/asrecorded/blob/main/records/2026-11-10_to_2026-11-28/record.md" target="_blank" rel="noopener">First record<span class="visually-hidden"> (opens in a new tab)</span></a></div>
-      <ul class="jump"><li><a class="tap" href="#why">Why</a></li><li><a class="tap" href="#how">How</a></li><li><a class="tap" href="#get">What you get</a></li><li><a class="tap" href="#when">When</a></li><li><a class="tap" href="#limits">Limits</a></li><li><a class="tap" href="#evidence">Evidence</a></li><li><a class="tap" href="#details">Details</a></li></ul>
+      <ul class="jump"><li><a class="tap" href="#why">Why</a></li><li><a class="tap" href="#how">How</a></li><li><a class="tap" href="#get">What you get</a></li><li><a class="tap" href="#when">When</a></li><li><a class="tap" href="#limits">Limits</a></li><li><a class="tap" href="#evidence">Evidence</a></li><li><a class="tap" href="/asrecorded-technical">Details</a></li></ul>
     </div>
   </div>
+
 
   <section id="why" data-section="S2" aria-labelledby="why-h">
     <div class="wrap side">
@@ -135,31 +137,47 @@
     <div class="wrap stack">
       <div class="section-head section-head-full flush"><p class="label">How it works</p><h2 id="how-h">How it works</h2></div>
       <figure class="diagram diagram-orbit diagram-record">
-<div class="diagram-wide"><svg viewBox="0 150 960 710" role="img" aria-labelledby="rec-t rec-d"><title id="rec-t">How AsRecorded makes a record</title><desc id="rec-d">A ring of three stops. You write the settings: the repositories, the period, the declared accounts; AsRecorded, a program, reads GitHub's history and only reads; the record, three files, comes back to you. In the middle: a program reads GitHub's history, and you hold the record.</desc><defs><marker id="rec-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="dg-ah" d="M0,0 L10,5 L0,10 z"/></marker><clipPath id="rec-disc"><circle cx="480" cy="490" r="155"/></clipPath></defs><circle class="dg-core" cx="480" cy="490" r="155"/><circle class="dg-crescent" cx="419.6" cy="490" r="155" clip-path="url(#rec-disc)"/>
-<path class="dg-line" d="M554.6,246.1 A255,255 0 0 1 728.5,547.4" marker-end="url(#rec-ah)"/>
-<path class="dg-line" d="M653.9,676.5 A255,255 0 0 1 306.1,676.5" marker-end="url(#rec-ah)"/>
-<path class="dg-line" d="M231.5,547.4 A255,255 0 0 1 405.4,246.1" marker-end="url(#rec-ah)"/>
-<text x="480" y="456" text-anchor="middle" class="dg-mid">GitHub's history.</text>
+<div class="diagram-wide"><svg viewBox="-40 150 1040 750" role="img" aria-labelledby="rec-t rec-d">
+<title id="rec-t">How AsRecorded makes a record</title>
+<desc id="rec-d">A ring of three stops. You write the settings: the repositories, the period, the declared accounts; AsRecorded, a program, reads GitHub's history and only reads; the record, three files, comes back to you. In the middle: a program reads GitHub's history, and you hold the record.</desc>
+<defs>
+<marker id="rec-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+<path class="dg-ah" d="M0,0 L10,5 L0,10 z"/>
+</marker>
+<clipPath id="rec-disc">
+<circle cx="480" cy="490" r="155"/>
+</clipPath>
+</defs>
+<circle class="dg-core" cx="480" cy="490" r="155"/>
+<circle class="dg-crescent" cx="420" cy="490" r="155" clip-path="url(#rec-disc)"/>
+<path class="dg-line" d="M563.0,248.9 A255,255 0 0 1 730.3,538.7" marker-end="url(#rec-ah)"/>
+<path class="dg-line" d="M647.3,682.5 A255,255 0 0 1 312.7,682.5" marker-end="url(#rec-ah)"/>
+<path class="dg-line" d="M229.7,538.7 A255,255 0 0 1 397.0,248.9" marker-end="url(#rec-ah)"/>
+<text x="480" y="452" text-anchor="middle" class="dg-mid">GitHub's history.</text>
 <text x="480" y="490" text-anchor="middle" class="dg-mid">A program reads.</text>
-<text x="480" y="524" text-anchor="middle" class="dg-mid">You hold the record.</text>
-<circle class="dg-you" cx="480" cy="235" r="64"/>
-<text x="480" y="211" text-anchor="middle" class="dg-num dg-on-soft">01</text>
-<text x="480" y="233" text-anchor="middle" class="dg-role dg-on">You</text>
-<text x="480" y="251" text-anchor="middle" class="dg-act dg-on-soft">write the settings:</text>
-<text x="480" y="266" text-anchor="middle" class="dg-act dg-on-soft">repositories, period</text>
-<circle class="dg-prog" cx="700.8" cy="617.5" r="64"/>
-<text x="700.8" y="593.5" text-anchor="middle" class="dg-num">02</text>
-<text x="700.8" y="615.5" text-anchor="middle" class="dg-role">AsRecorded</text>
-<text x="700.8" y="633.5" text-anchor="middle" class="dg-act">reads GitHub,</text>
-<text x="700.8" y="648.5" text-anchor="middle" class="dg-act">and only reads</text>
-<circle class="dg-you" cx="259.2" cy="617.5" r="64"/>
-<text x="259.2" y="593.5" text-anchor="middle" class="dg-num dg-on-soft">03</text>
-<text x="259.2" y="615.5" text-anchor="middle" class="dg-role dg-on">The record</text>
-<text x="259.2" y="633.5" text-anchor="middle" class="dg-act dg-on-soft">three files,</text>
-<text x="259.2" y="648.5" text-anchor="middle" class="dg-act dg-on-soft">every change</text>
+<text x="480" y="528" text-anchor="middle" class="dg-mid">You hold the record.</text>
+<circle class="dg-you" cx="480" cy="235" r="72"/>
+<text x="480" y="227" text-anchor="middle" class="dg-num dg-on-soft">01</text>
+<text x="480" y="255" text-anchor="middle" class="dg-role dg-on">You</text>
+<text x="572" y="200" class="dg-act">write the settings:</text>
+<text x="572" y="226" class="dg-act">repositories, period</text>
+<circle class="dg-prog" cx="700.8" cy="617.5" r="72"/>
+<text x="700.8" y="609.5" text-anchor="middle" class="dg-num">02</text>
+<text x="700.8" y="637.5" text-anchor="middle" class="dg-role">AsRecorded</text>
+<text x="792" y="607" class="dg-act">reads GitHub,</text>
+<text x="792" y="633" class="dg-act">and only reads</text>
+<circle class="dg-you" cx="259.2" cy="617.5" r="72"/>
+<text x="259.2" y="609.5" text-anchor="middle" class="dg-num dg-on-soft">03</text>
+<text x="259.2" y="637.5" text-anchor="middle" class="dg-role dg-on">The record</text>
+<text x="167" y="607" text-anchor="end" class="dg-act">three files,</text>
+<text x="167" y="633" text-anchor="end" class="dg-act">every change</text>
 <text x="262" y="322" text-anchor="end" class="dg-cap" font-style="italic">you read the record</text>
-<text x="700" y="760" text-anchor="middle" class="dg-cap" font-style="italic">next period, the same way</text>
-<circle class="dg-you dg-key" cx="60" cy="838" r="8"/><text x="76" y="842" class="dg-cap">you, and what comes back to you</text><circle class="dg-prog dg-key" cx="390" cy="838" r="8"/><text x="406" y="842" class="dg-cap">a program: it checks and records</text></svg></div><div class="diagram-tall"><svg viewBox="0 0 340 694" role="img" aria-labelledby="rec-tall-t rec-tall-d"><title id="rec-tall-t">How AsRecorded makes a record</title><desc id="rec-tall-d">A ring of three stops. You write the settings: the repositories, the period, the declared accounts; AsRecorded, a program, reads GitHub's history and only reads; the record, three files, comes back to you. In the middle: a program reads GitHub's history, and you hold the record.</desc><defs><marker id="rect-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="dg-ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="480" y="790" text-anchor="middle" class="dg-cap" font-style="italic">next period, the same way</text>
+<circle class="dg-you dg-key" cx="-20" cy="860" r="9"/>
+<text x="0" y="867" class="dg-cap">you, and what comes back to you</text>
+<circle class="dg-prog dg-key" cx="420" cy="860" r="9"/>
+<text x="440" y="867" class="dg-cap">a program: it checks and records</text>
+</svg></div><div class="diagram-tall"><svg viewBox="0 0 340 694" role="img" aria-labelledby="rec-tall-t rec-tall-d"><title id="rec-tall-t">How AsRecorded makes a record</title><desc id="rec-tall-d">A ring of three stops. You write the settings: the repositories, the period, the declared accounts; AsRecorded, a program, reads GitHub's history and only reads; the record, three files, comes back to you. In the middle: a program reads GitHub's history, and you hold the record.</desc><defs><marker id="rect-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="dg-ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <path class="dg-line" d="M86,140 V212" marker-end="url(#rect-ah)"/>
 <path class="dg-line" d="M86,316 V388" marker-end="url(#rect-ah)"/>
 <path class="dg-line" d="M42,446 H30 Q14,446 14,430 V110 Q14,94 30,94 H38" marker-end="url(#rect-ah)"/>
@@ -170,7 +188,7 @@
 <text x="146" y="258" class="dg-role">AsRecorded</text><text x="146" y="284" class="dg-act">reads GitHub,</text><text x="146" y="304" class="dg-act">and only reads</text>
 <circle class="dg-you" cx="86" cy="446" r="44"/><text x="86" y="451" text-anchor="middle" class="dg-num dg-on-soft">03</text>
 <text x="146" y="434" class="dg-role">The record</text><text x="146" y="460" class="dg-act">three files,</text><text x="146" y="480" class="dg-act">every change</text>
-<text x="146" y="512" class="dg-cap" font-style="italic">next period, the same way</text>
+<text x="146" y="512" class="dg-cap" font-style="italic">next period,</text><text x="146" y="534" class="dg-cap" font-style="italic">the same way</text>
 <text x="14" y="560" class="dg-mid">GitHub's history.</text><text x="14" y="586" class="dg-mid">A program reads.</text><text x="14" y="612" class="dg-mid">You hold the record.</text>
 <circle class="dg-you dg-key" cx="22" cy="650" r="8"/><text x="40" y="655" class="dg-cap">you, and what comes back to you</text><circle class="dg-prog dg-key" cx="22" cy="678" r="8"/><text x="40" y="683" class="dg-cap">a program: it checks and records</text></svg></div><figcaption>You write the settings. A program reads GitHub's history. You hold the record.</figcaption></figure>
       <ol class="steps">
@@ -187,6 +205,7 @@
           <p class="muted">the counts, the patterns, every change and the exceptions.</p>
         </li>
       </ol>
+      <p class="glossary"><strong>Change:</strong> a merged pull request, or a commit pushed straight to the default branch. <strong>Default branch:</strong> the project's main line, usually <code>main</code>. <strong>Approval:</strong> a reviewer's recorded yes on a pull request. <strong>Pattern:</strong> one of six plain labels for how a change got in.</p>
     </div>
   </section>
 
@@ -200,10 +219,18 @@
           <p>128 changes · 119 through a pull request · 9 pushed directly · AI shown 125</p>
           <p>Agent and person 110 · One account 9 (8 by a declared agent account) · No pull request 9</p>
           <p aria-hidden="true">…</p>
-          <p>asbuild #1 · built by heveliusai-dev · let in by chrisz-glitch · Agent and person · check: success</p>
+          <p>asbuild #1 · built by an agent account · let in by the owner's account · Agent and person · check: success</p>
           <p>asrecorded #7 · Agent and person · AsBuild: success</p>
         </div>
       </figure>
+      <section class="scroll" tabindex="0" aria-label="Two rows from the first record"><table class="plain stack-table tech-table">
+        <thead><tr><th scope="col">Repository</th><th scope="col">Change</th><th scope="col">When (UTC)</th><th scope="col">How</th><th scope="col">Built by</th><th scope="col">Let in by</th><th scope="col">Approvals</th><th scope="col">AI shown</th><th scope="col">Pattern</th><th scope="col">Checks</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">hevelius-ai/asbuild</th><td><span class="cell-label">Change</span><a class="tap-inline" href="https://github.com/hevelius-ai/asbuild/commit/b5c7b260087458dd2b169eafe278d8c4b2f6ccff" target="_blank" rel="noopener">b5c7b26<span class="visually-hidden"> (opens in a new tab)</span></a></td><td><span class="cell-label">When (UTC)</span>2026-11-10 17:05</td><td><span class="cell-label">How</span>pushed directly</td><td><span class="cell-label">Built by</span>no pull request: not shown</td><td><span class="cell-label">Let in by</span>pushed by an agent account</td><td><span class="cell-label">Approvals</span></td><td><span class="cell-label">AI shown</span>yes</td><td><span class="cell-label">Pattern</span>No pull request</td><td><span class="cell-label">Checks</span>checks not read for a direct push</td></tr>
+          <tr><th scope="row">hevelius-ai/asbuild</th><td><span class="cell-label">Change</span><a class="tap-inline" href="https://github.com/hevelius-ai/asbuild/pull/1" target="_blank" rel="noopener">#1<span class="visually-hidden"> (opens in a new tab)</span></a></td><td><span class="cell-label">When (UTC)</span>2026-11-10 19:21</td><td><span class="cell-label">How</span>pull request</td><td><span class="cell-label">Built by</span>an agent account</td><td><span class="cell-label">Let in by</span>the owner's account</td><td><span class="cell-label">Approvals</span></td><td><span class="cell-label">AI shown</span>yes</td><td><span class="cell-label">Pattern</span>Agent and person</td><td><span class="cell-label">Checks</span>check: success</td></tr>
+        </tbody>
+      </table></section>
+      <p class="muted">Two rows copied from the first record. Here the two accounts are named by their role; the published record names them. The Approvals cell is empty in the record for both rows.</p>
       <section class="scroll" id="patterns" tabindex="0" aria-label="Pattern, Meaning"><table class="plain stack-table">
         <thead><tr><th scope="col">Pattern</th><th scope="col">Meaning</th></tr></thead>
         <tbody>
@@ -211,7 +238,7 @@
           <tr><td>Two people</td><td>AI is not shown; a person using another account gave an approval, or let it in by hand.</td></tr>
           <tr><td>Agent and person</td><td>AI is shown, or a bot opened it; a person using an account that did not open it gave an approval, or let it in by hand.</td></tr>
           <tr><td>AI reviewer only</td><td>The only approvals came from bots or declared accounts.</td></tr>
-          <tr><td>Automatic, no approval</td><td>No approval; let in by auto-merge, a merge queue, a bot, or a declared agent-operated account that did not open it.</td></tr>
+          <tr><td>Automatic, no approval</td><td>No approval; let in by auto-merge, a merge queue, a bot, or an account you have declared as run by an agent, other than the one that opened the pull request.</td></tr>
           <tr><td>One account</td><td>The account that opened it also let it in; the record says when that account is declared agent-operated.</td></tr>
         </tbody>
       </table></section>
@@ -276,19 +303,20 @@
     </div>
   </section>
 
+  <section id="quickstart" class="ground-surface" aria-labelledby="quickstart-h">
+    <div class="wrap stack">
+      <div class="section-head section-head-full flush"><p class="label">Quickstart</p><h2 id="quickstart-h">Start in a few minutes</h2></div>
+      <section class="scroll code" tabindex="0" aria-label="Get AsRecorded and run it"><pre class="cmd"><code>git clone https://github.com/hevelius-ai/asrecorded
+python -m asrecorded run settings.toml</code></pre></section>
+      <p>Needs Python 3.12 or newer and GitHub's <code>gh</code>, signed in. The settings file lists your repositories and the period.</p>
+    </div>
+  </section>
+
   <section id="details" data-section="S9" aria-labelledby="details-h">
     <div class="wrap stack">
       <div class="section-head section-head-full flush"><p class="label">Details</p><h2 id="details-h">Details for engineers</h2></div>
-      <dl class="details">
-        <div><dt>Needs</dt><dd>Python 3.12 or newer and GitHub's gh, signed in</dd></div>
-        <div><dt>Reads</dt><dd>GitHub only, read-only; the read-only check covers code written plainly</dd></div>
-        <div><dt>Installs</dt><dd>Nothing in the repositories it reads</dd></div>
-        <div><dt>Writes</dt><dd>record.md, changes.csv, record.json</dd></div>
-        <div><dt>Calls an AI model</dt><dd>No, never when it runs</dd></div>
-        <div><dt>Time</dt><dd>About 12 minutes on the first record</dd></div>
-        <div><dt>Licence</dt><dd>MIT</dd></div>
-        <div><dt id="status-h">Status</dt><dd>Free and open source under the MIT licence. The code and the first record are <a class="tap-inline" href="https://github.com/hevelius-ai/asrecorded" target="_blank" rel="noopener">on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.</dd></div>
-      </dl>
+      <p>Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.</p>
+      <p><a class="arrow tap" href="/asrecorded-technical">Technical detail</a></p>
     </div>
   </section>
   <section class="band" id="contact" aria-labelledby="contact-h">

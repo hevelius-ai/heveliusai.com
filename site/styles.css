@@ -886,23 +886,23 @@ pre.report { background: var(--surface); border: 1px solid var(--rule); border-r
 .tech-table { max-width: 64rem; }
 .tech-table td code { overflow-wrap: anywhere; }
 .link-row { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
-/* Decision A2 (owner, 4 Dec 2026): AsBuild's ring keeps every word at 16px or more. The ring shows from 64rem at a fixed
+/* Decision A2 (owner, 4 Dec 2026): AsBuild's and (CR-6 S10) AsRecorded's rings keep every word at 16px or more. The ring shows from 64rem at a fixed
    52rem (1 unit = 0.8px), each description outside its circle; below 64rem the one-column drawing. */
-.diagram.diagram-orbit:not(.diagram-record) .diagram-wide { display: none; }
-.diagram.diagram-orbit:not(.diagram-record) .diagram-tall { display: block; }
+.diagram.diagram-orbit .diagram-wide { display: none; }
+.diagram.diagram-orbit .diagram-tall { display: block; }
 @media (min-width: 64rem) {
-  .diagram.diagram-orbit:not(.diagram-record) .diagram-wide { display: block; }
-  .diagram.diagram-orbit:not(.diagram-record) .diagram-tall { display: none; }
+  .diagram.diagram-orbit .diagram-wide { display: block; }
+  .diagram.diagram-orbit .diagram-tall { display: none; }
 }
-.diagram.diagram-orbit:not(.diagram-record) .diagram-wide svg { max-width: 52rem; }
-.diagram.diagram-orbit:not(.diagram-record) .diagram-wide .dg-num { font-size: 20px; }
-.diagram.diagram-orbit:not(.diagram-record) .diagram-wide .dg-role { font-size: 21px; }
-.diagram.diagram-orbit:not(.diagram-record) .diagram-wide .dg-act, .diagram.diagram-orbit:not(.diagram-record) .diagram-wide .dg-cap { font-size: 21px; }
-.diagram.diagram-orbit:not(.diagram-record) .diagram-wide .dg-mid { font-size: 28px; }
-.diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-num { font-size: 18px; }
-.diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-role { font-size: 20px; }
-.diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-act, .diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-cap { font-size: 18px; }
-.diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-mid { font-size: 18.5px; }
+.diagram.diagram-orbit .diagram-wide svg { max-width: 52rem; }
+.diagram.diagram-orbit .diagram-wide .dg-num { font-size: 20px; }
+.diagram.diagram-orbit .diagram-wide .dg-role { font-size: 21px; }
+.diagram.diagram-orbit .diagram-wide .dg-act, .diagram.diagram-orbit .diagram-wide .dg-cap { font-size: 21px; }
+.diagram.diagram-orbit .diagram-wide .dg-mid { font-size: 28px; }
+.diagram.diagram-orbit .diagram-tall .dg-num { font-size: 18px; }
+.diagram.diagram-orbit .diagram-tall .dg-role { font-size: 20px; }
+.diagram.diagram-orbit .diagram-tall .dg-act, .diagram.diagram-orbit .diagram-tall .dg-cap { font-size: 18px; }
+.diagram.diagram-orbit .diagram-tall .dg-mid { font-size: 18.5px; }
 
 /* CR-6 S9, decision A2 (owner, 4 Dec 2026): /aschecked's twelve areas keep their drawing, every word 16px or more. */
 .diagram-read.ac-areas .diagram-wide .dg-li { font-size: 23px; }
@@ -911,3 +911,11 @@ pre.report { background: var(--surface); border: 1px solid var(--rule); border-r
 .diagram-read.ac-areas .diagram-tall .dg-li { font-size: 17.6px; }
 .diagram-read.ac-areas .diagram-tall .dg-ph { font-size: 19px; }
 .diagram-read.ac-areas .diagram-tall .dg-mid { font-size: 18.6px; }
+
+/* CR-6 S10: on a raised section, cards and tiles stand on the page ground (the mock-up's rule; /asrecorded-technical's
+   evidence tiles are the first on a raised section). */
+.ground-surface :is(.card, .tile), .ground-surface .glance > div { background: var(--bg); }
+/* CR-6 S10 (spec 6.4 item 3): the two record rows use the full width; dates do not break. */
+#get .tech-table { width: 100%; }
+#get .tech-table a.tap-inline { padding-inline: 0.15rem; } /* "#1" keeps a 24px-wide target */
+@media (min-width: 40rem) { #get .tech-table td:nth-child(3) { white-space: nowrap; } }
