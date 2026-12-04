@@ -10,7 +10,7 @@ const EMAIL = "contact@heveliusai.com";
 // three prompt pages. Every check of section 6 runs on each of them.
 // CR-6 S8: /asbuild-technical joins every site-wide check, in the sitemap's order.
 const PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/playbook", "/advisory", "/about",
-  "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/asrecorded-prompt"];
+  "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/aschecked-technical", "/asrecorded-prompt"]; // + S9
 // The header (CR-6, spec C2; CR3-2 updated): Home, Advisory, Tools, Playbook, About, Contact. Tools is a disclosure (a summary,
 // not a link) that opens a menu with the hub and the three tools; so the header's links are the other five.
 const NAV_PAGES = ["/", "/advisory", "/playbook", "/about"];
@@ -301,7 +301,9 @@ for (const path of PAGES) {
       // The one exception: the AsBuild page's "What AsBuild does not do" line names these words to deny them (CR-2, D).
       // CR4-10: the prompts are shown exactly as tested and are quoted text, so their boxes are left out.
       await page.evaluate(() => document.querySelectorAll("pre[data-prompt]").forEach((pre) => pre.remove()));
-      const text = (await page.locator("body").innerText()).replace("It does not make code bug-free, secure or compliant.", "");
+      let text = (await page.locator("body").innerText()).replace("It does not make code bug-free, secure or compliant.", "");
+      // CR-6 S9 (spec 6.3; owner's decision in the S9 pull request): two rules of AsChecked's report name the words to deny them.
+      for (const d of ["None: no \"safe\", \"secure\", \"robust\" or \"compliant\", and no strengths section","Fixed: the review cannot confirm anything is secure"]) text = text.replace(d, "");
       expect(text).not.toMatch(/\b(certified|compliant|secure)\b/i);
     });
 
@@ -391,6 +393,7 @@ for (const path of PAGES) {
         "/": ["WebSite", "Organization"],
         "/asbuild": ["Organization", "SoftwareApplication", "BreadcrumbList"],
         "/asbuild-technical": ["Organization", "BreadcrumbList"], // CR-6 S8
+        "/aschecked-technical": ["Organization", "BreadcrumbList"], // CR-6 S9
         "/aschecked": ["Organization", "SoftwareApplication", "BreadcrumbList"],
         "/playbook": ["Organization", "WebPage", "BreadcrumbList"],
         "/advisory": ["Organization", "Service", "Service", "Service", "Service", "BreadcrumbList"],
@@ -562,7 +565,7 @@ test("E2-S2-1 and E2-S2-3: the tools' status lines, and the report illustration 
 // details table (T9), the widest table left on the site, for the forced overflow.
 const VERDICTS = ".scroll";
 const TABLE_PAGE = "/tools";
-const TABLE_PAGES = ["/tools", "/asrecorded", "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/asrecorded-prompt"]; // CR-6 S8: + the technical page
+const TABLE_PAGES = ["/tools", "/asrecorded", "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/aschecked-technical", "/asrecorded-prompt"]; // CR-6 S8, S9: + the technical pages
 
 test("E2-S2-4: /asbuild shows the four verdicts as cards, each with its fixed meaning word for word and what you do", async ({ page }) => {
   await open(page, "/asbuild");
@@ -877,7 +880,7 @@ test("E5-S3-1: robots.txt names the search crawlers and the sitemap", async ({ p
   expect(robots.trim().endsWith("Sitemap: https://heveliusai.com/sitemap.xml")).toBe(true);
 });
 
-test("E5-S3-2 and CR4-8: the sitemap lists exactly the site's pages (twelve since CR-6 S8), in order, each with a date", async ({ page }) => {
+test("E5-S3-2 and CR4-8: the sitemap lists exactly the site's pages (thirteen since CR-6 S9), in order, each with a date", async ({ page }) => {
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
   const urls = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>\s*<\/url>/g)];
   expect(urls.map((m) => m[1])).toEqual(PAGES.map((p) => `https://heveliusai.com${p}`));
@@ -1388,11 +1391,17 @@ test("CR3-3: the AsChecked lines say what the release says: T1 and T2 as rewritt
     document.querySelectorAll("a > .visually-hidden").forEach((n) => { if (n.textContent.trim() === "(opens in a new tab)") n.remove(); });
     });
   const main = (await page.locator("main").innerText()).replace(/\s+/g, " ");
-  expect(main).toContain("Tested in Claude Code. It also runs in a claude.ai chat, and other AI tools, such as Codex, Cursor, Lovable and Bolt: the tools page says what we tried in each and what happened.");
+  // CR-6 S9 (spec 6.3; owner's decision in the S9 pull request): which tools it runs in moved to the technical page, in v1.0.0's words (six routes).
+  await open(page, "/aschecked-technical");
+  await expect(page.locator("#routes")).toContainText("Only Claude Code has been tested fully. Codex and Antigravity ran in the full test; Cursor, Lovable and Bolt were tried; Cline and the chat apps were not; none of those is proven yet.");
+  await open(page, "/aschecked");
   expect(main).toContain("AsChecked is written only to read: it is told to install nothing, run none of your code and change no file.");
   // R1 (owner, 25 Nov 2026): the released README runs it in Auto mode, so the page names no mode.
   expect(main).not.toMatch(/plan mode/i);
-  expect(main).toContain("the tools page says what we tried in each and what happened");
+  // CR-6 S9: the link to the tools page moved to the technical page's routes, in its own words.
+  await open(page, "/aschecked-technical");
+  await expect(page.locator('#routes a[href="https://github.com/hevelius-ai/aschecked/blob/main/docs/other-tools.md"]')).toHaveText("What we tried in each tool, and what happened (opens in a new tab)");
+  await open(page, "/aschecked");
   // R2 (owner's own wording, 25 Nov 2026): both tests, undated, in the testing page's words; never "the released version".
   // The last sentence ties cost and time to the benchmark, the one test that shows them (owner, option B).
   expect(main).toContain("In a benchmark we ran AsChecked on four real projects in which earlier hand reviews had found 19 problems, with 13 model and effort settings, and scored every report without knowing which setting wrote it. We also ran AsChecked on 24 sample apps we built, 19 of them with problems planted on purpose. The testing page has every result, with each benchmark setting's score, cost and time.");

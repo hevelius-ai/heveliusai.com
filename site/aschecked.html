@@ -111,14 +111,16 @@
 <main id="main">
   <div class="opening" data-section="S1">
     <div class="wrap">
-      <p class="pair"><a class="tap" href="/aschecked" aria-current="page">AsChecked</a><a class="tap" href="/aschecked-prompt">Its quick-check prompt</a></p>
+      <p class="pair"><a class="tap" href="/aschecked" aria-current="page">AsChecked</a><a class="tap" href="/aschecked-prompt">Its quick-check prompt</a><a class="tap" href="/aschecked-technical">Technical detail</a></p>
       <p class="eyebrow">Free and open · CC BY 4.0</p>
       <h1>AsChecked</h1>
       <p class="lede">You built something with AI, and it works. AsChecked reads it and tells you, in plain words, what a professional would fix or add that you did not know to ask for.</p>
+      <p class="kind">AsChecked is an agent skill: written instructions that your own AI coding tool runs, read-only. There is no service, server or program to install.</p>
       <div class="actions"><a class="btn btn-primary" href="https://github.com/hevelius-ai/aschecked" target="_blank" rel="noopener">Get it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a> <a class="btn btn-quiet" href="/advisory#hand-review">Ask for a hand review</a></div>
-      <ul class="jump"><li><a class="tap" href="#why">Why</a></li><li><a class="tap" href="#how">How</a></li><li><a class="tap" href="#get">What you get</a></li><li><a class="tap" href="#when">When</a></li><li><a class="tap" href="#limits">Limits</a></li><li><a class="tap" href="#evidence">Evidence</a></li><li><a class="tap" href="#details">Details</a></li></ul>
+      <ul class="jump"><li><a class="tap" href="#why">Why</a></li><li><a class="tap" href="#how">How</a></li><li><a class="tap" href="#get">What you get</a></li><li><a class="tap" href="#when">When</a></li><li><a class="tap" href="#limits">Limits</a></li><li><a class="tap" href="#evidence">Evidence</a></li><li><a class="tap" href="/aschecked-technical">Details</a></li></ul>
     </div>
   </div>
+
 
   <section id="why" data-section="S2" aria-labelledby="why-h">
     <div class="wrap side">
@@ -133,7 +135,7 @@
   <section id="how" data-section="S3" aria-labelledby="areas-h">
     <div class="wrap stack">
       <div class="section-head section-head-full flush"><p class="label">How it works</p><h2 id="areas-h">How it works</h2></div>
-      <figure class="diagram diagram-read">
+      <figure class="diagram diagram-read ac-areas">
         <div class="diagram-wide">
 <svg viewBox="0 0 1280 580" role="img" aria-labelledby="areas-t areas-d">
 <title id="areas-t">What AsChecked reads, and what comes out</title>
@@ -226,6 +228,7 @@
           <p class="muted">AsChecked is written only to read: it is told to install nothing, run none of your code and change no file.</p>
         </li>
       </ol>
+      <p class="glossary"><strong>Skill:</strong> a file of instructions an AI coding tool loads and follows. <strong>Read-only:</strong> it reads your files and changes nothing. <strong>Finding:</strong> one problem, with where it is and how to fix it.</p>
     </div>
   </section>
 
@@ -317,16 +320,29 @@
     </div>
   </section>
 
+  <section id="quickstart" class="ground-surface" aria-labelledby="quickstart-h">
+    <div class="wrap stack">
+      <div class="section-head section-head-full flush"><p class="label">Quickstart</p><h2 id="quickstart-h">Start in a few minutes</h2></div>
+      <ol class="quick-steps">
+        <li>Paste the install message from the README into your AI coding tool and say yes when it asks.</li>
+        <li>Open your app's folder and type <code>/aschecked</code>.</li>
+        <li>Answer three short questions, or say "skip". You get the report as the reply.</li>
+      </ol>
+      <section class="scroll code" tabindex="0" aria-label="The install message, from the README"><pre class="cmd"><code>Install the AsChecked review skill for me. Download
+https://github.com/hevelius-ai/aschecked/archive/refs/tags/v1.0.0.zip into a new temporary folder outside this
+project and unpack it there. Read the files in its skills/aschecked folder and tell me in two sentences what they
+do. Then tell me what you will copy and where, and wait for my yes. After my yes, copy that folder to
+.claude/skills/aschecked in my home folder, replacing any older copy, and delete what you downloaded and unpacked.
+Change nothing else. Finally, check that .claude/skills/aschecked/SKILL.md is in my home folder and say
+"AsChecked is installed".</code></pre></section>
+      </div>
+  </section>
+
   <section id="details" data-section="S9" aria-labelledby="details-h">
     <div class="wrap stack">
       <div class="section-head section-head-full flush"><p class="label">Details</p><h2 id="details-h">Details for engineers</h2></div>
-      <dl class="details">
-        <div><dt>Which tools</dt><dd>Tested in Claude Code. It also runs in a claude.ai chat, and other AI tools, such as Codex, Cursor, Lovable and Bolt: <a class="tap-inline" href="https://github.com/hevelius-ai/aschecked/blob/main/docs/other-tools.md" target="_blank" rel="noopener">the tools page says what we tried in each and what happened<span class="visually-hidden"> (opens in a new tab)</span></a>.</dd></div>
-        <div><dt>Runs</dt><dd>In your AI tool, read-only</dd></div>
-        <div><dt>Calls an AI model</dt><dd>Yes: your model</dd></div>
-        <div><dt>Cost</dt><dd>Your model's usage. In our side-by-side test: a median $1.03 a review, at API prices.</dd></div>
-        <div><dt id="status-h">Status</dt><dd>AsChecked is free and open: the method text under CC BY 4.0, the small script beside it under MIT. The method, the install steps and the test results are <a class="tap-inline" href="https://github.com/hevelius-ai/aschecked" target="_blank" rel="noopener">on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.</dd></div>
-      </dl>
+      <p>Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.</p>
+      <p><a class="arrow tap" href="/aschecked-technical">Technical detail</a></p>
       <div class="block card">
         <h3 id="hand-h">Want us to run it for you?</h3>
         <p>Hevelius runs AsChecked reviews by hand, and a person checks every finding against your code before the report reaches you.</p>
