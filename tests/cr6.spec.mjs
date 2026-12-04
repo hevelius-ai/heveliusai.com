@@ -396,6 +396,8 @@ test.describe("CR6-4: the homepage order", () => {
       const img = r(s.querySelector("img")), text = r(s.querySelector(".prose")), links = r(s.querySelector(".strip-links"));
       return { img, text, links, card: r(s), sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth };
     });
+    // Review S3-3: the photo is shown at 120 x 150 from 480px, and at 96 x 120 on small phones (the approved mock-up).
+    const shown = (m) => `${Math.round(m.img.width)}x${Math.round(m.img.height)}`;
     for (const width of [1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
@@ -403,6 +405,7 @@ test.describe("CR6-4: the homepage order", () => {
       expect(m.text.left, `${width}px: text right of the photo`).toBeGreaterThan(m.img.right);
       expect(m.links.left, `${width}px: links right of the text`).toBeGreaterThan(m.text.right);
       expect(m.links.right, `${width}px: links inside the card`).toBeLessThanOrEqual(m.card.right);
+      expect(shown(m), `${width}px: photo size`).toBe("120x150");
     }
     for (const width of [480, 768, 1000]) {
       await page.setViewportSize({ width, height: 900 });
@@ -411,14 +414,36 @@ test.describe("CR6-4: the homepage order", () => {
       expect(m.text.left, `${width}px: text right of the photo`).toBeGreaterThan(m.img.right);
       expect(m.links.top, `${width}px: links under the text`).toBeGreaterThanOrEqual(m.text.bottom - 1);
       expect(m.sw, `${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
+      expect(shown(m), `${width}px: photo size`).toBe("120x150");
     }
     for (const width of [320, 375, 390, 479]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
       const m = await parts();
       expect(m.text.top, `${width}px: text under the photo`).toBeGreaterThanOrEqual(m.img.bottom - 1);
+      expect(shown(m), `${width}px: photo size`).toBe("96x120");
       expect(m.links.top, `${width}px: links under the text`).toBeGreaterThanOrEqual(m.text.bottom - 1);
       expect(m.sw, `${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
+    }
+  });
+
+  // Review S3-1: with larger text (up to 200%) on 1024 to 1440px screens, the founder paragraph keeps a readable column
+  // (15rem or more) and no word breaks inside itself; the links wrap in their own column instead.
+  test("with text at 125% to 200% the founder paragraph keeps a column of 15rem or more from 1024px", async ({ page }) => {
+    for (const scale of [125, 150, 175, 200]) {
+      for (const width of [1024, 1100, 1280, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto("/");
+        await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+        const m = await page.locator("#advisory .founder-strip").evaluate((s) => {
+          const p = s.querySelector(".prose p"), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+          const links = s.querySelector(".strip-links").getBoundingClientRect(), card = s.getBoundingClientRect();
+          return { col: p.getBoundingClientRect().width / rem, linksRight: links.right, cardRight: card.right, sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth };
+        });
+        expect(m.col, `${scale}% text at ${width}px: paragraph column in rem`).toBeGreaterThanOrEqual(15);
+        expect(m.linksRight, `${scale}% text at ${width}px: links inside the card`).toBeLessThanOrEqual(m.cardRight + 0.5);
+        expect(m.sw, `${scale}% text at ${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
+      }
     }
   });
 
@@ -436,8 +461,9 @@ test.describe("CR6-4: the homepage order", () => {
     expect(h).toBeLessThanOrEqual(3916);
   });
 
-  test("the ring's styles are gone from the stylesheet (decision R)", async ({ page }) => {
+  // Review S3-4: the old cards' discs and the ring's prompt pills went with them.
+  test("the ring's styles and the old cards' are gone from the stylesheet (decision R)", async ({ page }) => {
     const css = await (await page.request.get("/styles.css")).text();
-    expect(css).not.toMatch(/\.fit[-\s{,.:]|#fit\b|\.hero-more|\.intro-next|\.link-row/);
+    expect(css).not.toMatch(/\.fit[-\s{,.:]|#fit\b|\.hero-more|\.intro-next|\.link-row|\.pill\b|\.disc\b|\.disc-ai\b/);
   });
 });

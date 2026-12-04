@@ -347,3 +347,11 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   order, CR2-10, the ring's C8 checks, Section 12 and E5-S2-8 (founder text now on the homepage once), N2/CR4-5 (bridge
   line). The dev server now serves .jpg as image/jpeg (tools/serve.mjs). Full suite: 648 passed, 1 local-only CR5-6,
   1 fixed after the run (E5-S2-8); rerun: 649 passed, 1 local-only CR5-6.
+- 2026-12-04: S3 review round 1 (Fable 5.2, high, fresh session; review-s3/REVIEW.md): CHANGES NEEDED, 0 HIGH, 3 MEDIUM,
+  1 LOW, 1 PARKED. 1: with 175-200% text at 1024-1100px the founder paragraph shrank to a sliver (the mock-up too);
+  fixed with a container query (three columns only when the section has 56rem at the visitor's text size, from 64rem;
+  no change at 100%); check at 125-200% text, 1024-1440px, seen failing at 150% on 1024. 2: CR-4 C4 titled "no tool
+  cards" and S2's interim check not listed for the owner: C4 renamed, both listed. 3: photo's shown size unchecked:
+  checked (120 x 150; 96 x 120 under 480px), seen failing with the phone size removed. 4 (LOW): `.disc`, `.disc-ai`,
+  `.pill` unused: removed, the stylesheet check covers them (seen failing first). PARKED 5: arrows drawn by CSS are read
+  in link names (site-wide pattern, mock-up).

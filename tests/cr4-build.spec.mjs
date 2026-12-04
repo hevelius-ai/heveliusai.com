@@ -217,7 +217,10 @@ test.describe("C3: every entry of tests/cr4-copy.json is on its page, word for w
 });
 
 // ---------------------------------------------------------------- C4: the main page, /tools and the hand review
-test("C4: the main page has no tool cards and three offers; the cards and the hand review are on /tools and /aschecked", async ({ page }) => {
+// CR-6 S3 (C3) puts three compact tool cards back on the main page (tests/cr6.spec.mjs, CR6-4); what this check holds is that
+// CR-3's tool section ("The three tools", "Start where it worries you most.") stays off it. Renamed with S3, not named by
+// the spec (owner's decision in the S3 pull request; review S3-2).
+test("C4: the main page has three offers and not the old tool section; the tool cards and the hand review are on /tools and /aschecked", async ({ page }) => {
   await open(page, "/");
   const main = page.locator("main");
   await expect(main).not.toContainText("The three tools");

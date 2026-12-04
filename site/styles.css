@@ -569,16 +569,6 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
 /* Three across only from 1024px, so a phone held sideways at the largest text keeps one card per row. */
 @media (min-width: 64rem) { .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 80rem) { .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-/* P: a program (dashed ring) · AI: an AI model (filled), as in the drawings' keys. */
-.disc {
-  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  font-family: var(--mono); font-weight: 500; border: 2px dashed var(--muted); color: var(--fg); background: var(--surface);
-}
-.disc-ai { border: 2px solid var(--fg); background: var(--agent); }
-.pill {
-  justify-self: start; font-family: var(--mono); color: var(--muted);
-  border: 1px dashed var(--muted); border-radius: 999px; padding: 0.05rem 0.7rem; max-width: 100%; overflow-wrap: anywhere;
-}
 
 /* /tools, the life of a change (D1): the three steps, the three lanes, the dashed link through GitHub. */
 .life, .thread { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
@@ -838,9 +828,14 @@ details.skill summary:hover .skill-name { color: var(--link); }
 .founder-strip .prose, .founder-strip p { max-width: none; }
 .strip-links { display: grid; gap: 0; grid-column: 1 / -1; }
 @media (min-width: 52rem) { .strip-links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; } }
+/* Review S3-1: the third column only when the section has room for it at the visitor's text size (a container query in
+   rem follows larger text); otherwise the links stay under the paragraph, so the paragraph never shrinks to a sliver. */
+#advisory > .wrap { container-type: inline-size; }
 @media (min-width: 64rem) {
-  .founder-strip { grid-template-columns: 120px minmax(0, 1fr) auto; column-gap: 2.5rem; align-items: center; }
-  .strip-links { grid-column: 3; display: grid; justify-items: start; border-left: 1px solid var(--rule); padding-left: 2rem; }
+  @container (min-width: 56rem) {
+    .founder-strip { grid-template-columns: 120px minmax(0, 1fr) auto; column-gap: 2.5rem; align-items: center; }
+    .strip-links { grid-column: 3; display: grid; justify-items: start; border-left: 1px solid var(--rule); padding-left: 2rem; }
+  }
 }
 @media (max-width: 29.99rem) { .founder-strip { grid-template-columns: minmax(0, 1fr); } .founder-strip img { width: 96px; height: 120px; } }
 /* CR-6 S3 (C3): the homepage tool cards; each whole card is one link to its tool page. */
