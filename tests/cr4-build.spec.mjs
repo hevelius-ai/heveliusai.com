@@ -591,13 +591,16 @@ test("C11: commands appear only on the three prompt pages; the tool pages name t
   }
 });
 
-// Owner, 2 Dec 2026: the mark's right edge lines up with the right edge of the text and the cards below it.
-test("C8: the main page's mark lines up with the right edge of the content on wide screens", async ({ page }) => {
+// Owner, 2 Dec 2026: the mark's right edge lined up with the right edge of the text and the cards below it.
+// CR-6 S2 (C1, owner approved the design 4 Dec 2026): the emblem is centred in the right-hand 5 of 12 parts
+// (tests/cr6.spec.mjs); what stays true is that it never runs past the right edge of the content.
+test("C8: the main page's emblem stays inside the right edge of the content on wide screens", async ({ page }) => {
   for (const width of [900, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await open(page, "/");
     const plate = await page.locator(".hero .plate img").boundingBox();
-    const more = await page.locator(".hero .hero-more").boundingBox();
-    expect(Math.abs(plate.x + plate.width - (more.x + more.width)), `${width}px`).toBeLessThan(1.5);
+    const right = await page.locator(".hero .wrap").evaluate((w) => w.getBoundingClientRect().right - parseFloat(getComputedStyle(w).paddingRight));
+    expect(plate.width, `${width}px`).toBeGreaterThan(0);
+    expect(plate.x + plate.width, `${width}px`).toBeLessThanOrEqual(right + 0.5);
   }
 });

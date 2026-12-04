@@ -1,0 +1,11 @@
+{
+ "about": "CR-6: owner-approved changes to the CR-4 copy (docs/cr-4-copy/), applied by tools/make-copy-json.mjs on top of it. One entry per changed field, with its story and source. The CR-4 files stay as approved.",
+ "changes": [
+  {
+   "key": "main.M1.buttons",
+   "text": "Get in touch · See the tools",
+   "story": "S2",
+   "source": "docs/cr-6-redesign-spec.md C1; the owner approved the final design (the mock-up) on 4 Dec 2026"
+  }
+ ]
+}

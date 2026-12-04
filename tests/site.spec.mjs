@@ -486,14 +486,17 @@ for (const path of PAGES) {
 
 // ---------------------------------------------------------------- the main page
 // CR-4 build (M1 B): the eyebrow and the mission are the live text; the bridge line is D-B2; the buttons are main.M1.buttons.
+// CR-6 S2 (C1): the eyebrow's sentence is the opening's sentence, in sentence case; the buttons are "Get in touch" and
+// "See the tools"; the mission sentence left the opening (it moves to the tools section in S3).
 // The first build's opening sentence is gone (the approved copy wins), so the opening is held by C3 and this check.
 test("E2-S1-1 and E2-S1-2: the opening names both offers and its buttons lead on", async ({ page }) => {
   await open(page);
   await expect(page.locator("h1")).toHaveText("AI you can trust, because you can verify it.");
-  await expect(page.locator(".hero-copy .eyebrow")).toHaveText("We build tools that check AI-built work and help organizations adopt AI with structure, governance and evidence.");
-  await expect(page.locator(".hero .lede")).toHaveText('AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.');
-  // One primary action to the tools, one secondary to talk to us.
-  await expect(page.locator(".hero .actions a")).toHaveText(["See the tools", "Talk to us"]);
+  await expect(page.locator(".hero .lede")).toHaveText("We build tools that check AI-built work and help organizations adopt AI with structure, governance and evidence.");
+  await expect(page.locator("main")).toContainText('AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.');
+  // One primary action to the contact band, one secondary to the tools.
+  await expect(page.locator(".hero .actions a")).toHaveText(["Get in touch", "See the tools"]);
+  await expect(page.locator(".hero .actions").getByRole("link", { name: "Get in touch" })).toHaveAttribute("href", "#contact");
   await page.locator(".hero .actions").getByRole("link", { name: "See the tools" }).click();
   await expect(page).toHaveURL(/\/tools$/);
   await expect(page.locator("h1")).toHaveText("Three free tools for people who build with AI agents");
@@ -515,13 +518,13 @@ test("E5-S2-2: each main-page section leads to its own page", async ({ page }) =
 // navy plate (mock-up v8) in place of the emblem image. Owner, 2 Dec 2026 (B1, "accept it"): with the wrapped header and
 // the long eyebrow, the mission sentence ends past the first screen of a 320 x 568 phone (716px); nothing is hidden to
 // make it fit. The check now holds what stays true: the headline is whole on the first screen, and the headline and its
-// sentence come before the mark.
+// sentence come before the mark. CR-6 S2 (C1): the image is the emblem again (decision D1-A).
 test("E2-S1-1: on a small phone the headline is on the first screen, and the headline and its sentence come before the mark", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await open(page);
   const h1 = await page.locator(".hero h1").boundingBox();
-  const lede = await page.locator(".lede").boundingBox();
-  const mark = await page.getByRole("img", { name: /Hevelius mark/ }).boundingBox();
+  const lede = await page.locator(".hero .lede").boundingBox();
+  const mark = await page.getByRole("img", { name: /Hevelius emblem/ }).boundingBox();
   expect(h1.y + h1.height).toBeLessThanOrEqual(568);
   expect(mark.y).toBeGreaterThan(lede.y + lede.height);
 });
@@ -656,8 +659,8 @@ test("E3-S1-1: the logo is in the header and is the browser icon, with a text al
   await open(page);
   await expect(page.getByRole("link", { name: /Hevelius AI Group/ }).locator("svg")).toBeVisible();
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "favicon.svg");
-  // CR-4 build: the main hero shows the simplified mark on its navy plate (mock-up v8).
-  await expect(page.getByRole("img", { name: /Hevelius mark/ })).toBeVisible();
+  // CR-4 build: the main hero showed the simplified mark on its navy plate (mock-up v8). CR-6 S2 (C1, D1-A): the emblem.
+  await expect(page.getByRole("img", { name: /Hevelius emblem/ })).toBeVisible();
   for (const href of ["favicon.svg", "img/apple-touch-icon.png", "img/icon-192.png", "img/icon-512.png", "img/share.png"]) {
     expect((await page.request.get(`/${href}`)).status(), href).toBe(200);
   }
@@ -677,7 +680,8 @@ test("E5-S1-1: the main page keeps its title and description", async ({ page }) 
 // replaced by the approved copy). The descriptions and the contact band are kept (D-B6).
 test("N2 and CR4-5: the main page's mission, descriptions and contact text cover all three tools", async ({ page }) => {
   await open(page);
-  const opening = (await page.locator(".hero").innerText()).replace(/\s+/g, " ");
+  // CR-6 S2 (C1): the mission and the bridge line left the opening; until S3 they sit just under it.
+  const opening = (await page.locator("main").innerText()).replace(/\s+/g, " ");
   expect(opening).toContain('AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.');
   expect(opening).toContain("So you keep your own AI builder and add three checks from outside it. AsBuild checks each change against tests you approved, before you merge. AsChecked reads the whole project and lists what a professional would fix first. AsRecorded records how each change got in. The rules we build by are published as the Hevelius playbook.");
   expect(opening).not.toMatch(/records proof|until a program proves it/);
@@ -877,11 +881,19 @@ function lookOfEveryElement() {
   const shown = (el) => el.getClientRects().length && !el.closest(".visually-hidden") && getComputedStyle(el).clip === "auto";
   const outsideBands = (els) => els.filter((e) => !e.closest(".band, .site-footer, figure, table"));
   const add = (group, els, fn = sig, pseudo) => { for (const el of els) if (shown(el)) out.push([group, fn(el, pseudo), (el.textContent || "").trim().slice(0, 30)]); };
-  add("main heading", q("main h1"));
+  // CR-6 S2 (C1): the homepage opening is a navy band. Its headline and button keep every page's shape (font, size,
+  // weight, line height, spacing, case) in the band's colours; its sentence is a kind of its own (18px on phones).
+  const offNavy = (els) => els.filter((e) => !e.closest(".on-navy"));
+  const onNavy = (els) => els.filter((e) => e.closest(".on-navy"));
+  const shape = (el, pseudo) => sig(el, pseudo).split(" | ").slice(0, 6).join(" | ");
+  add("main heading", offNavy(q("main h1")));
+  add("main heading, shape", q("main h1"), shape);
+  add("main heading on the navy opening", onNavy(q("main h1")));
+  add("sentence of the navy opening", onNavy(q("main .lede")));
   add("section heading", outsideBands(q("main h2")));
   add("sub-heading", outsideBands(q("main h3")));
   add("section label", outsideBands(q("main .label, main .eyebrow")));
-  add("introduction", q("main .lede, main .quote-lead"));
+  add("introduction", offNavy(q("main .lede, main .quote-lead")));
   add("body text", outsideBands(q("main p")).filter((p) => !p.matches(".muted, .lede, .label, .eyebrow, .email, .status") && !p.closest(".copy-row, .offer, .quote-lead") && !p.querySelector(".arrow, .tap")));
   add("secondary text", outsideBands(q("main p.muted")));
   add("step title", q("main .steps li > strong"));
@@ -893,7 +905,9 @@ function lookOfEveryElement() {
   // CR-4: the plain tables on the hub, /asrecorded and the prompt pages are one look of their own.
   add("plain table header", q("main table.plain thead th"));
   add("plain table text", q("main table.plain tbody td"));
-  add("primary button", q("main .btn-primary"));
+  add("primary button", offNavy(q("main .btn-primary")));
+  add("primary button, shape", q("main .btn-primary"), shape);
+  add("primary button on the navy opening", onNavy(q("main .btn-primary")));
   add("arrow link", q("main .arrow"));
   add("contact heading", q("main .band h2"));
   add("contact address", q("main .email"));
