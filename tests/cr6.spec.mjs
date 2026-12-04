@@ -634,3 +634,167 @@ test.describe("CR6-6 and the correctness sweep", () => {
     for (const u of mit) expect(u).toMatch(/ https:\/\/opensource\.org\/license\/mit$/);
   });
 });
+
+// ---------------------------------------------------------------- S5: section rhythm and type (spec C6, C7; decisions D6, W)
+// C7 item 1 is not applied (D6: labels stay IBM Plex Mono); C7 item 2 is replaced by W-B (no line-length limit).
+const WIDTHS = [[1440, 900], [1024, 800], [390, 844]];
+const GROUNDS = {
+  light: { navy: "rgb(11, 31, 58)", surface: "rgb(255, 255, 255)", bg: "rgb(245, 246, 248)" },
+  dark: { navy: "rgb(11, 31, 58)", surface: "rgb(18, 41, 74)", bg: "rgb(11, 31, 58)" },
+};
+// The colour a visitor sees behind an element: its own background, or the first one behind it.
+const groundOf = (el) => { for (let e = el; e; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (b !== "rgba(0, 0, 0, 0)" && b !== "transparent") return b; } return "rgb(255, 255, 255)"; };
+
+test.describe("S5: section rhythm (C6)", () => {
+  test("C6: the homepage grounds alternate: navy opening, Advisory raised, Tools on the page ground, our own work raised, playbook on the page ground, navy contact band", async ({ page }) => {
+    for (const scheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto("/");
+      const g = GROUNDS[scheme];
+      const seen = await page.evaluate((fn) => { const groundOf = eval(fn); return [".hero", "#advisory", "#tools", "#proof", "#playbook", "#contact"].map((s) => groundOf(document.querySelector(s))); }, groundOf.toString());
+      expect(seen, scheme).toEqual([g.navy, g.surface, g.bg, g.surface, g.bg, g.navy]);
+    }
+  });
+
+  test("C6: the founder card, on the raised Advisory section, stands on the page ground; the raised sections hold no other card or tile yet", async ({ page }) => {
+    for (const scheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme: scheme });
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        // A later story that puts a card or tile on a raised section gives it the page ground and changes this line.
+        await expect(page.locator(".ground-surface :is(.card, .tile, .glance > div)"), `${scheme} ${path}`).toHaveCount(0);
+      }
+      await page.goto("/");
+      await expect(page.locator("#advisory .founder-strip")).toHaveCount(1);
+      expect(await page.locator("#advisory .founder-strip").evaluate((e) => getComputedStyle(e).backgroundColor), scheme).toBe(GROUNDS[scheme].bg);
+      expect(await page.locator("#advisory").evaluate((e) => getComputedStyle(e).backgroundColor), scheme).toBe(GROUNDS[scheme].surface);
+    }
+  });
+
+  test("C6: every section in main, on every page, has clamp(4rem, 8vw, 6rem) above and below (64 to 96px)", async ({ page }) => {
+    for (const [width, height] of WIDTHS) {
+      await page.setViewportSize({ width, height });
+      const want = Math.min(96, Math.max(64, 0.08 * width));
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        const pads = await page.locator("main > section").evaluateAll((ss) => ss.map((s) => { const c = getComputedStyle(s); return [s.id || s.getAttribute("aria-labelledby"), parseFloat(c.paddingTop), parseFloat(c.paddingBottom)]; }));
+        expect(pads.length, path).toBeGreaterThanOrEqual(1);
+        for (const [id, top, bottom] of pads) {
+          expect(Math.abs(top - want), `${width} ${path} ${id} top ${top}`).toBeLessThanOrEqual(0.5);
+          expect(Math.abs(bottom - want), `${width} ${path} ${id} bottom ${bottom}`).toBeLessThanOrEqual(0.5);
+        }
+      }
+    }
+  });
+
+  test("C6: the space above each section's heading is at least twice the space below it", async ({ page }) => {
+    for (const [width, height] of WIDTHS) {
+      await page.setViewportSize({ width, height });
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        const gaps = await page.evaluate(() => [...document.querySelectorAll("main > section")].flatMap((s) => {
+          const head = s.querySelector(".section-head");
+          if (!head || getComputedStyle(head).display === "contents" || s.classList.contains("band")) return [];
+          let next = head.nextElementSibling || head.parentElement.nextElementSibling;
+          while (next && !next.getClientRects().length) next = next.nextElementSibling;
+          if (!next) return [];
+          const h = head.getBoundingClientRect(), n = next.getBoundingClientRect();
+          if (n.top < h.bottom - 1) return [];
+          return [[head.textContent.trim().slice(0, 40), Math.round(h.top - s.getBoundingClientRect().top), Math.round(n.top - h.bottom)]];
+        }));
+        expect(gaps.length, `${width} ${path}`).toBeGreaterThanOrEqual(path === "/no-such-page" ? 0 : 1);
+        for (const [name, above, below] of gaps) expect(above, `${width} ${path} "${name}": ${above}px above, ${below}px below`).toBeGreaterThanOrEqual(2 * below);
+      }
+    }
+  });
+
+  test("C6: no gradients and no shadows on any section or its content", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      const bad = await page.locator("main > section, main > section > .wrap, main > section > .wrap > *").evaluateAll((els) => els
+        .map((e) => { const c = getComputedStyle(e); return [e.className || e.tagName, c.backgroundImage, c.boxShadow]; })
+        .filter(([, bi, bs]) => bi.includes("gradient") || bs !== "none"));
+      expect(bad, path).toEqual([]);
+    }
+  });
+});
+
+test.describe("S5: type (C7; decisions D6, W)", () => {
+  test("C7 item 3: every h3 and card title in main is Montserrat 600, 24px on 30px, on every page", async ({ page }) => {
+    for (const [width, height] of WIDTHS) {
+      await page.setViewportSize({ width, height });
+      let count = 0;
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        const looks = await page.locator("main h3, main .card-title").evaluateAll((els) => els.filter((e) => e.getClientRects().length)
+          .map((e) => { const c = getComputedStyle(e); return [e.textContent.trim().slice(0, 30), c.fontFamily.split(",")[0].replace(/"/g, ""), c.fontWeight, c.fontSize, c.lineHeight]; }));
+        count += looks.length;
+        for (const [t, ...look] of looks) expect(look, `${width} ${path} "${t}"`).toEqual(["Montserrat", "600", "24px", "30px"]);
+      }
+      expect(count, `${width}`).toBeGreaterThan(20);
+    }
+  });
+
+  test("C7 item 3 does not reach the line under each skill name on /playbook: IBM Plex Sans 400, 20px on 28px (mock-up)", async ({ page }) => {
+    for (const [width, height] of WIDTHS) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/playbook");
+      const looks = await page.locator(".skill-sub").evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return [c.fontFamily.split(",")[0].replace(/"/g, ""), c.fontWeight, c.fontSize, c.lineHeight].join(" "); }));
+      expect(looks, `${width}`).toEqual(Array(3).fill("IBM Plex Sans 400 20px 28px"));
+    }
+  });
+
+  test("C7 item 4: /advisory's title spans the container in three lines or fewer at 1024 and 1440px, the introduction under it", async ({ page }) => {
+    for (const width of [1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/advisory");
+      const h1 = page.locator("main h1");
+      const lines = await h1.evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
+      expect(lines, `${width}`).toBeLessThanOrEqual(3);
+      const t = await box(h1), l = await box(page.locator("main .opening .lede"));
+      expect(l.y, `${width}: the introduction under the title`).toBeGreaterThanOrEqual(t.bottom - 1);
+    }
+  });
+
+  // The approved mock-up keeps five boxes at their width under W-B: the playbook's numbered list and each skill's opened
+  // text (48rem), the quotes on /advisory and /about (40rem) and /about's facts (48rem). Nothing else holds text.
+  const KEPT = { "/playbook": ["ol.together 768px", "div.skill-body 768px"], "/advisory": ["blockquote.quote 640px"],
+    "/about": ["blockquote.quote 640px", "blockquote.quote.quote-lead 640px", "ul.facts 768px"] };
+  test("W-B: at 1440px no paragraph, list item, heading or introduction in main is held to a width, by itself or by a box around it inside its section, but by the five boxes the mock-up keeps", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      const caps = await page.evaluate(() => {
+        const out = new Set();
+        for (const t of document.querySelectorAll("main p, main li, main h1, main h2, main h3, main .lede")) {
+          if (!t.getClientRects().length) continue;
+          for (let e = t; e && !e.matches("main, main > section, .wrap"); e = e.parentElement) {
+            const m = getComputedStyle(e).maxWidth;
+            if (m !== "none" && !m.endsWith("%")) out.add(`${e.tagName.toLowerCase()}.${[...e.classList].join(".")} ${m}`);
+          }
+        }
+        return [...out].sort();
+      });
+      expect(caps, path).toEqual((KEPT[path] || []).slice().sort());
+    }
+  });
+
+  test("W-B: the homepage's \"our own work\" takes the two-column layout from 1024px: heading left, its three points right, level", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await page.goto("/");
+    await expect(page.locator("#proof > .wrap")).toHaveClass(/\bside\b/);
+    const h = await box(page.locator("#proof h2")), list = await box(page.locator("#proof .prose"));
+    expect(list.x).toBeGreaterThan(h.right);
+    expect(Math.abs(list.y - h.y)).toBeLessThanOrEqual(1);
+    await expect(page.locator("#proof .prose li")).toHaveCount(3);
+  });
+
+  test("D6: section labels stay as they are: IBM Plex Mono 500, uppercase, 16px, on every page", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      const looks = await page.locator("main .label, main .eyebrow").evaluateAll((els) => els.filter((e) => e.getClientRects().length && !e.closest(".visually-hidden"))
+        .map((e) => { const c = getComputedStyle(e); return [c.fontFamily.split(",")[0].replace(/"/g, ""), c.fontWeight, c.textTransform, c.fontSize].join(" "); }));
+      for (const l of looks) expect(l, path).toBe("IBM Plex Mono 500 uppercase 16px");
+    }
+  });
+});
