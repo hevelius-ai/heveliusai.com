@@ -8,7 +8,7 @@ import { build } from "../tools/make-copy-json.mjs";
 
 const COPY = JSON.parse(readFileSync(new URL("./cr4-copy.json", import.meta.url), "utf8"));
 const CR4_PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
-const ALL_PAGES = [...CR4_PAGES, "/playbook", "/advisory", "/about", "/asbuild-technical"]; // CR-6 S8: + the technical page
+const ALL_PAGES = [...CR4_PAGES, "/playbook", "/advisory", "/about", "/asbuild-technical", "/aschecked-technical"]; // CR-6 S8, S9: + the technical pages
 const TOOL_PAGES = ["/asbuild", "/aschecked", "/asrecorded"];
 const PROMPT_PAGES = ["/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -175,11 +175,12 @@ test("C2: each page's sections appear in the mock-up's order, then the contact b
 });
 
 // ---------------------------------------------------------------- C3: every approved entry on its page
-const EXPECTED_ENTRIES = 525; // 549 at CR-4; "Who you work with" left the main page on 2 Dec 2026 (547); CR-6 S3 changes the
+const EXPECTED_ENTRIES = 530; // 549 at CR-4; "Who you work with" left the main page on 2 Dec 2026 (547); CR-6 S3 changes the
 // homepage's texts through docs/cr-6-copy-changes.json: 30 off (the ring, the two paths, the bridge line, the old cards
 // and legend), 8 new (the founder card, the tools section), one link changed (525). CR-6 S4 takes AsBuild's S5 tile off
 // (3 entries) and changes six texts in place (522). CR-6 S8 (spec 6.1, 6.2): /asbuild loses its details rows (5) and three
-// fixed texts, and gains 11 (the type sentence, glossary, receipt lines and link, quickstart, the technical page link) (525).
+// fixed texts, and gains 11 (the type sentence, glossary, receipt lines and link, quickstart, the technical page link) (525). CR-6 S9 (spec 6.1, 6.3):
+// /aschecked loses three details rows and gains 7 (the type sentence, pill, glossary, three quick steps, the line) (529), then the quickstart heading (owner S9-1B) (530).
 test("C3: tests/cr4-copy.json is exactly what docs/cr-4-copy/ gives, with the expected number of entries", async () => {
   expect(build()).toEqual(COPY);
   expect(COPY.count).toBe(EXPECTED_ENTRIES);
@@ -294,7 +295,10 @@ test("C6: claim words only to deny them, and no wiring words for the tools, on e
       document.querySelectorAll("pre[data-prompt]").forEach((p) => p.remove());
       return document.body.innerText;
     });
-    for (const s of fold(text).split(/(?<=[.!?])\s+/)) {
+    // CR-6 S9 (spec 6.3; owner's decision in the S9 pull request): two rules of AsChecked's report name the words to deny them.
+    let rest = fold(text);
+    for (const d of ["None: no \"safe\", \"secure\", \"robust\" or \"compliant\", and no strengths section","Fixed: the review cannot confirm anything is secure"]) rest = rest.replace(fold(d), "");
+    for (const s of rest.split(/(?<=[.!?])\s+/)) {
       if (/\b(certified|compliant|secure)\b/i.test(s)) expect(s, path).toMatch(/\bnot\b/);
     }
     expect(text, path).not.toMatch(/\b(connects|syncs|feeds|pipelines?|integrates)\b/i);

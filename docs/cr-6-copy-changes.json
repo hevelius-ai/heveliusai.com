@@ -72,6 +72,18 @@
   { "story": "S8", "add": true, "page": "/asbuild", "section": "S8", "text": "See the full results", "source": "spec 6.2 T-AB item 5" },
   { "story": "S8", "add": true, "page": "/asbuild", "section": "QS", "text": "Install it and agree your first story", "source": "spec 6.2 T-AB item 2; decision QS (after the evidence); owner S8-2B (no time claim)" },
   { "story": "S8", "add": true, "page": "/asbuild", "section": "QS", "text": "Then say what you want with /asbuild:story. Full steps are in the README.", "source": "spec 6.2 T-AB item 2" },
-  { "story": "S8", "add": true, "page": "/asbuild", "section": "S9", "text": "Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.", "source": "spec 6.1" }
+  { "story": "S8", "add": true, "page": "/asbuild", "section": "S9", "text": "Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.", "source": "spec 6.1" },
+
+  { "story": "S9", "key": "aschecked.S9.tools", "remove": true, "source": "spec 6.1: section S9's rows move to the technical page (six routes)" },
+  { "story": "S9", "key": "aschecked.S9.status", "remove": true, "source": "spec 6.1" },
+  { "story": "S9", "key": "aschecked.S9.cost", "remove": true, "source": "spec 6.1: the cost moves to the technical page's fact panel" },
+  { "story": "S9", "add": true, "page": "/aschecked", "section": "S1", "text": "AsChecked is an agent skill: written instructions that your own AI coding tool runs, read-only. There is no service, server or program to install.", "source": "spec 6.3 T-AC item 1" },
+  { "story": "S9", "add": true, "page": "/aschecked", "section": "S1", "text": "Technical detail", "source": "spec 6.1, the third pill" },
+  { "story": "S9", "add": true, "page": "/aschecked", "section": "S3", "text": "Skill: a file of instructions an AI coding tool loads and follows. Read-only: it reads your files and changes nothing. Finding: one problem, with where it is and how to fix it.", "source": "spec 6.3 T-AC item 4" },
+  { "story": "S9", "add": true, "page": "/aschecked", "section": "QS", "text": "Install it and run your first review", "source": "spec 6.3 T-AC item 2; decision QS; owner S9-1B (no time claim)" },
+  { "story": "S9", "add": true, "page": "/aschecked", "section": "QS", "text": "Paste the install message from the README into your AI coding tool and say yes when it asks.", "source": "spec 6.3 T-AC item 2; decision QS (after the evidence)" },
+  { "story": "S9", "add": true, "page": "/aschecked", "section": "QS", "text": "Open your app's folder and type /aschecked.", "source": "spec 6.3 T-AC item 2" },
+  { "story": "S9", "add": true, "page": "/aschecked", "section": "QS", "text": "Answer three short questions, or say \"skip\". You get the report as the reply.", "source": "spec 6.3 T-AC item 2" },
+  { "story": "S9", "add": true, "page": "/aschecked", "section": "S9", "text": "Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.", "source": "spec 6.1" }
  ]
 }

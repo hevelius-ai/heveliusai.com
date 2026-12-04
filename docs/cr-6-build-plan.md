@@ -521,3 +521,33 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-04: S8 review round 2 (fresh session; review-s8-r2/REVIEW.md): APPROVE, M1 to M4 closed (M1, M2 as the owner
   decided), L2, L3 closed, no HIGH; six mutations each caught by the check that names it. L1 finished after the
   approval as the reviewer measured and tried it: the loop's label at y="574", clear of the line and the arrowhead.
+- 2026-12-04 19:50 UTC: PR #44 (S8) merged by the owner (c24597a, chrisz-glitch noreply); the merge is the owner's yes
+  to the listed check changes and to the status line staying on the technical page, recorded as S8-checks in
+  `docs/cr-6-decisions.md` (goes into the S9 branch). Branch deleted on both sides. Deploy green first time (checks
+  19:54:11, deploy 19:54:33 UTC). Live: /asbuild-technical 200, its title, eleven sections in order, eight facts, no
+  $151.70, share image 200 image/png, sitemap twelve pages; /asbuild's type sentence, quickstart heading (S8-2B), real
+  receipt, three tiles, Details to the technical page; the family's three pills with the current page marked; the
+  ring's smallest word 16.00 px at 1440 and 1024, 17.15 at 390, 16.36 at 375; 214 KB and 216 KB; the receipt link,
+  the README and asbuild-demo-ts #6 open (200).
+- 2026-12-04 20:10 UTC: S9 (AsChecked's overview and /aschecked-technical) started on `cr-6/s9-aschecked-technical`
+  from c24597a. Thirteen S9 checks written first: 12 failing on main, 1 holding (the kept parts). Built from the
+  mock-up as S8: /aschecked's main (type sentence, glossary, quickstart after the evidence with the README's install
+  message, S9 as one line and a link, the twelve areas with every word 16px, A2), the new /aschecked-technical, the
+  third pill, the A2 rules scoped to .ac-areas, sitemap, README row, share image. No real published finding exists
+  (mockup-facts P16): the illustration stays, as in the mock-up. Copy overlay 529 entries. Existing checks changed, not
+  named by the spec: CR3-3, E2-S3-1 and CR-4 C6 (two denials in the report rules); CR-6 checks follow. The quickstart's
+  heading "Start in a few minutes" (the mock-up's) waits for the owner (S9-1, as S8-2 on /asbuild). Full suite: 844
+  passed, 1 local-only CR5-6.
+- 2026-12-04: S9 review round 1 (Fable 5.2, high, fresh session; review-s9/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  3 MEDIUM, 2 LOW, 1 PARKED. M1 (the fourth test's date "27 and 28 Nov 2026" is only in the owner's PDF) goes to the
+  owner as S9-2, beside S9-1. M2: the first two tests ran in plan mode (how-we-tested.md lines 35, 139): "in plan mode"
+  added to their rows (decision Facts). M3: a new check holds every word of the technical page's sections, generated
+  from the page as built; seen failing on a changed figure ("in 10 lines"). L1: "two real projects of our own"
+  (CR4-AC's words). L2: two spacing slips. PARKED: the quickstart says "your AI coding tool" though the install
+  message suits Claude Code (as approved).
+- 2026-12-04: owner: S9-1B (the quickstart heading "Install it and run your first review"; copy entry and check) and
+  S9-2B (the fourth test's date cell empty; both checks' rows updated). Recorded in docs/cr-6-decisions.md.
+- 2026-12-04: S9 review round 2 (fresh session; review-s9-r2/REVIEW.md): APPROVE, M1 (as S9-2B), M2, M3, L1, L2
+  closed, no HIGH; twelve of round 1's thirteen changes now fail the new check. Its LOW remainder taken after the
+  approval: the check also holds each section's headings, table heads and link labels (the 900-word cap lives in a
+  heading); seen failing on "9000 words".

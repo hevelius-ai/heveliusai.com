@@ -903,3 +903,11 @@ pre.report { background: var(--surface); border: 1px solid var(--rule); border-r
 .diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-role { font-size: 20px; }
 .diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-act, .diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-cap { font-size: 18px; }
 .diagram.diagram-orbit:not(.diagram-record) .diagram-tall .dg-mid { font-size: 18.5px; }
+
+/* CR-6 S9, decision A2 (owner, 4 Dec 2026): /aschecked's twelve areas keep their drawing, every word 16px or more. */
+.diagram-read.ac-areas .diagram-wide .dg-li { font-size: 23px; }
+.diagram-read.ac-areas .diagram-wide .dg-ph { font-size: 23px; }
+.diagram-read.ac-areas .diagram-wide .dg-mid { font-size: 26px; }
+.diagram-read.ac-areas .diagram-tall .dg-li { font-size: 17.6px; }
+.diagram-read.ac-areas .diagram-tall .dg-ph { font-size: 19px; }
+.diagram-read.ac-areas .diagram-tall .dg-mid { font-size: 18.6px; }
