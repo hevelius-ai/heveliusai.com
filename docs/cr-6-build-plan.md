@@ -545,3 +545,5 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   from the page as built; seen failing on a changed figure ("in 10 lines"). L1: "two real projects of our own"
   (CR4-AC's words). L2: two spacing slips. PARKED: the quickstart says "your AI coding tool" though the install
   message suits Claude Code (as approved).
+- 2026-12-04: owner: S9-1B (the quickstart heading "Install it and run your first review"; copy entry and check) and
+  S9-2B (the fourth test's date cell empty; both checks' rows updated). Recorded in docs/cr-6-decisions.md.
