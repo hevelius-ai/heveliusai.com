@@ -318,9 +318,14 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - QUALITY RISK (S1): `lastmod` in sitemap.xml was not moved for the pages whose header text changed (every page). It
   goes into the S2 pull request (publish checklist step 6 and handover "after each merge"); S2's checklist now holds it.
 - 2026-12-04 12:14 UTC: S2 (homepage opening) started on `cr-6/s2-opening` from 7bacb94. New checks (CR6-1, CR6-2 and
-  four more for the band, buttons, layout and sentence) seen failing on main: 8 of 8. Named checks changed: E2-S1-1 and
-  E2-S1-2, E3-S1-1, N2/CR4-5 (mission read from the page, not the opening), CR-4 C8 (emblem inside the content's right
-  edge; the 7/12 layout check replaces "mark lines up right"), the consistency check (navy opening's headline and button
+  four more for the band, buttons, layout and sentence) seen failing on main: 8 of 8. Checks changed: named by the spec: E2-S1-1 and
+  E2-S1-2, E3-S1-1, the consistency check (navy opening's headline and button
   keep every page's shape in the band's colours; its sentence is its own kind), and the CR-4 copy (`main.M1.buttons` via
-  the new `docs/cr-6-copy-changes.json`). The old introduction sits under the band until S3. Sitemap dates moved for all
+  the new `docs/cr-6-copy-changes.json`). Not named by the spec, forced by C1 (owner's decision in the PR): N2/CR4-5
+  (mission read from the page, not the opening) and CR-4 C8 (emblem placement). The old introduction sits under the band until S3. Sitemap dates moved for all
   11 pages. Full suite: 640 passed, 1 local-only CR5-6.
+- 2026-12-04: S2 review round 1 (Fable 5.2, high, fresh session; review-s2/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  2 MEDIUM, both records: M1 two check changes not named by the spec were logged as named (N2/CR4-5, C8; C8 looser);
+  M2 README and REQUIREMENTS still described the old opening, no rows for the changed checks. Fixed: log corrected;
+  C8 now holds the emblem centred in its column from 1024px and at the left below (seen failing with the emblem moved
+  right); README line; REQUIREMENTS consistency note and five rows. N2/CR4-5 and C8 go to the owner in the PR.
