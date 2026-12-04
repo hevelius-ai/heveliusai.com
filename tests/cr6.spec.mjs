@@ -1004,6 +1004,8 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
   });
 
   test("CR6-9: the page's link to a command lands on its Copy button: in view, and next in Tab order", async ({ page }) => {
+    // Without smooth scrolling, so "in view" is read where the jump ends, not before it moves.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     for (const [width, height] of [[1280, 800], [375, 812]]) {
       await page.setViewportSize({ width, height });
       await page.goto("/asbuild-prompt");
@@ -1042,7 +1044,7 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
         expect(await box.evaluate((b) => getComputedStyle(b).overflowX), path).toBe("auto");
         // Shown, and not cut: the command's whole height is inside its box, and the box is on the page.
         await expect(box.locator("pre.cmd"), `${path} ${width}`).toBeVisible();
-        const fit = await box.evaluate((b) => { const p = b.querySelector("pre.cmd").getBoundingClientRect(), r = b.getBoundingClientRect(); return { cut: b.scrollHeight > b.clientHeight + 1, inside: p.top >= r.top - 1 && p.bottom <= r.bottom + 1, h: p.height }; });
+        const fit = await box.evaluate((b) => { const pre = b.querySelector("pre.cmd"), p = pre.getBoundingClientRect(), r = b.getBoundingClientRect(); return { cut: b.scrollHeight > b.clientHeight + 1 || pre.scrollHeight > pre.clientHeight + 1, inside: p.top >= r.top - 1 && p.bottom <= r.bottom + 1, h: p.height }; });
         expect(fit, `${path} ${width}`).toEqual({ cut: false, inside: true, h: fit.h });
         expect(fit.h).toBeGreaterThan(10);
         if (path === "/asbuild-prompt" && i === 3) await expect(box, "the anchor stays on the box without a script").toHaveAttribute("id", "terminal");

@@ -479,3 +479,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   lands on the button; check added, seen failing first. M2: the scripts-off check passed with every command hidden:
   it now holds each command shown and not cut, at 1280 and 320px, and the anchor on the box. L1: README's site.js row
   names the copy-command buttons.
+- 2026-12-04: S7 review round 2 (fresh session; review-s7-r2/REVIEW.md): APPROVE, M1, M2 and L1 closed, no HIGH. Notes
+  taken: the link check runs with reduced motion (smooth scrolling let "in view" pass before the jump); the scripts-off
+  check also sees a command cut inside its own pre. The build now differs from the mock-up in one way: the anchor moves
+  to the Copy bar (the mock-up keeps round 1's M1).
