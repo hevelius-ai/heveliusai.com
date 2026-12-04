@@ -634,3 +634,140 @@ test.describe("CR6-6 and the correctness sweep", () => {
     for (const u of mit) expect(u).toMatch(/ https:\/\/opensource\.org\/license\/mit$/);
   });
 });
+
+// ---------------------------------------------------------------- S5: section rhythm and type (spec C6, C7; decisions D6, W)
+// C7 item 1 is not applied (D6: labels stay IBM Plex Mono); C7 item 2 is replaced by W-B (no line-length limit).
+const WIDTHS = [[1440, 900], [1024, 800], [390, 844]];
+const GROUNDS = {
+  light: { navy: "rgb(11, 31, 58)", surface: "rgb(255, 255, 255)", bg: "rgb(245, 246, 248)" },
+  dark: { navy: "rgb(11, 31, 58)", surface: "rgb(18, 41, 74)", bg: "rgb(11, 31, 58)" },
+};
+// The colour a visitor sees behind an element: its own background, or the first one behind it.
+const groundOf = (el) => { for (let e = el; e; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (b !== "rgba(0, 0, 0, 0)" && b !== "transparent") return b; } return "rgb(255, 255, 255)"; };
+
+test.describe("S5: section rhythm (C6)", () => {
+  test("C6: the homepage grounds alternate: navy opening, Advisory raised, Tools on the page ground, our own work raised, playbook on the page ground, navy contact band", async ({ page }) => {
+    for (const scheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto("/");
+      const g = GROUNDS[scheme];
+      const seen = await page.evaluate((fn) => { const groundOf = eval(fn); return [".hero", "#advisory", "#tools", "#proof", "#playbook", "#contact"].map((s) => groundOf(document.querySelector(s))); }, groundOf.toString());
+      expect(seen, scheme).toEqual([g.navy, g.surface, g.bg, g.surface, g.bg, g.navy]);
+    }
+  });
+
+  test("C6: on a raised section the cards, tiles and the founder card stand on the page ground", async ({ page }) => {
+    for (const scheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto("/");
+      const found = await page.locator(".ground-surface :is(.card, .tile, .founder-strip)").evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
+      expect(found.length, scheme).toBeGreaterThanOrEqual(1);
+      for (const b of found) expect(b, scheme).toBe(GROUNDS[scheme].bg);
+    }
+  });
+
+  test("C6: every section in main, on every page, has clamp(4rem, 8vw, 6rem) above and below (64 to 96px)", async ({ page }) => {
+    for (const [width, height] of WIDTHS) {
+      await page.setViewportSize({ width, height });
+      const want = Math.min(96, Math.max(64, 0.08 * width));
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        const pads = await page.locator("main > section").evaluateAll((ss) => ss.map((s) => { const c = getComputedStyle(s); return [s.id || s.getAttribute("aria-labelledby"), parseFloat(c.paddingTop), parseFloat(c.paddingBottom)]; }));
+        expect(pads.length, path).toBeGreaterThanOrEqual(1);
+        for (const [id, top, bottom] of pads) {
+          expect(Math.abs(top - want), `${width} ${path} ${id} top ${top}`).toBeLessThanOrEqual(0.5);
+          expect(Math.abs(bottom - want), `${width} ${path} ${id} bottom ${bottom}`).toBeLessThanOrEqual(0.5);
+        }
+      }
+    }
+  });
+
+  test("C6: the space above each section's heading is at least twice the space below it", async ({ page }) => {
+    for (const [width, height] of WIDTHS) {
+      await page.setViewportSize({ width, height });
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        const gaps = await page.evaluate(() => [...document.querySelectorAll("main > section")].flatMap((s) => {
+          const head = s.querySelector(".section-head");
+          if (!head || getComputedStyle(head).display === "contents" || s.classList.contains("band")) return [];
+          let next = head.nextElementSibling || head.parentElement.nextElementSibling;
+          while (next && !next.getClientRects().length) next = next.nextElementSibling;
+          if (!next) return [];
+          const h = head.getBoundingClientRect(), n = next.getBoundingClientRect();
+          if (n.top < h.bottom - 1) return [];
+          return [[head.textContent.trim().slice(0, 40), Math.round(h.top - s.getBoundingClientRect().top), Math.round(n.top - h.bottom)]];
+        }));
+        expect(gaps.length, `${width} ${path}`).toBeGreaterThanOrEqual(path === "/no-such-page" ? 0 : 1);
+        for (const [name, above, below] of gaps) expect(above, `${width} ${path} "${name}": ${above}px above, ${below}px below`).toBeGreaterThanOrEqual(2 * below);
+      }
+    }
+  });
+
+  test("C6: no gradients and no shadows on any section or its content", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      const bad = await page.locator("main > section, main > section > .wrap, main > section > .wrap > *").evaluateAll((els) => els
+        .map((e) => { const c = getComputedStyle(e); return [e.className || e.tagName, c.backgroundImage, c.boxShadow]; })
+        .filter(([, bi, bs]) => bi.includes("gradient") || bs !== "none"));
+      expect(bad, path).toEqual([]);
+    }
+  });
+});
+
+test.describe("S5: type (C7; decisions D6, W)", () => {
+  test("C7 item 3: every h3 and card title in main is Montserrat 600, 24px on 30px, on every page", async ({ page }) => {
+    for (const [width, height] of WIDTHS) {
+      await page.setViewportSize({ width, height });
+      let count = 0;
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        const looks = await page.locator("main h3, main .card-title").evaluateAll((els) => els.filter((e) => e.getClientRects().length)
+          .map((e) => { const c = getComputedStyle(e); return [e.textContent.trim().slice(0, 30), c.fontFamily.split(",")[0].replace(/"/g, ""), c.fontWeight, c.fontSize, c.lineHeight]; }));
+        count += looks.length;
+        for (const [t, ...look] of looks) expect(look, `${width} ${path} "${t}"`).toEqual(["Montserrat", "600", "24px", "30px"]);
+      }
+      expect(count, `${width}`).toBeGreaterThan(20);
+    }
+  });
+
+  test("C7 item 4: /advisory's title spans the container in three lines or fewer at 1024 and 1440px, the introduction under it", async ({ page }) => {
+    for (const width of [1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/advisory");
+      const h1 = page.locator("main h1");
+      const lines = await h1.evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
+      expect(lines, `${width}`).toBeLessThanOrEqual(3);
+      const t = await box(h1), l = await box(page.locator("main .opening .lede"));
+      expect(l.y, `${width}: the introduction under the title`).toBeGreaterThanOrEqual(t.bottom - 1);
+    }
+  });
+
+  test("W-B: paragraphs, introductions, lists and section headings run the full width of their column (no line-length limit)", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      const capped = await page.locator("main p:not(.label):not(.pair), main .lede, main .points li, main .prose, main .section-head, main .section-head > h2, main .intro, main .opening h1")
+        .evaluateAll((els) => els.filter((e) => e.getClientRects().length && getComputedStyle(e).maxWidth !== "none")
+          .map((e) => `${e.tagName.toLowerCase()}.${e.className} "${e.textContent.trim().slice(0, 30)}" max-width ${getComputedStyle(e).maxWidth}`));
+      expect(capped, path).toEqual([]);
+    }
+  });
+
+  test("W-B: the homepage's \"our own work\" takes the two-column layout from 1024px: heading left, its three points right, level", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await page.goto("/");
+    await expect(page.locator("#proof > .wrap")).toHaveClass(/\bside\b/);
+    const h = await box(page.locator("#proof h2")), list = await box(page.locator("#proof .prose"));
+    expect(list.x).toBeGreaterThan(h.right);
+    expect(Math.abs(list.y - h.y)).toBeLessThanOrEqual(1);
+    await expect(page.locator("#proof .prose li")).toHaveCount(3);
+  });
+
+  test("D6: section labels stay as they are: IBM Plex Mono 500, uppercase, 16px, on every page", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      const looks = await page.locator("main .label, main .eyebrow").evaluateAll((els) => els.filter((e) => e.getClientRects().length && !e.closest(".visually-hidden"))
+        .map((e) => { const c = getComputedStyle(e); return [c.fontFamily.split(",")[0].replace(/"/g, ""), c.fontWeight, c.textTransform, c.fontSize].join(" "); }));
+      for (const l of looks) expect(l, path).toBe("IBM Plex Mono 500 uppercase 16px");
+    }
+  });
+});

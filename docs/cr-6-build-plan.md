@@ -401,3 +401,18 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   tool repositories outside; seen failing first (the 5). Added to PR #40 before its merge.
 - 2026-12-04: S4 confirming re-check of 228bbf1 (fresh session; review-s4-r2b/REVIEW.md): APPROVE, note closed, no
   HIGH; only 5 link addresses changed; all 21 links in the 8 copies open (200); 8 of 8 checksums OK. Pushed to PR #40.
+- 2026-12-04 16:10 UTC: PR #40 (S4) merged by the owner (d9541c7, chrisz-glitch noreply); the merge is the owner's yes
+  to the five unnamed check changes, recorded as S4-checks in `docs/cr-6-decisions.md` (goes into the S5 branch).
+  Branch deleted on both sides. Deploy green (checks 16:12, deploy 16:13 UTC). Live: 11 pages 200, each with the band
+  heading "Get in touch", the common band sentence, the GitHub Pages privacy line and no "(once public)"; 404 page
+  404 with "Get in touch"; homepage title new; /aschecked tile names its test. The 3 guide addresses the pages link to
+  open (200); all 11 distinct addresses inside the 8 saved copies, as GitHub resolves them on main, open (200).
+- 2026-12-04 16:20 UTC: S5 (section rhythm and type) started on `cr-6/s5-rhythm-type` from d9541c7. The S4-checks
+  decision and the build plan copied into docs/. Eleven S5 checks written first: 8 failing on main, 3 holding already
+  (no gradients or shadows on sections; labels stay IBM Plex Mono, D6). Built from the mock-up: section padding
+  clamp(4rem, 8vw, 6rem) on every page; 2rem under a section heading (1rem plus the column's 1rem gap in a paired
+  column); the homepage's Advisory and our own work on the raised ground, the founder card and any card on a raised
+  section on the page ground; h3 and card titles Montserrat 600 24px on 30px (--step-2, capped at 7vw); /advisory's
+  title across the container (5 lines to 3 at 1024px); W-B: the line-length limits on introductions, section heads,
+  prose and the intro removed, and our own work in the two-column layout. C7 items 1 and 2 not applied (D6, W-B).
+  No existing check changed. Full suite: 693 passed, 1 local-only CR5-6.
