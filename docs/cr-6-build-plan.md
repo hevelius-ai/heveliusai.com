@@ -547,3 +547,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   message suits Claude Code (as approved).
 - 2026-12-04: owner: S9-1B (the quickstart heading "Install it and run your first review"; copy entry and check) and
   S9-2B (the fourth test's date cell empty; both checks' rows updated). Recorded in docs/cr-6-decisions.md.
+- 2026-12-04: S9 review round 2 (fresh session; review-s9-r2/REVIEW.md): APPROVE, M1 (as S9-2B), M2, M3, L1, L2
+  closed, no HIGH; twelve of round 1's thirteen changes now fail the new check. Its LOW remainder taken after the
+  approval: the check also holds each section's headings, table heads and link labels (the 900-word cap lives in a
+  heading); seen failing on "9000 words".
