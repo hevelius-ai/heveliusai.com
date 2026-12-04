@@ -512,3 +512,12 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   technical pages (mock-up line 248) has no story yet: after S10.
 - 2026-12-04: owner: S8-1A (A2's 16 px from 375 px; checked at 375 px, recorded) and S8-2B (the quickstart heading
   "Install it and agree your first story"; copy entry and check updated). Recorded in docs/cr-6-decisions.md.
+- 2026-12-04 19:40 UTC: owner D1 (wait and retry). One fresh run on main at 19:36:44 (workflow_dispatch, 47410113052,
+  2f6b7c5): checks 19:39:52, deploy 19:40:13, green ("Found 1 artifact"). S7 is live. Live: /asbuild-prompt and
+  /asrecorded-prompt 200 with site.js?v=2f6b7c54; four and one Copy buttons, each puts its command on the clipboard
+  and says "Copied."; the link to the terminal command lands with its Copy button in view and next in Tab order;
+  scripts off: no buttons, the commands whole. The deploy glitch stays in this log as its first occurrence; D2 (a
+  wait-and-retry in the deploy step) only if it happens again.
+- 2026-12-04: S8 review round 2 (fresh session; review-s8-r2/REVIEW.md): APPROVE, M1 to M4 closed (M1, M2 as the owner
+  decided), L2, L3 closed, no HIGH; six mutations each caught by the check that names it. L1 finished after the
+  approval as the reviewer measured and tried it: the loop's label at y="574", clear of the line and the arrowhead.
