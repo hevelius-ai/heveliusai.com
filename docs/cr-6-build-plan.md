@@ -360,3 +360,6 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   at 480-770px (photo beside the text; the mock-up too). Fixed in S3 (its own card): the photo sits beside the text
   only when the section has 27.6rem at the visitor's text size (normal text keeps the change at 480px); check from 480
   to 1023px at 125-200% text, seen failing at 125% on 480 first. Confirming re-check below.
+- 2026-12-04: S3 confirming re-check of bf8f61d (fresh session; review-s3-r2b/REVIEW.md): APPROVE, note closed, no
+  HIGH; across 1,827 width x text-size states no paragraph beside the photo under 15rem and no word broken from 480px.
+  Full suite 651 passed, 1 local-only CR5-6. Pushed; PR opened with six check changes put to the owner.
