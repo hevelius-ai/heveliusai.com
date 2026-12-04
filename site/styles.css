@@ -823,3 +823,14 @@ details.skill summary:hover .skill-name { color: var(--link); }
 }
 /* At 320px the five links of row two share one row. */
 @media (max-width: 22.49rem) { .site-nav > ul { column-gap: 0; justify-content: space-between; } }
+/* CR-6 S1, review round 1 (4 Dec 2026). Phones: with larger text the logo gives way to the Contact button, so the
+   button never covers it (WCAG 1.4.4). 640 to 1023px: the links sit at the right of the header, so Contact ends at the
+   right edge, and from 768px the logo and the links share one row. */
+@media (max-width: 39.99rem) {
+  .brand { max-width: calc(100% - 7rem); }
+  .brand svg { width: 100%; max-width: 9.75rem; height: auto; }
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .site-nav { margin-left: auto; }
+  .site-nav > ul { justify-content: flex-end; column-gap: 1rem; }
+}

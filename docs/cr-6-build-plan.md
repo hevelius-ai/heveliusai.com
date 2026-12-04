@@ -307,3 +307,4 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-04: owner: playbook option B; redrawn rings approved. **Final design approved** (the mock-up in mockup/ as it stands is the design). Build starts with S1.
 - 2026-12-04: S1 full check: 624 passed, 7 failed: 6 the consistency check groups the Contact button with header links (owner decision asked: change the check, shown on the before/after page with the plain-link alternative); 1 CR5-6 local-only path bug (Windows), CI decides.
 - 2026-12-04: owner: keep the Contact button; the consistency check groups it as "header button" (approved check change).
+- 2026-12-04: S1 review round 1 (Fable 5.2, high, fresh session): CHANGES NEEDED, 1 HIGH (Contact covered the logo with larger text), 3 MEDIUM (640-770px layout; two weak checks), 1 PARKED (CR5-6 on Windows). All four fixed with checks seen failing first; full suite 631 passed, 1 local-only CR5-6.

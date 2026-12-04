@@ -29,7 +29,27 @@ test.describe("CR6-3: the header on every page", () => {
   test("the 404 page offers the way home in the new words", async ({ page }) => {
     await page.goto("/no-such-page");
     await expect(page.getByRole("link", { name: "Go to the home page" })).toHaveAttribute("href", "/");
-    await expect(page.locator("main")).not.toContainText("main page");
+    await expect(page.locator("main")).not.toContainText(/main page/i); // review S1-4: "Main page" too
+  });
+
+  // Review S1-1: with larger text (the phone's text-size setting, up to 200%), the Contact button never covers the logo.
+  test("with text at 125% to 200% the Contact button and the logo do not overlap on phones", async ({ page }) => {
+    for (const scale of [125, 150, 175, 200]) {
+      for (const width of [320, 375, 390, 430]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto("/asbuild");
+        await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+        const m = await page.evaluate(() => {
+          const a = document.querySelector(".site-header .brand svg").getBoundingClientRect();
+          const b = document.querySelector(".site-nav .nav-cta > a").getBoundingClientRect();
+          const overlap = a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+          return { overlap, logoW: Math.round(a.width), sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth };
+        });
+        expect(m.overlap, `${scale}% text at ${width}px`).toBe(false);
+        expect(m.logoW, `${scale}% text at ${width}px: the logo is still shown`).toBeGreaterThan(0);
+        expect(m.sw, `${scale}% text at ${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
+      }
+    }
   });
 
   test("at 375 x 812 the header is 110px tall or less; on phones the five links share one row and Contact sits beside the logo", async ({ page }) => {
@@ -55,17 +75,24 @@ test.describe("CR6-3: the header on every page", () => {
     }
   });
 
-  test("from 1024px the header is one row with Contact at the right end", async ({ page }) => {
-    for (const width of [1024, 1280, 1440]) {
+  // Review S1-2 and S1-3: the logo is part of the row; from 768px the header is one row; from 640px Contact ends at the
+  // right edge of the content.
+  test("from 768px the header (logo and links) is one row; from 640px Contact is at the right end", async ({ page }) => {
+    for (const width of [640, 700, 768, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/advisory");
       const m = await page.evaluate(() => {
-        const els = [...document.querySelectorAll(".site-nav > ul > li > a, .site-nav > ul > li > details > summary")];
+        const els = [document.querySelector(".site-header .brand"),
+          ...document.querySelectorAll(".site-nav > ul > li > a, .site-nav > ul > li > details > summary")];
         const b = els.map((e) => e.getBoundingClientRect());
-        return { rows: new Set(b.map((x) => Math.round(x.top + x.height / 2))).size, ctaLast: b[5].left > Math.max(...b.slice(0, 5).map((x) => x.right)) };
+        const wrap = document.querySelector(".site-header .wrap"), cs = getComputedStyle(wrap);
+        const contentRight = wrap.getBoundingClientRect().right - parseFloat(cs.paddingRight);
+        return { rows: new Set(b.map((x) => Math.round(x.top + x.height / 2))).size,
+          ctaLast: b[6].left > Math.max(...b.slice(1, 6).map((x) => x.right)), ctaGap: Math.round(contentRight - b[6].right) };
       });
-      expect(m.rows, `${width}px`).toBe(1);
-      expect(m.ctaLast, `${width}px`).toBe(true);
+      if (width >= 768) expect(m.rows, `${width}px: one row`).toBe(1);
+      expect(m.ctaLast, `${width}px: Contact after the links`).toBe(true);
+      expect(Math.abs(m.ctaGap), `${width}px: Contact at the right end`).toBeLessThanOrEqual(1);
     }
   });
 
