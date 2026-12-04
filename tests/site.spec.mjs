@@ -10,12 +10,12 @@ const EMAIL = "contact@heveliusai.com";
 // three prompt pages. Every check of section 6 runs on each of them.
 const PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/playbook", "/advisory", "/about",
   "/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
-// The header (CR-4 build, header E): Main, Tools, Playbook, Advisory, About, Contact. Tools is a disclosure (a summary,
+// The header (CR-6, spec C2; CR3-2 updated): Home, Advisory, Tools, Playbook, About, Contact. Tools is a disclosure (a summary,
 // not a link) that opens a menu with the hub and the three tools; so the header's links are the other five.
-const NAV_PAGES = ["/", "/playbook", "/advisory", "/about"];
-const NAV_TEXT = ["Main", "Playbook", "Advisory", "About", "Contact"];
+const NAV_PAGES = ["/", "/advisory", "/playbook", "/about"];
+const NAV_TEXT = ["Home", "Advisory", "Playbook", "About", "Contact"];
 const NAV_HREF = [...NAV_PAGES, "#contact"];
-const NAV_ITEMS = ["Main", "Tools", "Playbook", "Advisory", "About", "Contact"];
+const NAV_ITEMS = ["Home", "Advisory", "Tools", "Playbook", "About", "Contact"];
 
 // Phones in portrait, the same phones in landscape, then tablet and desktop (section 6).
 const PHONES = [[320, 568], [360, 740], [375, 667], [390, 844], [412, 915], [430, 932]];
@@ -897,7 +897,9 @@ function lookOfEveryElement() {
   add("arrow link", q("main .arrow"));
   add("contact heading", q("main .band h2"));
   add("contact address", q("main .email"));
-  add("header link", q(".site-nav a"));
+  // CR-6 S1 (owner, 4 Dec 2026): Contact is a button in the header; it is checked as its own kind on every page.
+  add("header link", q(".site-nav a:not(.btn)"));
+  add("header button", q(".site-nav .btn"));
   add("section spacing", outsideBands(q("main > section")), (el) => { const c = getComputedStyle(el); return `${c.paddingTop} ${c.paddingBottom}`; });
   add("opening spacing", q(".hero .wrap, .opening .wrap"), (el) => { const c = getComputedStyle(el); return `${c.paddingTop} ${c.paddingBottom}`; });
   add("contact band", q("main > section#contact"), (el) => { const c = getComputedStyle(el); return `${c.backgroundColor} ${c.paddingTop} ${c.paddingBottom}`; });
@@ -963,7 +965,7 @@ test.describe("Consistency: one look across all pages", () => {
           .map(([group, looks]) => `${group}: ${Object.entries(looks).map(([look, where]) => `${look} at ${where.slice(0, 3).join(", ")}`).join("  VERSUS  ")}`);
         expect(differences).toEqual([]);
         // The check must actually see the elements it compares.
-        for (const group of ["main heading", "section heading", "section label", "body text", "list item", "header link", "hairline"]) expect(groups[group], group).toBeDefined();
+        for (const group of ["main heading", "section heading", "section label", "body text", "list item", "header link", "header button", "hairline"]) expect(groups[group], group).toBeDefined();
       });
     }
   }
@@ -1205,7 +1207,7 @@ test("404: a mistyped address shows the site's own page, with the header, a way 
     expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain("IBM Plex Sans");
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveText(NAV_TEXT);
   }
-  await page.getByRole("link", { name: "Go to the main page" }).click();
+  await page.getByRole("link", { name: "Go to the home page" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("h1")).toHaveText("AI you can trust, because you can verify it.");
 });

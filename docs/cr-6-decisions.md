@@ -1,0 +1,32 @@
+# CR-6 decision log (the owner's decisions, 3 and 4 December 2026)
+
+These are decided. A review does not reopen them; a different opinion goes under PARKED.
+
+| Id | Decision |
+| --- | --- |
+| D0 | Build (the redesign of the existing heveliusai.com). |
+| W1 | The spec `cr-6-redesign-spec.md` is the design; its words are used, its numbers checked against their sources. |
+| W2 | Story S11 (links in the tool repositories' READMEs) is parked; the tool repositories are only read. |
+| W3 | "Home" stays visible in the header on phones. |
+| H | H-B: on phones, Contact sits in row one beside the logo; the other links form row two. Keyboard order stays Home, Advisory, Tools, Playbook, About, Contact. This departs from spec C2's "focus order must match visual order"; the owner accepted it. |
+| D1 | The detailed emblem (`img/emblem.svg`) in the homepage opening. |
+| D2 | `/advisory`: no price, no durations. |
+| D3 | Reply time: keep "We reply by email." |
+| D4 | "AsBuild said PROVEN on all 16 versions of its four builds that it judged." |
+| D5 | No booking link. |
+| D6 | Labels (`.label`, `.eyebrow`) stay as they are today (IBM Plex Mono); spec C7 item 1 is not applied. |
+| D7 | The two sample record rows on `/asrecorded` name the accounts by role ("an agent account", "the owner's account"), with a note. |
+| D8 | "(once public)" lines link to the reviewed copies in the site repository's `docs/cr-4-sources/`. |
+| D9 | Footer company line unchanged ("Hevelius AI Group LLC, Florida, USA."). |
+| P | P-A: the homepage founder strip as the spec says (photo, name line, the founder paragraph, links). |
+| W | W-B: no line-length limit; text runs the full width of its column. Text-only sections may use the site's two-column "side" layout (heading left, text right). Spec C7 item 2 (65ch) is not applied. |
+| N | N-B: links to other websites open in a new tab (the owner's rule of 13 Nov 2026) and each tells screen readers "(opens in a new tab)". Links within the site and the email address open in the same tab. |
+| F1 | "for $151.70" dropped from `/asbuild-technical` (not in the reviewed source). |
+| F2 | "a reader given only record.md answered five set questions correctly" dropped from `/asrecorded-technical`. |
+| F3 | `/aschecked-technical`, "How the method itself is kept honest" starts at "A test suite checks the method text itself". |
+| Q | The five question-and-answer pairs on `/advisory` are approved as written. |
+| Facts | Where the spec and a tool repository disagree, the repository wins: `mockup-facts.md` lists the checked facts and the ten spec lines put right. |
+| R | The ring "How it fits / Three tools, at three moments" is removed from the site: off the homepage (spec C3) and not moved to `/tools` (owner, 4 Dec 2026). Its CSS is removed in the build. |
+| QS | On each tool page, Quickstart comes after the evidence section; on `/playbook` the line under each skill name is regular weight (owner, 4 Dec 2026). |
+
+Known and accepted in the mock-up (not findings): the founder photo is the full 640 x 800 file shown at 120 x 150 (the build makes a 240 x 300 file); the three new pages reuse their tool's share image (the build makes their own); `mockup.css` and `mockup.js` are mock-up only and are not part of the design; existing automated checks that the spec changes on purpose are updated in the build, not in the mock-up.
