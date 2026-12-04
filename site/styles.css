@@ -853,3 +853,9 @@ a.card:hover .card-title { text-decoration: underline; }
 @media (min-width: 64rem) {
   .opening-wide .wrap:has(.lede) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "eye" "h1" "lede" "act"; }
 }
+
+/* CR-6 S6 (C10): one row of links at the top of the footer, at the body text size. */
+.footer-nav { grid-column: 1 / -1; }
+.footer-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.footer-nav a { font-size: var(--step--1); font-weight: 500; color: var(--fg); text-decoration: none; }
+.footer-nav a:hover { text-decoration: underline; }

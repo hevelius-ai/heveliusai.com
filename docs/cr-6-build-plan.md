@@ -429,3 +429,20 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   list keep their widths, as on main and in the mock-up); the skill-line check now runs at 1440, 1024 and 390px; two
   faults by `width` or a narrow-only limit still pass (in the pull request); keeping /playbook's two limits as the
   mock-up has them is shown to the owner in the pull request.
+- 2026-12-04 17:09 UTC: PR #41 (S5) merged by the owner (8a9800f, chrisz-glitch noreply); no check changes to record.
+  Branch deleted on both sides. Deploy green (checks 17:12, deploy 17:13 UTC). Live: 11 pages 200; 81 sections at
+  96px, 81.92px and 64px above and below at 1440, 1024 and 390px; every h3 and card title Montserrat 600 24px on 30px;
+  no sideways scroll; homepage grounds navy, raised, page, raised, page, navy in both schemes, founder card on the page
+  ground; /advisory title 3 lines at 1024px, 2 at 1440px; homepage 3,853px tall at 1024px (limit 3,916: 63px left for
+  S6); our own work in two columns; /playbook skill lines IBM Plex Sans 400 20px; labels IBM Plex Mono.
+- 2026-12-04 17:35 UTC: S6 (/advisory, /about, footer links, booking link, links) started on
+  `cr-6/s6-advisory-footer` from 8a9800f. Twenty S6 checks written first: 19 failing on main, 1 holding already (no
+  booking link, D5). Built from the mock-up: /advisory's three next steps (raised ground) and five questions (Q), the
+  founder paragraph cut to its first sentence and the link, "15+ years" (A3), no price (D2), no "who it is for" (no
+  answer; the spec's default); /about's title (C9); the footer's row of eight links on all 12 pages (C10; GitHub and
+  LinkedIn opened: 200); no booking link (D5); every outside link says it opens a new tab (N-B: 41 notes added, the
+  homepage's three links with their own words). Small additions: the two new /advisory links get the inline touch
+  target (E1-S2-6). The homepage is 3,921px at 1024px, the mock-up's own height, 5px over A1's 3,916: the limit goes to
+  the owner in the pull request. Existing checks changed, not named by the spec (owner's list in the PR): E1-S2-1,
+  Section 6 keyboard order, E5-S2-8, E5-S2-1, E5-S2-4, CR3-8/CR4-7, CR-4 C3, C5 and the same-words check, CR3-3, CR3-6,
+  CR2-8, CR-4 C8 D6, CR6-4 height, CR6-5's search; S5's W-B list loses /advisory's quote.

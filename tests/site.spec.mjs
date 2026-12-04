@@ -104,7 +104,7 @@ for (const path of PAGES) {
       const nav = page.getByRole("navigation", { name: "Main" }).getByRole("link");
       await expect(nav).toHaveText(NAV_TEXT);
       await expect(page.locator(".site-nav summary")).toHaveText("Tools");
-      await page.locator('nav a[href="#contact"]').click();
+      await page.locator('.site-nav a[href="#contact"]').click(); // the header's (CR-6 S6: the footer's row has one too)
       await expect(page).toHaveURL(/#contact$/);
       await expect(page.locator("#contact")).toBeInViewport();
 
@@ -206,6 +206,8 @@ for (const path of PAGES) {
       const expected = await page.evaluate(() =>
         [...document.querySelectorAll('a[href], button, summary, [tabindex="0"]')]
           .filter((el) => el.offsetParent !== null || el.classList.contains("skip"))
+          // CR-6 S6: a link inside a closed question (/advisory) takes no focus until its question opens.
+          .filter((el) => !el.closest("details:not([open]) > :not(summary)"))
           .map((el) => el.outerHTML.slice(0, 80)),
       );
       for (const html of expected) {
@@ -445,7 +447,9 @@ for (const path of PAGES) {
       await open(page, path);
       const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
       expect(text).toContain(NAME_LINE);
-      if (path === "/advisory" || path === "/about") expect(text).toContain(FOUNDER);
+      // CR-6 S6 (C8 item 4): /advisory keeps the paragraph's first sentence and the link; /about has it whole.
+      if (path === "/about") expect(text).toContain(FOUNDER);
+      if (path === "/advisory") expect(text).toContain("Hevelius AI Group is led by Christopher Zaczek.");
       // Removed from the main page on the owner's request, 2 Dec 2026; back in the founder card by decision P-A (CR-6 S3,
       // 4 Dec 2026): once, word for word. Changed with S3, not named by the spec (owner's decision in the S3 pull request).
       if (path === "/") expect(text.split(FOUNDER).length - 1).toBe(1);
@@ -706,7 +710,7 @@ test("E5-S2-1: each page beside the main one has its own title, main heading, de
     "/aschecked": ["AsChecked: a read-only review of what you built with AI | Hevelius AI Group", "AsChecked", "share-aschecked.png"],
     "/playbook": ["The Hevelius playbook: nine rules for building with AI agents | Hevelius AI Group", "The Hevelius playbook", "share-playbook.png"],
     "/advisory": ["AI readiness, transformation and governance advisory | Hevelius AI Group, Naples FL", "AI adoption, from first assessment to working practice.", "share-advisory.png"],
-    "/about": ["About Christopher Zaczek and Hevelius AI Group", "Who you work with", "share-about.png"],
+    "/about": ["About Christopher Zaczek and Hevelius AI Group | Hevelius AI Group", "Who you work with", "share-about.png"], // CR-6 S6 (C9)
   };
   for (const [path, [title, h1, share]] of Object.entries(pages)) {
     await open(page, path);
@@ -834,7 +838,7 @@ test("E5-S2-4: the Southwest Florida sentence appears once on the advisory page,
   const text = await page.locator("main").innerText();
   expect(text.match(/Southwest Florida/g)).toHaveLength(1);
   await expect(page.locator(".offer h3")).toHaveText(["AI readiness assessment", "Transformation", "Strategy and governance", "AsChecked hand review"]);
-  expect(text).toContain("We have spent fifteen years on those programs with global banks");
+  expect(text).toContain("We have spent 15+ years on those programs with global banks"); // CR-6 S6 (decision A3)
   for (const city of ["/southwest-florida", "/naples", "/fort-myers"]) expect((await page.request.get(city)).status(), city).toBe(404);
 });
 
@@ -1073,7 +1077,7 @@ test("CR2-8: the GitHub links go to the repository, its install steps, both demo
   const status = page.locator("section", { has: page.locator("#status-h") });
   for (const demo of [DEMO, DEMO_TS]) {
     for (const [name, n] of [["PROVEN", 3], ["NOT PROVEN", 4], ["WAITING FOR YOU", 5], ["UNRESOLVED", 6]]) {
-      await expect(status.locator(`a[href="${demo}/pull/${n}"]`)).toHaveText(name);
+      await expect(status.locator(`a[href="${demo}/pull/${n}"]`)).toHaveText(`${name} (opens in a new tab)`); // CR-6 S6 (N-B)
     }
   }
   await expect(status.getByRole("link", { name: "A Python app" })).toHaveAttribute("href", `${DEMO}#readme`);
@@ -1338,6 +1342,10 @@ test("CR3-3: the AsChecked text names its limits only to deny them, and never cl
 
 test("CR3-3: the AsChecked lines say what the release says: T1 and T2 as rewritten by the owner on 27 Nov 2026, T3, T4, H1, H2, M2, R2 (owner, 22, 25 and 27 Nov 2026)", async ({ page }) => {
   await open(page, "/aschecked");
+  await page.evaluate(() => {
+    // CR-6 S6 (C13, N-B): the screen-reader note on links to other websites is not page copy.
+    document.querySelectorAll("a > .visually-hidden").forEach((n) => { if (n.textContent.trim() === "(opens in a new tab)") n.remove(); });
+    });
   const main = (await page.locator("main").innerText()).replace(/\s+/g, " ");
   expect(main).toContain("Tested in Claude Code. It also runs in a claude.ai chat, and other AI tools, such as Codex, Cursor, Lovable and Bolt: the tools page says what we tried in each and what happened.");
   expect(main).toContain("AsChecked is written only to read: it is told to install nothing, run none of your code and change no file.");
@@ -1407,6 +1415,8 @@ const ARTICLES = {
 
 test("CR3-6: the playbook claims no standing it does not have, and one paragraph after the rules names where each idea is published", async ({ page }) => {
   await open(page, "/playbook");
+  // CR-6 S6 (C13, N-B): the screen-reader note on links to other websites is not part of the paragraph's words.
+  await page.evaluate(() => document.querySelectorAll("a > .visually-hidden").forEach((n) => { if (n.textContent.trim() === "(opens in a new tab)") n.remove(); }));
   const clean = (s) => s.replace(/\s+/g, " ").trim();
   const main = clean(await page.locator("main").innerText());
   const claim = clean(await page.locator("section", { has: page.locator("#claim-h") }).innerText());
@@ -1479,6 +1489,7 @@ test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is
   }
   expect([...found].sort()).toEqual([
     "https://code.claude.com/docs/en/best-practices",
+    "https://github.com/hevelius-ai", // CR-6 S6 (C10): the footer's row, opened 4 Dec 2026: 200
     "https://github.com/hevelius-ai/asbuild",
     "https://github.com/hevelius-ai/asbuild#install",
     "https://github.com/hevelius-ai/asbuild#readme",
@@ -1509,6 +1520,7 @@ test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is
     "https://github.com/hevelius-ai/heveliusai.com/blob/main/docs/cr-4-sources/asrecorded--docs_with-the-gap-prompt.md",
     "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
     "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+    "https://www.linkedin.com/company/hevelius-ai-group-llc/", // CR-6 S6 (C10): the footer's row, opened 4 Dec 2026: 200
     "https://www.linkedin.com/in/christopher-zaczek-34b95375/",
   ]);
 });
