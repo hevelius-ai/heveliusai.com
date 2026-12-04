@@ -70,7 +70,10 @@ Recorded exceptions (owner, 27 Oct 2026, accepting the build plan):
 | Consistency | Spacing | Section and opening padding, label-to-heading and heading-to-content gaps |
 | Consistency | Layout | Hairlines run the width of their section (or column, in a paired section); every two-column layout starts its right-hand column on the same line; text beside a heading (an opening's introduction, a section's text) starts level with it |
 
-Intended difference the check allows: the main page opens with the emblem, the other pages with text.
+Intended difference the check allows: the main page opens with the emblem, the other pages with text. CR-6 S2 (C1):
+the main page's opening is a navy band, so its headline and its primary button are compared with every other page's
+for shape only (font, size, weight, line height, spacing, case) and keep the band's colours, and the opening's
+sentence (18px on phones) is a kind of its own.
 
 ## CR-2: AsBuild (13 Nov 2026)
 
@@ -149,6 +152,13 @@ docs/cr-6-redesign-spec.md. Checks are in tests/cr6.spec.mjs unless named otherw
 
 | Id | Requirement | How it is checked |
 | --- | --- | --- |
+| CR6-1 (S2, C1) | Homepage: the primary button's bottom edge is inside the first screen at 1024 x 768 and 375 x 812 | Button position at 1024 x 768, 375 x 812, 1440 x 900 and 390 x 844 |
+| CR6-2 (S2, C1) | Homepage opening: the headline, the sentence (sentence case), "Get in touch" and "See the tools", then the emblem; no capitals and no monospace; the emblem has width, height and alt text, loads first and is not lazy; a navy band in the light scheme, the page ground with a line under it in the dark; from 1024px text in 7 of 12 parts and the emblem 320 to 360px, below one column with the emblem 200 to 240px after the buttons | Order, styles and attributes of the opening; band and button colours and the focus ring in both schemes; layout at 320 to 1920px; sentence 20px, 18px on phones |
 | CR6-3 (S1, C2) | Header on every page: Home, Advisory, Tools, Playbook, About, then Contact as a button at the right end; "Main" gone from the header, the logo name, the breadcrumbs and the 404 page; at 375 x 812 the header is 110px tall or less; on phones the five links share one row and Contact sits beside the logo (decision H); keyboard order Home to Contact; every link works with scripts off | Item texts and addresses on all pages and the 404 page; header height at 375; rows and positions at 320 to 430; one row from 1024; Tab order at 375 and 1280; links clicked with scripts off |
 | CR3-2 (changed by C2) | The header links in the new order | NAV_TEXT and NAV_ITEMS in tests/site.spec.mjs, ITEMS in tests/cr4-build.spec.mjs |
+| E2-S1-1, E2-S1-2, E3-S1-1 (changed by C1) | The opening's sentence is the old eyebrow's words; the buttons are "Get in touch" and "See the tools"; the image is the emblem ("Hevelius emblem"), after the headline and its sentence on a small phone | tests/site.spec.mjs |
+| CR-4 copy (changed by C1) | The opening's buttons are "Get in touch · See the tools" (field main.M1.buttons), applied over the CR-4 copy by docs/cr-6-copy-changes.json | tests/cr4-build.spec.mjs C3, tests/cr4-copy.json |
+| N2 and CR4-5 (changed with C1, not named by the spec; owner's decision in the S2 pull request) | The mission and the bridge line are on the main page (until S3 moves them to the tools section), no longer inside the opening | tests/site.spec.mjs |
+| CR-4 C8 (changed with C1, not named by the spec; owner's decision in the S2 pull request) | The emblem is centred in the right-hand column from 1024px and at the left of the content below; it was "its right edge lines up with the content's" | tests/cr4-build.spec.mjs |
+| Consistency (changed by C1) | The navy opening's headline and primary button keep every page's shape in the band's colours; its sentence is its own kind | tests/site.spec.mjs, Consistency: one look across all pages |
 | Consistency (changed, owner 4 Dec 2026) | The Contact button in the header is its own kind of element ("header button"), the same on every page; the other header links stay one kind | tests/site.spec.mjs, Consistency: one look across all pages |

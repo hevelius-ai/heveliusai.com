@@ -37,6 +37,11 @@ export function allFields() {
       out[base] = out[base].replace(/[^.]*\.$/, (m) => (m.startsWith(" ") ? " " : "") + v);
     } else out[k] = v;
   }
+  // CR-6: the owner-approved changes to the CR-4 copy, story by story (docs/cr-6-copy-changes.json).
+  for (const c of JSON.parse(readFileSync(new URL("../docs/cr-6-copy-changes.json", import.meta.url), "utf8")).changes) {
+    if (!(c.key in out)) throw new Error(`CR-6 copy change for an unknown field: ${c.key}`);
+    out[c.key] = c.text;
+  }
   // Not shown: the old T4 copy (CH1), the hand-review offer on the main page (CH2), and decision words.
   for (const k of Object.keys(out)) if (/^hub\.T4\./.test(k) || k === "main.MADV.o4" || out[k].trim() === "keep") delete out[k];
   return out;

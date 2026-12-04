@@ -591,13 +591,28 @@ test("C11: commands appear only on the three prompt pages; the tool pages name t
   }
 });
 
-// Owner, 2 Dec 2026: the mark's right edge lines up with the right edge of the text and the cards below it.
-test("C8: the main page's mark lines up with the right edge of the content on wide screens", async ({ page }) => {
-  for (const width of [900, 1280, 1920]) {
+// Owner, 2 Dec 2026: the mark's right edge lined up with the right edge of the text and the cards below it.
+// CR-6 S2 (C1, owner approved the design 4 Dec 2026): the emblem is centred in the right-hand 5 of 12 parts
+// (tests/cr6.spec.mjs). This check holds its place: centred in that column from 1024px; below, at the left edge of the
+// content, under the buttons; never past the content's right edge. Changed with S2, not named by the spec (review S2 M1).
+test("C8: the main page's emblem is centred in the right-hand column from 1024px, and at the left of the content below", async ({ page }) => {
+  for (const width of [900, 1000, 1024, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await open(page, "/");
-    const plate = await page.locator(".hero .plate img").boundingBox();
-    const more = await page.locator(".hero .hero-more").boundingBox();
-    expect(Math.abs(plate.x + plate.width - (more.x + more.width)), `${width}px`).toBeLessThan(1.5);
+    const m = await page.locator(".hero .wrap").evaluate((w) => {
+      const c = getComputedStyle(w), r = w.getBoundingClientRect(), img = w.querySelector(".plate img").getBoundingClientRect();
+      const cols = c.gridTemplateColumns.split(" ").map(parseFloat);
+      const left = r.left + parseFloat(c.paddingLeft), right = r.right - parseFloat(c.paddingRight);
+      return { cols: cols.length, colLeft: left + cols[0] + parseFloat(c.columnGap), left, right, img: { l: img.left, r: img.right, w: img.width } };
+    });
+    expect(m.img.w, `${width}px`).toBeGreaterThan(0);
+    expect(m.img.r, `${width}px: inside the content`).toBeLessThanOrEqual(m.right + 0.5);
+    if (width >= 1024) {
+      expect(m.cols, `${width}px: two columns`).toBe(2);
+      expect(Math.abs((m.img.l + m.img.r) / 2 - (m.colLeft + m.right) / 2), `${width}px: centred in the right-hand column`).toBeLessThanOrEqual(1);
+    } else {
+      expect(m.cols, `${width}px: one column`).toBe(1);
+      expect(Math.abs(m.img.l - m.left), `${width}px: at the left of the content`).toBeLessThanOrEqual(1);
+    }
   }
 });

@@ -161,6 +161,9 @@ h1 {
   line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance;
 }
 .lede { font-size: var(--step-1); line-height: 1.5; color: var(--muted); max-width: 34rem; }
+/* CR-6 S2 (C1): the homepage's sentence under the headline, full width of its column (W-B); 18px on phones. */
+.hero .lede { font-family: var(--body); font-weight: 400; max-width: none; }
+@media (max-width: 39.99rem) { .hero .lede { font-size: 1.125rem; } }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -172,9 +175,21 @@ h1 {
 .btn-quiet { background: transparent; color: var(--fg); border-color: var(--fg); }
 .btn:hover { text-decoration: underline; }
 .btn:active { opacity: 0.8; }
-/* On phones the emblem follows the buttons, so the headline and its sentence come first. */
-.plate { justify-self: start; width: min(62%, 14rem); }
-.plate img { display: block; width: 100%; height: auto; border-radius: 12px; }
+/* On phones the emblem follows the buttons, so the headline and its sentence come first: 200 to 240px wide.
+   CR-6 S2 (C1): the emblem's own plate is the band's navy, so it has no rounded corners. */
+.plate { justify-self: start; width: min(100%, clamp(12.5rem, 56vw, 15rem)); }
+.plate img { display: block; width: 100%; height: auto; }
+/* CR-6 S2 (C1): the opening is a navy band, edge to edge. .on-navy re-declares the colour tokens to the dark scheme's,
+   so the headline, sentence, buttons and focus ring inside follow. In the dark scheme the band is the page ground,
+   with a line under it. */
+.on-navy {
+  --bg: #0B1F3A; --surface: #12294A; --fg: #F2F4F7; --muted: #C0C6CF; --rule: #2A4062;
+  --accent: #FFFFFF; --accent-fg: #0B1F3A; --link: #AFC6F2; --focus: #FFD479; --agent: #1B355C;
+  background: var(--bg); color: var(--fg);
+}
+@media (prefers-color-scheme: dark) { .hero.on-navy { border-bottom: 1px solid var(--rule); } }
+/* Until S3 moves it to the tools section (C3), the old introduction sits under the opening. */
+.intro-next .wrap { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
 
 /* Sections */
 main > section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
@@ -280,14 +295,20 @@ tbody th { font-weight: 600; }
 
 /* Wider screens add columns. */
 @media (min-width: 52rem) {
-  .hero .wrap { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-  .plate { justify-self: end; /* right edge in line with the text and cards below (owner, 2 Dec 2026) */ width: min(100%, 21rem); }
+  .plate { width: min(100%, 15rem); }
   .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-card { max-width: none; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: center; }
   .contact-card > :first-child { grid-row: 1 / span 2; }
   .contact-card > :not(:first-child) { grid-column: 2; }
   .steps, .services, .site-footer .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   tbody th { white-space: nowrap; }
+}
+
+/* CR-6 S2 (C1): from 64rem the opening has two columns, the text in the left 7 of 12 parts and the emblem,
+   320 to 360px wide, centred in the right 5. */
+@media (min-width: 64rem) {
+  .hero .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .plate { justify-self: center; width: min(100%, clamp(20rem, 27vw, 22.5rem)); }
 }
 
 /* The pages beside the main one: AsBuild, AsChecked, Playbook, Advisory, About (CR-1 to CR-3).

@@ -310,3 +310,25 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-04: S1 review round 1 (Fable 5.2, high, fresh session): CHANGES NEEDED, 1 HIGH (Contact covered the logo with larger text), 3 MEDIUM (640-770px layout; two weak checks), 1 PARKED (CR5-6 on Windows). All four fixed with checks seen failing first; full suite 631 passed, 1 local-only CR5-6.
 - 2026-12-04: S1 review round 2: APPROVE (0 HIGH, 0 MEDIUM); all four closed. Notes for the owner: A Tools menu off screen with text >=160% at 768-1000px (new with S1; fix changes the tablet menu look); B logo very small at 200% text on 320px; C tablet header differs from the mock-up. Pushed and PR opened.
 - 2026-12-04: owner: note A fix (Tools menu as a header-wide panel from 768 to 1023px), notes B and C accepted. Menu check seen failing (160% at 768), then 19 of 19; full suite 632 passed, 1 local-only CR5-6.
+- 2026-12-04: S1 re-check (round 3 confirm): APPROVE. CI green on 7bd37cd. PR #37 ready for the owner to merge.
+- 2026-12-04 03:15 UTC: PR #37 (S1) merged by the owner (7bacb94, chrisz-glitch noreply). Branch deleted on both sides.
+  Deploy green. Live smoke test: 11 pages 200 on HTTPS, 404 page 404, http and www 301 to https, gzip, key file and
+  robots 200, stylesheet ?v=7bacb94d with the S1 rules; live header 87 px at 1440 and 100 px at 375, light and dark,
+  order Home ... Contact, no sideways scroll.
+- QUALITY RISK (S1): `lastmod` in sitemap.xml was not moved for the pages whose header text changed (every page). It
+  goes into the S2 pull request (publish checklist step 6 and handover "after each merge"); S2's checklist now holds it.
+- 2026-12-04 12:14 UTC: S2 (homepage opening) started on `cr-6/s2-opening` from 7bacb94. New checks (CR6-1, CR6-2 and
+  four more for the band, buttons, layout and sentence) seen failing on main: 8 of 8. Checks changed: named by the spec: E2-S1-1 and
+  E2-S1-2, E3-S1-1, the consistency check (navy opening's headline and button
+  keep every page's shape in the band's colours; its sentence is its own kind), and the CR-4 copy (`main.M1.buttons` via
+  the new `docs/cr-6-copy-changes.json`). Not named by the spec, forced by C1 (owner's decision in the PR): N2/CR4-5
+  (mission read from the page, not the opening) and CR-4 C8 (emblem placement). The old introduction sits under the band until S3. Sitemap dates moved for all
+  11 pages. Full suite: 640 passed, 1 local-only CR5-6.
+- 2026-12-04: S2 review round 1 (Fable 5.2, high, fresh session; review-s2/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  2 MEDIUM, both records: M1 two check changes not named by the spec were logged as named (N2/CR4-5, C8; C8 looser);
+  M2 README and REQUIREMENTS still described the old opening, no rows for the changed checks. Fixed: log corrected;
+  C8 now holds the emblem centred in its column from 1024px and at the left below (seen failing with the emblem moved
+  right); README line; REQUIREMENTS consistency note and five rows. N2/CR4-5 and C8 go to the owner in the PR.
+- 2026-12-04: S2 review round 2 (Fable 5.2, high, fresh session; review-s2-r2/REVIEW.md): APPROVE, M1 and M2 closed,
+  0 HIGH; new C8 caught 7 of 7 deliberate misplacements. Full suite 640 passed, 1 local-only CR5-6. Pushed; PR opened
+  with N2/CR4-5 and C8 put to the owner.
