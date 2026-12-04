@@ -656,13 +656,18 @@ test.describe("S5: section rhythm (C6)", () => {
     }
   });
 
-  test("C6: on a raised section the cards, tiles and the founder card stand on the page ground", async ({ page }) => {
+  test("C6: the founder card, on the raised Advisory section, stands on the page ground; the raised sections hold no other card or tile yet", async ({ page }) => {
     for (const scheme of ["light", "dark"]) {
       await page.emulateMedia({ colorScheme: scheme });
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        // A later story that puts a card or tile on a raised section gives it the page ground and changes this line.
+        await expect(page.locator(".ground-surface :is(.card, .tile, .glance > div)"), `${scheme} ${path}`).toHaveCount(0);
+      }
       await page.goto("/");
-      const found = await page.locator(".ground-surface :is(.card, .tile, .founder-strip)").evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
-      expect(found.length, scheme).toBeGreaterThanOrEqual(1);
-      for (const b of found) expect(b, scheme).toBe(GROUNDS[scheme].bg);
+      await expect(page.locator("#advisory .founder-strip")).toHaveCount(1);
+      expect(await page.locator("#advisory .founder-strip").evaluate((e) => getComputedStyle(e).backgroundColor), scheme).toBe(GROUNDS[scheme].bg);
+      expect(await page.locator("#advisory").evaluate((e) => getComputedStyle(e).backgroundColor), scheme).toBe(GROUNDS[scheme].surface);
     }
   });
 
@@ -730,6 +735,12 @@ test.describe("S5: type (C7; decisions D6, W)", () => {
     }
   });
 
+  test("C7 item 3 does not reach the line under each skill name on /playbook: IBM Plex Sans 400, 20px on 28px (mock-up)", async ({ page }) => {
+    await page.goto("/playbook");
+    const looks = await page.locator(".skill-sub").evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return [c.fontFamily.split(",")[0].replace(/"/g, ""), c.fontWeight, c.fontSize, c.lineHeight].join(" "); }));
+    expect(looks).toEqual(Array(3).fill("IBM Plex Sans 400 20px 28px"));
+  });
+
   test("C7 item 4: /advisory's title spans the container in three lines or fewer at 1024 and 1440px, the introduction under it", async ({ page }) => {
     for (const width of [1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -742,13 +753,26 @@ test.describe("S5: type (C7; decisions D6, W)", () => {
     }
   });
 
-  test("W-B: paragraphs, introductions, lists and section headings run the full width of their column (no line-length limit)", async ({ page }) => {
+  // The approved mock-up keeps five boxes at their width under W-B: the playbook's numbered list and each skill's opened
+  // text (48rem), the quotes on /advisory and /about (40rem) and /about's facts (48rem). Nothing else holds text.
+  const KEPT = { "/playbook": ["ol.together 768px", "div.skill-body 768px"], "/advisory": ["blockquote.quote 640px"],
+    "/about": ["blockquote.quote 640px", "blockquote.quote.quote-lead 640px", "ul.facts 768px"] };
+  test("W-B: no text in main is held to a width, by itself or by a box around it inside its section, but the five boxes the mock-up keeps", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     for (const path of ALL_PAGES) {
       await page.goto(path);
-      const capped = await page.locator("main p:not(.label):not(.pair), main .lede, main .points li, main .prose, main .section-head, main .section-head > h2, main .intro, main .opening h1")
-        .evaluateAll((els) => els.filter((e) => e.getClientRects().length && getComputedStyle(e).maxWidth !== "none")
-          .map((e) => `${e.tagName.toLowerCase()}.${e.className} "${e.textContent.trim().slice(0, 30)}" max-width ${getComputedStyle(e).maxWidth}`));
-      expect(capped, path).toEqual([]);
+      const caps = await page.evaluate(() => {
+        const out = new Set();
+        for (const t of document.querySelectorAll("main p, main li, main h1, main h2, main h3, main .lede")) {
+          if (!t.getClientRects().length) continue;
+          for (let e = t; e && !e.matches("main, main > section, .wrap"); e = e.parentElement) {
+            const m = getComputedStyle(e).maxWidth;
+            if (m !== "none" && !m.endsWith("%")) out.add(`${e.tagName.toLowerCase()}.${[...e.classList].join(".")} ${m}`);
+          }
+        }
+        return [...out].sort();
+      });
+      expect(caps, path).toEqual((KEPT[path] || []).slice().sort());
     }
   });
 

@@ -408,7 +408,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   404 with "Get in touch"; homepage title new; /aschecked tile names its test. The 3 guide addresses the pages link to
   open (200); all 11 distinct addresses inside the 8 saved copies, as GitHub resolves them on main, open (200).
 - 2026-12-04 16:20 UTC: S5 (section rhythm and type) started on `cr-6/s5-rhythm-type` from d9541c7. The S4-checks
-  decision and the build plan copied into docs/. Eleven S5 checks written first: 8 failing on main, 3 holding already
+  decision and the build plan copied into docs/. Ten S5 checks written first: 8 failing on main, 2 holding already
   (no gradients or shadows on sections; labels stay IBM Plex Mono, D6). Built from the mock-up: section padding
   clamp(4rem, 8vw, 6rem) on every page; 2rem under a section heading (1rem plus the column's 1rem gap in a paired
   column); the homepage's Advisory and our own work on the raised ground, the founder card and any card on a raised
@@ -416,3 +416,11 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   title across the container (5 lines to 3 at 1024px); W-B: the line-length limits on introductions, section heads,
   prose and the intro removed, and our own work in the two-column layout. C7 items 1 and 2 not applied (D6, W-B).
   No existing check changed. Full suite: 693 passed, 1 local-only CR5-6.
+- 2026-12-04: S5 review round 1 (Fable 5.2, high, fresh session; review-s5/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  3 MEDIUM, 2 LOW, 1 PARKED. 1: /playbook's line under each skill name took the new h3 face (Montserrat 24px); the
+  mock-up keeps it IBM Plex Sans 400 20px: rule ported, check added. 2: the W-B check read only the text itself, so a
+  box around it could hold it: the check now walks up to the section and names the five boxes the mock-up keeps
+  (/playbook's numbered list and skill text 48rem, the quotes on /advisory and /about 40rem, /about's facts 48rem).
+  3: the cards-and-tiles rule on raised sections acted on nothing: removed until a story needs it; the check names the
+  founder card. LOW: the count (ten checks, 2 holding on main); the 7vw limit in the requirement row. PARKED:
+  sub-headings capped at 7vw with 200% text (decided in the mock-up).

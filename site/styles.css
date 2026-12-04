@@ -754,7 +754,8 @@ details.skill summary:hover .skill-name { color: var(--link); }
 .skill-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; margin: 0; }
 .skill-eyebrow { font-family: var(--mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .skill-name { font-family: var(--display); font-weight: 600; font-size: var(--step-3); line-height: 1.15; overflow-wrap: anywhere; }
-.skill-sub { font-weight: 500; min-width: 0; }
+/* CR-6 S5: the line under each skill name stays body text, regular weight, inside the Montserrat h3 (mock-up; owner, 4 Dec 2026). */
+.skill-sub { font-family: var(--body); font-weight: 400; font-size: var(--step-1); line-height: 1.4; min-width: 0; }
 .skill-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 0 1.1rem 1.5rem; max-width: 48rem; min-width: 0; }
 .skill-body h4 { font-family: var(--display); font-weight: 600; font-size: var(--step-1); margin: 1.25rem 0 0; padding-bottom: 0.5rem; hyphens: manual; border-bottom: 1px solid var(--rule); }
 .skill-note { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; background: var(--bg); border-left: 4px solid var(--fg); padding: 0.9rem 1rem; }
@@ -845,10 +846,9 @@ a.card .card-title::after { content: "\00a0\2192"; }
 a.card:hover .card-title { text-decoration: underline; }
 
 /* CR-6 S5 (C6): the homepage's grounds alternate with the existing tokens: the navy opening, Advisory raised, Tools on
-   the page ground, our own work raised, the playbook on the page ground, the navy contact band. On a raised section,
-   cards, tiles and the founder card stand on the page ground. No gradients, no shadows. */
+   the page ground, our own work raised, the playbook on the page ground, the navy contact band. The founder card, on
+   the raised Advisory section, stands on the page ground (its own rule above). No gradients, no shadows. */
 .ground-surface { background: var(--surface); }
-.ground-surface :is(.card, .tile) { background: var(--bg); }
 /* CR-6 S5 (C7.4): /advisory's long title spans the container, the introduction under it. */
 @media (min-width: 64rem) {
   .opening-wide .wrap:has(.lede) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "eye" "h1" "lede" "act"; }
