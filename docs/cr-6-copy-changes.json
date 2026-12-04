@@ -86,6 +86,7 @@
   { "story": "S9", "add": true, "page": "/aschecked", "section": "QS", "text": "Answer three short questions, or say \"skip\". You get the report as the reply.", "source": "spec 6.3 T-AC item 2" },
   { "story": "S9", "add": true, "page": "/aschecked", "section": "S9", "text": "Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.", "source": "spec 6.1" },
 
+  { "story": "S10", "fixed": true, "page": "/asrecorded", "text": "Python 3.12 or newer and GitHub's gh, signed in", "remove": true, "source": "spec 6.1: section S9's rows move to the technical page (review S10 L3)" },
   { "story": "S10", "key": "asrecorded.S9.status", "remove": true, "source": "spec 6.1: section S9's rows move to the technical page" },
   { "story": "S10", "fixed": true, "page": "/asrecorded", "text": "GitHub only, read-only; the read-only check covers code written plainly", "remove": true, "source": "spec 6.1" },
   { "story": "S10", "fixed": true, "page": "/asrecorded", "text": "Nothing in the repositories it reads", "remove": true, "source": "spec 6.1" },

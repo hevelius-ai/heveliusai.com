@@ -669,11 +669,6 @@ pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-r
     display: block; font-family: var(--mono); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
   }
 }
-/* /asrecorded's ring: wide enough on a desktop screen, with its numbers and small lines set larger in its own figure,
-   that every word stays at 13px or more (the AsBuild ring is the live drawing and stays as it is). */
-.diagram-record .diagram-wide svg { max-width: 65rem; }
-.diagram-record .diagram-wide .dg-num { font-size: 13px; }
-.diagram-record .diagram-wide .dg-act { font-size: 12.5px; }
 
 /* D1 v2, "Your line" (owner's pick, 2 Dec 2026): a navy band is you. The change drops off it once to the AI builder;
    each tool's result lands back on it. Wide: one band across, the receipt before "You merge". Narrow: a rail down the left. */
@@ -915,7 +910,8 @@ pre.report { background: var(--surface); border: 1px solid var(--rule); border-r
 /* CR-6 S10: on a raised section, cards and tiles stand on the page ground (the mock-up's rule; /asrecorded-technical's
    evidence tiles are the first on a raised section). */
 .ground-surface :is(.card, .tile), .ground-surface .glance > div { background: var(--bg); }
-/* CR-6 S10 (spec 6.4 item 3): the two record rows use the full width; dates do not break. */
+/* CR-6 S10 (spec 6.4 item 3): the two record rows take the width the technical tables have (up to 64rem, as the
+   mock-up); dates do not break. */
 #get .tech-table { width: 100%; }
 #get .tech-table a.tap-inline { padding-inline: 0.15rem; } /* "#1" keeps a 24px-wide target */
 @media (min-width: 40rem) { #get .tech-table td:nth-child(3) { white-space: nowrap; } }

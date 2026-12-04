@@ -568,3 +568,11 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   A words check holds the whole technical page (seen failing on "392 automated tests"). Owner set away mode at about
   21:55 UTC: the build goes on; the quickstart heading "Start in a few minutes" (the mock-up's) waits for the owner as
   S10-1, as S8-2 and S9-1 did. Full suite: see the PR.
+- 2026-12-04: S10 review round 1 (Fable 5.2, high, fresh session; review-s10/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  4 MEDIUM, 3 LOW, 3 PARKED. M1: the quickstart failed as pasted (no step into the clone's folder): "cd asrecorded"
+  added, as the README's step 1 says (decision Facts; listed for the owner). M2 ("writing is instant" only in the
+  owner's PDF) waits for the owner as S10-2. M3: the row links and the evidence links are held by address. M4: both
+  words checks (S9's and S10's) now hold the section labels; the page description is held. L1: the table's comment says
+  what it does (64rem, as the mock-up). L2: five dead ring rules removed. L3: the stale "Needs" copy entry removed
+  (529). PARKED: /tools still names the two accounts (D7 names /asrecorded only); "Engineers: the parts, ..." fits
+  AsBuild best (the spec's words); S9's same label gap (taken).
