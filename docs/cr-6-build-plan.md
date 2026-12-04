@@ -386,3 +386,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   fix the link addresses only, or accept and record. 2: the four guide-line copy changes were listed as named by the
   spec: moved to the owner's list. LOW: docs/cr-6-copy-changes.json re-formatted: one line per entry again (diff 12
   lines). PARKED: /advisory "fifteen years" (S6, decision A3).
+- 2026-12-04: owner: S4-1A. The 14 link addresses in the three linked guides fixed (5 targets to the copies beside
+  them, 4 to the public AsChecked and AsRecorded repositories, each opened: 200, anchors present); no word changed;
+  checksums updated in docs/cr-4-sources/README.md with a note (all 7 verify). New check: every link inside the
+  three guides leads to a file beside it or to a public tool repository, seen failing first (the 14).

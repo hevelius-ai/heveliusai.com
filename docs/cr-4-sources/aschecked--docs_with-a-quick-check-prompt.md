@@ -5,8 +5,8 @@ projects, over three rounds, they found all 18 confirmed serious problems that a
 17, the prompt alone 14. On 13 apps with planted problems, both found the most serious problem in every run, and
 neither raised a false alarm on the 3 apps built correctly. The apps and the two projects are our own.
 
-Back to the [README](../README.md). The quick-check prompt is
-[`paste/quick-check-prompt.md`](../paste/quick-check-prompt.md): the 589-word prompt we tested against AsChecked,
+Back to the [README](https://github.com/hevelius-ai/aschecked/blob/main/README.md). The quick-check prompt is
+[`paste/quick-check-prompt.md`](aschecked--paste_quick-check-prompt.md): the 589-word prompt we tested against AsChecked,
 word for word.
 
 ## When to use which
@@ -26,16 +26,16 @@ apps built with AI and follows how data is handled. In our test, one run of each
   projects, one run of each found 15 confirmed serious problems in every round, against 6 to 13 for one run alone.
 - **Someone else's project, or a folder with real keys:** AsChecked only (see [the prompt's
   limits](#the-prompts-limits)); for someone else's project, read
-  [this first](git-safety.md#a-project-from-someone-else).
+  [this first](https://github.com/hevelius-ai/aschecked/blob/main/docs/git-safety.md#a-project-from-someone-else).
 - **After you fix, and after launch:** AsChecked again on the fixed version; then the prompt for small changes, and
   AsChecked before any change to payments, personal data or the deploy.
 
 ## How to run the quick-check prompt
 
-1. **Get the prompt.** Open [`paste/quick-check-prompt.md`](../paste/quick-check-prompt.md) on GitHub and copy all of
+1. **Get the prompt.** Open [`paste/quick-check-prompt.md`](aschecked--paste_quick-check-prompt.md) on GitHub and copy all of
    its text.
 2. **Start a new Claude Code session on your project's folder**, as in steps 1, 2 and 4 of the
-   [desktop app steps](../README.md#in-the-claude-code-desktop-app): Claude Fable 5.2 at medium effort, in **Auto**
+   [desktop app steps](https://github.com/hevelius-ai/aschecked/blob/main/README.md#in-the-claude-code-desktop-app): Claude Fable 5.2 at medium effort, in **Auto**
    mode, the setting we tested. Do not use Accept edits or Bypass permissions. Use it only on your own project, with
    no real keys in the folder (see [the prompt's limits](#the-prompts-limits)).
 3. **Paste the whole prompt as your first message and send it.** It tells the AI to read and search your files only.
@@ -85,7 +85,7 @@ or the test apps) wrote it once, from a brief describing the same job as AsCheck
 hash before the first run (the hash starts `25986c019f1f`, taken with Windows line endings). The file here is that
 prompt, word for word.
 
-The test ran on 16 of the sample apps from our [full test](how-we-tested.md#plan-mode-and-auto-mode) that AsChecked
+The test ran on 16 of the sample apps from our [full test](https://github.com/hevelius-ai/aschecked/blob/main/docs/how-we-tested.md#plan-mode-and-auto-mode) that AsChecked
 had never been tuned on (13 with planted problems, 3 built correctly), and on two real projects of our own, new to
 both: a TypeScript web app and a Python AI pipeline. Each side had 3 runs on each app and project: 108 counted runs.
 

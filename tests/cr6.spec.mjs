@@ -559,6 +559,26 @@ test.describe("CR6-6 and the correctness sweep", () => {
     }
   });
 
+  // Review S4-1 (owner, 4 Dec 2026: S4-1A): the three guides the site links to were written to sit in the tool
+  // repositories; their links now lead to the reviewed copies beside them or to the public tool repositories.
+  test("CR6-6: every link inside the three linked guides leads to a file beside it or to a public tool repository", async () => {
+    const DIR = new URL("../docs/cr-4-sources/", import.meta.url);
+    const bad = [];
+    for (const name of Object.values(GUIDES)) {
+      for (const m of readFileSync(new URL(name, DIR), "utf8").matchAll(/\]\(([^)\s]+)\)/g)) {
+        const target = m[1];
+        if (target.startsWith("#")) continue;
+        if (/^https:\/\//.test(target)) {
+          if (!/^https:\/\/(github\.com\/hevelius-ai\/(asbuild|aschecked|asrecorded)(\/|$|#)|code\.claude\.com\/|docs\.github\.com\/|www\.anthropic\.com\/)/.test(target)) bad.push(`${name}: outside address ${target}`);
+          continue;
+        }
+        const file = target.split("#")[0];
+        if (file.includes("/") || !readdirSync(DIR).includes(file)) bad.push(`${name}: ${target}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
   test("C5 item 2: the AsChecked tile says which test its 39 runs come from", async ({ page }) => {
     await page.goto("/aschecked");
     const tile = page.locator(".tile", { hasText: "39 of 39 runs" });
