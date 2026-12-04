@@ -537,7 +537,9 @@ test("C10: the dots: 73 split 56 / 15 / 1 / 1 on /asbuild-prompt, 18 split 13 / 
 
 // ---------------------------------------------------------------- C11: commands only on the prompt pages
 const COMMAND = /\bgh api\b|\bclaude -p\b|\bgit fetch\b|\bpython -m\b|(^|\s)--[a-z][a-z-]+/m;
-test("C11: commands appear only on the three prompt pages; the tool pages name the mechanism in plain words, linked to GitHub", async ({ page }) => {
+// CR-6 S8 (spec 6.2 T-AB item 2; owner's decision in the S8 pull request): a tool page's quickstart shows its install
+// commands (Claude Code's slash commands, checked in tests/cr6.spec.mjs); shell commands stay on the prompt pages.
+test("C11: shell commands appear only on the prompt pages; the tool pages name the mechanism in plain words, linked to GitHub", async ({ page }) => {
   for (const path of ["/", "/tools", ...TOOL_PAGES, "/playbook", "/advisory", "/about"]) {
     await open(page, path);
     // CR-5, H1-A (owner, 3 Dec 2026): /playbook's dropdowns quote the three skills word for word, commands included,

@@ -877,7 +877,7 @@ test("E5-S3-1: robots.txt names the search crawlers and the sitemap", async ({ p
   expect(robots.trim().endsWith("Sitemap: https://heveliusai.com/sitemap.xml")).toBe(true);
 });
 
-test("E5-S3-2 and CR4-8: the sitemap lists exactly the eleven pages, in order, each with a date", async ({ page }) => {
+test("E5-S3-2 and CR4-8: the sitemap lists exactly the site's pages (twelve since CR-6 S8), in order, each with a date", async ({ page }) => {
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
   const urls = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>\s*<\/url>/g)];
   expect(urls.map((m) => m[1])).toEqual(PAGES.map((p) => `https://heveliusai.com${p}`));

@@ -1,6 +1,6 @@
 # heveliusai.com
 
-The public website of Hevelius AI Group LLC: eleven static pages, plain HTML and CSS, no framework,
+The public website of Hevelius AI Group LLC: twelve static pages, plain HTML and CSS, no framework,
 and no build step a visitor depends on. The requirements are locked in the Notion page
 "Hevelius website: proposal and requirements"; [`REQUIREMENTS.md`](REQUIREMENTS.md) maps each story to its check.
 

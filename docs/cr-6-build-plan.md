@@ -503,3 +503,10 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   inline links. Copy overlay: 22 entries, 525 in all. Existing checks changed, not named by the spec (owner's list in the
   PR): CR-2 M1, CR2-3, CR2-7, CR2-8, CR2-9, CR3-3, CR3-5, CR3-8/CR4-7, E5-S2-6, the one-look check, CR-4 C11; CR-6's own
   checks of S3, S5 and S7 follow. Full suite: 784 passed, 1 local-only CR5-6.
+- 2026-12-04: S8 review round 1 (Fable 5.2, high, fresh session; review-s8/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  4 MEDIUM, 3 LOW, 2 PARKED. M1 (A2's 16px holds only from about 370px; 13.45px at 320) and M2 ("Start in a few
+  minutes" has no source) go to the owner. M3: the type sentence's check holds it right after the introduction, and
+  /asbuild's section order (quickstart after the evidence, QS) is checked. M4: CR-4 C11 now says shell commands only
+  on the prompt pages; on the owner's list. L1: the loop's label 14 units up, clear of the loop. L2: twelve pages.
+  L3: the receipt's link clear of the box. PARKED: the four-line Copy (as decided); /tools' line linking the three
+  technical pages (mock-up line 248) has no story yet: after S10.

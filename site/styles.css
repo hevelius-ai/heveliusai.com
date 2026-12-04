@@ -876,6 +876,8 @@ a.card:hover .card-title { text-decoration: underline; }
 }
 .glossary { border-top: 1px solid var(--rule); padding-top: 1rem; color: var(--muted); }
 .glossary strong { color: var(--fg); font-weight: 600; }
+/* Review S8 L3: the link under a receipt stands clear of the box, inside the frame's padding. */
+.evidence pre.report + p { margin: 0; padding: 0.75rem 1rem 0.9rem; }
 pre.report { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; font-family: var(--mono); font-size: 1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
 .quick-steps { display: grid; gap: 0.75rem; max-width: 48rem; padding-left: 1.6rem; list-style: decimal; }
 .quick-steps strong { font-weight: 600; }

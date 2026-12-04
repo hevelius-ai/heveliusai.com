@@ -1164,11 +1164,13 @@ test.describe("S8: /asbuild-technical, a new page (spec 6.2; CR6-8)", () => {
 test.describe("S8: /asbuild, the overview (spec 6.2 T-AB items 1 to 7; decision A2)", () => {
   test("item 1: the type sentence after the introduction", async ({ page }) => {
     await page.goto("/asbuild");
-    await expect(page.locator(".opening .lede + .kind, .opening .kind")).toHaveText("AsBuild is a Claude Code plugin and two GitHub Actions workflows. It calls no AI model.");
+    await expect(page.locator(".opening .lede + .kind")).toHaveText("AsBuild is a Claude Code plugin and two GitHub Actions workflows. It calls no AI model.");
   });
 
-  test("item 2: the quickstart: the four commands as the README at v0.4.2 has them, a Copy button, then /asbuild:story and the README", async ({ page }) => {
+  test("item 2: the quickstart: the four commands as the README at v0.4.2 has them, a Copy button, then /asbuild:story and the README; after the evidence (decision QS)", async ({ page }) => {
     await page.goto("/asbuild");
+    expect(await page.locator("main > section").evaluateAll((ss) => ss.map((s) => s.id)))
+      .toEqual(["why", "how", "get", "when", "with", "limits", "evidence", "quickstart", "details", "contact"]);
     const q = page.locator("#quickstart");
     await expect(q.locator("pre.cmd")).toHaveText(AB_INSTALL);
     await expect(q.getByRole("button", { name: "Copy: Install AsBuild in Claude Code" })).toBeVisible();
