@@ -1,4 +1,4 @@
-// Renders the PNG icons and the 1200x630 share image from the logo files with Chromium.
+// Renders the PNG icons and the 1200x630 share image from the logo files, and the small founder photo, with Chromium.
 // Run after a logo change: npm run images
 import { chromium } from "@playwright/test";
 import { readFileSync } from "node:fs";
@@ -51,6 +51,14 @@ h1{font:600 64px/1.1 M;letter-spacing:-.02em;margin:0 0 32px}
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: fileURLToPath(new URL(`img/share-${name}.png`, site)) });
 }
+
+// CR-6 S3 (C3): the homepage founder card shows the photo at 120 x 150; this is its 240 x 300 file (two pixels per
+// point), scaled from the 640 x 800 original.
+const founder = dataUri("img/founder-640x800.jpg", "image/jpeg");
+await page.setViewportSize({ width: 240, height: 300 });
+await page.setContent(`<style>html,body{margin:0;overflow:hidden}img{display:block;width:240px;height:300px}</style><img src="${founder}">`);
+await page.locator("img").evaluate((img) => img.decode());
+await page.screenshot({ path: fileURLToPath(new URL("img/founder-240x300.jpg", site)), type: "jpeg", quality: 85 });
 
 await browser.close();
 console.log("Images written to site/img");

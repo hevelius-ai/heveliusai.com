@@ -269,17 +269,226 @@ test.describe("CR6-1 and CR6-2: the homepage opening", () => {
     }
   });
 
-  // Until S3 moves them to the tools section (C3), the mission, the bridge line and the three cards stay on the page,
-  // just under the opening, in the page's own colours; their words are held by the CR-4 copy check.
-  test("the old introduction is out of the opening, and still on the page until S3 moves it", async ({ page }) => {
+  // S3 (C3) moved the mission into the tools section and took the bridge line, the old cards and their buttons off.
+  test("the old introduction is gone from under the opening", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(".hero .hero-more")).toHaveCount(0);
-    await expect(page.locator("main .hero-more")).toHaveCount(1);
-    await expect(page.locator("main .hero-more")).toContainText("AI can now write good code, fast.");
-    await expect(page.locator("main .hero-more")).toContainText("So you keep your own AI builder and add three checks from outside it.");
-    await expect(page.locator("main .hero-more .card-title")).toHaveText(["AsBuild", "AsChecked", "AsRecorded"]);
+    await expect(page.locator("main .hero-more, main .intro-next")).toHaveCount(0);
     await expect(page.locator("main")).not.toContainText("Talk to us");
-    const order = await page.evaluate(() => { const h = document.querySelector(".hero"), m = document.querySelector("main .hero-more"); return !!(h.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_FOLLOWING); });
-    expect(order).toBe(true);
+    await expect(page.locator("main")).not.toContainText("So you keep your own AI builder");
+  });
+});
+
+// ---------------------------------------------------------------- S3, CR6-4: the homepage order (spec C3; decisions P, R, D4, A1)
+const FOUNDER_TEXT = "Hevelius AI Group is led by Christopher Zaczek. He has 15+ years in financial services transformation and consulting with seven global banking institutions and a Big Four firm. Working from financial centers including Hong Kong, Singapore and London, he advised C-level executives and delivered projects across EMEA, APAC and the US.";
+const MISSION = 'AI can now write good code, fast. What it cannot do is vouch for its own work, or tell you what you did not know to ask for. "All tests pass", from the agent that wrote the code, is a claim, not evidence.';
+const TOOL_CARDS = [
+  ["01 · Each change", "AsBuild", "/asbuild", "A program on GitHub checks each change against tests you approved, before you merge. You get a receipt."],
+  ["02 · Before real users", "AsChecked", "/aschecked", "Your own AI model reads the whole project, read-only, and lists what a professional would fix first."],
+  ["03 · Each period", "AsRecorded", "/asrecorded", "A program reads GitHub's history and records how each change got in: who built it, who let it in, what checked it."],
+];
+
+test.describe("CR6-4: the homepage order", () => {
+  test("CR6-4: the sections in the new order: opening, Advisory, Tools, our own work, playbook, contact; #fit and #paths gone", async ({ page }) => {
+    await page.goto("/");
+    expect(await page.locator("main [data-section]").evaluateAll((els) => els.map((e) => e.dataset.section))).toEqual(["M1", "MADV", "MTOOLS", "M5", "M6"]);
+    expect(await page.locator("main > section").evaluateAll((ss) => ss.map((e) => e.id))).toEqual(["advisory", "tools", "proof", "playbook", "contact"]);
+    await expect(page.locator("#fit, #paths, main .fit, main .fit-list, main svg.fit-ring, main svg.fit-ring-tall")).toHaveCount(0);
+    await expect(page.locator("main")).not.toContainText("Three tools, at three moments.");
+    await expect(page.locator("main")).not.toContainText("Check AI-built work yourself");
+    await expect(page.locator("main")).not.toContainText("Adopt AI with evidence");
+  });
+
+  test("CR6-4: each tool card is one link to its tool page, with its small line, title and text; no discs, legend or pills", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("#tools");
+    await expect(section.locator(".label")).toHaveText("Free tools", { useInnerText: false });
+    await expect(section.locator("h2")).toHaveText("Three free tools that check AI-built work.");
+    await expect(section.locator(".section-head p:not(.label)")).toHaveText(MISSION);
+    const cards = section.locator("ul.cards > li");
+    await expect(cards).toHaveCount(3);
+    for (const [i, [line, title, href, text]] of TOOL_CARDS.entries()) {
+      const card = cards.nth(i);
+      // The whole card is one link: the link is the list item's only child and holds every word of the card.
+      expect(await card.evaluate((li) => li.children.length === 1 && li.children[0].tagName === "A")).toBe(true);
+      const link = card.locator("> a.card");
+      await expect(link).toHaveAttribute("href", href);
+      await expect(link.locator(".eyebrow")).toHaveText(line, { useInnerText: false });
+      await expect(link.locator(".card-title")).toHaveText(title);
+      await expect(link.locator(".card-text")).toHaveText(text);
+      // Its three parts are the link's only words.
+      const words = await link.evaluate((a) => ({ parts: [...a.children].map((c) => c.textContent.trim()), all: a.textContent.replace(/\s+/g, "") }));
+      expect(words.parts).toEqual([line, title, text]);
+      expect(words.all).toBe(`${line}${title}${text}`.replace(/\s+/g, ""));
+    }
+    await expect(section.getByRole("link", { name: "How the three fit" })).toHaveAttribute("href", "/tools");
+    await expect(page.locator("main .disc, main .pill, main .fit-list")).toHaveCount(0);
+    await expect(page.locator("main")).not.toContainText("P: a program");
+    // The homepage body links to all three tool pages.
+    const hrefs = await page.locator("main a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    for (const href of ["/asbuild", "/aschecked", "/asrecorded", "/tools"]) expect(hrefs, href).toContain(href);
+  });
+
+  test("CR6-4: each tool card opens its page, with scripts off too", async ({ browser }) => {
+    for (const javaScriptEnabled of [true, false]) {
+      const context = await browser.newContext({ javaScriptEnabled });
+      const page = await context.newPage();
+      for (const [, title, href] of TOOL_CARDS) {
+        await page.goto("/");
+        await page.locator("#tools a.card", { hasText: title }).click();
+        await expect(page, `${title}, scripts ${javaScriptEnabled ? "on" : "off"}`).toHaveURL(new RegExp(`${href}$`));
+        await expect(page.locator("h1")).toBeVisible();
+      }
+      await context.close();
+    }
+  });
+
+  test("the tool cards: three across from 1024px, one under another on phones, nothing off screen", async ({ page }) => {
+    for (const [width, across] of [[1024, true], [1440, true], [768, false], [390, false], [320, false]]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const b = await page.locator("#tools a.card").evaluateAll((cs) => cs.map((c) => { const r = c.getBoundingClientRect(); return { x: r.left, y: r.top, right: r.right }; }));
+      for (let i = 1; i < 3; i++) {
+        if (across) { expect(Math.abs(b[i].y - b[0].y), `${width}px`).toBeLessThan(2); expect(b[i].x, `${width}px`).toBeGreaterThan(b[i - 1].right); }
+        else expect(b[i].y, `${width}px`).toBeGreaterThan(b[i - 1].y);
+      }
+      expect(Math.max(...b.map((x) => x.right)), `${width}px`).toBeLessThanOrEqual(width);
+    }
+  });
+
+  test("Advisory is second, and its heading starts inside the second screen at 1024 x 768", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto("/");
+    const top = await page.locator("#advisory h2").evaluate((h) => h.getBoundingClientRect().top + scrollY);
+    expect(top).toBeLessThan(2 * 768);
+    await expect(page.locator("#advisory .services h3")).toHaveText(["AI readiness assessment", "Transformation", "Strategy and governance"]);
+  });
+
+  test("the founder card under the offers: photo, name line, the founder paragraph word for word, three links (decision P-A)", async ({ page }) => {
+    await page.goto("/");
+    const strip = page.locator("#advisory .founder-strip");
+    await expect(strip).toHaveCount(1);
+    const img = strip.locator("img");
+    await expect(img).toHaveAttribute("src", "img/founder-240x300.jpg");
+    await expect(img).toHaveAttribute("width", "120");
+    await expect(img).toHaveAttribute("height", "150");
+    await expect(img).toHaveAttribute("loading", "lazy");
+    await expect(img).toHaveAttribute("alt", "Christopher Zaczek, founder of Hevelius AI Group");
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((e) => [e.naturalWidth, e.naturalHeight].join("x"))).toBe("240x300");
+    const res = await page.request.get("/img/founder-240x300.jpg");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toMatch(/image\/jpeg/);
+    await expect(strip.locator("h3")).toHaveText("Christopher Zaczek, founder");
+    await expect(strip.locator("p")).toHaveText(FOUNDER_TEXT);
+    // The text is word for word the first founder paragraph on /about.
+    const about = await (await page.request.get("/about")).text();
+    expect(about).toContain(FOUNDER_TEXT);
+    const links = strip.locator(".strip-links a");
+    await expect(links).toHaveText(["See the offers in detail", "More about Christopher", "Get in touch"]);
+    expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual(["/advisory", "/about", "#contact"]);
+    await expect(page.locator("#advisory")).not.toContainText("Start with a conversation");
+    await expect(page.locator("#advisory .link-row")).toHaveCount(0);
+  });
+
+  test("the founder card's layout: three columns from 1024px, links under the text below, photo above the text on small phones", async ({ page }) => {
+    const parts = async () => page.locator("#advisory .founder-strip").evaluate((s) => {
+      const r = (e) => e.getBoundingClientRect();
+      const img = r(s.querySelector("img")), text = r(s.querySelector(".prose")), links = r(s.querySelector(".strip-links"));
+      return { img, text, links, card: r(s), sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth };
+    });
+    // Review S3-3: the photo is shown at 120 x 150 from 480px, and at 96 x 120 on small phones (the approved mock-up).
+    const shown = (m) => `${Math.round(m.img.width)}x${Math.round(m.img.height)}`;
+    for (const width of [1024, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const m = await parts();
+      expect(m.text.left, `${width}px: text right of the photo`).toBeGreaterThan(m.img.right);
+      expect(m.links.left, `${width}px: links right of the text`).toBeGreaterThan(m.text.right);
+      expect(m.links.right, `${width}px: links inside the card`).toBeLessThanOrEqual(m.card.right);
+      expect(shown(m), `${width}px: photo size`).toBe("120x150");
+    }
+    for (const width of [480, 768, 1000]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const m = await parts();
+      expect(m.text.left, `${width}px: text right of the photo`).toBeGreaterThan(m.img.right);
+      expect(m.links.top, `${width}px: links under the text`).toBeGreaterThanOrEqual(m.text.bottom - 1);
+      expect(m.sw, `${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
+      expect(shown(m), `${width}px: photo size`).toBe("120x150");
+    }
+    for (const width of [320, 375, 390, 479]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const m = await parts();
+      expect(m.text.top, `${width}px: text under the photo`).toBeGreaterThanOrEqual(m.img.bottom - 1);
+      expect(shown(m), `${width}px: photo size`).toBe("96x120");
+      expect(m.links.top, `${width}px: links under the text`).toBeGreaterThanOrEqual(m.text.bottom - 1);
+      expect(m.sw, `${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
+    }
+  });
+
+  // Review S3-1: with larger text (up to 200%) on 1024 to 1440px screens, the founder paragraph keeps a readable column
+  // (15rem or more) and no word breaks inside itself; the links wrap in their own column instead.
+  test("with text at 125% to 200% the founder paragraph keeps a column of 15rem or more from 1024px", async ({ page }) => {
+    for (const scale of [125, 150, 175, 200]) {
+      for (const width of [1024, 1100, 1280, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto("/");
+        await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+        const m = await page.locator("#advisory .founder-strip").evaluate((s) => {
+          const p = s.querySelector(".prose p"), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+          const links = s.querySelector(".strip-links").getBoundingClientRect(), card = s.getBoundingClientRect();
+          return { col: p.getBoundingClientRect().width / rem, linksRight: links.right, cardRight: card.right, sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth };
+        });
+        expect(m.col, `${scale}% text at ${width}px: paragraph column in rem`).toBeGreaterThanOrEqual(15);
+        expect(m.linksRight, `${scale}% text at ${width}px: links inside the card`).toBeLessThanOrEqual(m.cardRight + 0.5);
+        expect(m.sw, `${scale}% text at ${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
+      }
+    }
+  });
+
+  // Review S3 round 2 (seen, not graded): the same squeeze from 480 to about 770px, with the photo beside the text. With
+  // larger text the photo moves above the paragraph whenever the paragraph would get under 15rem beside it; then the
+  // paragraph takes the card's whole width.
+  test("with text at 125% to 200% from 480 to 1023px the founder paragraph keeps 15rem beside the photo, or takes the whole width under it", async ({ page }) => {
+    for (const scale of [125, 150, 175, 200]) {
+      for (const width of [480, 560, 640, 768, 900, 1023]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto("/");
+        await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+        const m = await page.locator("#advisory .founder-strip").evaluate((s) => {
+          const r = (e) => e.getBoundingClientRect(), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+          const c = getComputedStyle(s), p = r(s.querySelector(".prose p")), img = r(s.querySelector("img")), card = r(s);
+          return { col: p.width / rem, beside: p.left > img.right, inner: (card.width - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - parseFloat(c.borderLeftWidth) - parseFloat(c.borderRightWidth)) / rem,
+            under: p.top >= img.bottom - 1, sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth };
+        });
+        if (m.beside) expect(m.col, `${scale}% text at ${width}px: paragraph beside the photo, in rem`).toBeGreaterThanOrEqual(15);
+        else {
+          expect(m.under, `${scale}% text at ${width}px: paragraph under the photo`).toBe(true);
+          expect(Math.abs(m.col - m.inner), `${scale}% text at ${width}px: paragraph takes the card's width`).toBeLessThanOrEqual(0.1);
+        }
+        expect(m.sw, `${scale}% text at ${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
+      }
+    }
+  });
+
+  test("our own work: the AsBuild sentence in the owner's words (decision D4)", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#proof")).toContainText("AsRecorded was built with AsBuild: AsBuild said PROVEN on all 16 versions of its four builds that it judged. The independent review still found real defects after one of them.");
+    await expect(page.locator("main")).not.toContainText("16 heads");
+  });
+
+  test("the homepage is at most 3,916px tall at 1024px wide (decision A1; it was 5,272px)", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto("/");
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    console.log(`homepage height at 1024px: ${h}px`);
+    expect(h).toBeLessThanOrEqual(3916);
+  });
+
+  // Review S3-4: the old cards' discs and the ring's prompt pills went with them.
+  test("the ring's styles and the old cards' are gone from the stylesheet (decision R)", async ({ page }) => {
+    const css = await (await page.request.get("/styles.css")).text();
+    expect(css).not.toMatch(/\.fit[-\s{,.:]|#fit\b|\.hero-more|\.intro-next|\.link-row|\.pill\b|\.disc\b|\.disc-ai\b/);
   });
 });
