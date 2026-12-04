@@ -329,3 +329,6 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   M2 README and REQUIREMENTS still described the old opening, no rows for the changed checks. Fixed: log corrected;
   C8 now holds the emblem centred in its column from 1024px and at the left below (seen failing with the emblem moved
   right); README line; REQUIREMENTS consistency note and five rows. N2/CR4-5 and C8 go to the owner in the PR.
+- 2026-12-04: S2 review round 2 (Fable 5.2, high, fresh session; review-s2-r2/REVIEW.md): APPROVE, M1 and M2 closed,
+  0 HIGH; new C8 caught 7 of 7 deliberate misplacements. Full suite 640 passed, 1 local-only CR5-6. Pushed; PR opened
+  with N2/CR4-5 and C8 put to the owner.
