@@ -395,3 +395,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   Seen, not counted: two REQUIREMENTS rows split wrongly (fixed); 5 dead relative links in two copies one click past
   the guides (asbuild--docs_check-prompt.md, asrecorded--prompts_README.md), outside S4-1: "Found, not fixed" in the PR.
   Pushed; PR opened with five check changes put to the owner.
+- 2026-12-04: owner: "fix those too". The 5 dead link addresses in asbuild--docs_check-prompt.md (2) and
+  asrecorded--prompts_README.md (3) point to the copies beside them; no word changed; checksums updated (the README
+  copy gains its missing line; 8 of 8 verify). The link check now reads every saved copy and allows only the three
+  tool repositories outside; seen failing first (the 5). Added to PR #40 before its merge.

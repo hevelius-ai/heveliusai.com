@@ -1,6 +1,6 @@
 # The check prompt
 
-A written prompt that gives a pull request a second look before you merge it. Use it after AsBuild says PROVEN on a change that matters. What the test found, and when to use AsBuild, the prompt or both: [AsBuild and the check prompt](with-the-check-prompt.md).
+A written prompt that gives a pull request a second look before you merge it. Use it after AsBuild says PROVEN on a change that matters. What the test found, and when to use AsBuild, the prompt or both: [AsBuild and the check prompt](asbuild--docs_with-the-check-prompt.md).
 
 The prompt at the end of this page is version 2, exactly as it was tested. Any change to its text is untested.
 
@@ -75,7 +75,7 @@ other tests: 5 run, 0 broken
 
 **A NOT PROVEN whose only reason is `PASS_TO_PASS_BROKEN`, on a test the change itself edited, needs your judgment.** The prompt runs `main`'s copy of every other test, so a test the story rightly changed fails there. On a real pull request this gave NOT PROVEN in every run on a correct build; the text said the update looked necessary. Read which test broke and why: if the story asked for the change, the decision is yours.
 
-**For a change that matters, run it twice.** Repeats agreed on 70 of the 73 hard cases. Sonnet 5.5 high said PROVEN in 1 of 8 runs on each of the two hardest blind cases, and in 2 of 3 runs on a form that reloads the page. If two runs disagree, take the stricter verdict and read why. Keep the model and effort in the command: [the report](with-the-check-prompt.md#which-model-to-run-it-on) shows why.
+**For a change that matters, run it twice.** Repeats agreed on 70 of the 73 hard cases. Sonnet 5.5 high said PROVEN in 1 of 8 runs on each of the two hardest blind cases, and in 2 of 3 runs on a form that reloads the page. If two runs disagree, take the stricter verdict and read why. Keep the model and effort in the command: [the report](asbuild--docs_with-the-check-prompt.md#which-model-to-run-it-on) shows why.
 
 ## The prompt (version 2)
 

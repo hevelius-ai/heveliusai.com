@@ -561,15 +561,19 @@ test.describe("CR6-6 and the correctness sweep", () => {
 
   // Review S4-1 (owner, 4 Dec 2026: S4-1A): the three guides the site links to were written to sit in the tool
   // repositories; their links now lead to the reviewed copies beside them or to the public tool repositories.
-  test("CR6-6: every link inside the three linked guides leads to a file beside it or to a public tool repository", async () => {
+  // Owner, 4 Dec 2026 ("fix those too"): the same holds for every saved copy, so nothing one click past the guides is
+  // broken either.
+  test("CR6-6: every link inside the saved copies (the three guides and the copies they link to) leads to a file beside it or to a public tool repository", async () => {
     const DIR = new URL("../docs/cr-4-sources/", import.meta.url);
     const bad = [];
-    for (const name of Object.values(GUIDES)) {
+    const copies = readdirSync(DIR).filter((f) => f.endsWith(".md") && f !== "README.md");
+    expect(copies.length).toBe(8);
+    for (const name of copies) {
       for (const m of readFileSync(new URL(name, DIR), "utf8").matchAll(/\]\(([^)\s]+)\)/g)) {
         const target = m[1];
         if (target.startsWith("#")) continue;
         if (/^https:\/\//.test(target)) {
-          if (!/^https:\/\/(github\.com\/hevelius-ai\/(asbuild|aschecked|asrecorded)(\/|$|#)|code\.claude\.com\/|docs\.github\.com\/|www\.anthropic\.com\/)/.test(target)) bad.push(`${name}: outside address ${target}`);
+          if (!/^https:\/\/github\.com\/hevelius-ai\/(asbuild|aschecked|asrecorded)(\/|$|#)/.test(target)) bad.push(`${name}: outside address ${target}`);
           continue;
         }
         const file = target.split("#")[0];
