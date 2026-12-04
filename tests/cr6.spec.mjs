@@ -1,5 +1,6 @@
 // CR-6 checks (docs/cr-6-redesign-spec.md section 7; decisions in docs/cr-6-decisions.md). Each story adds its own.
 import { test, expect } from "@playwright/test";
+import { readFileSync, readdirSync } from "node:fs";
 
 const PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/asbuild-prompt", "/aschecked-prompt",
   "/asrecorded-prompt", "/playbook", "/advisory", "/about"];
@@ -490,5 +491,122 @@ test.describe("CR6-4: the homepage order", () => {
   test("the ring's styles and the old cards' are gone from the stylesheet (decision R)", async ({ page }) => {
     const css = await (await page.request.get("/styles.css")).text();
     expect(css).not.toMatch(/\.fit[-\s{,.:]|#fit\b|\.hero-more|\.intro-next|\.link-row|\.pill\b|\.disc\b|\.disc-ai\b/);
+  });
+});
+
+// ---------------------------------------------------------------- S4, CR6-5 and CR6-6: one contact label; the sweep (spec C4, C5)
+// Decisions D3 (keep "We reply by email."), D8 (link the reviewed copies in docs/cr-4-sources/), D9 (footer company line
+// unchanged). Spec C5 item 10 needed no change: the AsChecked repository's description no longer says "In development".
+const ALL_PAGES = [...PAGES, "/no-such-page"];
+const BAND = "Write to us about AsBuild, AsChecked, AsRecorded or advisory work. Tell us about your team and what you want to achieve. We reply by email.";
+const BAND_404 = "If a link on this site brought you here, tell us and we will fix it. We reply by email.";
+const PRIVACY = "This site sets no cookies and runs no analytics. It is hosted on GitHub Pages, which logs visitors' IP addresses for security. If you email us, we use your address only to reply.";
+const SOURCES = "https://github.com/hevelius-ai/heveliusai.com/blob/main/docs/cr-4-sources/";
+const GUIDES = { asbuild: "asbuild--docs_with-the-check-prompt.md", aschecked: "aschecked--docs_with-a-quick-check-prompt.md", asrecorded: "asrecorded--docs_with-the-gap-prompt.md" };
+const siteFile = (name) => readFileSync(new URL(`../site/${name}`, import.meta.url), "utf8");
+const SITE_FILES = readdirSync(new URL("../site/", import.meta.url)).filter((f) => f.endsWith(".html"));
+
+test.describe("CR6-5: one contact label", () => {
+  for (const path of ALL_PAGES) {
+    test(`${path}: every link to the contact band reads "Get in touch" (the header's "Contact" aside); the band's heading is "Get in touch"`, async ({ page }) => {
+      await page.goto(path);
+      const labels = await page.locator('a[href$="#contact"]').evaluateAll((as) => as.filter((a) => !a.closest(".site-nav")).map((a) => a.textContent.replace(/\s+/g, " ").trim()));
+      for (const l of labels) expect(l, path).toBe("Get in touch");
+      await expect(page.locator(".site-nav a[href$='#contact']")).toHaveText("Contact");
+      await expect(page.locator("#contact h2")).toHaveText("Get in touch");
+      const text = (await page.locator("#contact").innerText()).replace(/\s+/g, " ");
+      expect(text, path).toContain(path === "/no-such-page" ? BAND_404 : BAND);
+      await expect(page.locator("body")).not.toContainText(/Talk to us|Start (with )?a conversation|Replies come by email/);
+    });
+  }
+
+  test("CR6-5: a search of site/ finds no other label on a link to #contact than the header's Contact", async () => {
+    const found = [];
+    for (const f of SITE_FILES) {
+      for (const m of siteFile(f).matchAll(/<a\b([^>]*)href="[^"]*#contact"([^>]*)>([\s\S]*?)<\/a>/g)) {
+        const label = m[3].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+        if (label !== "Get in touch" && !(label === "Contact" && /\bbtn\b/.test(m[1] + m[2]))) found.push(`${f}: ${label}`);
+      }
+      const h2 = siteFile(f).match(/id="contact-h"[^>]*>([^<]*)</);
+      if (h2 && h2[1] !== "Get in touch") found.push(`${f}: band heading ${h2[1]}`);
+    }
+    expect(found).toEqual([]);
+  });
+});
+
+test.describe("CR6-6 and the correctness sweep", () => {
+  test("CR6-6: \"once public\" is on no page; the guides link to their reviewed copies on GitHub (decision D8)", async ({ page }) => {
+    for (const f of SITE_FILES) expect(siteFile(f), f).not.toMatch(/once public/i);
+    for (const name of Object.values(GUIDES)) expect(readFileSync(new URL(`../docs/cr-4-sources/${name}`, import.meta.url), "utf8").length, name).toBeGreaterThan(500);
+    await page.goto("/tools");
+    const line = page.locator("main p", { hasText: "The full results on GitHub:" });
+    await expect(line).toHaveCount(1);
+    const links = line.locator("a");
+    await expect(links).toHaveText(["AsBuild", "AsChecked", "AsRecorded"]);
+    for (const [i, [tool, file]] of Object.entries(GUIDES).entries()) {
+      await expect(links.nth(i)).toHaveAttribute("href", SOURCES + file);
+      await expect(links.nth(i)).toHaveAccessibleName(`${tool === "asbuild" ? "AsBuild" : tool === "aschecked" ? "AsChecked" : "AsRecorded"}: the full results on GitHub (opens in a new tab)`);
+      await expect(links.nth(i)).toHaveAttribute("target", "_blank");
+    }
+    for (const [tool, file] of Object.entries(GUIDES)) {
+      await page.goto(`/${tool}-prompt`);
+      const link = page.locator("main a", { hasText: "The full guide on GitHub" });
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAttribute("href", SOURCES + file);
+      await expect(link).toHaveAccessibleName("The full guide on GitHub (opens in a new tab)");
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
+    }
+  });
+
+  test("C5 item 2: the AsChecked tile says which test its 39 runs come from", async ({ page }) => {
+    await page.goto("/aschecked");
+    const tile = page.locator(".tile", { hasText: "39 of 39 runs" });
+    await expect(tile.locator(".q")).toHaveText("In the comparison with a plain prompt: 13 sample apps with planted problems, 3 rounds each.");
+    await expect(page.locator("main")).not.toContainText("13 sample apps we built and planted.");
+  });
+
+  test("C5 item 3: /asbuild shows 71 of 73 once (S8), and the S5 section keeps its link to the check prompt", async ({ page }) => {
+    await page.goto("/asbuild");
+    await expect(page.locator('[data-section="S5"] .tile')).toHaveCount(0);
+    await expect(page.locator('[data-section="S5"]').getByRole("link", { name: /^Read about AsBuild's check prompt/ })).toHaveAttribute("href", "/asbuild-prompt");
+    expect((await page.locator("main").innerText()).split("71 of 73").length - 1).toBe(1);
+  });
+
+  for (const path of ALL_PAGES) {
+    test(`C5 items 4 and 5: ${path}: the footer says GitHub Pages logs IP addresses; the company line is unchanged (D9)`, async ({ page }) => {
+      await page.goto(path);
+      const footer = (await page.locator(".site-footer").innerText()).replace(/\s+/g, " ");
+      expect(footer).toContain(PRIVACY);
+      expect(footer).toContain("Hevelius AI Group LLC, Florida, USA.");
+    });
+  }
+
+  test("C5 items 6 and 7: the homepage title; /about's description says 15+ years", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveTitle("Hevelius AI Group: AI advisory and verification tools");
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Hevelius AI Group: AI advisory and verification tools");
+    await page.goto("/about");
+    for (const sel of ['meta[name="description"]', 'meta[property="og:description"]']) {
+      const c = await page.locator(sel).getAttribute("content");
+      expect(c, sel).toContain("after 15+ years of transformation work with global banks.");
+      expect(c, sel).not.toContain("fifteen");
+    }
+  });
+
+  test("C5 item 8: the three tool pages' breadcrumbs have one depth: Home, Tools, the tool", async ({ page }) => {
+    for (const [path, name] of [["/asbuild", "AsBuild"], ["/aschecked", "AsChecked"], ["/asrecorded", "AsRecorded"]]) {
+      await page.goto(path);
+      const crumbs = await page.locator('script[type="application/ld+json"]').evaluateAll((ss) => ss.flatMap((s) => { const j = JSON.parse(s.textContent); return j["@graph"] || [j]; })
+        .filter((n) => n["@type"] === "BreadcrumbList").map((n) => n.itemListElement.map((i) => `${i.position} ${i.name} ${i.item}`)));
+      expect(crumbs, path).toEqual([["1 Home https://heveliusai.com/", "2 Tools https://heveliusai.com/tools", `3 ${name} https://heveliusai.com${path}`]]);
+    }
+  });
+
+  test("C5 item 9: every MIT licence link has one form", async () => {
+    const urls = SITE_FILES.flatMap((f) => [...siteFile(f).matchAll(/https?:\/\/[^"' <]*licen[sc]e[^"' <]*/gi)].map((m) => `${f} ${m[0]}`));
+    const mit = urls.filter((u) => /mit/i.test(u));
+    expect(mit.length).toBeGreaterThanOrEqual(2);
+    for (const u of mit) expect(u).toMatch(/ https:\/\/opensource\.org\/license\/mit$/);
   });
 });

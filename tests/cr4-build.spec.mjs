@@ -175,9 +175,10 @@ test("C2: each page's sections appear in the mock-up's order, then the contact b
 });
 
 // ---------------------------------------------------------------- C3: every approved entry on its page
-const EXPECTED_ENTRIES = 525; // 549 at CR-4; "Who you work with" left the main page on 2 Dec 2026 (547); CR-6 S3 changes the
+const EXPECTED_ENTRIES = 522; // 549 at CR-4; "Who you work with" left the main page on 2 Dec 2026 (547); CR-6 S3 changes the
 // homepage's texts through docs/cr-6-copy-changes.json: 30 off (the ring, the two paths, the bridge line, the old cards
-// and legend), 8 new (the founder card, the tools section), one link changed (525).
+// and legend), 8 new (the founder card, the tools section), one link changed (525). CR-6 S4 takes AsBuild's S5 tile off
+// (3 entries) and changes six texts in place (522).
 test("C3: tests/cr4-copy.json is exactly what docs/cr-4-copy/ gives, with the expected number of entries", async () => {
   expect(build()).toEqual(COPY);
   expect(COPY.count).toBe(EXPECTED_ENTRIES);
@@ -329,17 +330,15 @@ test("C6: /asrecorded and /asrecorded-prompt keep AsRecorded's word rules in the
   }
 });
 
-// ---------------------------------------------------------------- C7: "(once public)" is text, not a link
-test("C7: the reports and guides not yet public show as plain text with \"(once public)\", never as links", async ({ page }) => {
-  for (const [path, n] of [["/tools", 1], ["/asbuild-prompt", 1], ["/aschecked-prompt", 1], ["/asrecorded-prompt", 1]]) {
+// ---------------------------------------------------------------- C7: the reports and guides
+// CR-4: the reports and guides not yet public showed as plain text with "(once public)", never as links. CR-6 S4 (spec
+// C5 item 1, decision D8): they link to the reviewed copies in this repository's docs/cr-4-sources/ (CR6-6 in
+// tests/cr6.spec.mjs holds the addresses). Changed with S4, not named by the spec (owner's decision in the S4 pull request).
+test("C7: the reports and guides are links to their reviewed copies; no \"(once public)\" is left", async ({ page }) => {
+  for (const [path, n] of [["/tools", 3], ["/asbuild-prompt", 1], ["/aschecked-prompt", 1], ["/asrecorded-prompt", 1]]) {
     await open(page, path);
-    const found = await page.evaluate(() => {
-      const out = [];
-      const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) if (walker.currentNode.data.includes("(once public)")) out.push(!!walker.currentNode.parentElement.closest("a"));
-      return out;
-    });
-    expect(found, path).toEqual(Array(n).fill(false));
+    await expect(page.locator("main"), path).not.toContainText("once public");
+    await expect(page.locator('main a[href^="https://github.com/hevelius-ai/heveliusai.com/blob/main/docs/cr-4-sources/"]'), path).toHaveCount(n);
   }
 });
 

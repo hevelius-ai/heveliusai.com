@@ -156,7 +156,7 @@
       <p class="muted">We tested it from the terminal, with a lean setup: only the project's settings, four tools and an $8 cap. In the desktop app your own settings, connectors and tools load too; that route was not measured.</p>
       <p><strong>It runs the build's tests on your computer without asking before each command. Run it only on code you would run yourself.</strong></p>
       <h3>Other ways</h3>
-      <p><a class="tap-inline" href="#terminal">The terminal command (the tested route)</a> · The full run guide on GitHub (once public)</p>
+      <p><a class="tap-inline" href="#terminal">The terminal command (the tested route)</a> · <a class="tap-inline" href="https://github.com/hevelius-ai/heveliusai.com/blob/main/docs/cr-4-sources/asbuild--docs_with-the-check-prompt.md" target="_blank" rel="noopener">The full guide on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
       <section class="scroll code" tabindex="0" aria-label="The terminal command (the tested route)" id="terminal"><pre class="cmd"><code>(Get-Content -Raw "C:\checker\check-prompt.md").Replace("{BRANCH}", "build/S1") | claude -p --model claude-sonnet-5-5 --effort high --permission-mode auto --setting-sources project --strict-mcp-config --disable-slash-commands --no-session-persistence --tools "Bash,Read,Grep,Glob" --max-budget-usd 8</code></pre></section>
       <p class="muted">The terminal command as tested, 27 to 28 November 2026.</p>
     </div>
@@ -256,7 +256,7 @@ other tests: &lt;number run on the change&gt; run, &lt;number broken&gt; broken
         <div class="prose">
           <p class="label">Contact</p>
           <h2 id="contact-h">Get in touch</h2>
-          <p>Write to us about AsBuild, AsChecked, AsRecorded or advisory work. Replies come by email.</p>
+          <p>Write to us about AsBuild, AsChecked, AsRecorded or advisory work. Tell us about your team and what you want to achieve. We reply by email.</p>
         </div>
         <div class="contact-card">
           <p class="email"><a class="tap" href="mailto:contact@heveliusai.com">contact@heveliusai.com</a></p>
@@ -279,7 +279,7 @@ other tests: &lt;number run on the change&gt; run, &lt;number broken&gt; broken
     </div>
     <div>
       <h2>Privacy</h2>
-      <p>This site sets no cookies and runs no analytics. If you email us, we use your address only to reply.</p>
+      <p>This site sets no cookies and runs no analytics. It is hosted on GitHub Pages, which logs visitors' IP addresses for security. If you email us, we use your address only to reply.</p>
     </div>
     <div>
       <h2>Accessibility</h2>

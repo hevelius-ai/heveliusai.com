@@ -363,3 +363,19 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-04: S3 confirming re-check of bf8f61d (fresh session; review-s3-r2b/REVIEW.md): APPROVE, note closed, no
   HIGH; across 1,827 width x text-size states no paragraph beside the photo under 15rem and no word broken from 480px.
   Full suite 651 passed, 1 local-only CR5-6. Pushed; PR opened with six check changes put to the owner.
+- 2026-12-04 14:25 UTC: PR #39 (S3) merged by the owner (b04fe30, chrisz-glitch noreply); the merge is the owner's yes
+  to the six unnamed check changes, recorded as S3-checks in `docs/cr-6-decisions.md` (goes into the S4 branch).
+  Branch deleted on both sides. Deploy green (checks, deploy). Live: 11 pages 200, 404 page 404, http and www 301,
+  gzip, key file and robots 200, stylesheet ?v=b04fe309, sections M1 MADV MTOOLS M5 M6, no #fit or #paths, founder
+  photo 200 image/jpeg 11,009 bytes shown 120 px at 1024 and 96 px at 375; homepage 3,695 px at 1024, Advisory heading
+  at 706 px, 212 kB; no sideways scroll; tool cards link to /asbuild, /aschecked, /asrecorded.
+- 2026-12-04 14:45 UTC: S4 (contact label, correctness sweep) started on `cr-6/s4-contact-sweep` from b04fe30. CR6-5,
+  CR6-6 and the sweep checks written first: 31 of 31 failing on main. Built: "Get in touch" on every link to the band
+  and every band heading, one band sentence (D3; the 404 page keeps its own); the four "(once public)" lines link to
+  the reviewed guides (D8, each opened: 200); AsChecked tile names its test; AsBuild S5 tile removed; footer privacy line
+  (GitHub Pages logs IP addresses) on every page; company line unchanged (D9); homepage title; /about description
+  15+ years; AsBuild and AsChecked breadcrumbs gain Tools; one MIT licence address. Item 10: the AsChecked repository
+  description no longer says "In development" (gh, 4 Dec 2026): nothing to do. Checks changed, named by the spec: the
+  CR-4 copy (522 entries; the copy tool now matches titles as titles). Not named (owner's decision in the PR): CR-4 C7,
+  E5-S1-1, the CR-4 About and Advisory check, CR3-8/CR4-7 (three links added to the reviewed list). Full suite: 682
+  passed, 1 local-only CR5-6.
