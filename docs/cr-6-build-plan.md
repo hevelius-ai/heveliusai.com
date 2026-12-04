@@ -538,3 +538,10 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   named by the spec: CR3-3, E2-S3-1 and CR-4 C6 (two denials in the report rules); CR-6 checks follow. The quickstart's
   heading "Start in a few minutes" (the mock-up's) waits for the owner (S9-1, as S8-2 on /asbuild). Full suite: 844
   passed, 1 local-only CR5-6.
+- 2026-12-04: S9 review round 1 (Fable 5.2, high, fresh session; review-s9/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  3 MEDIUM, 2 LOW, 1 PARKED. M1 (the fourth test's date "27 and 28 Nov 2026" is only in the owner's PDF) goes to the
+  owner as S9-2, beside S9-1. M2: the first two tests ran in plan mode (how-we-tested.md lines 35, 139): "in plan mode"
+  added to their rows (decision Facts). M3: a new check holds every word of the technical page's sections, generated
+  from the page as built; seen failing on a changed figure ("in 10 lines"). L1: "two real projects of our own"
+  (CR4-AC's words). L2: two spacing slips. PARKED: the quickstart says "your AI coding tool" though the install
+  message suits Claude Code (as approved).
