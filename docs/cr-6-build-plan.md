@@ -399,3 +399,5 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   asrecorded--prompts_README.md (3) point to the copies beside them; no word changed; checksums updated (the README
   copy gains its missing line; 8 of 8 verify). The link check now reads every saved copy and allows only the three
   tool repositories outside; seen failing first (the 5). Added to PR #40 before its merge.
+- 2026-12-04: S4 confirming re-check of 228bbf1 (fresh session; review-s4-r2b/REVIEW.md): APPROVE, note closed, no
+  HIGH; only 5 link addresses changed; all 21 links in the 8 copies open (200); 8 of 8 checksums OK. Pushed to PR #40.
