@@ -576,3 +576,5 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   what it does (64rem, as the mock-up). L2: five dead ring rules removed. L3: the stale "Needs" copy entry removed
   (529). PARKED: /tools still names the two accounts (D7 names /asrecorded only); "Engineers: the parts, ..." fits
   AsBuild best (the spec's words); S9's same label gap (taken).
+- 2026-12-04: S10 review round 2 (fresh session; review-s10-r2/REVIEW.md): APPROVE, M1, M3, M4, L1 to L3 closed, no
+  HIGH; fifteen planted errors each caught by the check that names it. S10-1 and S10-2 still with the owner (away).
