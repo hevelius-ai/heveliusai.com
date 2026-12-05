@@ -1650,11 +1650,11 @@ test.describe("S13: /playbook's three phases (owner's Option B)", () => {
       {
         for (const path of ALL_PAGES) {
           await page.goto(path);
-          const small = await page.locator("main svg").evaluateAll((svgs) => svgs.filter((svg) => svg.getClientRects().length && svg.viewBox.baseVal && svg.viewBox.baseVal.width).flatMap((svg) => {
-            const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-            return [...svg.querySelectorAll("text")].filter((t) => t.getClientRects().length && t.textContent.trim())
-              .map((t) => [t.textContent.trim().slice(0, 24), +(parseFloat(getComputedStyle(t).fontSize) * k).toFixed(2)]).filter(([, px]) => px < 15.95);
-          }));
+          // S13 review M3: every word in every drawing on the page, of any form: its size on screen is its font size
+          // times the scale its screen transform applies (any viewBox, fit or transform), not one form's width ratio.
+          const small = await page.evaluate(() => [...document.querySelectorAll("svg text")].filter((t) => t.getClientRects().length && t.textContent.trim())
+            .map((t) => { const m = t.getScreenCTM(); return [t.textContent.trim().slice(0, 24), +(parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b)).toFixed(2)]; })
+            .filter(([, px]) => px < 15.95));
           expect(small, `${colorScheme} ${width} ${path}`).toEqual([]);
         }
       }
@@ -1683,7 +1683,7 @@ test.describe("S13: /playbook's three phases (owner's Option B)", () => {
     expect(await fig.evaluate((f) => [...f.children].map((c) => c.className || c.tagName))).toEqual(["ph-end ph-start", "ph-list", "ph-end ph-finish", "visually-hidden"]);
   });
 
-  test("every word is 16px or more, nothing runs past its edge, one column on phones and three from 52rem", async ({ page }) => {
+  test("every word is 16px or more, nothing runs past its edge, one column on phones and three from 830px", async ({ page }) => {
     for (const [width, height] of [[320, 568], [360, 740], [375, 812], [390, 844], [430, 932], [768, 1024], [832, 900], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) {
       await page.setViewportSize({ width, height });
       await page.goto("/playbook");
@@ -1704,7 +1704,7 @@ test.describe("S13: /playbook's three phases (owner's Option B)", () => {
       expect(r.small, `${width}`).toEqual([]);
       expect(r.out, `${width}`).toEqual([]);
       expect(r.sideways, `${width}`).toBe(false);
-      expect(r.rows, `${width}: one row of three from 52rem (832px), else one column`).toBe(width >= 832 ? 1 : 3);
+      expect(r.rows, `${width}: one row of three once the figure is 44.5rem wide (830px), else one column`).toBe(width >= 830 ? 1 : 3);
       expect(r.startLeft, `${width}: the start line on the left`).toBeLessThan(40);
       expect(r.finishRight, `${width}: the end line on the right`).toBeLessThan(40);
     }
@@ -1725,6 +1725,35 @@ test.describe("S13: /playbook's three phases (owner's Option B)", () => {
         expect(r, `${width} ${big ? "200%" : "100%"}`).toEqual(Array(3).fill(big ? "above" : "beside"));
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${width} ${big ? "200%" : "100%"}`).toBe(true);
       }
+    }
+  });
+
+  // S13 review M1: at 200% text nothing runs past the figure, also where the three-in-a-row starts and on wide screens.
+  test("at 200% text no line of the three phases runs past the figure, from phones to wide screens", async ({ page }) => {
+    for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [830, 900], [832, 900], [838, 900], [844, 900], [936, 900], [1024, 768], [1440, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/playbook");
+      await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+      const out = await page.locator("figure.phases").evaluate((f) => {
+        const box = f.getBoundingClientRect(), cs = getComputedStyle(f);
+        const left = box.left + parseFloat(cs.borderLeftWidth), right = box.right - parseFloat(cs.borderRightWidth);
+        const bad = [];
+        for (const el of f.querySelectorAll("p, h3, li li")) {
+          if (el.closest(".visually-hidden")) continue;
+          const range = document.createRange(); range.selectNodeContents(el);
+          for (const r of range.getClientRects()) if (r.width && (r.left < left - 0.5 || r.right > right + 0.5)) bad.push(el.textContent.trim().slice(0, 30));
+        }
+        const cols = [...f.querySelectorAll(".ph-list > li")].map((li) => li.getBoundingClientRect());
+        for (const [i, li] of [...f.querySelectorAll(".ph-list > li")].entries()) {
+          for (const el of li.querySelectorAll("p, h3, li")) {
+            const range = document.createRange(); range.selectNodeContents(el);
+            for (const r of range.getClientRects()) if (r.width && (r.left < cols[i].left - 0.5 || r.right > cols[i].right + 0.5)) bad.push(`past its column: ${el.textContent.trim().slice(0, 30)}`);
+          }
+        }
+        return [...new Set(bad)];
+      });
+      expect(out, `${width} at 200%`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${width} at 200%`).toBe(true);
     }
   });
 

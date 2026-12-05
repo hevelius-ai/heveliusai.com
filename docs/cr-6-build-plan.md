@@ -674,3 +674,10 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   text on phones (E1-S2-5, CR5-7): a container query in rem puts each moon above its text there (checked: beside at 100%,
   above at 200%). The checks that held the old drawing changed: /playbook off PICTURES, NEW_PICTURES and
   DRAWING_DIFFERENCES; the moon path test retired. A2 as one site-wide check (failing on main at /playbook, 375px).
+- 2026-12-05 04:01 UTC: S13 review round 1 (Opus 5.5, high, fresh session; review-s13/REVIEW.md): CHANGES NEEDED, 0 HIGH, 3 MEDIUM, 1 LOW,
+  1 PARKED. M1: at 200% text just above 832px the third phase ran past the figure (the 52rem media query does not follow
+  the page's text size): the three-in-a-row now follows the figure's own width (container query, 44.5rem, which switches
+  at 830px at the normal size); a 200% check from 320 to 1920px holds every line inside the figure and its column (seen
+  failing at 832px before the fix). M2: the CR-3 late-wording check's /playbook line asserted nothing: it reads /aschecked
+  only. M3: the site-wide A2 check measures each word by its screen transform, any drawing form. L1: a stale comment.
+  PARKED: h3 at min(1.5rem, 7vw) reads smaller than body text at 200% on phones (site-wide S5 rule).

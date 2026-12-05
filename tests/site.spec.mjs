@@ -1613,7 +1613,7 @@ test.describe("CR3-9: each new picture's text alternative gives the same items i
 });
 
 test("CR3-9 and V1: the new pictures' phone drawings keep every word at 13px or more, at 360px and wherever they show", async ({ page }) => {
-  // 360: a small phone. 1023: the widest screen that shows the column drawing on /aschecked and /playbook (V1).
+  // 360: a small phone. 1023: the widest screen that shows the column drawing on /aschecked (V1).
   for (const [pic, width] of [...NEW_PICTURES.map((p) => [p, 360]), ...NEW_PICTURES.filter((p) => p.path !== "/").map((p) => [p, 1023])]) {
     await page.setViewportSize({ width, height: 800 });
     await open(page, pic.path);
@@ -1629,15 +1629,15 @@ test("CR3-9 and V1: the new pictures' phone drawings keep every word at 13px or 
   }
 });
 
-test("CR-3: the pictures on /aschecked and /playbook carry the owner's late wording (22 Nov 2026)", async ({ page }) => {
+// CR-6 S13 (review M2): /playbook's picture became page text (decision PB); its caption (visually hidden, naming the
+// figure) is held by the S13 checks, so this check reads /aschecked only.
+test("CR-3: the picture on /aschecked carries the owner's late wording (22 Nov 2026)", async ({ page }) => {
   await open(page, "/aschecked");
   const areas = page.locator("section", { has: page.locator("figure.diagram-read") });
   await expect(areas.locator("h2")).toHaveText("How it works"); // owner, 2 Dec 2026 (B2): as on the other tool pages
   const labels = await page.locator("figure.diagram-read .diagram-wide svg .dg-li").allTextContents();
   expect(labels[0]).toBe("What your project promises");
   await expect(areas.locator("figcaption")).toHaveText("AsChecked looks at up to twelve areas, takes the ones that apply to your project, and keeps the findings that matter most.");
-  await open(page, "/playbook");
-  await expect(page.locator("figure.diagram-read figcaption")).toHaveCount(0);
 });
 
 // CR3-3 and CR3-6 on the raw files: head tags, structured data, text alternatives and the hidden drawing are searched
