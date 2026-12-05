@@ -718,3 +718,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   with the investigation's preventions, replace the copies in docs/cr-5-sources/ byte for byte on cr-6/skills-sync
   (user-walkthrough-qa unchanged, 2c1823ac...). CR5-8 seen failing on the new hashes first. Generator run; Length lines
   "about 2,690 words" (2,692 counted) and "about 2,440 words" (2,444 counted). Full local run: 926 passed.
+- 2026-12-05 15:27 UTC: SK review round 1 (Opus 5.5, high, fresh session; review-sk/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  2 MEDIUM, 1 LOW; the three copies byte for byte the installed skills, 926 checks pass. M1: the sources README said the
+  build loop gained four rules since 3 Dec: five (one later extended). M2: CR5-8's comment still named the 01:38 UTC
+  copy. L1 taken: REQUIREMENTS says both hashes were compared by hand, and drops "new". All three confirmed and fixed.

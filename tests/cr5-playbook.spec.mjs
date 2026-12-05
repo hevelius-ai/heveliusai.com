@@ -157,8 +157,8 @@ test("CR5-5: each Length figure is within 1% of its source file's word count", (
 });
 
 // Review of the walkthrough fixes, M2: the page equals the copies (CR5-2, CR5-6); this holds each copy to the owner's
-// SKILL.md it was taken from, by the sha256 recorded in docs/cr-5-sources/README.md (the build-loop copy: the owner's
-// latest, 5 Dec 2026 01:38 UTC). A copy changed by even one byte fails here.
+// SKILL.md it was taken from, by the sha256 recorded in docs/cr-5-sources/README.md (the playbook and build-loop
+// copies: the owner's latest, 5 Dec 2026 15:02 UTC). A copy changed by even one byte fails here.
 const SKILL_SHA256 = {
   "engineering-playbook": "a3cd418739607ec25a18c3e2e13260b600e042c4a2dde40852b2b3786b374959",
   "engineering-build-loop": "b261e2ea919fcb5f4bc535c35f01dff4607cb75e99f02bd8c205d0021f05544d",

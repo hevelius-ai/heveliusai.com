@@ -11,7 +11,7 @@ skill copy to the sha256 in its row below (CR5-8).
 | `user-walkthrough-qa.md` | The owner's synced skill `user-walkthrough-qa/SKILL.md`, byte for byte (sha256 2c1823ac...) |
 | `pdf-overview.json` | The owner's PDF "The Hevelius playbook: three skills for building with AI agents" (skill text as updated on 3 December 2026), pages 1, 2, 3, 8 and 12, with the owner's change 3a; the Length lines follow the 5 Dec 2026 text (playbook "about 2,690 words", 2,692 counted; build loop "about 2,440 words", 2,444 counted), and the date line reads "Skill text as updated on 5 December 2026." (owner WF-1B) |
 
-The skills' text matched the PDF's word for word on 3 Dec 2026 (since then the build-loop skill gained four rules and had two amended, and the playbook skill gained two sentences in 1.5); the only differences found were PDF extraction artefacts (emoji
+The skills' text matched the PDF's word for word on 3 Dec 2026 (since then the build-loop skill gained five rules, one of them later extended, and had two amended, and the playbook skill gained two sentences in 1.5); the only differences found were PDF extraction artefacts (emoji
 drawn as images, spacing around code).
 
 When a skill changes, replace its file here with the new `SKILL.md`, update its row above (date and sha256) and its full
