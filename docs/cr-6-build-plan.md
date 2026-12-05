@@ -822,3 +822,12 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   built-in retry, and nothing says whether a second deployment of the same upload in one run is accepted: to prove on the
   first real failure, with DR's fresh run as the fallback. The workflow parses as YAML (PyYAML); the deploy job does not
   run on pull requests, so CI checks its shape (DP-1), not its behaviour.
+- 2026-12-05 17:59 UTC: DP review round 1 (Opus 5.5, high, fresh session; review-dp/REVIEW.md): CHANGES NEEDED, 2 HIGH,
+  1 MEDIUM; the retry itself behaves as rows DP and DR say. H1: the workflow comment and DP-1's header said "Deployment
+  failed, try again later" three times; on 4 Dec the failure was different (the upload not found yet, 0.4s after it
+  finished; the entry of 18:50 UTC that day): reworded in both and in REQUIREMENTS. H2: the environment address took the
+  first try's address first, and a first try that fails at "try again later" has already set one, so the 17:50 entry's
+  "comes from whichever try published" was untrue: the retry's address now comes first. M1: DP-1 now pins the wait at
+  exactly 60 seconds and holds that neither try names another package (each seen failing: a 600s wait, a retry with
+  artifact_name). CORRECTION to the 17:50 entry: read "the environment's address is the second try's when it ran, else
+  the first try's".
