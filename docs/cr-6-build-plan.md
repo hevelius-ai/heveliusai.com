@@ -702,3 +702,10 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   two-decimal output showed them as 16). Fix: one bound, 16px less 0.001px, in the site-wide check and the S8 to S10
   drawing checks (seen failing: S9 and the site-wide check at 375px in both schemes); the labels at 17.61px (16.004px at
   375px), 0.01px over the mock-up, recorded in the stylesheet and REQUIREMENTS; the measure reports three decimals.
+- 2026-12-05 14:58 UTC: #48's deploy (run 47533058132) failed at GitHub Pages ("Deployment failed, try again later"; the
+  checks passed). A fresh run on main (47533539868, workflow_dispatch, 14:59 UTC) deployed 5faf620. Live: /tools names
+  the accounts by role and neither account name; its "Technical detail:" line links the three technical pages; /playbook
+  shows the skill text "as updated on 5 December 2026"; the sitemap dates /tools and /playbook 2026-12-05.
+- 2026-12-05 15:05 UTC: S13 review round 2 after S13-1A (Opus 5.5, high; review-s13-1a-r2/REVIEW.md): APPROVE, 0 HIGH,
+  0 MEDIUM, 0 LOW, 0 PARKED; round 1's M1 closed; nothing under 16px from 375px on any of the 15 pages at any width up to
+  1920px in either scheme (strict 16px). Its wording note taken: REQUIREMENTS now names the 0.01px over the mock-up.
