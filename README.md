@@ -1,6 +1,6 @@
 # heveliusai.com
 
-The public website of Hevelius AI Group LLC: thirteen static pages, plain HTML and CSS, no framework,
+The public website of Hevelius AI Group LLC: fourteen static pages, plain HTML and CSS, no framework,
 and no build step a visitor depends on. The requirements are locked in the Notion page
 "Hevelius website: proposal and requirements"; [`REQUIREMENTS.md`](REQUIREMENTS.md) maps each story to its check.
 
@@ -14,6 +14,7 @@ and no build step a visitor depends on. The requirements are locked in the Notio
 | `site/asbuild-prompt.html`, `site/aschecked-prompt.html`, `site/asrecorded-prompt.html` | Each tool's tested prompt, shown byte for byte as in `docs/cr-4-sources/`, with how to run it. |
 | `site/asbuild-technical.html` | `/asbuild-technical`: how AsBuild is built, its verdict rules, what it protects, its security model and the full test results, for version 0.4.2 (CR-6). |
 | `site/aschecked-technical.html` | `/aschecked-technical`: AsChecked's parts, the six ways into an agent, the nine steps, the hard limits, the report and the four tests, for version 1.0.0 (CR-6). |
+| `site/asrecorded-technical.html` | `/asrecorded-technical`: how to run AsRecorded, what it reads and writes, the six patterns, its promises and the evidence, for version 0.1.0 (CR-6). |
 | `site/404.html` | The page GitHub Pages shows for an address that does not exist (status 404). It is served at any address, so it names its files from the site root (`/styles.css`); it is left out of the sitemap and search. |
 | `site/styles.css` | Colors, type and layout. Colors are tokens at the top; dark follows the system. |
 | `site/site.js` | The copy-address, copy-prompt and copy-command buttons, closing the header's Tools menu on Escape or an outside click, and the keyboard stops of the scrolling boxes. Every page works fully without it. |

@@ -1503,12 +1503,6 @@
    "text": "One period of our own repositories."
   },
   {
-   "page": "/asrecorded",
-   "section": "S9",
-   "key": "asrecorded.S9.status",
-   "text": "Free and open source under the MIT licence. The code and the first record are on GitHub."
-  },
-  {
    "page": "/asbuild-prompt",
    "section": "P1",
    "key": "bprompt.P1.h1",
@@ -2785,13 +2779,6 @@
    "page": "/asrecorded",
    "section": "S4",
    "key": "fixed:text",
-   "text": "asbuild #1 · built by heveliusai-dev · let in by chrisz-glitch · Agent and person · check: success",
-   "source": "AsRecorded's first record"
-  },
-  {
-   "page": "/asrecorded",
-   "section": "S4",
-   "key": "fixed:text",
    "text": "asrecorded #7 · Agent and person · AsBuild: success",
    "source": "AsRecorded's first record"
   },
@@ -2822,13 +2809,6 @@
    "key": "fixed:text",
    "text": "The only approvals came from bots or declared accounts.",
    "source": "AsRecorded README: pattern AI reviewer only"
-  },
-  {
-   "page": "/asrecorded",
-   "section": "S4",
-   "key": "fixed:text",
-   "text": "No approval; let in by auto-merge, a merge queue, a bot, or a declared agent-operated account that did not open it.",
-   "source": "AsRecorded README: pattern Automatic, no approval"
   },
   {
    "page": "/asrecorded",
@@ -2899,48 +2879,6 @@
    "key": "fixed:text",
    "text": "history that was rewritten",
    "source": "AsRecorded README"
-  },
-  {
-   "page": "/asrecorded",
-   "section": "S9",
-   "key": "fixed:text",
-   "text": "Python 3.12 or newer and GitHub's gh, signed in",
-   "source": "fixed facts, AsRecorded README"
-  },
-  {
-   "page": "/asrecorded",
-   "section": "S9",
-   "key": "fixed:text",
-   "text": "GitHub only, read-only; the read-only check covers code written plainly",
-   "source": "fixed facts (F-C4)"
-  },
-  {
-   "page": "/asrecorded",
-   "section": "S9",
-   "key": "fixed:text",
-   "text": "Nothing in the repositories it reads",
-   "source": "fixed facts"
-  },
-  {
-   "page": "/asrecorded",
-   "section": "S9",
-   "key": "fixed:text",
-   "text": "record.md, changes.csv, record.json",
-   "source": "fixed facts"
-  },
-  {
-   "page": "/asrecorded",
-   "section": "S9",
-   "key": "fixed:text",
-   "text": "No, never when it runs",
-   "source": "fixed facts"
-  },
-  {
-   "page": "/asrecorded",
-   "section": "S9",
-   "key": "fixed:text",
-   "text": "About 12 minutes on the first record",
-   "source": "fixed facts (F-C12)"
   },
   {
    "page": "/asbuild-prompt",
@@ -3359,6 +3297,69 @@
    "page": "/aschecked",
    "section": "S9",
    "key": "cr6:S9",
+   "text": "Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.",
+   "source": "spec 6.1"
+  },
+  {
+   "page": "/asrecorded",
+   "section": "S4",
+   "key": "cr6:S10",
+   "text": "asbuild #1 · built by an agent account · let in by the owner's account · Agent and person · check: success",
+   "source": "decision D7"
+  },
+  {
+   "page": "/asrecorded",
+   "section": "S3",
+   "key": "cr6:S10",
+   "text": "No approval; let in by auto-merge, a merge queue, a bot, or an account you have declared as run by an agent, other than the one that opened the pull request.",
+   "source": "spec 6.4 item 5"
+  },
+  {
+   "page": "/asrecorded",
+   "section": "S1",
+   "key": "cr6:S10",
+   "text": "AsRecorded is a small command-line tool written in Python. It reads GitHub, never writes to it, and never calls an AI model.",
+   "source": "spec 6.4 item 1"
+  },
+  {
+   "page": "/asrecorded",
+   "section": "S1",
+   "key": "cr6:S10",
+   "text": "Technical detail",
+   "source": "spec 6.1, the third pill"
+  },
+  {
+   "page": "/asrecorded",
+   "section": "S3",
+   "key": "cr6:S10",
+   "text": "Change: a merged pull request, or a commit pushed straight to the default branch. Default branch: the project's main line, usually main. Approval: a reviewer's recorded yes on a pull request. Pattern: one of six plain labels for how a change got in.",
+   "source": "spec 6.4 item 4"
+  },
+  {
+   "page": "/asrecorded",
+   "section": "S4",
+   "key": "cr6:S10",
+   "text": "Two rows copied from the first record. Here the two accounts are named by their role; the published record names them. The Approvals cell is empty in the record for both rows.",
+   "source": "spec 6.4 item 3; decision D7"
+  },
+  {
+   "page": "/asrecorded",
+   "section": "QS",
+   "key": "cr6:S10",
+   "text": "Get it and write your first record",
+   "source": "spec 6.4 item 2; decision QS (after the evidence); owner S10-1B (no time claim)"
+  },
+  {
+   "page": "/asrecorded",
+   "section": "QS",
+   "key": "cr6:S10",
+   "text": "Needs Python 3.12 or newer and GitHub's gh, signed in. The settings file lists your repositories and the period.",
+   "source": "spec 6.4 item 2"
+  },
+  {
+   "page": "/asrecorded",
+   "section": "S9",
+   "key": "cr6:S10",
    "text": "Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.",
    "source": "spec 6.1"
   }

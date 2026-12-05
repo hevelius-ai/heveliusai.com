@@ -551,3 +551,33 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   closed, no HIGH; twelve of round 1's thirteen changes now fail the new check. Its LOW remainder taken after the
   approval: the check also holds each section's headings, table heads and link labels (the 900-word cap lives in a
   heading); seen failing on "9000 words".
+- 2026-12-04 21:29 UTC: PR #45 (S9) merged by the owner (035f348, chrisz-glitch noreply); the merge is the owner's yes
+  to the listed check changes, recorded as S9-checks in `docs/cr-6-decisions.md` (goes into the S10 branch). Branch
+  deleted on both sides. Deploy green first time (checks 21:32:51, deploy 21:33:07 UTC). Live: /aschecked-technical
+  200, its title and eight sections in order, plan mode on the first two tests and no date on the fourth (S9-2B), F3,
+  share image, sitemap thirteen pages; /aschecked's type sentence, quickstart heading (S9-1B) and install message; the
+  family's three pills; the twelve areas' smallest word 23.54, 16.06 and 16.00 px at 1440, 1024 and 375; 213 KB each;
+  the README, how-we-tested, other-tools and the v1.0.0 zip open (200).
+- 2026-12-04 22:00 UTC: S10 (AsRecorded's overview and /asrecorded-technical) started on
+  `cr-6/s10-asrecorded-technical` from 035f348. Twelve S10 checks written first: 12 failing on main. Built from the
+  mock-up as S8 and S9: /asrecorded's main (type sentence, glossary, the two real rows with accounts by role (D7),
+  item 5's rewording, the quickstart after the evidence, S9 as one line and a link, the ring redrawn for A2), the new
+  /asrecorded-technical (the checked-fact corrections of mockup-facts 8 to 10; F2's line absent), the third pill; the
+  A2 ring rules now cover both rings; the record table full width; cards and tiles on a raised section on the page
+  ground (the mock-up's rule, first needed here). Small additions: the site's touch area on the table's two links.
+  A words check holds the whole technical page (seen failing on "392 automated tests"). Owner set away mode at about
+  21:55 UTC: the build goes on; the quickstart heading "Start in a few minutes" (the mock-up's) waits for the owner as
+  S10-1, as S8-2 and S9-1 did. Full suite: see the PR.
+- 2026-12-04: S10 review round 1 (Fable 5.2, high, fresh session; review-s10/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  4 MEDIUM, 3 LOW, 3 PARKED. M1: the quickstart failed as pasted (no step into the clone's folder): "cd asrecorded"
+  added, as the README's step 1 says (decision Facts; listed for the owner). M2 ("writing is instant" only in the
+  owner's PDF) waits for the owner as S10-2. M3: the row links and the evidence links are held by address. M4: both
+  words checks (S9's and S10's) now hold the section labels; the page description is held. L1: the table's comment says
+  what it does (64rem, as the mock-up). L2: five dead ring rules removed. L3: the stale "Needs" copy entry removed
+  (529). PARKED: /tools still names the two accounts (D7 names /asrecorded only); "Engineers: the parts, ..." fits
+  AsBuild best (the spec's words); S9's same label gap (taken).
+- 2026-12-04: S10 review round 2 (fresh session; review-s10-r2/REVIEW.md): APPROVE, M1, M3, M4, L1 to L3 closed, no
+  HIGH; fifteen planted errors each caught by the check that names it. S10-1 and S10-2 still with the owner (away).
+- 2026-12-05 00:59 UTC: owner: S10-1B (the quickstart heading on /asrecorded is "Get it and write your first record"; copy entry and
+  check, 530 entries) and S10-2B (the Time fact on /asrecorded-technical is "About 12 minutes on the first record"; AR_FACTS
+  follows). Recorded in docs/cr-6-decisions.md.

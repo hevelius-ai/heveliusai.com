@@ -8,7 +8,7 @@ import { build } from "../tools/make-copy-json.mjs";
 
 const COPY = JSON.parse(readFileSync(new URL("./cr4-copy.json", import.meta.url), "utf8"));
 const CR4_PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
-const ALL_PAGES = [...CR4_PAGES, "/playbook", "/advisory", "/about", "/asbuild-technical", "/aschecked-technical"]; // CR-6 S8, S9: + the technical pages
+const ALL_PAGES = [...CR4_PAGES, "/playbook", "/advisory", "/about", "/asbuild-technical", "/aschecked-technical", "/asrecorded-technical"]; // CR-6 S8 to S10: + the technical pages
 const TOOL_PAGES = ["/asbuild", "/aschecked", "/asrecorded"];
 const PROMPT_PAGES = ["/asbuild-prompt", "/aschecked-prompt", "/asrecorded-prompt"];
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -181,6 +181,8 @@ const EXPECTED_ENTRIES = 530; // 549 at CR-4; "Who you work with" left the main 
 // (3 entries) and changes six texts in place (522). CR-6 S8 (spec 6.1, 6.2): /asbuild loses its details rows (5) and three
 // fixed texts, and gains 11 (the type sentence, glossary, receipt lines and link, quickstart, the technical page link) (525). CR-6 S9 (spec 6.1, 6.3):
 // /aschecked loses three details rows and gains 7 (the type sentence, pill, glossary, three quick steps, the line) (529), then the quickstart heading (owner S9-1B) (530).
+// CR-6 S10 (spec 6.1, 6.4; D7): /asrecorded loses eight texts (its details, the old receipt line, the old pattern line) and gains
+// eight (the type sentence, pill, glossary, the reworded lines, the rows note, the quickstart line, the technical-page line) (530), and its old Needs row (review S10 L3) (529), then the quickstart heading (owner S10-1B) (530).
 test("C3: tests/cr4-copy.json is exactly what docs/cr-4-copy/ gives, with the expected number of entries", async () => {
   expect(build()).toEqual(COPY);
   expect(COPY.count).toBe(EXPECTED_ENTRIES);
@@ -269,6 +271,8 @@ test.describe("C5: every figure in a page's main text sits inside one of that pa
       const text = await page.evaluate(() => {
         document.querySelectorAll("details").forEach((d) => { d.open = true; });
         document.querySelectorAll("main pre, main svg").forEach((e) => e.remove());
+        // CR-6 S10 (spec 6.4; owner's decision in the S10 pull request): the record's two rows, copied from the published record, are held whole by tests/cr6.spec.mjs (S10, D7).
+        document.querySelectorAll('main section[aria-label="Two rows from the first record"]').forEach((e) => e.remove());
         // CR-6 S6 (C13, N-B): the screen-reader note on links to other websites is not page copy.
         document.querySelectorAll("a > .visually-hidden").forEach((n) => { if (n.textContent.trim() === "(opens in a new tab)") n.remove(); });
         return document.querySelector("main").innerText;
@@ -543,7 +547,7 @@ test("C10: the dots: 73 split 56 / 15 / 1 / 1 on /asbuild-prompt, 18 split 13 / 
 const COMMAND = /\bgh api\b|\bclaude -p\b|\bgit fetch\b|\bpython -m\b|(^|\s)--[a-z][a-z-]+/m;
 // CR-6 S8 (spec 6.2 T-AB item 2; owner's decision in the S8 pull request): a tool page's quickstart shows its install
 // commands (Claude Code's slash commands, checked in tests/cr6.spec.mjs); shell commands stay on the prompt pages.
-test("C11: shell commands appear only on the prompt pages; the tool pages name the mechanism in plain words, linked to GitHub", async ({ page }) => {
+test("C11: shell commands appear only on the prompt pages and in a tool's quickstart; the tool pages name the mechanism in plain words, linked to GitHub", async ({ page }) => {
   for (const path of ["/", "/tools", ...TOOL_PAGES, "/playbook", "/advisory", "/about"]) {
     await open(page, path);
     // CR-5, H1-A (owner, 3 Dec 2026): /playbook's dropdowns quote the three skills word for word, commands included,
@@ -553,7 +557,8 @@ test("C11: shell commands appear only on the prompt pages; the tool pages name t
       document.querySelectorAll("details.skill").forEach((d) => { d.open = true; });
       document.querySelectorAll("details.skill .skill-text").forEach((t) => t.remove());
     });
-    expect(await page.locator("main").innerText(), path).not.toMatch(COMMAND);
+    // CR-6 S10 (spec 6.4; owner's decision in the S10 pull request): a tool's quickstart shows the commands that get and run it (spec 6.4 item 2).
+    expect(await page.evaluate(() => { const m = document.querySelector("main").cloneNode(true); m.querySelectorAll("#quickstart").forEach((q) => q.remove()); document.body.appendChild(m); const t = m.innerText; m.remove(); return t; }), path).not.toMatch(COMMAND);
   }
   // /aschecked-prompt's run steps use the desktop app only (mock-up v8), so it shows no command.
   for (const path of ["/asbuild-prompt", "/asrecorded-prompt"]) {

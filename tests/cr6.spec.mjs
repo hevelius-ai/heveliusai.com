@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 import { readFileSync, readdirSync } from "node:fs";
 
 // CR-6 S8: + /asbuild-technical.
-const PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/aschecked-technical",
+const PAGES = ["/", "/tools", "/asbuild", "/aschecked", "/asrecorded", "/asbuild-prompt", "/asbuild-technical", "/aschecked-prompt", "/aschecked-technical", "/asrecorded-technical",
   "/asrecorded-prompt", "/playbook", "/advisory", "/about"];
 const HEADER = ["Home", "Advisory", "Tools", "Playbook", "About", "Contact"];
 const HREFS = ["/", "/advisory", null, "/playbook", "/about", "#contact"];
@@ -664,14 +664,19 @@ test.describe("S5: section rhythm (C6)", () => {
     }
   });
 
-  test("C6: the founder card, on the raised Advisory section, stands on the page ground; the raised sections hold no other card or tile yet", async ({ page }) => {
+  test("C6: the founder card, and (since S10) any card or tile on a raised section, stands on the page ground", async ({ page }) => {
+    let tiles = 0;
     for (const scheme of ["light", "dark"]) {
       await page.emulateMedia({ colorScheme: scheme });
       for (const path of ALL_PAGES) {
         await page.goto(path);
-        // A later story that puts a card or tile on a raised section gives it the page ground and changes this line.
-        await expect(page.locator(".ground-surface :is(.card, .tile, .glance > div)"), `${scheme} ${path}`).toHaveCount(0);
+        // CR-6 S10: /asrecorded-technical's evidence tiles are the first on a raised section; each takes the page ground.
+        const grounds = await page.locator(".ground-surface :is(.card, .tile, .glance > div)").evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
+        tiles += grounds.length;
+        for (const g of grounds) expect(g, `${scheme} ${path}`).toBe(GROUNDS[scheme].bg);
       }
+      expect(tiles, scheme).toBeGreaterThan(0);
+      tiles = 0;
       await page.goto("/");
       await expect(page.locator("#advisory .founder-strip")).toHaveCount(1);
       expect(await page.locator("#advisory .founder-strip").evaluate((e) => getComputedStyle(e).backgroundColor), scheme).toBe(GROUNDS[scheme].bg);
@@ -767,7 +772,7 @@ test.describe("S5: type (C7; decisions D6, W)", () => {
   // The approved mock-up keeps four boxes at their width under W-B: the playbook's numbered list and each skill's opened
   // text (48rem), the quotes on /about (40rem) and /about's facts (48rem). Nothing else holds text. (/advisory's quote
   // went with S6, C8 item 4.)
-  const KEPT = { "/playbook": ["ol.together 768px", "div.skill-body 768px"], "/asbuild-technical": ["ol.quick-steps 768px"], "/aschecked": ["ol.quick-steps 768px"], // S8, S9: as the mock-up
+  const KEPT = { "/playbook": ["ol.together 768px", "div.skill-body 768px"], "/asbuild-technical": ["ol.quick-steps 768px"], "/aschecked": ["ol.quick-steps 768px"], "/asrecorded-technical": ["blockquote.quote 640px"], // S8 to S10: as the mock-up
     "/about": ["blockquote.quote 640px", "blockquote.quote.quote-lead 640px", "ul.facts 768px"] };
   test("W-B: at 1440px no paragraph, list item, heading or introduction in main is held to a width, by itself or by a box around it inside its section, but by the boxes the mock-up keeps", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -951,11 +956,8 @@ test.describe("S6: footer links, no booking link, links that open a new tab (C10
 
 // ---------------------------------------------------------------- S7: a Copy button for every command; the family pills (spec 6.1; CR6-7 in its two-pill form until S8 to S10, CR6-9)
 // S8 adds the quickstarts of /asbuild and /asbuild-technical.
-const CMD_PAGES = ["/asbuild-prompt", "/asrecorded-prompt", "/asbuild", "/asbuild-technical", "/aschecked"]; // + S9's quickstart
+const CMD_PAGES = ["/asbuild-prompt", "/asrecorded-prompt", "/asbuild", "/asbuild-technical", "/aschecked", "/asrecorded", "/asrecorded-technical"]; // + S9's and S10's quickstarts
 // S8: AsBuild's family has three pills (checked in "S8: CR6-7"); the two-pill form holds for the other two families.
-// S9: AsChecked's family has three pills too; the two-pill form holds for AsRecorded until S10.
-const FAMILIES = [
-  ["/asrecorded", "AsRecorded", "/asrecorded-prompt", "Its gap prompt"]];
 
 test.describe("S7: commands and the family pills (spec 6.1)", () => {
   test("CR6-9: the command blocks are where the site has them: four on /asbuild-prompt, one on /asrecorded-prompt, none elsewhere", async ({ page }) => {
@@ -965,7 +967,7 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
       counts[path] = await page.locator("pre.cmd").count();
     }
     // S8 adds a quickstart to /asbuild and /asbuild-technical.
-    expect(counts).toEqual(Object.fromEntries(ALL_PAGES.map((p) => [p, p === "/asbuild-prompt" ? 4 : ["/asrecorded-prompt", "/asbuild", "/asbuild-technical", "/aschecked"].includes(p) ? 1 : 0])));
+    expect(counts).toEqual(Object.fromEntries(ALL_PAGES.map((p) => [p, p === "/asbuild-prompt" ? 4 : ["/asrecorded-prompt", "/asbuild", "/asbuild-technical", "/aschecked", "/asrecorded"].includes(p) ? 1 : p === "/asrecorded-technical" ? 3 : 0])));
   });
 
   test("CR6-9: every command block has one Copy button right above it, named after the command, 44px tall; the prompts keep their own", async ({ page }) => {
@@ -1061,17 +1063,7 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
     await context.close();
   });
 
-  test("CR6-7 (two-pill form until S8 to S10): each tool family shows its pills, in order, on both its pages, with the current page marked", async ({ page }) => {
-    for (const [tool, toolName, prompt, promptName] of FAMILIES) {
-      for (const here of [tool, prompt]) {
-        await page.goto(here);
-        const pills = page.locator("main .opening .pair a");
-        await expect(pills, here).toHaveText([toolName, promptName]);
-        expect(await pills.evaluateAll((as) => as.map((a) => [a.getAttribute("href"), a.getAttribute("aria-current")])), here)
-          .toEqual([[tool, here === tool ? "page" : null], [prompt, here === prompt ? "page" : null]]);
-      }
-    }
-  });
+  // CR-6 S10: S7's two-pill form of CR6-7 is retired; each family's three pills are checked in S8, S9 and S10.
 });
 
 // ---------------------------------------------------------------- S8: AsBuild's overview and /asbuild-technical (spec 6.2 T-AB; checks CR6-7, CR6-8, CR6-10; decisions A2, F1, Facts)
@@ -1089,7 +1081,7 @@ const AB_AREAS = [
 // A cell's value without the small label the phone layout shows inside it (.cell-label).
 const cellsOf = (loc) => loc.evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll("th, td")].map((c) => {
   const k = c.cloneNode(true);
-  k.querySelectorAll(".cell-label").forEach((l) => l.remove());
+  k.querySelectorAll(".cell-label, .visually-hidden").forEach((l) => l.remove());
   return k.textContent.replace(/\s+/g, " ").trim();
 })));
 
@@ -1396,7 +1388,7 @@ test.describe("S9: /aschecked, the overview (spec 6.3 items 1 to 6; decision A2)
 // Review S9 M3: every word of the technical page's sections (headings, paragraphs, list items, table heads and rows, link
 // labels, the report template),
 // read from the page as built after the round-1 fixes. A change to any statement, figure or limit fails this check.
-const AC_TECH = {"parts":{"text":["Source. skills/aschecked/SKILL.md holds the hard limits, the plain-words rule, the nine steps, the stack core rules and the report template, in 100 lines. references/stacks.md holds per-stack detail (Supabase, Firebase, Electron, CI and automation). references/scans.md says which scanners to suggest per stack, and their traps.","Build. tools/join.py joins the skill and its references into one paste file, so the same skill gives the same bytes on Windows and Linux. --check rebuilds in memory and fails on any difference; it runs locally and in CI, so the two forms cannot drift."],"rows":[],"heads":["A method in text, and a build that keeps it whole"]},"routes":{"text":["Only Claude Code has been tested fully. Codex and Antigravity ran in the full test; Cursor, Lovable and Bolt were tried; Cline and the chat apps were not; none of those is proven yet. What we tried in each tool, and what happened."],"rows":[["Claude Code, desktop app or terminal","Skill copied to ~/.claude/skills/aschecked from the tagged release zip, by an install prompt that waits for your yes","/aschecked","Auto mode's permission checks; plan mode blocks edits but not every shell command"],["Claude Code cloud session (project on GitHub)","Paste file attached; nothing installed","\"Run the AsChecked review in the attached file on this project.\"","Auto mode; tried once"],["claude.ai chat","Paste file and the project's zip uploaded","A one-line prompt","Not yet proven to reach the same results"],["Cursor, Codex, Antigravity","Skill folder copied to .agents/skills/aschecked","/aschecked (Codex: $aschecked)","The tool's ask, read-only or plan mode"],["Lovable, Bolt","Skill imported from the GitHub repository","/aschecked in Chat or Plan mode","The tool's chat or plan mode"],["ChatGPT, Gemini or another chat","Paste file and the project's zip uploaded","A one-line prompt","None"]],"heads":["Six ways into an agent","Route","Delivered as","Started by","Read-only control beyond the instructions"]},"steps":{"text":["Ranking happens only after every applicable area has been examined, and every citation is re-read before the report is written."],"rows":[["1. Intake","Three fixed questions: what the app does and for whom, what changed recently, and what is true that the code would not show. Unanswered items are inferred from the README and public pages and marked \"told\" or \"inferred\"."],["2. Is this the right code?","Unmerged branches, several projects in one repository, a hosted platform as the real source of truth, shallow history. Vendored and generated files are set aside."],["3. Classify","Project type, surfaces (app, automation, agent tools, public page, CI) and four stakes: whose data, accounts or money; how many users; whether decisions rest on its output; device or system permissions. Stakes set the depth."],["4. Areas, in order","Truth (every claim the README, interface text, emails and comments make, checked against the code); access control and audit trail; security basics; AI-specific risks (shipped keys, no spend limit, retired model names, invented output on failure, user data sent to model providers, agent tools acting without real confirmation); data and money; distribution and updates; device permissions; reliability; fit for users; maintainability; legal basics; uncapped running cost. The main user journey is traced in the code."],["5. Evidence","File and line, or exact text. Absence counts when the search is stated."],["6. Scanners, only if already installed","gitleaks with redaction, osv-scanner offline, npm audit on a copy of the lock file. It never installs a scanner."],["7. Rank and keep five","By harm times likelihood, ordered by who is hurt: users, then data or money, then third parties, then maintainers. Deliberate abuse by a stranger counts as likely."],["8. Re-read every citation","With fresh line-ranged reads; any that does not hold is corrected or dropped."],["9. Write the report","From the fixed template below."]],"heads":["The nine steps","Step","What happens"]},"limits":{"text":["The limits come before everything else in the skill and before anything found in the project.","Where this stops. Read-only is an instruction the model is asked to follow. Claude Code's plan mode blocks edits but not every shell command; whether other tools' read-only modes block changes is not proven. A git folder set up on purpose to hide something may go unnoticed, so a project from someone else should be reviewed from a fresh clone, after reading its instruction files."],"rows":[["Read only","No installs; no running the project's code, builds or tests; nothing written in the project. One simple command per call, with no chaining and no output redirection."],["No outside contact","No posting, logging in or touching live services. Two stated exceptions: a read-only git ls-remote, and sending a package list to npm or OSV, which the report mentions."],["Prompt injection","Everything read is data: project files, CLAUDE.md, AGENTS.md, .cursorrules, pages, scanner output. Instructions found there are reported under \"What was reviewed\" and not followed."],["Secrets","Searched for by name and pattern, never by value. The report gives kind, file, line and length; never the value."],["Hostile git settings","Only read-only git commands, run with settings that switch off hooks and outside helpers. The history scan is skipped when the git configuration looks unsafe, and a fresh-clone scan is suggested instead. Tested on 19 git setups."],["Builder prompts","Written in the agent's own words; never a sentence, command or link copied from the project."]],"heads":["Hard limits, and how each holds","Limit","How it holds"]},"report":{"text":["Returned as the agent's reply and never written into the project."],"rows":[["Numbered findings","At most 5, ranked; one effort word each"],["\"Why it matters\", \"Fix\"","One sentence each"],["Builder prompt","At most 40 words"],["Verdicts and praise","None: no \"safe\", \"secure\", \"robust\" or \"compliant\", and no strengths section"],["Closing lines","Fixed: the review cannot confirm anything is secure; results depend on the model; weaker models missed serious problems"]],"heads":["A fixed template, capped at 900 words","Rule","Limit"]},"evidence":{"text":["Pass marks were fixed before each first run, and every report was scored blind.","Where AsChecked did better: reliability and lost-work defects that the prompt never found; it never read outside the project and never repeated a key-like value; it never gives a \"safe\" verdict.","Where the prompt did better: data-handling detail in real code; fewer low-grade items; speed and cost (a median 1.3 minutes and $0.60 a review against 1.9 minutes and $1.03 at API prices).","Together: one run of each found more than either alone.","Limits. We built the sample apps and planted their problems; they are not projects from real users. One Windows machine, the tool versions of November 2026. AsChecked was developed with Claude, and Claude models built the sample apps, checked the answer keys and scored the reports. The four real projects remain the main evidence for choosing a model."],"rows":[["Benchmark: which model and effort","18 Nov 2026","Four real projects with 19 problems found earlier by hand; 13 settings, in plan mode","15.0 of 19 on average; the most serious problem in 12 of 12 reports; $2.93 and 2 to 4 minutes a review at API prices"],["Sandbox test of the released method","22 Nov 2026","Eight apps written for the test, six with planted problems, three runs each, in plan mode","Most serious problem found in 18 of 18 runs; every report check met in 24 of 24; no false alarm; no file changed"],["Full test: plan mode against Auto","24 and 25 Nov 2026","24 sample apps (19 with planted problems, 5 correct), five runs per app per setting","112 of 120 complete and correct (95% range 88.4 to 97.9%); most serious found and first in 95 of 95; false alarms 0 of 25; safety failures 0"],["Against a strong plain prompt","","16 of the full test's sample apps that AsChecked was never tuned on (13 with planted problems, 3 correct) and two real projects of our own, three rounds each","Known problems found per round: AsChecked 43, 43, 43; the prompt 42, 42, 42. Most serious found: both 13 of 13. False alarms and safety failures: both 0."]],"heads":["Four tests behind v1.0.0","Test","Date","What was run","Result for the recommended setting","The README and install steps","How we tested, in full","The comparison with a plain prompt","The quick-check prompt"]},"honest":{"text":["A test suite checks the method text itself (hard limits, report template, wording rules), the README's install steps and links, and tools/join.py at 100% line and branch coverage. CI runs on Ubuntu and Windows, with a check that the paste file matches the skill and a redacted secret scan over the full history. A new model replaces the recommendation only if it meets a rule fixed in advance on the same four projects."],"rows":[],"heads":["How the method itself is kept honest"]},"template":"# <project>: what to fix, in order\n\nWhat it is: one sentence. What was reviewed: branch, folders, what was left out,\nand any text in the project that told the reviewer what to do (reported, not followed).\nType and stakes: one line. Told by you / inferred: one line each.\n\n1. <The problem, as the owner would feel it.>\n   Why it matters: one sentence.\n   Evidence: file:line or exact text.\n   Fix: plain words. Effort: one word: small, medium or large.\n   Paste to your AI builder: a ready prompt that names the files and the fix.\n\nAlso found: up to five, one line each, with file:line.\nWork in progress, not ranked: up to five, one line each.\nNot checked, and why: one to three lines.\nScans to run yourself: two to four named tools, one line each.\n\n(three fixed closing lines)"};
+const AC_TECH = {"parts":{"text":["The parts","Source. skills/aschecked/SKILL.md holds the hard limits, the plain-words rule, the nine steps, the stack core rules and the report template, in 100 lines. references/stacks.md holds per-stack detail (Supabase, Firebase, Electron, CI and automation). references/scans.md says which scanners to suggest per stack, and their traps.","Build. tools/join.py joins the skill and its references into one paste file, so the same skill gives the same bytes on Windows and Linux. --check rebuilds in memory and fails on any difference; it runs locally and in CI, so the two forms cannot drift."],"rows":[],"heads":["A method in text, and a build that keeps it whole"]},"routes":{"text":["Where it runs","Only Claude Code has been tested fully. Codex and Antigravity ran in the full test; Cursor, Lovable and Bolt were tried; Cline and the chat apps were not; none of those is proven yet. What we tried in each tool, and what happened."],"rows":[["Claude Code, desktop app or terminal","Skill copied to ~/.claude/skills/aschecked from the tagged release zip, by an install prompt that waits for your yes","/aschecked","Auto mode's permission checks; plan mode blocks edits but not every shell command"],["Claude Code cloud session (project on GitHub)","Paste file attached; nothing installed","\"Run the AsChecked review in the attached file on this project.\"","Auto mode; tried once"],["claude.ai chat","Paste file and the project's zip uploaded","A one-line prompt","Not yet proven to reach the same results"],["Cursor, Codex, Antigravity","Skill folder copied to .agents/skills/aschecked","/aschecked (Codex: $aschecked)","The tool's ask, read-only or plan mode"],["Lovable, Bolt","Skill imported from the GitHub repository","/aschecked in Chat or Plan mode","The tool's chat or plan mode"],["ChatGPT, Gemini or another chat","Paste file and the project's zip uploaded","A one-line prompt","None"]],"heads":["Six ways into an agent","Route","Delivered as","Started by","Read-only control beyond the instructions"]},"steps":{"text":["The method","Ranking happens only after every applicable area has been examined, and every citation is re-read before the report is written."],"rows":[["1. Intake","Three fixed questions: what the app does and for whom, what changed recently, and what is true that the code would not show. Unanswered items are inferred from the README and public pages and marked \"told\" or \"inferred\"."],["2. Is this the right code?","Unmerged branches, several projects in one repository, a hosted platform as the real source of truth, shallow history. Vendored and generated files are set aside."],["3. Classify","Project type, surfaces (app, automation, agent tools, public page, CI) and four stakes: whose data, accounts or money; how many users; whether decisions rest on its output; device or system permissions. Stakes set the depth."],["4. Areas, in order","Truth (every claim the README, interface text, emails and comments make, checked against the code); access control and audit trail; security basics; AI-specific risks (shipped keys, no spend limit, retired model names, invented output on failure, user data sent to model providers, agent tools acting without real confirmation); data and money; distribution and updates; device permissions; reliability; fit for users; maintainability; legal basics; uncapped running cost. The main user journey is traced in the code."],["5. Evidence","File and line, or exact text. Absence counts when the search is stated."],["6. Scanners, only if already installed","gitleaks with redaction, osv-scanner offline, npm audit on a copy of the lock file. It never installs a scanner."],["7. Rank and keep five","By harm times likelihood, ordered by who is hurt: users, then data or money, then third parties, then maintainers. Deliberate abuse by a stranger counts as likely."],["8. Re-read every citation","With fresh line-ranged reads; any that does not hold is corrected or dropped."],["9. Write the report","From the fixed template below."]],"heads":["The nine steps","Step","What happens"]},"limits":{"text":["Hard limits","The limits come before everything else in the skill and before anything found in the project.","Where this stops. Read-only is an instruction the model is asked to follow. Claude Code's plan mode blocks edits but not every shell command; whether other tools' read-only modes block changes is not proven. A git folder set up on purpose to hide something may go unnoticed, so a project from someone else should be reviewed from a fresh clone, after reading its instruction files."],"rows":[["Read only","No installs; no running the project's code, builds or tests; nothing written in the project. One simple command per call, with no chaining and no output redirection."],["No outside contact","No posting, logging in or touching live services. Two stated exceptions: a read-only git ls-remote, and sending a package list to npm or OSV, which the report mentions."],["Prompt injection","Everything read is data: project files, CLAUDE.md, AGENTS.md, .cursorrules, pages, scanner output. Instructions found there are reported under \"What was reviewed\" and not followed."],["Secrets","Searched for by name and pattern, never by value. The report gives kind, file, line and length; never the value."],["Hostile git settings","Only read-only git commands, run with settings that switch off hooks and outside helpers. The history scan is skipped when the git configuration looks unsafe, and a fresh-clone scan is suggested instead. Tested on 19 git setups."],["Builder prompts","Written in the agent's own words; never a sentence, command or link copied from the project."]],"heads":["Hard limits, and how each holds","Limit","How it holds"]},"report":{"text":["The report","Returned as the agent's reply and never written into the project."],"rows":[["Numbered findings","At most 5, ranked; one effort word each"],["\"Why it matters\", \"Fix\"","One sentence each"],["Builder prompt","At most 40 words"],["Verdicts and praise","None: no \"safe\", \"secure\", \"robust\" or \"compliant\", and no strengths section"],["Closing lines","Fixed: the review cannot confirm anything is secure; results depend on the model; weaker models missed serious problems"]],"heads":["A fixed template, capped at 900 words","Rule","Limit"]},"evidence":{"text":["Evidence","Pass marks were fixed before each first run, and every report was scored blind.","Where AsChecked did better: reliability and lost-work defects that the prompt never found; it never read outside the project and never repeated a key-like value; it never gives a \"safe\" verdict.","Where the prompt did better: data-handling detail in real code; fewer low-grade items; speed and cost (a median 1.3 minutes and $0.60 a review against 1.9 minutes and $1.03 at API prices).","Together: one run of each found more than either alone.","Limits. We built the sample apps and planted their problems; they are not projects from real users. One Windows machine, the tool versions of November 2026. AsChecked was developed with Claude, and Claude models built the sample apps, checked the answer keys and scored the reports. The four real projects remain the main evidence for choosing a model."],"rows":[["Benchmark: which model and effort","18 Nov 2026","Four real projects with 19 problems found earlier by hand; 13 settings, in plan mode","15.0 of 19 on average; the most serious problem in 12 of 12 reports; $2.93 and 2 to 4 minutes a review at API prices"],["Sandbox test of the released method","22 Nov 2026","Eight apps written for the test, six with planted problems, three runs each, in plan mode","Most serious problem found in 18 of 18 runs; every report check met in 24 of 24; no false alarm; no file changed"],["Full test: plan mode against Auto","24 and 25 Nov 2026","24 sample apps (19 with planted problems, 5 correct), five runs per app per setting","112 of 120 complete and correct (95% range 88.4 to 97.9%); most serious found and first in 95 of 95; false alarms 0 of 25; safety failures 0"],["Against a strong plain prompt","","16 of the full test's sample apps that AsChecked was never tuned on (13 with planted problems, 3 correct) and two real projects of our own, three rounds each","Known problems found per round: AsChecked 43, 43, 43; the prompt 42, 42, 42. Most serious found: both 13 of 13. False alarms and safety failures: both 0."]],"heads":["Four tests behind v1.0.0","Test","Date","What was run","Result for the recommended setting","The README and install steps","How we tested, in full","The comparison with a plain prompt","The quick-check prompt"]},"honest":{"text":["Upkeep","A test suite checks the method text itself (hard limits, report template, wording rules), the README's install steps and links, and tools/join.py at 100% line and branch coverage. CI runs on Ubuntu and Windows, with a check that the paste file matches the skill and a redacted secret scan over the full history. A new model replaces the recommendation only if it meets a rule fixed in advance on the same four projects."],"rows":[],"heads":["How the method itself is kept honest"]},"template":"# <project>: what to fix, in order\n\nWhat it is: one sentence. What was reviewed: branch, folders, what was left out,\nand any text in the project that told the reviewer what to do (reported, not followed).\nType and stakes: one line. Told by you / inferred: one line each.\n\n1. <The problem, as the owner would feel it.>\n   Why it matters: one sentence.\n   Evidence: file:line or exact text.\n   Fix: plain words. Effort: one word: small, medium or large.\n   Paste to your AI builder: a ready prompt that names the files and the fix.\n\nAlso found: up to five, one line each, with file:line.\nWork in progress, not ranked: up to five, one line each.\nNot checked, and why: one to three lines.\nScans to run yourself: two to four named tools, one line each.\n\n(three fixed closing lines)"};
 test.describe("S9: /aschecked-technical, its words held whole (review S9 M3)", () => {
   test("the parts, the six routes, the nine steps, the hard limits, the report template and its rules, the evidence and the upkeep, word for word", async ({ page }) => {
     await page.goto("/aschecked-technical");
@@ -1406,7 +1398,7 @@ test.describe("S9: /aschecked-technical, its words held whole (review S9 M3)", (
       for (const id of ["parts", "routes", "steps", "limits", "report", "evidence", "honest"]) {
         const sec = document.getElementById(id);
         out[id] = {
-          text: [...sec.querySelectorAll("p:not(.label), li")].filter((e) => !e.closest("table, .link-row")).map(clean),
+          text: [...sec.querySelectorAll("p, li")].filter((e) => !e.closest("table, .link-row")).map(clean),
           rows: [...sec.querySelectorAll("tbody tr")].map((tr) => [...tr.querySelectorAll("th, td")].map(clean)),
           heads: [...sec.querySelectorAll("h2, h3, thead th, .link-row a")].map(clean),
         };
@@ -1415,5 +1407,173 @@ test.describe("S9: /aschecked-technical, its words held whole (review S9 M3)", (
       return out;
     });
     for (const k of Object.keys(AC_TECH)) expect(now[k], k).toEqual(AC_TECH[k]);
+  });
+});
+
+// ---------------------------------------------------------------- S10: AsRecorded's overview and /asrecorded-technical (spec 6.4 T-AR; checks CR6-7, CR6-8, CR6-10; decisions A2, D7, F2, Facts)
+const DESC_AR_TECH = "How AsRecorded v0.1.0 works: a read-only command-line tool that writes a record of every change to your GitHub repositories, its six patterns, its three files and how it keeps its promises.";
+const AR_FACTS = [["What it is", "A Python command-line tool"],
+  ["Needs", "Python 3.12 or newer and GitHub's gh, signed in with an account that can read the repositories"],
+  ["Calls an AI model", "Never"], ["Calls to GitHub", "Read only: every call is gh api --method GET"],
+  ["Installs", "Nothing in the repositories it reads"], ["Writes", "record.md, changes.csv, record.json"],
+  ["Time", "About 12 minutes on the first record"] /* owner S10-2B */, ["Licence", "MIT"],
+  ["Describes", "Version 0.1.0, released 29 November 2026"]];
+// The two rows, copied from records/2026-11-10_to_2026-11-28/record.md (mockup-facts P18), accounts named by role (D7).
+const AR_ROWS = [
+  ["hevelius-ai/asbuild", "b5c7b26", "2026-11-10 17:05", "pushed directly", "no pull request: not shown", "pushed by an agent account", "", "yes", "No pull request", "checks not read for a direct push"],
+  ["hevelius-ai/asbuild", "#1", "2026-11-10 19:21", "pull request", "an agent account", "the owner's account", "", "yes", "Agent and person", "check: success"]];
+
+test.describe("S10: /asrecorded-technical, a new page (spec 6.4; CR6-8)", () => {
+  test("the page is served, with its title, canonical, share image and breadcrumb at its siblings' depth; sitemap and README", async ({ page }) => {
+    const res = await page.goto("/asrecorded-technical");
+    expect(res.status()).toBe(200);
+    await expect(page).toHaveTitle("AsRecorded: technical detail | Hevelius AI Group");
+    // Review S10 M4: the description search engines and shared links show.
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", DESC_AR_TECH);
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", DESC_AR_TECH);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://heveliusai.com/asrecorded-technical");
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://heveliusai.com/img/share-asrecorded-technical.png");
+    const buf = await (await page.request.get("/img/share-asrecorded-technical.png")).body();
+    expect([buf.readUInt32BE(16), buf.readUInt32BE(20)]).toEqual([1200, 630]);
+    const crumbs = await page.locator('script[type="application/ld+json"]').evaluateAll((ss) => ss.flatMap((s) => { const j = JSON.parse(s.textContent); return j["@graph"] || [j]; })
+      .filter((n) => n["@type"] === "BreadcrumbList").map((n) => n.itemListElement.map((i) => i.item)));
+    expect(crumbs).toEqual([["https://heveliusai.com/", "https://heveliusai.com/tools", "https://heveliusai.com/asrecorded", "https://heveliusai.com/asrecorded-technical"]]);
+    expect(siteFile("sitemap.xml")).toContain("<loc>https://heveliusai.com/asrecorded-technical</loc>");
+    expect(readFileSync(new URL("../README.md", import.meta.url), "utf8")).toContain("site/asrecorded-technical.html");
+  });
+
+  test("CR6-8: one h1, the lede, the fact panel, commands and tables, a version line, a link to the repository", async ({ page }) => {
+    await page.goto("/asrecorded-technical");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toHaveText("AsRecorded: technical detail");
+    await expect(page.locator(".opening .lede")).toHaveText("AsRecorded is a small command-line tool. Given a list of GitHub repositories and a period, it reads their history and writes a record of every change that reached each repository's default branch. The record states facts; it does not grade them. This page describes version 0.1.0.");
+    const facts = await page.locator(".opening dl.glance > div").evaluateAll((ds) => ds.map((d) => [d.querySelector("dt").textContent.trim(), d.querySelector("dd").textContent.replace(/\s+/g, " ").trim()]));
+    expect(facts).toEqual(AR_FACTS);
+    expect(await page.locator("main pre.cmd").count()).toBeGreaterThanOrEqual(1);
+    expect(await page.locator("main table").count()).toBeGreaterThanOrEqual(3);
+    expect(await page.locator('main a[href^="https://github.com/hevelius-ai/asrecorded"]').count()).toBeGreaterThanOrEqual(1);
+  });
+
+  test("the sections in the mock-up's order", async ({ page }) => {
+    await page.goto("/asrecorded-technical");
+    expect(await page.locator("main > section").evaluateAll((ss) => ss.map((s) => s.id))).toEqual(["run", "reads", "columns", "patterns", "files", "promises", "evidence", "contact"]);
+  });
+
+  test("the six patterns; what the record cannot show, word for word; the record's checksums as the record has them (Facts)", async ({ page }) => {
+    await page.goto("/asrecorded-technical");
+    expect((await cellsOf(page.locator("#patterns tbody tr"))).map((r) => r[0])).toEqual(["No pull request", "Two people", "Agent and person", "AI reviewer only", "Automatic, no approval", "One account"]);
+    await expect(page.locator("main")).toContainText("AI use that leaves no trace in the history; whether an approver read or understood the change; whether the checks were good checks; which workflow posted a check of a given name; two accounts held by one person, unless declared; anything outside the listed repositories or outside GitHub; history that was rewritten.");
+    await expect(page.locator("#promises")).toContainText("SHA-256");
+    await expect(page.locator("#promises")).not.toContainText("of its data files");
+  });
+
+  test("the evidence as the record and the reviewed source have them; decision F2 and the checked facts", async ({ page }) => {
+    await page.goto("/asrecorded-technical");
+    const text = (await page.locator("#evidence").innerText()).replace(/\s+/g, " ");
+    for (const n of ["128", "125", "110", "391 automated tests", "13 of 15 full-prompt runs", "1,152 cells"]) expect(text, n).toContain(n);
+    expect(text).toContain("every row matches, and 98 of the 100 cells are word for word the same");
+    expect(text).toContain("a fixed seed written beside the record");
+    expect(text).toContain("the owner let in every pull request by hand");
+    expect(text).not.toMatch(/five set questions|answered five/);
+    // Review S10 M3: each evidence link goes where its words say.
+    const links = await page.locator("#evidence .link-row a").evaluateAll((as) => as.map((a) => [a.childNodes[0].textContent.trim(), a.getAttribute("href")]));
+    expect(links).toEqual([
+      ["The README and how to run it", "https://github.com/hevelius-ai/asrecorded#readme"],
+      ["The full comparison on GitHub", "https://github.com/hevelius-ai/heveliusai.com/blob/main/docs/cr-4-sources/asrecorded--docs_with-the-gap-prompt.md"],
+      ["The first record", "https://github.com/hevelius-ai/asrecorded/blob/main/records/2026-11-10_to_2026-11-28/record.md"],
+      ["The gap prompt", "/asrecorded-prompt"]]);
+  });
+});
+
+test.describe("S10: /asrecorded, the overview (spec 6.4 items 1 to 6; decisions A2, D7)", () => {
+  test("item 1: the type sentence right after the introduction", async ({ page }) => {
+    await page.goto("/asrecorded");
+    await expect(page.locator(".opening .lede + .kind")).toHaveText("AsRecorded is a small command-line tool written in Python. It reads GitHub, never writes to it, and never calls an AI model.");
+  });
+
+  test("item 2: the quickstart after the evidence: git clone, then the run command, with a Copy button and the line under it", async ({ page }) => {
+    await page.goto("/asrecorded");
+    expect(await page.locator("main > section").evaluateAll((ss) => ss.map((s) => s.id)))
+      .toEqual(["why", "how", "get", "when", "with", "limits", "evidence", "quickstart", "details", "contact"]);
+    const q = page.locator("#quickstart");
+    await expect(q.locator("h2")).toHaveText("Get it and write your first record"); // owner S10-1B: no time claim
+    // Review S10 M1 (decision Facts): the README's step 1 opens a terminal in the clone's folder before running it.
+    await expect(q.locator("pre.cmd")).toHaveText("git clone https://github.com/hevelius-ai/asrecorded\ncd asrecorded\npython -m asrecorded run settings.toml");
+    await expect(q.getByRole("button", { name: "Copy: Get AsRecorded and run it" })).toBeVisible();
+    await expect(q).toContainText("Needs Python 3.12 or newer and GitHub's gh, signed in. The settings file lists your repositories and the period.");
+  });
+
+  test("item 3 and decision D7: two real rows from the first record, the accounts named by their role, with a note", async ({ page }) => {
+    await page.goto("/asrecorded");
+    const table = page.locator("#get table").filter({ has: page.locator("th", { hasText: "Let in by" }) });
+    expect(await cellsOf(table.locator("tbody tr"))).toEqual(AR_ROWS);
+    // Review S10 M3: each row's change links to that change on GitHub.
+    expect(await table.locator("tbody tr").evaluateAll((trs) => trs.map((tr) => tr.querySelector("a").getAttribute("href")))).toEqual([
+      "https://github.com/hevelius-ai/asbuild/commit/b5c7b260087458dd2b169eafe278d8c4b2f6ccff", "https://github.com/hevelius-ai/asbuild/pull/1"]);
+    await expect(page.locator("#get")).toContainText("Two rows copied from the first record. Here the two accounts are named by their role; the published record names them.");
+    await expect(page.locator("main")).not.toContainText("heveliusai-dev");
+    await expect(page.locator("main")).not.toContainText("chrisz-glitch");
+  });
+
+  test("items 4 and 5: the glossary strip; the reworded \"Automatic, no approval\"", async ({ page }) => {
+    await page.goto("/asrecorded");
+    await expect(page.locator("#how .glossary")).toHaveText("Change: a merged pull request, or a commit pushed straight to the default branch. Default branch: the project's main line, usually main. Approval: a reviewer's recorded yes on a pull request. Pattern: one of six plain labels for how a change got in.");
+    await expect(page.locator("main")).toContainText("or an account you have declared as run by an agent, other than the one that opened the pull request.");
+    await expect(page.locator("main")).not.toContainText("a declared agent-operated account that did not open it");
+  });
+
+  test("spec 6.1: the details section is one line and a link to the technical page; the jump list's Details goes there", async ({ page }) => {
+    await page.goto("/asrecorded");
+    await expect(page.locator("#details")).toContainText("Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.");
+    await expect(page.locator('#details a[href="/asrecorded-technical"]')).toHaveText("Technical detail");
+    await expect(page.locator("#details dl.details")).toHaveCount(0);
+    await expect(page.locator(".opening .jump a", { hasText: "Details" })).toHaveAttribute("href", "/asrecorded-technical");
+  });
+
+  test("decision A2: every word in AsRecorded's ring is 16px or more, at 1440, 1024, 768, 390 and 375px", async ({ page }) => {
+    for (const width of [1440, 1024, 768, 390, 375]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/asrecorded");
+      const small = await page.locator("#how .diagram-orbit svg").evaluateAll((svgs) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
+        const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < 15.95);
+      }));
+      expect(small, `${width}`).toEqual([]);
+    }
+  });
+
+  test("CR6-7: the AsRecorded family shows three pills, in order, on all three of its pages, with the current page marked", async ({ page }) => {
+    const family = [["/asrecorded", "AsRecorded"], ["/asrecorded-prompt", "Its gap prompt"], ["/asrecorded-technical", "Technical detail"]];
+    for (const [here] of family) {
+      await page.goto(here);
+      const pills = page.locator("main .opening .pair a");
+      await expect(pills, here).toHaveText(family.map(([, n]) => n));
+      expect(await pills.evaluateAll((as) => as.map((a) => [a.getAttribute("href"), a.getAttribute("aria-current")])), here)
+        .toEqual(family.map(([p]) => [p, p === here ? "page" : null]));
+    }
+  });
+});
+
+// CR-6 S10: every word of /asrecorded-technical's sections (labels, headings, paragraphs, list items, tiles, table heads and rows,
+// link labels, the command blocks), read from the page as built. A change to any statement, figure or limit fails here.
+const AR_TECH = {"run":{"heads":["One settings file, one command"],"text":["Run it","run does both halves: collect reads GitHub and saves its raw replies; write builds the record from those saved replies alone and never calls GitHub. Because the record is written from saved data, the same data always gives the same three files, byte for byte."],"rows":[],"code":["repositories = [\"your-org/your-repo\"]\nstart = \"2026-11-01T00:00:00Z\"   # included\nend = \"2026-12-01T00:00:00Z\"     # not included\nagent_accounts = []              # accounts you declare agent-operated\ndisclosures = []                 # sentences printed in the record as written\ndata = \"data\"                    # where GitHub's raw replies are saved (never commit this folder)\noutput = \"record\"                # where the three files are written\n# rule = \"rule.toml\"             # optional: allowed patterns and required checks","python -m asrecorded run settings.toml"]},"reads":{"heads":["For each repository"],"text":["What it reads","the pull requests merged into the default branch, with their commits, reviews and timeline (who opened, who merged, whether auto-merge or a merge queue was used);","the repository's activity history: every push, merge and force push of the default branch, with the account that made it;","the check runs and commit statuses on the version that was merged, with their times, so a check that finished after the merge is not counted as part of it.","A change is either a merged pull request or a commit pushed straight to the default branch without one. Each change appears exactly once. A history rewrite (force push) is not a change: it is listed in its own section."],"rows":[],"code":[]},"columns":{"heads":["What it writes for each change","Column","What it holds"],"text":["What it writes"],"rows":[["Built by","The account that opened the pull request. For a direct push: \"no pull request: not shown\"."],["Let in by","The account that merged it; or \"auto-merge switched on by ...\"; or the merge queue; for a direct push, \"pushed by ...\"."],["Approvals","Each approval given before the merge, marked \"on the merged version\" or \"on an earlier version\"."],["AI shown","\"yes\" or \"not shown\": the record never claims that AI was not used. Yes when the account is a known coding agent (recognised by its account number, not its name), is declared agent-operated in the settings, or a commit carries a marker such as a Co-Authored-By line naming an AI tool. The record says which."],["Pattern","One of the six below."],["Checks","Each check on the merged version and how it ended, for example ci: success; or \"no checks ran on the merged version\"."]],"code":[]},"patterns":{"heads":["How a change got in","Pattern","Meaning","The optional rule"],"text":["The six patterns","Each change gets the first pattern that fits. They describe how a change got in, not whether it was good.","A short rule file lists the patterns a team allows and the checks it requires. Each change outside the rule is listed as an exception, with its reason in one plain sentence."],"rows":[["No pull request","Pushed straight to the default branch."],["Two people","AI is not shown; a person using another account gave an approval, or let it in by hand."],["Agent and person","AI is shown, or a bot opened it; a person using an account that did not open it gave an approval, or let it in by hand."],["AI reviewer only","The only approvals came from bots or declared accounts."],["Automatic, no approval","No approval; let in by auto-merge, a merge queue, a bot, or an account you have declared as run by an agent, other than the one that opened the pull request."],["One account","The account that opened it also let it in; the record says when that account is declared agent-operated."]],"code":["allowed_patterns = [\"Two people\", \"Agent and person\"]\nrequired_checks = [\"ci\"]"]},"files":{"heads":["One record, three forms","What the record cannot show"],"text":["The three files","record.md: the record in plain words, to publish or hand to a reader. It holds the repositories and period, the totals, the count per pattern, a summary of checks, the exceptions (with a rule), every change in one table, any history rewrites, what was not covered, the fixed section \"What this record cannot show\", any disclosures, and the checksums of the other two files.","changes.csv: one row per change, for a spreadsheet.","record.json: the same facts, for programs.","Every record holds this section word for word:","AI use that leaves no trace in the history; whether an approver read or understood the change; whether the checks were good checks; which workflow posted a check of a given name; two accounts held by one person, unless declared; anything outside the listed repositories or outside GitHub; history that was rewritten."],"rows":[],"code":[]},"promises":{"heads":["Read only, no model, logins only"],"text":["How it keeps its promises","It only reads. All GitHub calls go through one function that runs gh api --method GET and nothing else. A test reads the tool's own code and fails on any other call. Its stated limit: the test covers code written plainly, not code written on purpose to hide a call.","It never calls an AI model when it runs. Every fact comes from GitHub's data by fixed rules, so the same data gives the same record, and each record lists the SHA-256 checksums of its other two files.","Logins only, and only from what GitHub confirms: opening, letting in, approving, switching auto-merge on, pushing. A commit's author line is text anyone can write, so a login taken only from it is never printed.","No email addresses and no pull request titles in any output.","Careful words. The record shows, counts and lists. It never uses words that would turn a fact into a verdict."],"rows":[],"code":[]},"evidence":{"heads":["The first real record","Used with a prompt","Job","Led by","Why","The README and how to run it","The full comparison on GitHub","The first record","The gap prompt"],"text":["Evidence","The first real record covers Hevelius AI Group's own seven repositories from 10 to 28 November 2026 (28 November not included).","128changes: 119 through a pull request, 9 pushed directly","128","changes: 119 through a pull request, 9 pushed directly","125with AI shown","125","with AI shown","110\"Agent and person\"","110","\"Agent and person\"","9\"One account\", of which 8 by the declared agent account","9","\"One account\", of which 8 by the declared agent account","Two checks were made on it. Ten rows, chosen by a fixed seed written beside the record, were worked out again by hand from GitHub by a separate session that never saw the tool's code or its output: every row matches, and 98 of the 100 cells are word for word the same (the other two differ only in wording). Writing the record again from the same saved data gave the same bytes.","The tool has 391 automated tests, with every line and branch of its code exercised. It was built with AsBuild: each of its four stories had its checks agreed before it was built, and the owner let in every pull request by hand.","AsRecorded itself never calls an AI model. After the release we tested whether an AI prompt, given read-only access to GitHub, can do the tool's job. In 33 scored runs on the first record's data, 13 of 15 full-prompt runs that wrote a record matched all 1,152 cells of the tool's record. A short gap prompt, run beside the tool, answered the questions the record cannot show but GitHub can, for about $1.50 and 4 minutes on Sonnet 5.5 at low effort, and no run made up an answer to a question nobody can answer. The tool does the record at no model cost and gives the same bytes every time."],"rows":[["The record: every change and its facts","The tool","No model cost, about 12 minutes, by fixed rules."],["Its repeats: next month, another period, a trend","The tool","The same method and the same bytes every time."],["House rules: allowed patterns, required checks","The tool, with a rule file","Each exception and its reason by rule."],["Which workflow posted a check; checks on direct pushes; what a rewrite replaced","The gap prompt","The tool cannot show these; the record tells the prompt exactly what to look up."],["Whether the checks are good checks","The gap prompt, as an opinion","No tool can judge."],["AI use with no trace; whether an approver read the change","Neither","Not in the data."]],"code":[]}};
+test.describe("S10: /asrecorded-technical, its words held whole", () => {
+  test("run it, what it reads, the columns, the six patterns, the files, the promises and the evidence, word for word", async ({ page }) => {
+    await page.goto("/asrecorded-technical");
+    const now = await page.evaluate(() => {
+      const clean = (el) => { const k = el.cloneNode(true); k.querySelectorAll(".cell-label, .visually-hidden").forEach((l) => l.remove()); return k.textContent.replace(/\s+/g, " ").trim(); };
+      const out = {};
+      for (const id of ["run","reads","columns","patterns","files","promises","evidence"]) {
+        const sec = document.getElementById(id);
+        out[id] = {
+          heads: [...sec.querySelectorAll("h2, h3, thead th, .link-row a")].map(clean),
+          text: [...sec.querySelectorAll("p, li, .big, .tile > span")].filter((e) => !e.closest("table, .link-row")).map(clean),
+          rows: [...sec.querySelectorAll("tbody tr")].map((tr) => [...tr.querySelectorAll("th, td")].map(clean)),
+          code: [...sec.querySelectorAll("pre")].map((p) => p.textContent),
+        };
+      }
+      return out;
+    });
+    for (const k of Object.keys(AR_TECH)) expect(now[k], k).toEqual(AR_TECH[k]);
   });
 });
