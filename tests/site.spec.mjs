@@ -726,8 +726,9 @@ test("E5-S2-1: each page beside the main one has its own title, main heading, de
   }
 });
 
-// The site's four pictures (CR-3): the two-check ring on the main page, the AsBuild ring, the twelve areas on
-// /aschecked and the three-phase moon path on /playbook. Each has a wide drawing and a phone drawing, shown from `wide`
+// The site's pictures (CR-3): the two-check ring on the main page, the AsBuild ring, the twelve areas on /aschecked
+// (CR-6 S13: /playbook's three-phase moon path became page text, the owner's Option B, held by the S13 checks in
+// tests/cr6.spec.mjs). Each has a wide drawing and a phone drawing, shown from `wide`
 // pixels up: 720 for the rings, 1024 for the two CR-3 pictures (V1, owner, 22 Nov 2026).
 const PICTURES = [
   // CR-6 S8 (spec 6.1, 6.2; owner's decision in the S8 pull request) and decision A2: the ring keeps every word at 16px, so it shows from 1024px.
@@ -736,7 +737,6 @@ const PICTURES = [
   // CR-6 S10 and decision A2: the ring shows from 1024px, as AsBuild's.
   { path: "/asrecorded", figure: "figure.diagram-orbit", wide: 1024, name: /^How AsRecorded makes a record A ring of three stops/ },
   { path: "/aschecked", figure: "figure.diagram-read", wide: 1024, name: /^What AsChecked reads, and what comes out A ring of twelve areas/ },
-  { path: "/playbook", figure: "figure.diagram-read", wide: 1024, name: /^The playbook in three phases A rising path of five moons/ },
 ];
 
 test("E5-S2-6: each picture fits the screen and swaps to its phone drawing under its breakpoint", async ({ page }) => {
@@ -798,24 +798,8 @@ test("E5-S2-6: the pictures follow the dark theme, and their words stay readable
   }
 });
 
-// The five moons and the arrows between them sit on one straight line (owner, 28 Oct 2026). The playbook's
-// picture reuses that geometry unchanged (CR-3).
-test("E5-S2-6: the moon path's arrows and moon centres lie on one straight line", async ({ page }) => {
-  await open(page, "/playbook");
-  const offsets = await page.evaluate(() => {
-    const svg = document.querySelector('.diagram-wide svg[aria-labelledby="path-t path-d"]');
-    const num = (el, a) => Number(el.getAttribute(a));
-    const lines = [...svg.querySelectorAll('line[marker-end="url(#path-ah)"]')];
-    const [ax, ay, bx, by] = [num(lines[0], "x1"), num(lines[0], "y1"), num(lines.at(-1), "x2"), num(lines.at(-1), "y2")];
-    const off = (x, y) => Math.abs((bx - ax) * (ay - y) - (ax - x) * (by - ay)) / Math.hypot(bx - ax, by - ay);
-    const points = lines.flatMap((l) => [[num(l, "x1"), num(l, "y1")], [num(l, "x2"), num(l, "y2")]]);
-    const centres = [...svg.querySelectorAll(".dg-halo")].map((c) => [num(c, "cx"), num(c, "cy")]);
-    return { lines: lines.length, count: centres.length, worst: Math.max(...[...points, ...centres].map(([x, y]) => off(x, y))) };
-  });
-  expect(offsets.lines).toBe(4);
-  expect(offsets.count).toBe(5);
-  expect(offsets.worst).toBeLessThan(0.25);
-});
+// E5-S2-6's moon path test (five moons and four arrows on one straight line, owner 28 Oct 2026) is retired with the
+// drawing it measured: CR-6 S13 (the owner's Option B) put /playbook's three phases in page text.
 
 test("E5-S2-3: the about page carries the founder text, the photo, the company and the LinkedIn link", async ({ page }) => {
   await open(page, "/about");
@@ -1583,7 +1567,7 @@ test("CR3-8 and CR4-7: the off-site links are exactly the reviewed list (each is
   ]);
 });
 
-// CR3-9: the three new pictures. For each, the items its text alternative names, in the drawing's order; every key
+// CR3-9: the new pictures (CR-6 S13: /playbook's became page text, held by the S13 checks). For each, the items its text alternative names, in the drawing's order; every key
 // must be found in that order in the text alternative and in each drawing's words.
 const NEW_PICTURES = [
   {
@@ -1592,16 +1576,6 @@ const NEW_PICTURES = [
       "data and money at risk", "how updates reach users", "permissions on the device", "errors, bad input, no network",
       "fit for the people who use it", "tests, updates, upkeep", "legal basics, others' terms", "running cost with no cap"],
     middle: "at most five findings, most harmful first",
-  },
-  {
-    path: "/playbook", figure: "figure.diagram-read",
-    // P4 (owner, 22 Nov 2026): the text alternative stays as drafted. It names each phase and its three rules, but not
-    // the drawn phase titles ("Agreed finish line", "Checked from outside", "Released on evidence"), so they are not keys.
-    keys: ["what you want", "before building", "agree what done means", "decide once", "tests first, then locked",
-      "while building", "programs check, not agents", "reviews", "one file holds the state",
-      "before release", "the person decides", "a first-time user tests it", "the rules get shorter", "the record"],
-    // A path, not a ring: the words are read as drawn, left to right on the wide drawing, top to bottom on the phone.
-    byPosition: true,
   },
 ];
 
@@ -1733,7 +1707,6 @@ test("CR4-1: the six-link header stays tappable and unbroken from 640 to 1024px"
 const DRAWING_DIFFERENCES = {
   "/": { wideOnly: ["in your own setup", "you read the receipt and merge"], tallOnly: [] },
   "/aschecked": { wideOnly: [], tallOnly: ["It reads up to twelve areas"] },
-  "/playbook": { wideOnly: ["and after"], tallOnly: [] },
 };
 
 test("CR3-9 and M3: each new picture's two drawings carry the same words, apart from the recorded differences", async ({ page }) => {

@@ -662,3 +662,15 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   none named it; the old drawing's checks (CR3-9 and others) kept it green. A text-and-drawing comparison of every
   mock-up page with the built site found this the only approved change not built (every other difference is a later owner
   decision). Prevention proposed to the owner: that comparison as a release gate. First occurrence.
+- 2026-12-05 03:45 UTC: CORRECTION to the FOUND entry above (investigation/ROOT-CAUSE.md): Option B was not the only approved change
+  missed, and this is not a first occurrence. Proposal 2 (the /tools line linking the technical pages), approved on 4 Dec
+  at 01:51, fell through the same gap; S8's review flagged it as "in no story" and it was parked, then asked again as
+  TL-1 by mistake (built in PR #48). The decision log also lacked rows for A1, A2, A3, proposals 2 and 4 and Option B, and
+  W1 still said the spec is the design: rows A1, A2, PB, A3, P2, P4 written from the session record; W1 and TL-1 put
+  right.
+- 2026-12-05 03:45 UTC: S13 (/playbook's three phases, decision PB) on cr-6/s13-playbook-phases, stacked on cr-6/follow-ups. Checks
+  first (three S13 checks failing on main); the mock-up's section ported byte for byte, its rules from the mock-up's
+  stylesheet; ten rules only the old drawing used removed. The full suite found the approved design overflowing at 200%
+  text on phones (E1-S2-5, CR5-7): a container query in rem puts each moon above its text there (checked: beside at 100%,
+  above at 200%). The checks that held the old drawing changed: /playbook off PICTURES, NEW_PICTURES and
+  DRAWING_DIFFERENCES; the moon path test retired. A2 as one site-wide check (failing on main at /playbook, 375px).

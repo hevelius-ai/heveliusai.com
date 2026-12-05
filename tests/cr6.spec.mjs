@@ -1628,3 +1628,114 @@ test.describe("Follow-ups (owner, 5 Dec 2026)", () => {
     expect(html).not.toContain("chrisz-glitch");
   });
 });
+
+// ---------------------------------------------------------------- S13: /playbook's three phases (the owner's Option B)
+// Approved with the final design on 4 Dec 2026 ("playbook option B"; the mock-up's playbook.html, figure.phases) and
+// missed by the story table until 5 Dec: the old drawing of moons with two "You" circles gives way to page text: three
+// moons on a line, each with its phase, title and three lines, "You say what you want" at the start and "You hold the
+// record" at the end; every word 16px or more (A2) at every width, as page text.
+const PHASES = [
+  ["1 · Before building", "Agreed finish line", ["Agree what done means", "Decide once, keep it", "Tests first, then locked"]],
+  ["2 · While building", "Checked from outside", ["Programs check, not agents", "No one reviews own work", "One file holds the state"]],
+  ["3 · Before release, and after", "Released on evidence", ["The person decides", "A first-time user tests it", "The rules get shorter"]],
+];
+test.describe("S13: /playbook's three phases (owner's Option B)", () => {
+  // Decision A2 (owner, 4 Dec 2026: every word in the site's drawings 16px or more; S8-1A: from 375px wide), proved for
+  // the whole site at once rather than drawing by drawing: S8 to S10 each checked their own drawing, and /playbook's old
+  // drawing (9.8 to 14.8px) was in no story, so nothing failed on it (the investigation of 5 Dec 2026).
+  for (const colorScheme of ["light", "dark"]) for (const [width, height] of [[375, 812], [390, 844], [768, 1024], [1023, 768], [1024, 768], [1440, 900], [1920, 1080]]) {
+    test(`decision A2, site-wide: every word in every drawing on every page is 16px or more (${colorScheme}, ${width}px)`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize({ width, height });
+      {
+        for (const path of ALL_PAGES) {
+          await page.goto(path);
+          const small = await page.locator("main svg").evaluateAll((svgs) => svgs.filter((svg) => svg.getClientRects().length && svg.viewBox.baseVal && svg.viewBox.baseVal.width).flatMap((svg) => {
+            const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+            return [...svg.querySelectorAll("text")].filter((t) => t.getClientRects().length && t.textContent.trim())
+              .map((t) => [t.textContent.trim().slice(0, 24), +(parseFloat(getComputedStyle(t).fontSize) * k).toFixed(2)]).filter(([, px]) => px < 15.95);
+          }));
+          expect(small, `${colorScheme} ${width} ${path}`).toEqual([]);
+        }
+      }
+    });
+  }
+
+  test("the section holds the three phases as page text, the start and end lines, and no drawing", async ({ page }) => {
+    await page.goto("/playbook");
+    const section = page.locator('section[aria-labelledby="path-h"]');
+    await expect(section.locator("h2")).toHaveText("Three phases, nine rules");
+    await expect(section.locator("figure")).toHaveCount(1);
+    const fig = section.locator("figure.phases");
+    await expect(fig).toHaveCount(1);
+    await expect(section.locator("figure.diagram-read, svg text")).toHaveCount(0);
+    await expect(fig.locator(".ph-start")).toHaveText("You say what you want");
+    await expect(fig.locator(".ph-finish")).toHaveText("You hold the record");
+    const items = await fig.locator(".ph-list > li").evaluateAll((lis) => lis.map((li) => [
+      li.querySelector(".ph-eye").textContent.trim(), li.querySelector("h3").textContent.trim(),
+      [...li.querySelectorAll("ul li")].map((x) => x.textContent.trim())]));
+    expect(items).toEqual(PHASES);
+    // The moons are decoration: hidden from screen readers; the figure is named by its caption.
+    expect(await fig.locator("svg").evaluateAll((svgs) => svgs.map((x) => x.getAttribute("aria-hidden")))).toEqual(["true", "true", "true"]);
+    await expect(fig.locator("figcaption")).toHaveText("The playbook in three phases, from what you want to the record you hold.");
+    await expect(fig).toHaveAttribute("aria-labelledby", await fig.locator("figcaption").getAttribute("id"));
+    // Order: the start line, the three phases, the end line.
+    expect(await fig.evaluate((f) => [...f.children].map((c) => c.className || c.tagName))).toEqual(["ph-end ph-start", "ph-list", "ph-end ph-finish", "visually-hidden"]);
+  });
+
+  test("every word is 16px or more, nothing runs past its edge, one column on phones and three from 52rem", async ({ page }) => {
+    for (const [width, height] of [[320, 568], [360, 740], [375, 812], [390, 844], [430, 932], [768, 1024], [832, 900], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/playbook");
+      const fig = page.locator("figure.phases");
+      const r = await fig.evaluate((f) => {
+        const texts = [...f.querySelectorAll("p, h3, li li")].filter((e) => e.getClientRects().length && !e.closest(".visually-hidden"));
+        const box = f.getBoundingClientRect();
+        const lis = [...f.querySelectorAll(".ph-list > li")].map((li) => li.getBoundingClientRect());
+        return {
+          small: texts.map((e) => [e.textContent.trim().slice(0, 30), parseFloat(getComputedStyle(e).fontSize)]).filter(([, px]) => px < 16),
+          out: texts.filter((e) => { const b = e.getBoundingClientRect(); return b.left < box.left - 0.5 || b.right > box.right + 0.5 || e.scrollWidth > e.clientWidth + 1; }).map((e) => e.textContent.trim().slice(0, 30)),
+          rows: new Set(lis.map((b) => Math.round(b.top))).size,
+          sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+          startLeft: Math.round(f.querySelector(".ph-start").getBoundingClientRect().left - box.left),
+          finishRight: Math.round(box.right - f.querySelector(".ph-finish").getBoundingClientRect().right),
+        };
+      });
+      expect(r.small, `${width}`).toEqual([]);
+      expect(r.out, `${width}`).toEqual([]);
+      expect(r.sideways, `${width}`).toBe(false);
+      expect(r.rows, `${width}: one row of three from 52rem (832px), else one column`).toBe(width >= 832 ? 1 : 3);
+      expect(r.startLeft, `${width}: the start line on the left`).toBeLessThan(40);
+      expect(r.finishRight, `${width}: the end line on the right`).toBeLessThan(40);
+    }
+  });
+
+  // Review-free addition (E1-S2-5 found it): at 200% text on a phone the column beside each moon was too narrow, so the
+  // moon goes above its text there; at the normal size the moon stays beside its text, as the mock-up has it.
+  test("on phones the moon sits beside its text at the normal text size, and above it at 200%", async ({ page }) => {
+    for (const [width, height] of [[320, 568], [375, 812], [390, 844], [430, 932]]) {
+      await page.setViewportSize({ width, height });
+      for (const big of [false, true]) {
+        await page.goto("/playbook");
+        if (big) await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+        const r = await page.locator("figure.phases .ph-list > li").evaluateAll((lis) => lis.map((li) => {
+          const moon = li.querySelector(".ph-moon").getBoundingClientRect(), title = li.querySelector("h3").getBoundingClientRect();
+          return title.left >= moon.right - 0.5 ? "beside" : title.top >= moon.bottom - 0.5 ? "above" : "overlap";
+        }));
+        expect(r, `${width} ${big ? "200%" : "100%"}`).toEqual(Array(3).fill(big ? "above" : "beside"));
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${width} ${big ? "200%" : "100%"}`).toBe(true);
+      }
+    }
+  });
+
+  test("the start and end lines keep their colours in both schemes; the start line has its light edge in dark", async ({ page }) => {
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto("/playbook");
+      const looks = await page.locator("figure.phases").evaluate((f) => ["ph-start", "ph-finish"].map((c) => { const s = getComputedStyle(f.querySelector("." + c)); return [s.backgroundColor, s.color, s.borderTopColor]; }));
+      expect(looks[0].slice(0, 2), colorScheme).toEqual(["rgb(11, 31, 58)", "rgb(255, 255, 255)"]);
+      expect(looks[0][2], colorScheme).toBe(colorScheme === "dark" ? "rgb(192, 198, 207)" : "rgb(11, 31, 58)");
+      expect(looks[1].slice(0, 2), colorScheme).toEqual(["rgb(192, 198, 207)", "rgb(11, 31, 58)"]);
+    }
+  });
+});
