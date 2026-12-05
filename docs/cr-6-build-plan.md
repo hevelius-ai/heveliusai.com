@@ -611,3 +611,10 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   CR6-3 row's rewording (the navigation's screen-reader name stays "Main", spec C2's markup) answers the Fable walker's
   UNCLEAR on that row; named here and in the pull request. Owner WF-1B: the date line is "Skill text as updated on
   5 December 2026."
+- 2026-12-05 02:12 UTC: walkthrough fixes, review round 2 (fresh session; review-wt-r2/REVIEW.md): CHANGES NEEDED, 0 HIGH, 2 MEDIUM,
+  1 PARKED; all six round 1 findings closed. M2: the CR5-4 row and pdf-overview.json's source line still gave the 3 December
+  date line: fixed (the page is unchanged). M1: the widened C6 check reads the homepage's opening only (main > .hero), not
+  the other 14 pages' openings: another way around the check round 1's fix was meant to close. Under build-loop 2.5 (as
+  updated on 5 Dec) no further form is added: put to the owner as WF-2 (an outcome check over every ground in main, which
+  restarts the review at round 1, or the gap accepted as a known limit). PARKED P1: the /advisory cards' faint shadow and
+  one gradient mark on two prompt pages, deeper than C6's check reads (on main since before CR-6).

@@ -1,5 +1,5 @@
 {
-  "source": "Hevelius_Playbook_Three_Skills.pdf (17 pages, skill text as updated on 3 December 2026), pages 1, 2, 3, 8 and 12, typed from the PDF's text. One change, the owner's 3a (3 Dec 2026): each Length line ends 'The whole text follows.' in place of 'The whole text follows this page.'",
+  "source": "Hevelius_Playbook_Three_Skills.pdf (17 pages, skill text as updated on 3 December 2026), pages 1, 2, 3, 8 and 12, typed from the PDF's text. One change, the owner's 3a (3 Dec 2026): each Length line ends 'The whole text follows.' in place of 'The whole text follows this page.' Two since, for the build-loop skill's 5 Dec 2026 text: its Length line reads 'about 2,160 words' (the PDF says 2,000), and the date line reads 5 December 2026 (owner WF-1B).",
   "updated": "Skill text as updated on 5 December 2026.",
   "together": [
     { "lead": "Before and around the build.", "skill": "engineering-playbook", "rest": "sets what must be agreed first (\"done\", a budget, a hard stop), how decisions are made and recorded, and the safety limits." },
