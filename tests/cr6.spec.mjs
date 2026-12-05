@@ -1537,6 +1537,16 @@ test.describe("S10: /asrecorded, the overview (spec 6.4 items 1 to 6; decisions 
     await expect(page.locator("main")).not.toContainText("chrisz-glitch");
   });
 
+  // Owner, 5 Dec 2026 (after S10): /tools follows decision D7 too: its AsRecorded card shows the same receipt line as
+  // /asrecorded, the accounts named by their role. (/asrecorded-prompt shows the tested gap prompt byte for byte, CR4-9,
+  // and that prompt names an account: outside D7.)
+  test("decision D7 on /tools too: the AsRecorded card's receipt names the accounts by their role", async ({ page }) => {
+    await page.goto("/tools");
+    await expect(page.locator("#card-asrecorded .receipt")).toHaveText("asbuild #1 · built by an agent account · let in by the owner's account · Agent and person · check: success");
+    await expect(page.locator("main")).not.toContainText("heveliusai-dev");
+    await expect(page.locator("main")).not.toContainText("chrisz-glitch");
+  });
+
   test("items 4 and 5: the glossary strip; the reworded \"Automatic, no approval\"", async ({ page }) => {
     await page.goto("/asrecorded");
     await expect(page.locator("#how .glossary")).toHaveText("Change: a merged pull request, or a commit pushed straight to the default branch. Default branch: the project's main line, usually main. Approval: a reviewer's recorded yes on a pull request. Pattern: one of six plain labels for how a change got in.");

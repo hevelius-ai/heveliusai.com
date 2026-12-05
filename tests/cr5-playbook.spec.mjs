@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8").replace(/\r\n/g, "\n");
@@ -179,7 +180,8 @@ test("CR5-6: the section on the page is the generator's output (not edited by ha
   const copy = join(dir, "playbook.html");
   const page = read("site/playbook.html");
   writeFileSync(copy, page);
-  execFileSync(process.execPath, [new URL("tools/make-playbook-skills.mjs", root).pathname, copy]);
+  // The generator by its file path on any system (a URL's pathname is /C:/... on Windows, which Node cannot run).
+  execFileSync(process.execPath, [fileURLToPath(new URL("tools/make-playbook-skills.mjs", root)), copy]);
   expect(readFileSync(copy, "utf8")).toBe(page);
 });
 

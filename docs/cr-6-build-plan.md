@@ -626,3 +626,18 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   review-wt-r3/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM, 1 LOW, 1 PARKED. L1 taken: the sources' README says to update the
   hash in CR5-8 too. PARKED P1 (an opinion on WF-2A): "their content" reads wider than the column's direct children the
   check reads; the /advisory cards' faint shadow and the prompt pages' gradient mark sit deeper (as round 2's P1).
+- 2026-12-05 02:47 UTC: PR #47 (walkthrough fixes, /playbook build-loop text) merged by the owner (chrisz-glitch), merge
+  commit a8afffd. Branch deleted on both sides. Deploy run 47469593644: checks and deploy success at 02:51 UTC. Live
+  checks (wt-live): all 9 pass: homepage 3,921px at 1024 in light and dark; live build v=a8afffd1; dark line a 1px
+  border, no shadow, drawn on top; no line in light; /playbook shows both new rules, "Skill text as updated on
+  5 December 2026." and "about 2,160 words"; sitemap /playbook 2026-12-05; /playbook 271 KB. WT-checks recorded in
+  review-1/DECISIONS.md (not yet in the repository).
+- 2026-12-05 03:09 UTC: owner's cleanup and follow-ups (decisions CL and FU). Done: both walkthrough folders to the Recycle
+  Bin (CL-1C); the handover folder trimmed from 227 MB to 42 MB (CL-3B; 178 MB to the Recycle Bin); the two GitHub branches
+  backup/live-site-2026-12-01 (b8b2b6e) and claude/practical-allen-7yoa6i (2cbfc72) deleted, both already in main; the local
+  preview servers on 4181 and 4173 stopped, temporary files and test output removed. Branch cr-6/follow-ups: CR5-6 fixed (the
+  test ran the generator by a URL path, /C:/... on Windows; the generator read a Windows path as a web address; both now use
+  file paths; CR5-6 passes on Windows for the first time); /tools's AsRecorded receipt names the accounts by role (D7; the
+  check seen failing on the old names; /asrecorded-prompt keeps an account name inside the tested prompt, byte for byte,
+  CR4-9); the decision log and this build plan copied into docs/ (CL-2A). TL-1 and BC-1 shown to the owner as before/after
+  pictures (artifact "Tools Line and Breadcrumb").

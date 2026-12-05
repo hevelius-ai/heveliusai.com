@@ -2238,13 +2238,6 @@
   },
   {
    "page": "/tools",
-   "section": "T4",
-   "key": "fixed:text",
-   "text": "asbuild #1 · built by heveliusai-dev · let in by chrisz-glitch · Agent and person · check: success",
-   "source": "AsRecorded's first record"
-  },
-  {
-   "page": "/tools",
    "section": "T5",
    "key": "fixed:text",
    "text": "The tool adds",
@@ -3306,6 +3299,13 @@
    "key": "cr6:S10",
    "text": "asbuild #1 · built by an agent account · let in by the owner's account · Agent and person · check: success",
    "source": "decision D7"
+  },
+  {
+   "page": "/tools",
+   "section": "T4",
+   "key": "cr6:FU",
+   "text": "asbuild #1 · built by an agent account · let in by the owner's account · Agent and person · check: success",
+   "source": "decision D7; owner, 5 Dec 2026"
   },
   {
    "page": "/asrecorded",

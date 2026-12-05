@@ -7,6 +7,8 @@
 // numbered and bulleted lists nested by indent, a paragraph or a quote inside a list item, an HTML comment shown as
 // text, and **bold**, *italic* and `code`.
 import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8").replace(/\r\n/g, "\n");
@@ -149,10 +151,11 @@ ${overview.skills.map(skillFold).join("\n")}
   ${END}`;
 }
 
-const target = process.argv[2] ? new URL(process.argv[2], `file://${process.cwd()}/`) : new URL("site/playbook.html", root);
+// A file path, relative or absolute, on any system (a Windows path such as C:\... is not a web address).
+const target = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL("site/playbook.html", root));
 const page = readFileSync(target, "utf8");
 const a = page.indexOf(START);
 const b = page.indexOf(END);
-if (a < 0 || b < a) throw new Error(`${target.pathname}: the two cr-5 marker lines were not found`);
+if (a < 0 || b < a) throw new Error(`${target}: the two cr-5 marker lines were not found`);
 writeFileSync(target, page.slice(0, a) + section() + page.slice(b + END.length));
-console.log(`wrote the cr-5 section into ${target.pathname}`);
+console.log(`wrote the cr-5 section into ${target}`);

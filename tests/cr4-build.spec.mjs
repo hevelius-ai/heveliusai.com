@@ -182,7 +182,7 @@ const EXPECTED_ENTRIES = 530; // 549 at CR-4; "Who you work with" left the main 
 // fixed texts, and gains 11 (the type sentence, glossary, receipt lines and link, quickstart, the technical page link) (525). CR-6 S9 (spec 6.1, 6.3):
 // /aschecked loses three details rows and gains 7 (the type sentence, pill, glossary, three quick steps, the line) (529), then the quickstart heading (owner S9-1B) (530).
 // CR-6 S10 (spec 6.1, 6.4; D7): /asrecorded loses eight texts (its details, the old receipt line, the old pattern line) and gains
-// eight (the type sentence, pill, glossary, the reworded lines, the rows note, the quickstart line, the technical-page line) (530), and its old Needs row (review S10 L3) (529), then the quickstart heading (owner S10-1B) (530).
+// eight (the type sentence, pill, glossary, the reworded lines, the rows note, the quickstart line, the technical-page line) (530), and its old Needs row (review S10 L3) (529), then the quickstart heading (owner S10-1B) (530); /tools's receipt line by role (owner, 5 Dec 2026: D7 there too): one off, one on (530).
 test("C3: tests/cr4-copy.json is exactly what docs/cr-4-copy/ gives, with the expected number of entries", async () => {
   expect(build()).toEqual(COPY);
   expect(COPY.count).toBe(EXPECTED_ENTRIES);
