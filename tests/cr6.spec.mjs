@@ -1088,6 +1088,10 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
   // CR-6 S10: S7's two-pill form of CR6-7 is retired; each family's three pills are checked in S8, S9 and S10.
 });
 
+// Decision A2 with S8-1A: every word in a drawing is 16px or more on screen from 375px wide. Only a rounding allowance
+// (0.001px) is taken off, so a word at 15.995px fails (S13 review, round 1 after S13-1A, M1: 15.95 let it through).
+const A2_MIN = 16 - 1e-3;
+
 // ---------------------------------------------------------------- S8: AsBuild's overview and /asbuild-technical (spec 6.2 T-AB; checks CR6-7, CR6-8, CR6-10; decisions A2, F1, Facts)
 const AB_FACTS = [["What it is", "A Claude Code plugin and two GitHub Actions workflows"], ["Calls an AI model", "No"],
   ["Runs", "On GitHub Actions, on every push to a pull request"], ["Posts", "One check named \"AsBuild\" and one receipt on the pull request"],
@@ -1233,10 +1237,10 @@ test.describe("S8: /asbuild, the overview (spec 6.2 T-AB items 1 to 7; decision 
     for (const width of [1440, 1024, 768, 390, 375]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/asbuild");
-      const small = await page.locator("#how .diagram-orbit svg").evaluateAll((svgs) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
+      const small = await page.locator("#how .diagram-orbit svg").evaluateAll((svgs, min) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
         const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < 15.95);
-      }));
+        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < min);
+      }), A2_MIN);
       expect(small, `${width}`).toEqual([]);
     }
   });
@@ -1387,10 +1391,10 @@ test.describe("S9: /aschecked, the overview (spec 6.3 items 1 to 6; decision A2)
     for (const width of [1440, 1024, 768, 390, 375]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/aschecked");
-      const small = await page.locator("#how figure.diagram-read svg").evaluateAll((svgs) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
+      const small = await page.locator("#how figure.diagram-read svg").evaluateAll((svgs, min) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
         const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < 15.95);
-      }));
+        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < min);
+      }), A2_MIN);
       expect(small, `${width}`).toEqual([]);
     }
   });
@@ -1556,10 +1560,10 @@ test.describe("S10: /asrecorded, the overview (spec 6.4 items 1 to 6; decisions 
     for (const width of [1440, 1024, 768, 390, 375]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/asrecorded");
-      const small = await page.locator("#how .diagram-orbit svg").evaluateAll((svgs) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
+      const small = await page.locator("#how .diagram-orbit svg").evaluateAll((svgs, min) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
         const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < 15.95);
-      }));
+        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < min);
+      }), A2_MIN);
       expect(small, `${width}`).toEqual([]);
     }
   });
@@ -1626,5 +1630,187 @@ test.describe("Follow-ups (owner, 5 Dec 2026)", () => {
     const html = await page.content();
     expect(html).not.toContain("heveliusai-dev");
     expect(html).not.toContain("chrisz-glitch");
+  });
+});
+
+// ---------------------------------------------------------------- S13: /playbook's three phases (the owner's Option B)
+// Approved with the final design on 4 Dec 2026 ("playbook option B"; the mock-up's playbook.html, figure.phases) and
+// missed by the story table until 5 Dec: the old drawing of moons with two "You" circles gives way to page text: three
+// moons on a line, each with its phase, title and three lines, "You say what you want" at the start and "You hold the
+// record" at the end; every word 16px or more (A2) at every width, as page text.
+const PHASES = [
+  ["1 · Before building", "Agreed finish line", ["Agree what done means", "Decide once, keep it", "Tests first, then locked"]],
+  ["2 · While building", "Checked from outside", ["Programs check, not agents", "No one reviews own work", "One file holds the state"]],
+  ["3 · Before release, and after", "Released on evidence", ["The person decides", "A first-time user tests it", "The rules get shorter"]],
+];
+// Every piece of text inside a drawing on the page whose size on screen is under `min` px, as [first 24 characters, px]
+// (decision S13-1A). It starts from the text itself, not from a list of elements: every text node that renders inside
+// an <svg>, whatever holds it (text, tspan, textPath, a link, page text in a foreignObject), measured as the font size of
+// the element holding it times the smaller of the two scales (across, up) that the nearest drawing element's screen
+// transform applies, so any viewBox, fit, transform or squash counts. It also returns how many pieces it measured, so a
+// check that measured nothing cannot pass unseen.
+function smallDrawingWords(min) {
+  const out = [];
+  let measured = 0;
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const holder = n.parentElement;
+    if (!n.textContent.trim() || !holder || !holder.closest("svg")) continue;
+    const range = document.createRange(); range.selectNodeContents(n);
+    if (![...range.getClientRects()].some((r) => r.width && r.height)) continue;
+    let g = holder; while (!(g instanceof SVGGraphicsElement)) g = g.parentElement;
+    const m = g.getScreenCTM();
+    const px = parseFloat(getComputedStyle(holder).fontSize) * Math.min(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d));
+    measured++;
+    if (px < min) out.push([n.textContent.trim().slice(0, 24), +px.toFixed(3)]);
+  }
+  return { measured, small: out };
+}
+test.describe("S13: /playbook's three phases (owner's Option B)", () => {
+  // Decision S13-1A (owner, 5 Dec 2026): the A2 check proves the outcome, every piece of text in a drawing measured
+  // where it renders, whatever element holds it. Shown here on a drawing built for the test: a smaller nested piece, a
+  // page-text piece inside the drawing, and a drawing squashed in one direction are each caught; a large word is not.
+  test("decision S13-1A: the A2 measure catches small text in any element of a drawing, and only that", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/playbook");
+    const found = await page.evaluate(([fn, min]) => {
+      const NS = "http://www.w3.org/2000/svg";
+      const box = document.createElement("div");
+      box.innerHTML = `<svg xmlns="${NS}" viewBox="0 0 100 100" width="200" height="200"><text x="0" y="20" font-size="10">big<tspan font-size="4">tiny</tspan></text>`
+        + `<foreignObject x="0" y="40" width="100" height="40"><div xmlns="http://www.w3.org/1999/xhtml">fo-small</div></foreignObject></svg>`
+        + `<svg xmlns="${NS}" viewBox="0 0 100 100" width="200" height="50" preserveAspectRatio="none"><text x="0" y="50" font-size="10">squashed</text></svg>`;
+      box.querySelector("foreignObject div").style.fontSize = "5px";
+      document.querySelector("main").prepend(box);
+      return new Function(`return (${fn})(${min})`)();
+    }, [smallDrawingWords.toString(), A2_MIN]);
+    expect(found.small.map(([word]) => word).sort()).toEqual(["fo-small", "squashed", "tiny"]);
+  });
+
+  // Decision A2 (owner, 4 Dec 2026: every word in the site's drawings 16px or more; S8-1A: from 375px wide), proved for
+  // the whole site at once rather than drawing by drawing: S8 to S10 each checked their own drawing, and /playbook's old
+  // drawing (9.8 to 14.8px) was in no story, so nothing failed on it (the investigation of 5 Dec 2026).
+  for (const colorScheme of ["light", "dark"]) for (const [width, height] of [[375, 812], [390, 844], [768, 1024], [1023, 768], [1024, 768], [1440, 900], [1920, 1080]]) {
+    test(`decision A2, site-wide: every word in every drawing on every page is 16px or more (${colorScheme}, ${width}px)`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize({ width, height });
+      let measured = 0;
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        // Every piece of text in every drawing on the page (decision S13-1A; the measure is smallDrawingWords).
+        const r = await page.evaluate(smallDrawingWords, A2_MIN);
+        expect(r.small, `${colorScheme} ${width} ${path}`).toEqual([]);
+        measured += r.measured;
+      }
+      // The check ran: the site's drawings hold words at every width, so a run that measured none is a broken check.
+      console.log(`A2 site-wide ${colorScheme} ${width}px: ${measured} pieces of text measured`);
+      expect(measured, `${colorScheme} ${width}: pieces of text measured`).toBeGreaterThan(0);
+    });
+  }
+
+  test("the section holds the three phases as page text, the start and end lines, and no drawing", async ({ page }) => {
+    await page.goto("/playbook");
+    const section = page.locator('section[aria-labelledby="path-h"]');
+    await expect(section.locator("h2")).toHaveText("Three phases, nine rules");
+    await expect(section.locator("figure")).toHaveCount(1);
+    const fig = section.locator("figure.phases");
+    await expect(fig).toHaveCount(1);
+    await expect(section.locator("figure.diagram-read, svg text")).toHaveCount(0);
+    await expect(fig.locator(".ph-start")).toHaveText("You say what you want");
+    await expect(fig.locator(".ph-finish")).toHaveText("You hold the record");
+    const items = await fig.locator(".ph-list > li").evaluateAll((lis) => lis.map((li) => [
+      li.querySelector(".ph-eye").textContent.trim(), li.querySelector("h3").textContent.trim(),
+      [...li.querySelectorAll("ul li")].map((x) => x.textContent.trim())]));
+    expect(items).toEqual(PHASES);
+    // The moons are decoration: hidden from screen readers; the figure is named by its caption.
+    expect(await fig.locator("svg").evaluateAll((svgs) => svgs.map((x) => x.getAttribute("aria-hidden")))).toEqual(["true", "true", "true"]);
+    await expect(fig.locator("figcaption")).toHaveText("The playbook in three phases, from what you want to the record you hold.");
+    await expect(fig).toHaveAttribute("aria-labelledby", await fig.locator("figcaption").getAttribute("id"));
+    // Order: the start line, the three phases, the end line.
+    expect(await fig.evaluate((f) => [...f.children].map((c) => c.className || c.tagName))).toEqual(["ph-end ph-start", "ph-list", "ph-end ph-finish", "visually-hidden"]);
+  });
+
+  test("every word is 16px or more, nothing runs past its edge, one column on phones and three from 831px", async ({ page }) => {
+    for (const [width, height] of [[320, 568], [360, 740], [375, 812], [390, 844], [430, 932], [768, 1024], [830, 900], [831, 900], [832, 900], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/playbook");
+      const fig = page.locator("figure.phases");
+      const r = await fig.evaluate((f) => {
+        const texts = [...f.querySelectorAll("p, h3, li li")].filter((e) => e.getClientRects().length && !e.closest(".visually-hidden"));
+        const box = f.getBoundingClientRect();
+        const lis = [...f.querySelectorAll(".ph-list > li")].map((li) => li.getBoundingClientRect());
+        return {
+          small: texts.map((e) => [e.textContent.trim().slice(0, 30), parseFloat(getComputedStyle(e).fontSize)]).filter(([, px]) => px < 16),
+          out: texts.filter((e) => { const b = e.getBoundingClientRect(); return b.left < box.left - 0.5 || b.right > box.right + 0.5 || e.scrollWidth > e.clientWidth + 1; }).map((e) => e.textContent.trim().slice(0, 30)),
+          rows: new Set(lis.map((b) => Math.round(b.top))).size,
+          sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+          startLeft: Math.round(f.querySelector(".ph-start").getBoundingClientRect().left - box.left),
+          finishRight: Math.round(box.right - f.querySelector(".ph-finish").getBoundingClientRect().right),
+        };
+      });
+      expect(r.small, `${width}`).toEqual([]);
+      expect(r.out, `${width}`).toEqual([]);
+      expect(r.sideways, `${width}`).toBe(false);
+      expect(r.rows, `${width}: one row of three once the figure is 44.5rem wide (831px), else one column`).toBe(width >= 831 ? 1 : 3);
+      expect(r.startLeft, `${width}: the start line on the left`).toBeLessThan(40);
+      expect(r.finishRight, `${width}: the end line on the right`).toBeLessThan(40);
+    }
+  });
+
+  // Review-free addition (E1-S2-5 found it): at 200% text on a phone the column beside each moon was too narrow, so the
+  // moon goes above its text there; at the normal size the moon stays beside its text, as the mock-up has it.
+  test("on phones the moon sits beside its text at the normal text size, and above it at 200%", async ({ page }) => {
+    for (const [width, height] of [[320, 568], [375, 812], [390, 844], [430, 932]]) {
+      await page.setViewportSize({ width, height });
+      for (const big of [false, true]) {
+        await page.goto("/playbook");
+        if (big) await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+        const r = await page.locator("figure.phases .ph-list > li").evaluateAll((lis) => lis.map((li) => {
+          const moon = li.querySelector(".ph-moon").getBoundingClientRect(), title = li.querySelector("h3").getBoundingClientRect();
+          return title.left >= moon.right - 0.5 ? "beside" : title.top >= moon.bottom - 0.5 ? "above" : "overlap";
+        }));
+        expect(r, `${width} ${big ? "200%" : "100%"}`).toEqual(Array(3).fill(big ? "above" : "beside"));
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${width} ${big ? "200%" : "100%"}`).toBe(true);
+      }
+    }
+  });
+
+  // S13 review M1: at 200% text nothing runs past the figure, also where the three-in-a-row starts and on wide screens.
+  test("at 200% text no line of the three phases runs past the figure, from phones to wide screens", async ({ page }) => {
+    for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [830, 900], [832, 900], [838, 900], [844, 900], [936, 900], [1024, 768], [1440, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/playbook");
+      await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+      const out = await page.locator("figure.phases").evaluate((f) => {
+        const box = f.getBoundingClientRect(), cs = getComputedStyle(f);
+        const left = box.left + parseFloat(cs.borderLeftWidth), right = box.right - parseFloat(cs.borderRightWidth);
+        const bad = [];
+        for (const el of f.querySelectorAll("p, h3, li li")) {
+          if (el.closest(".visually-hidden")) continue;
+          const range = document.createRange(); range.selectNodeContents(el);
+          for (const r of range.getClientRects()) if (r.width && (r.left < left - 0.5 || r.right > right + 0.5)) bad.push(el.textContent.trim().slice(0, 30));
+        }
+        const cols = [...f.querySelectorAll(".ph-list > li")].map((li) => li.getBoundingClientRect());
+        for (const [i, li] of [...f.querySelectorAll(".ph-list > li")].entries()) {
+          for (const el of li.querySelectorAll("p, h3, li")) {
+            const range = document.createRange(); range.selectNodeContents(el);
+            for (const r of range.getClientRects()) if (r.width && (r.left < cols[i].left - 0.5 || r.right > cols[i].right + 0.5)) bad.push(`past its column: ${el.textContent.trim().slice(0, 30)}`);
+          }
+        }
+        return [...new Set(bad)];
+      });
+      expect(out, `${width} at 200%`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${width} at 200%`).toBe(true);
+    }
+  });
+
+  test("the start and end lines keep their colours in both schemes; the start line has its light edge in dark", async ({ page }) => {
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto("/playbook");
+      const looks = await page.locator("figure.phases").evaluate((f) => ["ph-start", "ph-finish"].map((c) => { const s = getComputedStyle(f.querySelector("." + c)); return [s.backgroundColor, s.color, s.borderTopColor]; }));
+      expect(looks[0].slice(0, 2), colorScheme).toEqual(["rgb(11, 31, 58)", "rgb(255, 255, 255)"]);
+      expect(looks[0][2], colorScheme).toBe(colorScheme === "dark" ? "rgb(192, 198, 207)" : "rgb(11, 31, 58)");
+      expect(looks[1].slice(0, 2), colorScheme).toEqual(["rgb(192, 198, 207)", "rgb(11, 31, 58)"]);
+    }
   });
 });

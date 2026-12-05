@@ -367,20 +367,13 @@ tbody th { font-weight: 600; }
 .diagram .dg-act { font-size: 12px; }
 .diagram .dg-mid { font-family: var(--display); font-weight: 600; font-size: 26px; fill: var(--fg); }
 .diagram .dg-cap { font-size: 13px; }
-.diagram .dg-eye { font-family: var(--mono); font-size: 15px; letter-spacing: 2px; }
 .diagram .dg-ph { font-family: var(--display); font-weight: 600; font-size: 21px; fill: var(--fg); }
 .diagram .dg-li { font-size: 16px; }
-.diagram .dg-you-t { font-family: var(--display); font-weight: 600; font-size: 15px; }
-.diagram .dg-you-s { font-size: 14px; }
-.diagram-tall .dg-eye { font-size: 10.5px; letter-spacing: 1.5px; }
 .diagram-tall .dg-ph { font-size: 16px; }
 .diagram-tall .dg-li { font-size: 13.5px; }
-.diagram-tall .dg-you-t { font-size: 13px; }
-.diagram-tall .dg-you-s { font-size: 10.5px; }
-/* On a navy disc the words are white and silver; on the full (silver) moon they are navy, in both themes. */
+/* On a navy disc the words are white and silver, in both themes. */
 .diagram .dg-on { fill: #FFFFFF; }
 .diagram .dg-on-soft { fill: #C0C6CF; }
-.diagram .dg-on-lit { fill: #0B1F3A; }
 
 /* Roles table: a table on wider screens, one card per role on phones (the same markup). */
 .roles tbody th { white-space: normal; }
@@ -500,20 +493,17 @@ tbody th { font-weight: 600; }
 /* A file path in the report illustration is one long word: at the largest text size on a small phone it wraps
    inside the report instead of pushing the list off the screen. */
 .receipt li { overflow-wrap: anywhere; }
-/* The pictures on /aschecked and /playbook: under 1024px their column drawings are set near full size,
-   so every word stays at 13px or more on a 360px phone. */
+/* The picture on /aschecked: under 1024px its column drawing is set near full size, so every word stays at 13px or
+   more on a 360px phone (the /playbook picture became page text in CR-6 S13). */
 .diagram-read .diagram-tall svg { max-width: 22rem; }
-/* V1 (owner, 22 Nov 2026): scaled down, their wide drawings would show words under 11px below 1024px, so these two
-   pictures keep their column drawing up to 1023px. */
+/* V1 (owner, 22 Nov 2026): scaled down, its wide drawing would show words under 11px below 1024px, so the picture
+   keeps its column drawing up to 1023px. */
 @media (max-width: 63.99rem) {
   .diagram-read .diagram-wide { display: none; }
   .diagram-read .diagram-tall { display: block; }
 }
-.diagram-read .diagram-tall .dg-eye { font-size: 15.5px; letter-spacing: 1px; }
 .diagram-read .diagram-tall .dg-ph { font-size: 18px; }
 .diagram-read .diagram-tall .dg-li { font-size: 16px; }
-.diagram-read .diagram-tall .dg-you-t { font-size: 16px; }
-.diagram-read .diagram-tall .dg-you-s { font-size: 15.5px; }
 .diagram-read .diagram-tall .dg-mid { font-size: 18px; }
 
 /* CR-4: the /tools hub, the AsRecorded page and the prompt pages. */
@@ -907,7 +897,9 @@ pre.report { background: var(--surface); border: 1px solid var(--rule); border-r
 .diagram-read.ac-areas .diagram-wide .dg-li { font-size: 23px; }
 .diagram-read.ac-areas .diagram-wide .dg-ph { font-size: 23px; }
 .diagram-read.ac-areas .diagram-wide .dg-mid { font-size: 26px; }
-.diagram-read.ac-areas .diagram-tall .dg-li { font-size: 17.6px; }
+/* 17.61px, not the mock-up's 17.6px: at 375px the phone drawing is 309px wide and 17.6px drew the twelve labels at
+   15.995px; 17.61px draws them at 16.004px (decision A2 with S8-1A; S13 review M1, 5 Dec 2026). */
+.diagram-read.ac-areas .diagram-tall .dg-li { font-size: 17.61px; }
 .diagram-read.ac-areas .diagram-tall .dg-ph { font-size: 19px; }
 .diagram-read.ac-areas .diagram-tall .dg-mid { font-size: 18.6px; }
 
@@ -919,3 +911,31 @@ pre.report { background: var(--surface); border: 1px solid var(--rule); border-r
 #get .tech-table { width: 100%; }
 #get .tech-table a.tap-inline { padding-inline: 0.15rem; } /* "#1" keeps a 24px-wide target */
 @media (min-width: 40rem) { #get .tech-table td:nth-child(3) { white-space: nowrap; } }
+
+/* CR-6 S13: /playbook's three phases as page text (owner's Option B, 4 Dec 2026; A2: every word 16px or more), from the
+   approved mock-up. */
+.phases { margin: 0; display: grid; gap: 1.25rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: clamp(1rem, 3vw, 1.75rem); min-width: 0; container-type: inline-size; }
+.ph-end { margin: 0; font-family: var(--display); font-weight: 600; padding: 0.45rem 1.1rem; border-radius: 999px; }
+.ph-start { justify-self: start; background: #0B1F3A; color: #FFFFFF; border: 2px solid var(--you-edge); }
+.ph-finish { justify-self: end; background: #C0C6CF; color: #0B1F3A; }
+.ph-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; position: relative; }
+.ph-list::before { content: ""; position: absolute; left: 31px; top: 32px; bottom: 32px; border-left: 1.5px solid var(--muted); }
+.ph-list > li { position: relative; display: grid; gap: 0.35rem; align-content: start; padding-left: 5rem; min-width: 0; }
+.ph-moon { position: absolute; left: 0; top: 0; width: 64px; height: 64px; }
+.ph-eye { margin: 0; font-family: var(--mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.ph-list h3 { margin: 0; }
+.ph-list ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.2rem; color: var(--muted); }
+/* Three in a row once the figure itself is 44.5rem wide (the mock-up switched at a 52rem screen, 832px; this switches
+   at 831px at the normal text size), so with larger text the row waits for room (S13 review M1). */
+@container (min-width: 44.5rem) {
+  .ph-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .ph-list::before { left: 64px; right: calc((100% - 4rem) / 3); top: 32px; bottom: auto; border-left: 0; border-top: 1.5px solid var(--muted); }
+  .ph-list > li { padding-left: 0; padding-top: 5rem; }
+}
+/* With large text on a narrow screen (200% on a phone), the column beside each moon is too narrow for its words: the
+   moon goes above its text instead, and the line between the moons is dropped. At the normal text size the layout is
+   the mock-up's. */
+@container (max-width: 15rem) {
+  .ph-list::before { display: none; }
+  .ph-list > li { padding-left: 0; padding-top: calc(64px + 0.75rem); }
+}
