@@ -212,11 +212,17 @@ test.describe("CR6-1 and CR6-2: the homepage opening", () => {
     expect(light.left).toBe(0);
     expect(light.width).toBe(light.vw);
     expect(light.h1).toBe("rgb(242, 244, 247)");
+    const nextTop = () => page.locator(".hero + *").evaluate((n) => n.getBoundingClientRect().top);
+    const lightNext = await nextTop();
     await page.emulateMedia({ colorScheme: "dark" });
-    const dark = await page.locator(".hero").evaluate((h) => { const c = getComputedStyle(h); return { bg: c.backgroundColor, body: getComputedStyle(document.body).backgroundColor, line: `${c.borderBottomWidth} ${c.borderBottomStyle} ${c.borderBottomColor}` }; });
+    const dark = await page.locator(".hero").evaluate((h) => { const c = getComputedStyle(h); return { bg: c.backgroundColor, body: getComputedStyle(document.body).backgroundColor, line: `${c.borderBottomWidth} ${c.borderBottomStyle} ${c.borderBottomColor}`, onTop: h.contains(document.elementFromPoint(720, h.getBoundingClientRect().bottom - 0.5)) }; });
     expect(dark.bg).toBe(NAVY);
     expect(dark.body).toBe(NAVY);
     expect(dark.line).toBe("1px solid rgb(42, 64, 98)");
+    // Release walkthrough F1 and its review (M1): the line is a border (no shadow, C6); the next section starts under it
+    // by 1px, so it starts where it does in light, and the line is drawn above that section, not covered by it.
+    expect(await nextTop()).toBe(lightNext);
+    expect(dark.onTop).toBe(true);
   });
 
   test("on the navy band: a white primary button with navy words, a quiet button outlined in light grey, and a yellow focus ring", async ({ page }) => {
@@ -482,12 +488,19 @@ test.describe("CR6-4: the homepage order", () => {
 
   // CR-6 S6 (owner's decision in the S6 pull request): 3,921px, the approved mock-up's own height with the footer's row
   // of links (C10); decision A1 accepted 3,916px, measured before that row.
-  test("the homepage is at most 3,921px tall at 1024px wide (decision A1 and the S6 pull request; it was 5,272px)", async ({ page }) => {
+  // Release walkthrough F1 (both walkers): the limit holds in every colour scheme the page has, not only in light; the
+  // dark scheme's line under the opening once made the page 3,922px. The outcome is proved for each scheme.
+  test("the homepage is at most 3,921px tall at 1024px wide, in light and in dark (decision A1 and the S6 pull request; it was 5,272px)", async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 768 });
-    await page.goto("/");
-    const h = await page.evaluate(() => document.documentElement.scrollHeight);
-    console.log(`homepage height at 1024px: ${h}px`);
-    expect(h).toBeLessThanOrEqual(3921);
+    const heights = {};
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto("/");
+      heights[colorScheme] = await page.evaluate(() => document.documentElement.scrollHeight);
+    }
+    console.log(`homepage height at 1024px: ${JSON.stringify(heights)}`);
+    expect(heights).toEqual({ light: expect.any(Number), dark: expect.any(Number) });
+    expect(Math.max(heights.light, heights.dark)).toBeLessThanOrEqual(3921);
   });
 
   // Review S3-4: the old cards' discs and the ring's prompt pills went with them.
@@ -721,13 +734,22 @@ test.describe("S5: section rhythm (C6)", () => {
     }
   });
 
-  test("C6: no gradients and no shadows on any section or its content", async ({ page }) => {
-    for (const path of ALL_PAGES) {
-      await page.goto(path);
-      const bad = await page.locator("main > section, main > section > .wrap, main > section > .wrap > *").evaluateAll((els) => els
-        .map((e) => { const c = getComputedStyle(e); return [e.className || e.tagName, c.backgroundImage, c.boxShadow]; })
-        .filter(([, bi, bs]) => bi.includes("gradient") || bs !== "none"));
-      expect(bad, path).toEqual([]);
+  // Review of the walkthrough fixes, M1, and the owner's WF-2A: the check proves the promise itself, not a list of the places
+  // found so far: every ground in main (each child of main: the sections, the opening, any band), its inner column and their
+  // content, on every page, in both colour schemes.
+  test("C6: no gradients and no shadows on any ground in main or its content, on every page, in light and in dark", async ({ page }) => {
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        const grounds = page.locator("main > *, main > * > .wrap, main > * > .wrap > *");
+        // The check must see what it judges: every page has at least its opening and one more ground in main.
+        expect(await page.locator("main > *").count(), `${colorScheme} ${path}`).toBeGreaterThanOrEqual(2);
+        const bad = await grounds.evaluateAll((els) => els
+          .map((e) => { const c = getComputedStyle(e); return [e.className || e.tagName, c.backgroundImage, c.boxShadow]; })
+          .filter(([, bi, bs]) => bi.includes("gradient") || bs !== "none"));
+        expect(bad, `${colorScheme} ${path}`).toEqual([]);
+      }
     }
   });
 });

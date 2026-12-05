@@ -581,3 +581,48 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-05 00:59 UTC: owner: S10-1B (the quickstart heading on /asrecorded is "Get it and write your first record"; copy entry and
   check, 530 entries) and S10-2B (the Time fact on /asrecorded-technical is "About 12 minutes on the first record"; AR_FACTS
   follows). Recorded in docs/cr-6-decisions.md.
+- 2026-12-05 01:08 UTC: PR #46 (S10) merged by the owner (chrisz-glitch), merge commit 20edc9c. Branch deleted on both
+  sides. Deploy run 47459391592: checks and deploy success at 01:13 UTC. Live checks (s10-live): all 34 pass:
+  /asrecorded-technical 200, title, eight sections in order, Time "About 12 minutes on the first record" (S10-2B), the
+  evidence figures without F2's line, its four links, share image, sitemap fourteen pages, three command blocks;
+  /asrecorded's quickstart heading (S10-1B) and commands with cd, type sentence, glossary, the two rows linking their
+  changes with the accounts by role (D7), item 5's rewording; three pills on all three AsRecorded pages; both rings one
+  drawing, smallest word 16.00 to 16.36px at 1440, 1024 and 375; page weight 210 to 216 KB; six outside links 200.
+  S10-checks recorded in review-1/DECISIONS.md (it reaches docs/ with the next branch). All ten stories are live.
+- 2026-12-05 01:45 UTC: release walkthrough (decision WT): Opus 5.5 01:20 to 01:35, BLOCKER FOUND (73 rows: 49 PASS, 2 FAIL,
+  3 UNCLEAR, 19 NOT VISIBLE; 1 MEDIUM); Fable 5.2 01:20 to 01:40, BLOCKER FOUND (74 rows: 46 PASS, 2 FAIL, 7 UNCLEAR,
+  19 NOT VISIBLE; 1 MEDIUM, 2 LOW, 2 PARKED). Reports in C:\Users\chris\walkthroughs\cr6-*\REPORT.md. Both MEDIUMs are
+  one finding (F1): the homepage is 3,922px at 1024 in dark, 1px over 3,921 (the dark scheme's border under the opening;
+  the height check measured light only, a check that listed one form instead of proving the outcome). Branch
+  cr-6/walkthrough-fixes: the height check now measures light and dark (seen failing on 3,922); the dark line drawn as
+  an inset shadow (no height); both schemes 3,921. LOW F2 (a README line for a visitor) and F3 (breadcrumb data named as
+  data in REQUIREMENTS.md) taken; the stale 3,916 in the S3 row points to the rows that replaced it. PARKED: a visible
+  breadcrumb trail. Owner, same session: /playbook shows the build-loop skill's latest text (updated 5 Dec 01:38 UTC,
+  sha256 495a57e1...): copied byte for byte into docs/cr-5-sources/, section regenerated; the other two skills unchanged.
+- 2026-12-05 01:59 UTC: walkthrough fixes, review round 1 (Fable 5.2, high, fresh session; review-wt/REVIEW.md): CHANGES NEEDED,
+  0 HIGH, 3 MEDIUM, 3 LOW. M1: the inset shadow broke C6 ("no shadows"), which C6's check could not see (sections only,
+  light only): the line is a border again (1px less padding under it first: the site-wide consistency check then saw
+  71px against 72px, so instead the next section starts 1px under the border, and the band is positioned so its line is
+  drawn above that section; the Tools menu, z-index 5, stays above it); C6's check now reads the opening too, in light
+  and dark (seen failing on the shadow); the opening's check holds the border, the next section's start equal in light and
+  dark, and the line on top (seen failing with the band unpositioned); page height and headline equal at 12 widths. L1 (no line in forced colours) closes with it. M2: CR5-8
+  (new) holds each skill copy to its recorded sha256 (seen failing on main's build-loop copy). M3: the sources' README
+  and the generator's comment say when each copy was taken; "two rules added and two amended". L2: the WT path. L3: the
+  CR6-3 row's rewording (the navigation's screen-reader name stays "Main", spec C2's markup) answers the Fable walker's
+  UNCLEAR on that row; named here and in the pull request. Owner WF-1B: the date line is "Skill text as updated on
+  5 December 2026."
+- 2026-12-05 02:12 UTC: walkthrough fixes, review round 2 (fresh session; review-wt-r2/REVIEW.md): CHANGES NEEDED, 0 HIGH, 2 MEDIUM,
+  1 PARKED; all six round 1 findings closed. M2: the CR5-4 row and pdf-overview.json's source line still gave the 3 December
+  date line: fixed (the page is unchanged). M1: the widened C6 check reads the homepage's opening only (main > .hero), not
+  the other 14 pages' openings: another way around the check round 1's fix was meant to close. Under build-loop 2.5 (as
+  updated on 5 Dec) no further form is added: put to the owner as WF-2 (an outcome check over every ground in main, which
+  restarts the review at round 1, or the gap accepted as a known limit). PARKED P1: the /advisory cards' faint shadow and
+  one gradient mark on two prompt pages, deeper than C6's check reads (on main since before CR-6).
+- 2026-12-05 02:22 UTC: owner WF-2A: C6's check reads every ground in main (main > *, its .wrap and their content) on all 15 pages in
+  light and dark, and sees at least two grounds a page. Seen first: a shadow planted on the other pages' openings passed the
+  round 2 check and fails the new one (first on /tools); passes without it. The review starts again at round 1, on Claude
+  Opus 5.5 at high effort only (owner).
+- 2026-12-05 02:42 UTC: walkthrough fixes, new review round 1 (Claude Opus 5.5, high, fresh session, as the owner asked;
+  review-wt-r3/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM, 1 LOW, 1 PARKED. L1 taken: the sources' README says to update the
+  hash in CR5-8 too. PARKED P1 (an opinion on WF-2A): "their content" reads wider than the column's direct children the
+  check reads; the /advisory cards' faint shadow and the prompt pages' gradient mark sit deeper (as round 2's P1).

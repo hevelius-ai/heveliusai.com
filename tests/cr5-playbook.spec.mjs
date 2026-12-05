@@ -7,6 +7,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -151,6 +152,25 @@ test("CR5-5: each Length figure is within 1% of its source file's word count", (
     const said = Number(skill.length.match(/^about ([\d,]+) words\./)[1].replace(/,/g, ""));
     const counted = words(read(`docs/cr-5-sources/${skill.name}.md`)).length;
     expect(Math.abs(said - counted) / counted, `${skill.name}: ${said} said, ${counted} counted`).toBeLessThan(0.01);
+  }
+});
+
+// Review of the walkthrough fixes, M2: the page equals the copies (CR5-2, CR5-6); this holds each copy to the owner's
+// SKILL.md it was taken from, by the sha256 recorded in docs/cr-5-sources/README.md (the build-loop copy: the owner's
+// latest, 5 Dec 2026 01:38 UTC). A copy changed by even one byte fails here.
+const SKILL_SHA256 = {
+  "engineering-playbook": "5028928ebfde59b6534598cda00872a083244edb8898c899360a53355a2477f1",
+  "engineering-build-loop": "495a57e15d6ef628d37ad5567abb5084df7c5b1b838e4294bea2fa21a550acca",
+  "user-walkthrough-qa": "2c1823ac844ca970ba408b361d68bee63aad9fbc91213987da700950c8f0dbaf",
+};
+test("CR5-8: each skill copy is the recorded SKILL.md, byte for byte (sha256), and the sources' README names that hash", () => {
+  expect(Object.keys(SKILL_SHA256)).toEqual(SKILLS);
+  const readme = read("docs/cr-5-sources/README.md");
+  for (const [name, sha] of Object.entries(SKILL_SHA256)) {
+    const got = createHash("sha256").update(readFileSync(new URL(`docs/cr-5-sources/${name}.md`, root))).digest("hex");
+    expect(got, name).toBe(sha);
+    expect(readme, name).toContain(`\`${name}.md\` | `);
+    expect(readme.split("\n").find((l) => l.startsWith(`| \`${name}.md\``)), name).toContain(`sha256 ${sha.slice(0, 8)}...`);
   }
 });
 

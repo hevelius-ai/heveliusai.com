@@ -1,6 +1,6 @@
 {
-  "source": "Hevelius_Playbook_Three_Skills.pdf (17 pages, skill text as updated on 3 December 2026), pages 1, 2, 3, 8 and 12, typed from the PDF's text. One change, the owner's 3a (3 Dec 2026): each Length line ends 'The whole text follows.' in place of 'The whole text follows this page.'",
-  "updated": "Skill text as updated on 3 December 2026.",
+  "source": "Hevelius_Playbook_Three_Skills.pdf (17 pages, skill text as updated on 3 December 2026), pages 1, 2, 3, 8 and 12, typed from the PDF's text. One change, the owner's 3a (3 Dec 2026): each Length line ends 'The whole text follows.' in place of 'The whole text follows this page.' Two since, for the build-loop skill's 5 Dec 2026 text: its Length line reads 'about 2,160 words' (the PDF says 2,000), and the date line reads 5 December 2026 (owner WF-1B).",
+  "updated": "Skill text as updated on 5 December 2026.",
   "together": [
     { "lead": "Before and around the build.", "skill": "engineering-playbook", "rest": "sets what must be agreed first (\"done\", a budget, a hard stop), how decisions are made and recorded, and the safety limits." },
     { "lead": "During the build.", "skill": "engineering-build-loop", "rest": "takes each story from design to a merged pull request: a plan, locked tests seen failing, checks run by a program, an independent review, and a merge made by the person." },
@@ -44,7 +44,7 @@
       "subtitle": "How each piece of work is built: plan, locked tests, checks, review, pull request.",
       "intro": "This skill is the build procedure. It takes one story from an agreed design to a merged pull request and says, at each step, what proves the step is done. The proof comes from programs and from an independent reviewer, never from the agent that built the work. It holds sections 2 and 4 of the playbook.",
       "when": "With part 1 and the project's own skill, before any design, story, pull request, review or gate.",
-      "length": "about 2,000 words. The whole text follows.",
+      "length": "about 2,160 words. The whole text follows.",
       "covers": [
         ["Design first, for the current release only:", "checks by a program are preferred over rules that try to guard an agent; build on stable, documented interfaces; a premortem for every story."],
         ["A written plan, then locked tests:", "each criterion gets a test named after it, seen failing first; acceptance tests are locked and the builder never edits them; three attempts, then re-plan."],
