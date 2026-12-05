@@ -1606,8 +1606,12 @@ test.describe("S10: /asrecorded-technical, its words held whole", () => {
 // names an account: outside D7.)
 test.describe("Follow-ups (owner, 5 Dec 2026)", () => {
   // TL-1A (owner, 5 Dec 2026): the approved mock-up's line (its tools.html, line 248), between the table and the README line.
-  test("TL-1A: /tools's Details for engineers links the three technical pages, before the README line", async ({ page }) => {
+  test("TL-1A: /tools's Details for engineers links the three technical pages, between the table and the README line", async ({ page }) => {
     await page.goto("/tools");
+    // Review of the follow-ups, M3: the whole order of the section, so the line is held after the table as well as before
+    // the README line.
+    expect(await page.locator("#details .wrap > *").evaluateAll((els) => els.map((e) => e.matches(".section-head") ? "head" : e.matches("section.scroll") ? "table" : e.tagName === "P" ? e.textContent.slice(0, 17) : e.tagName))).toEqual(
+      ["head", "table", "Technical detail:", "The full detail i"]);
     const paras = page.locator("#details .wrap > p");
     await expect(paras).toHaveText(["Technical detail: AsBuild · AsChecked · AsRecorded", /^The full detail is in each README on GitHub\./]);
     expect(await paras.first().locator("a").evaluateAll((as) => as.map((x) => [x.textContent, x.getAttribute("href"), x.getAttribute("aria-label")]))).toEqual([

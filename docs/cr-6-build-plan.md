@@ -648,3 +648,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-05 03:17 UTC: owner TL-1A and BC-1B. /tools's Details for engineers links the three technical pages (the mock-up's line,
   with the site's touch area on its links); its check seen failing first; copy list 531. No visible breadcrumb (BC-1B).
   Round 1's M2 fix seen biting: a name planted in /tools's head fails the D7 check, which reads the whole served page.
+- 2026-12-05 03:24 UTC: follow-ups, review round 2 (Opus 5.5, high, fresh session; review-fu-r2/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  1 MEDIUM; round 1's M1, M2, L1 closed. M3: the TL-1A check proved the line before the README line but not after the
+  table: it now holds the section's whole order (heading, table, the line, the README line), seen failing with the line
+  moved above the table.
