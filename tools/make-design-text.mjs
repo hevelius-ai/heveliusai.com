@@ -1,8 +1,7 @@
 // The approved design, page by page (engineering-build-loop 2.10, as updated on 5 Dec 2026; row RR): the owner approved
-// the full mock-up on 4 Dec 2026 ("Option B, rings approved"). The design is the mock-up's pages and stylesheet as
-// they are, without the preview options of its mock-up-only mockup.js and mockup.css (the decision log: "mockup.css and
-// mockup.js are mock-up only and are not part of the design"); its /playbook already shows Option B. The mock-up is
-// frozen, so its words (docs/cr-6-design-text.json) and its looks at 1440 and 390 px (docs/cr-6-design-looks.json) are
+// the full mock-up on 4 Dec 2026 ("Option B, rings approved") after being shown decision A2 through its 16px option
+// (?a2=16, which lets the drawings use the full column) and the playbook's Option B (?pb=b): that is the design. The
+// mock-up is frozen, so its words (docs/cr-6-design-text.json) and its looks at 1440 and 390 px (docs/cr-6-design-looks.json) are
 // taken once, and tests/cr6-records.spec.mjs (RR-3, RR-4) compares the built site with them.
 // Run: node tools/make-design-text.mjs <the mock-up's site folder>
 import { createServer } from "node:http";

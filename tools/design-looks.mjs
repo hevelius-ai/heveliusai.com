@@ -21,7 +21,10 @@ export function pageLooks() {
     const item = { key: `${path}/${tag}.${[...el.classList].join(".")} "${text}"`, parent,
       w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.left),
       font: `${cs.fontFamily.split(",")[0]} ${cs.fontSize} ${cs.fontWeight} ${cs.lineHeight}`, color: cs.color, bg: cs.backgroundColor };
-    if (tag === "svg") item.markup = el.outerHTML.replace(/\s+/g, " ");
+    // The mock-up's script shows A2 by writing each drawing word's size on it (data-base and style="font-size: ..."); its
+    // own note says the build sets those sizes in the stylesheet instead, so those two attributes are set aside. The
+    // sizes themselves are held by the A2 checks (every word 16px or more on screen).
+    if (tag === "svg") item.markup = el.outerHTML.replace(/ data-base="[^"]*"/g, "").replace(/ style="font-size: [^"]*"/g, "").replace(/\s+/g, " ");
     const me = out.push(item) - 1;
     if (tag === "svg") return;
     for (const c of el.children) walk(c, `${path}/${tag}`, me);

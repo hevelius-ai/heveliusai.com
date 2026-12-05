@@ -4,8 +4,9 @@
 // tools/design-looks.mjs (RR-4).
 export const PAGES = ["/", "/advisory", "/about", "/tools", "/playbook", "/asbuild", "/asbuild-technical", "/asbuild-prompt",
   "/aschecked", "/aschecked-technical", "/aschecked-prompt", "/asrecorded", "/asrecorded-technical", "/asrecorded-prompt", "/404"];
-// The mock-up as approved: no preview option of its mock-up-only script (see tools/make-design-text.mjs).
-export const QUERY = "";
+// The mock-up as approved: Option B on /playbook and decision A2's 16px option, as the owner was shown them (see
+// tools/make-design-text.mjs).
+export const QUERY = "?pb=b&a2=16";
 export const VIEWPORT = { width: 1440, height: 900 };
 // Every line of the page's text as laid out (innerText), with every "more" section (<details>) opened so its words count
 // too, spaces collapsed, empty lines dropped.

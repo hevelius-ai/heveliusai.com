@@ -454,6 +454,18 @@
   "page": "/asrecorded",
   "change": "look",
   "width": 1440,
+  "row": "RS",
+  "key": "/body/main/section/div/figure/div/svg. \"How AsRecorded makes a record A ring of \"",
+  "props": [
+   "w",
+   "h",
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
   "row": "TA",
   "key": "/body/main/section/div/section/table/thead/tr/th. \"Change\"",
   "props": [

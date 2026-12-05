@@ -762,11 +762,10 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   H, so either row could go missing unseen: an option letter now counts only after a digit or a hyphen, and the "decision"
   keyword alone ignores case (ids are case-sensitive; RR-2 holds both; removing row HC, PB or S1-notes now fails).
   M2: the mock-up comparison read words only: RR-4 now compares every displayed element's size, place across, font,
-  colours and drawings' markup at 1440 and 390px. The design snapshot had used the mock-up's preview query (?a2=16),
-  whose mock-up-only stylesheet widened AsRecorded's ring to 1310px; the approved design is the mock-up without its
-  preview options (decision log: "mockup.css and mockup.js are mock-up only"), and with that the rings match. RR-4 found
+  colours and drawings' markup at 1440 and 390px. (For a while the snapshot was taken without the mock-up's ?a2=16
+  option, which hid the AsRecorded ring's difference; review round 2's H1 put that right: see below.) RR-4 found
   two look differences with no row: the touch area on six new inline links, reported in PRs #42, #44 and #46 (row TA);
-  and a block heading's space below, the mock-up's 1.5rem against the build's 1rem. Built at first, the 1.5rem broke
+  and a block heading's space below, the mock-up's 1.5rem against the build's 1rem (S5's). Built at first, the 1.5rem broke
   spec C6's rule (twice the space above: 64px above, 40px below at 390px) and the one-look check (7 checks failed), so
   it was taken back: row HS, open for the owner (HS-A keep 1rem, HS-B the mock-up's). RR-4 seen failing before HS and TA
   were listed. 58 look differences, each with its row.
@@ -774,3 +773,13 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   says the owner decided Small. M5: PV and SK give 15:19 UTC (M74's time), M gives 4 Dec 00:34 UTC ("M ok"). M6: the
   session records' place and tools/owner-messages.mjs named. M7: S1-checks names the 404 check too. PARKED: older
   parts of playbook 1.5 (each row's "what would reopen it" and date) not applied to every row.
+- 2026-12-05 16:29 UTC: RR review round 2 (Opus 5.5, high; review-rr-r2/REVIEW.md): CHANGES NEEDED, 2 HIGH; round 1's
+  M1 and M3 to M7 closed. H1: I had taken the design snapshot without the mock-up's ?a2=16 option, the state the owner
+  was shown decision A2 in, and wrote that "the rings match": that redefined the approved design and hid a difference.
+  Snapshot retaken with ?pb=b&a2=16 (the size attributes the mock-up's script writes into drawing words set aside, as
+  its own note says the build sets them in the stylesheet); one difference more: AsRecorded's ring, 1310 x 945px in the
+  mock-up at 1440 against the build's 832 x 600: row RS, open for the owner. H2: row HS said the 1rem was there "since
+  before CR-6" and that S5 "kept" it: S5 (cc42bdd) changed the site's 1.5rem, which the mock-up keeps, to 1rem so that
+  headings meet C6, and logged it as built from the mock-up: row HS corrected. 59 look differences, each with its row.
+  QUALITY RISK: RR-4 fails in CI (1,020 differences): the looks snapshot was taken on Windows, CI draws text on Linux;
+  decision RR4 is with the owner (the mock-up in the repository, or the check run on this PC only).
