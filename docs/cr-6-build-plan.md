@@ -578,3 +578,6 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   AsBuild best (the spec's words); S9's same label gap (taken).
 - 2026-12-04: S10 review round 2 (fresh session; review-s10-r2/REVIEW.md): APPROVE, M1, M3, M4, L1 to L3 closed, no
   HIGH; fifteen planted errors each caught by the check that names it. S10-1 and S10-2 still with the owner (away).
+- 2026-12-05 00:59 UTC: owner: S10-1B (the quickstart heading on /asrecorded is "Get it and write your first record"; copy entry and
+  check, 530 entries) and S10-2B (the Time fact on /asrecorded-technical is "About 12 minutes on the first record"; AR_FACTS
+  follows). Recorded in docs/cr-6-decisions.md.

@@ -1416,7 +1416,7 @@ const AR_FACTS = [["What it is", "A Python command-line tool"],
   ["Needs", "Python 3.12 or newer and GitHub's gh, signed in with an account that can read the repositories"],
   ["Calls an AI model", "Never"], ["Calls to GitHub", "Read only: every call is gh api --method GET"],
   ["Installs", "Nothing in the repositories it reads"], ["Writes", "record.md, changes.csv, record.json"],
-  ["Time", "About 12 minutes to collect the first record; writing is instant"], ["Licence", "MIT"],
+  ["Time", "About 12 minutes on the first record"] /* owner S10-2B */, ["Licence", "MIT"],
   ["Describes", "Version 0.1.0, released 29 November 2026"]];
 // The two rows, copied from records/2026-11-10_to_2026-11-28/record.md (mockup-facts P18), accounts named by role (D7).
 const AR_ROWS = [
@@ -1496,6 +1496,7 @@ test.describe("S10: /asrecorded, the overview (spec 6.4 items 1 to 6; decisions 
     expect(await page.locator("main > section").evaluateAll((ss) => ss.map((s) => s.id)))
       .toEqual(["why", "how", "get", "when", "with", "limits", "evidence", "quickstart", "details", "contact"]);
     const q = page.locator("#quickstart");
+    await expect(q.locator("h2")).toHaveText("Get it and write your first record"); // owner S10-1B: no time claim
     // Review S10 M1 (decision Facts): the README's step 1 opens a terminal in the clone's folder before running it.
     await expect(q.locator("pre.cmd")).toHaveText("git clone https://github.com/hevelius-ai/asrecorded\ncd asrecorded\npython -m asrecorded run settings.toml");
     await expect(q.getByRole("button", { name: "Copy: Get AsRecorded and run it" })).toBeVisible();

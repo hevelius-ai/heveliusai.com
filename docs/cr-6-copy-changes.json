@@ -101,6 +101,7 @@
   { "story": "S10", "add": true, "page": "/asrecorded", "section": "S1", "text": "Technical detail", "source": "spec 6.1, the third pill" },
   { "story": "S10", "add": true, "page": "/asrecorded", "section": "S3", "text": "Change: a merged pull request, or a commit pushed straight to the default branch. Default branch: the project's main line, usually main. Approval: a reviewer's recorded yes on a pull request. Pattern: one of six plain labels for how a change got in.", "source": "spec 6.4 item 4" },
   { "story": "S10", "add": true, "page": "/asrecorded", "section": "S4", "text": "Two rows copied from the first record. Here the two accounts are named by their role; the published record names them. The Approvals cell is empty in the record for both rows.", "source": "spec 6.4 item 3; decision D7" },
+  { "story": "S10", "add": true, "page": "/asrecorded", "section": "QS", "text": "Get it and write your first record", "source": "spec 6.4 item 2; decision QS (after the evidence); owner S10-1B (no time claim)" },
   { "story": "S10", "add": true, "page": "/asrecorded", "section": "QS", "text": "Needs Python 3.12 or newer and GitHub's gh, signed in. The settings file lists your repositories and the period.", "source": "spec 6.4 item 2" },
   { "story": "S10", "add": true, "page": "/asrecorded", "section": "S9", "text": "Engineers: the parts, the rules, the security model and the full test results are on the technical detail page.", "source": "spec 6.1" }
  ]

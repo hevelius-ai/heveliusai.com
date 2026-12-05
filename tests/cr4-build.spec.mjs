@@ -175,14 +175,14 @@ test("C2: each page's sections appear in the mock-up's order, then the contact b
 });
 
 // ---------------------------------------------------------------- C3: every approved entry on its page
-const EXPECTED_ENTRIES = 529; // 549 at CR-4; "Who you work with" left the main page on 2 Dec 2026 (547); CR-6 S3 changes the
+const EXPECTED_ENTRIES = 530; // 549 at CR-4; "Who you work with" left the main page on 2 Dec 2026 (547); CR-6 S3 changes the
 // homepage's texts through docs/cr-6-copy-changes.json: 30 off (the ring, the two paths, the bridge line, the old cards
 // and legend), 8 new (the founder card, the tools section), one link changed (525). CR-6 S4 takes AsBuild's S5 tile off
 // (3 entries) and changes six texts in place (522). CR-6 S8 (spec 6.1, 6.2): /asbuild loses its details rows (5) and three
 // fixed texts, and gains 11 (the type sentence, glossary, receipt lines and link, quickstart, the technical page link) (525). CR-6 S9 (spec 6.1, 6.3):
 // /aschecked loses three details rows and gains 7 (the type sentence, pill, glossary, three quick steps, the line) (529), then the quickstart heading (owner S9-1B) (530).
 // CR-6 S10 (spec 6.1, 6.4; D7): /asrecorded loses eight texts (its details, the old receipt line, the old pattern line) and gains
-// eight (the type sentence, pill, glossary, the reworded lines, the rows note, the quickstart line, the technical-page line) (530), and its old Needs row (review S10 L3) (529).
+// eight (the type sentence, pill, glossary, the reworded lines, the rows note, the quickstart line, the technical-page line) (530), and its old Needs row (review S10 L3) (529), then the quickstart heading (owner S10-1B) (530).
 test("C3: tests/cr4-copy.json is exactly what docs/cr-4-copy/ gives, with the expected number of entries", async () => {
   expect(build()).toEqual(COPY);
   expect(COPY.count).toBe(EXPECTED_ENTRIES);
