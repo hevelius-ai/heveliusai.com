@@ -622,3 +622,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   light and dark, and sees at least two grounds a page. Seen first: a shadow planted on the other pages' openings passed the
   round 2 check and fails the new one (first on /tools); passes without it. The review starts again at round 1, on Claude
   Opus 5.5 at high effort only (owner).
+- 2026-12-05 02:42 UTC: walkthrough fixes, new review round 1 (Claude Opus 5.5, high, fresh session, as the owner asked;
+  review-wt-r3/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM, 1 LOW, 1 PARKED. L1 taken: the sources' README says to update the
+  hash in CR5-8 too. PARKED P1 (an opinion on WF-2A): "their content" reads wider than the column's direct children the
+  check reads; the /advisory cards' faint shadow and the prompt pages' gradient mark sit deeper (as round 2's P1).

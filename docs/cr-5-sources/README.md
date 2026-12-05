@@ -14,6 +14,6 @@ skill copy to the sha256 in its row below (CR5-8).
 The skills' text matched the PDF's word for word on 3 Dec 2026 (the build-loop skill has changed since: two rules added and two amended); the only differences found were PDF extraction artefacts (emoji
 drawn as images, spacing around code).
 
-When a skill changes, replace its file here with the new `SKILL.md`, update its row above (date and sha256), and run
-`node tools/make-playbook-skills.mjs`; for the overview text, edit `pdf-overview.json`. A check fails until the page
+When a skill changes, replace its file here with the new `SKILL.md`, update its row above (date and sha256) and its full
+sha256 in `SKILL_SHA256` in `tests/cr5-playbook.spec.mjs` (CR5-8), and run `node tools/make-playbook-skills.mjs`; for the overview text, edit `pdf-overview.json`. A check fails until the page
 and these files agree.
