@@ -57,7 +57,12 @@ test("RR-4: every look difference between the approved mock-up and the built sit
   const looks = listed.filter((d) => d.change === "look");
   rowsExist(looks);
   await page.emulateMedia({ colorScheme: "light" });
-  const key = (d) => `${d.width} ${d.page} ${d.key} [${d.props.join(",")}]`;
+  // A listed element passes when the properties that differ are among the ones listed for it: text is laid out a little
+  // differently on Windows and on Linux, so a cell may differ in width on one and in width and height on the other; a
+  // kind of difference not listed for it still fails, and so does a listed element that no longer differs at all.
+  const where = (d) => `${d.width} ${d.page} ${d.key}`;
+  const key = (d) => `${where(d)} [${d.props.join(",")}]`;
+  const covered = (f) => looks.some((d) => where(d) === where(f) && f.props.every((p) => d.props.includes(p)));
   const found = [];
   for (const [width, height] of LOOK_WIDTHS) {
     await page.setViewportSize({ width, height });
@@ -69,8 +74,8 @@ test("RR-4: every look difference between the approved mock-up and the built sit
       for (const d of compareLooks(want, got)) found.push({ width, page: p, key: d.key, props: d.props });
     }
   }
-  expect(found.map(key).filter((k) => !looks.some((d) => key(d) === k)), "look differences with no row").toEqual([]);
-  expect(looks.map(key).filter((k) => !found.some((d) => key(d) === k)), "listed look differences no longer there").toEqual([]);
+  expect(found.filter((f) => !covered(f)).map(key), "look differences with no row").toEqual([]);
+  expect(looks.filter((d) => !found.some((f) => where(f) === where(d))).map(key), "listed look differences no longer there").toEqual([]);
 });
 
 test("RR-1: every decision row has an id used once and a home in the work list, and every cited id has its row", () => {
