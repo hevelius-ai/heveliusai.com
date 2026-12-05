@@ -211,6 +211,14 @@ difference to you rather than choosing silently.
 | S10 | AsRecorded overview changes and `/asrecorded-technical` | T-AR | CR6-8 | CR-4 copy for `/asrecorded` |
 | S11 | One-line links in the tool READMEs | C12 | in those repos | parked unless W2-B |
 | S12 | `favicon.ico`, `security.txt`, AVIF photo, `docs/design.md` | C14, C15 | | only with your yes; not in the budget |
+| S13 | `/playbook`'s three phases as page text (Option B, approved 4 Dec, built late); A2 checked site-wide (PR #49) | decisions PB, A2, S13-1 | the S13 checks, A2 site-wide | E5-S2-6, CR3-9, M3, the CR-3 late-wording check; the S8 to S10 16px bound |
+| WT-fixes | The release walkthrough's fixes (PR #47) | decisions WT, WF-1, WF-2 | CR5-8 | CR6-4, CR6-2, C6, CR5-5's data |
+| FU | Follow-ups: `/tools` names the accounts by role, CR5-6 fixed, the "Technical detail:" line, the last records in `docs/` (PR #48) | decisions FU, TL-1, P2, CL | D7 on `/tools`, TL-1A | CR5-6, the CR-4 copy list (531) |
+| SK | `/playbook`'s skill text in sync with the owner's skills (PR #50) | decision SK | none | CR5-8's hashes |
+| RR | The records follow the skills as updated on 5 Dec 2026: decision ids and homes, the records check, the design comparison, the approvals audit | decision RR | RR-1, RR-2, the design comparison | none |
+
+Rebuilt on 5 Dec 2026 from the decision rows (engineering-build-loop 2.1; row RR): S13, WT-fixes, FU and SK were
+built without a line here; every decision row names its home in this table.
 
 S6's Q&A answers (C8.3) are drafted only from sentences already on `/advisory` and `/about`, and shown to you in full
 before they are published.
@@ -722,3 +730,28 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   2 MEDIUM, 1 LOW; the three copies byte for byte the installed skills, 926 checks pass. M1: the sources README said the
   build loop gained four rules since 3 Dec: five (one later extended). M2: CR5-8's comment still named the 01:38 UTC
   copy. L1 taken: REQUIREMENTS says both hashes were compared by hand, and drops "new". All three confirmed and fixed.
+- 2026-12-05 15:30 UTC: SK review round 2 (Opus 5.5, high; review-sk-r2/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM, 0 LOW, 0
+  PARKED; round 1's three findings closed. PR #50 marked ready (CI success on f91aadf).
+- 2026-12-05 15:33 UTC: PR #50 (SK) merged by the owner (chrisz-glitch), merge 47edc23; cr-6/skills-sync deleted on both
+  sides; deploy run 47536884542 success (15:38 UTC). Live: /playbook equals main's site/playbook.html except the deploy's
+  ?v=47edc232 on the stylesheet and script links; the Length lines read 2,690, 2,440 and 3,200 words; main's three copies
+  equal the installed SKILL.md files by sha256 (a3cd4187, b261e2ea, 2c1823ac); CR5 checks pass on main (29). No pull
+  request open; known issues: none open. (These two entries were first written to the handover copy only, lost when the
+  repository's log was copied over it at 15:48 UTC, and restored at 16:00 UTC from the session record.)
+- 2026-12-05 15:41 UTC: owner: "apply only what in the skills" (row RR). On cr-6/records-rules: every decision row has a
+  home (column Home; the homes are mine, for the approvals audit to check); rows B, Gate, M and Small came over from the
+  plan's 3a, where they were decided on 3 Dec but never logged; row S9-L1 records the one design difference that had no
+  row (S9 review L1, approved by the merge of PR #45); the work list gains S13, WT-fixes, FU, SK and RR (built without a
+  line in section 5). tools/check-records.mjs (RR-1) seen failing first: no Home column, 58 rows without a home, decision
+  B cited without a row; RR-2 shows it catching each fault on made-up records. RR-3 compares the approved mock-up's words
+  (docs/cr-6-design-text.json, 2,303 lines) with the build: 34 differences, each with its row; seen failing with the
+  list emptied. QUALITY RISK: heveliusai.com has no project skill, so the places the skills say it names (the records
+  program, where the session records are) are named here and in REQUIREMENTS instead.
+- 2026-12-05 15:58 UTC: approvals audit 1 (engineering-build-loop 2.10; Opus 5.5, high, fresh session, from the owner's 77
+  messages cut by a program and the decision log, never the story list; audit-1/AUDIT.md): MISSES FOUND, 0 HIGH,
+  6 MEDIUM, 1 LOW; everything approved is built and live, every miss is in the decision log. All seven confirmed against
+  the messages and fixed: F1 rows HC ("Yes, keep the button") and S1-checks (PR #37's check change); F2 row S1-1 ("Fix
+  menu, accept 2 and 3"); F3 P4's home S6; F4 D3's home S4, S6; F5 PV brought up to date (answered through the skill
+  updates, applied as row RR); F6 Small reworded: the five inputs took their defaults by the plan's rule, not by the
+  owner's words; F7 (LOW) row S8-L1, the AsBuild loop caption's 26-unit move. Limit: pictures the owner attached are
+  not in the cut.
