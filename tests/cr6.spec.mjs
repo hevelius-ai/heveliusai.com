@@ -1537,16 +1537,6 @@ test.describe("S10: /asrecorded, the overview (spec 6.4 items 1 to 6; decisions 
     await expect(page.locator("main")).not.toContainText("chrisz-glitch");
   });
 
-  // Owner, 5 Dec 2026 (after S10): /tools follows decision D7 too: its AsRecorded card shows the same receipt line as
-  // /asrecorded, the accounts named by their role. (/asrecorded-prompt shows the tested gap prompt byte for byte, CR4-9,
-  // and that prompt names an account: outside D7.)
-  test("decision D7 on /tools too: the AsRecorded card's receipt names the accounts by their role", async ({ page }) => {
-    await page.goto("/tools");
-    await expect(page.locator("#card-asrecorded .receipt")).toHaveText("asbuild #1 · built by an agent account · let in by the owner's account · Agent and person · check: success");
-    await expect(page.locator("main")).not.toContainText("heveliusai-dev");
-    await expect(page.locator("main")).not.toContainText("chrisz-glitch");
-  });
-
   test("items 4 and 5: the glossary strip; the reworded \"Automatic, no approval\"", async ({ page }) => {
     await page.goto("/asrecorded");
     await expect(page.locator("#how .glossary")).toHaveText("Change: a merged pull request, or a commit pushed straight to the default branch. Default branch: the project's main line, usually main. Approval: a reviewer's recorded yes on a pull request. Pattern: one of six plain labels for how a change got in.");
@@ -1607,5 +1597,30 @@ test.describe("S10: /asrecorded-technical, its words held whole", () => {
       return out;
     });
     for (const k of Object.keys(AR_TECH)) expect(now[k], k).toEqual(AR_TECH[k]);
+  });
+});
+
+// Follow-ups (owner, 5 Dec 2026, after S10): /tools follows decision D7 too: its AsRecorded card shows the same receipt
+// line as /asrecorded, the accounts named by their role, and no part of the served page (head, header, main, footer,
+// attributes) names either account. (/asrecorded-prompt shows the tested gap prompt byte for byte, CR4-9, and that prompt
+// names an account: outside D7.)
+test.describe("Follow-ups (owner, 5 Dec 2026)", () => {
+  // TL-1A (owner, 5 Dec 2026): the approved mock-up's line (its tools.html, line 248), between the table and the README line.
+  test("TL-1A: /tools's Details for engineers links the three technical pages, before the README line", async ({ page }) => {
+    await page.goto("/tools");
+    const paras = page.locator("#details .wrap > p");
+    await expect(paras).toHaveText(["Technical detail: AsBuild · AsChecked · AsRecorded", /^The full detail is in each README on GitHub\./]);
+    expect(await paras.first().locator("a").evaluateAll((as) => as.map((x) => [x.textContent, x.getAttribute("href"), x.getAttribute("aria-label")]))).toEqual([
+      ["AsBuild", "/asbuild-technical", "AsBuild: technical detail"],
+      ["AsChecked", "/aschecked-technical", "AsChecked: technical detail"],
+      ["AsRecorded", "/asrecorded-technical", "AsRecorded: technical detail"]]);
+  });
+
+  test("decision D7 on /tools too: the AsRecorded card's receipt names the accounts by their role, and the page names neither account", async ({ page }) => {
+    await page.goto("/tools");
+    await expect(page.locator("#card-asrecorded .receipt")).toHaveText("asbuild #1 · built by an agent account · let in by the owner's account · Agent and person · check: success");
+    const html = await page.content();
+    expect(html).not.toContain("heveliusai-dev");
+    expect(html).not.toContain("chrisz-glitch");
   });
 });

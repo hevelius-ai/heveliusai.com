@@ -641,3 +641,10 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   check seen failing on the old names; /asrecorded-prompt keeps an account name inside the tested prompt, byte for byte,
   CR4-9); the decision log and this build plan copied into docs/ (CL-2A). TL-1 and BC-1 shown to the owner as before/after
   pictures (artifact "Tools Line and Breadcrumb").
+- 2026-12-05 03:16 UTC: follow-ups, review round 1 (Claude Opus 5.5, high, fresh session; review-fu/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  2 MEDIUM, 1 LOW, 1 PARKED. M1: /tools's sitemap lastmod set to 2026-12-05 (its text changed). M2: the D7 check reads the
+  whole served page, not only main (a name in the head, header, footer or an attribute would now fail). L1: the check in
+  its own group. PARKED P1: the generator writes LF into a CRLF checkout (normalised on commit; CR5-6 compares LF text).
+- 2026-12-05 03:17 UTC: owner TL-1A and BC-1B. /tools's Details for engineers links the three technical pages (the mock-up's line,
+  with the site's touch area on its links); its check seen failing first; copy list 531. No visible breadcrumb (BC-1B).
+  Round 1's M2 fix seen biting: a name planted in /tools's head fails the D7 check, which reads the whole served page.
