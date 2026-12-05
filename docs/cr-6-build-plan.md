@@ -662,3 +662,50 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   none named it; the old drawing's checks (CR3-9 and others) kept it green. A text-and-drawing comparison of every
   mock-up page with the built site found this the only approved change not built (every other difference is a later owner
   decision). Prevention proposed to the owner: that comparison as a release gate. First occurrence.
+- 2026-12-05 03:45 UTC: CORRECTION to the FOUND entry above (investigation/ROOT-CAUSE.md): Option B was not the only approved change
+  missed, and this is not a first occurrence. Proposal 2 (the /tools line linking the technical pages), approved on 4 Dec
+  at 01:51, fell through the same gap; S8's review flagged it as "in no story" and it was parked, then asked again as
+  TL-1 by mistake (built in PR #48). The decision log also lacked rows for A1, A2, A3, proposals 2 and 4 and Option B, and
+  W1 still said the spec is the design: rows A1, A2, PB, A3, P2, P4 written from the session record; W1 and TL-1 put
+  right.
+- 2026-12-05 03:45 UTC: S13 (/playbook's three phases, decision PB) on cr-6/s13-playbook-phases, stacked on cr-6/follow-ups. Checks
+  first (three S13 checks failing on main); the mock-up's section ported byte for byte, its rules from the mock-up's
+  stylesheet; ten rules only the old drawing used removed. The full suite found the approved design overflowing at 200%
+  text on phones (E1-S2-5, CR5-7): a container query in rem puts each moon above its text there (checked: beside at 100%,
+  above at 200%). The checks that held the old drawing changed: /playbook off PICTURES, NEW_PICTURES and
+  DRAWING_DIFFERENCES; the moon path test retired. A2 as one site-wide check (failing on main at /playbook, 375px).
+- 2026-12-05 04:01 UTC: S13 review round 1 (Opus 5.5, high, fresh session; review-s13/REVIEW.md): CHANGES NEEDED, 0 HIGH, 3 MEDIUM, 1 LOW,
+  1 PARKED. M1: at 200% text just above 832px the third phase ran past the figure (the 52rem media query does not follow
+  the page's text size): the three-in-a-row now follows the figure's own width (container query, 44.5rem, which switches
+  at 830px at the normal size); a 200% check from 320 to 1920px holds every line inside the figure and its column (seen
+  failing at 832px before the fix). M2: the CR-3 late-wording check's /playbook line asserted nothing: it reads /aschecked
+  only. M3: the site-wide A2 check measures each word by its screen transform, any drawing form. L1: a stale comment.
+  PARKED: h3 at min(1.5rem, 7vw) reads smaller than body text at 200% on phones (site-wide S5 rule).
+- 2026-12-05 04:09 UTC: S13 review round 2 (Opus 5.5, high; review-s13-r2/REVIEW.md): CHANGES NEEDED, 0 HIGH, 2 MEDIUM; round 1 all
+  closed. M1: the three-in-a-row starts at 831px, not 830px (the entry above is wrong by 1px): records, comment and check
+  say 831px and the check now tries 830 and 831. M2: the site-wide A2 check misses a word in a <tspan> with its own size
+  (the site has none): another way around the check round 1's M3 fix closed, so under build-loop 2.5 no further form is
+  added; put to the owner as S13-1 (an outcome check over every text node, which restarts the review at round 1, or the
+  gap accepted as a known limit).
+- 2026-12-05 14:46 UTC: owner: S13-1A, C6-1A; PV-1 to PV-4 to be evaluated by the owner in a separate session for a
+  solution that applies to every build (rows S13-1, C6-1, PV). S13-1A built on cr-6/s13-playbook-phases: the A2 measure
+  starts from every text node inside an <svg> that renders (any holder, page text in a foreignObject included), at the
+  holder's font size times the smaller of the screen transform's two scales, and reports how many pieces it measured
+  (54 to 56 a width; a run that measures none fails). A test drawing seen failing on the old measure (it missed all
+  three small pieces), passing on the new. S13's review restarts at round 1 (Opus 5.5, high).
+- 2026-12-05 14:53 UTC: PR #48 (follow-ups) merged by the owner (chrisz-glitch), merge 5faf620; #49 pointed at main, then
+  cr-6/follow-ups deleted on GitHub (14:54 UTC) and locally; main merged into cr-6/s13-playbook-phases (5125db5). Checks
+  changed by the merge recorded as FU-checks.
+- 2026-12-05 14:54 UTC: S13 review, round 1 again after S13-1A (Opus 5.5, high, fresh session; review-s13-1a/REVIEW.md):
+  CHANGES NEEDED, 0 HIGH, 1 MEDIUM. M1: the 16px checks allowed 15.95px, a bound in no record, and /aschecked's phone
+  drawing drew a label at 15.995px at 375px. Confirmed and wider than reported: all twelve area labels (the check's
+  two-decimal output showed them as 16). Fix: one bound, 16px less 0.001px, in the site-wide check and the S8 to S10
+  drawing checks (seen failing: S9 and the site-wide check at 375px in both schemes); the labels at 17.61px (16.004px at
+  375px), 0.01px over the mock-up, recorded in the stylesheet and REQUIREMENTS; the measure reports three decimals.
+- 2026-12-05 14:58 UTC: #48's deploy (run 47533058132) failed at GitHub Pages ("Deployment failed, try again later"; the
+  checks passed). A fresh run on main (47533539868, workflow_dispatch, 14:59 UTC) deployed 5faf620. Live: /tools names
+  the accounts by role and neither account name; its "Technical detail:" line links the three technical pages; /playbook
+  shows the skill text "as updated on 5 December 2026"; the sitemap dates /tools and /playbook 2026-12-05.
+- 2026-12-05 15:05 UTC: S13 review round 2 after S13-1A (Opus 5.5, high; review-s13-1a-r2/REVIEW.md): APPROVE, 0 HIGH,
+  0 MEDIUM, 0 LOW, 0 PARKED; round 1's M1 closed; nothing under 16px from 375px on any of the 15 pages at any width up to
+  1920px in either scheme (strict 16px). Its wording note taken: REQUIREMENTS now names the 0.01px over the mock-up.
