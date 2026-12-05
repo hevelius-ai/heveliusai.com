@@ -216,6 +216,7 @@ difference to you rather than choosing silently.
 | FU | Follow-ups: `/tools` names the accounts by role, CR5-6 fixed, the "Technical detail:" line, the last records in `docs/` (PR #48) | decisions FU, TL-1, P2, CL | D7 on `/tools`, TL-1A | CR5-6, the CR-4 copy list (531) |
 | SK | `/playbook`'s skill text in sync with the owner's skills (PR #50) | decision SK | none | CR5-8's hashes |
 | RR | The records follow the skills as updated on 5 Dec 2026: decision ids and homes, the records check, the design comparison, the approvals audit | decision RR | RR-1, RR-2, the design comparison | none |
+| DP | The deploy tries once more by itself after a GitHub Pages failure (PR on cr-6/deploy-retry) | decision DP | DP-1, the deploy job's shape | none |
 
 Rebuilt on 5 Dec 2026 from the decision rows (engineering-build-loop 2.1; row RR): S13, WT-fixes, FU and SK were
 built without a line here; every decision row names its home in this table.
@@ -805,3 +806,28 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   0 LOW; docs/cr-6-mockup/site/ equals the handover's mock-up; HS, RS and RR4 as decided. Its two notes taken:
   REQUIREMENTS RR-4 says that a listed element passes on its listed properties and that the 14 Windows-only entries
   are required on Windows only. CI on 2659e64: 930 passed.
+- 2026-12-05 17:39 UTC: PR #51 (RR) merged by the owner (chrisz-glitch), merge 8fb5a80; cr-6/records-rules deleted on
+  both sides. The push deploy (47549077490) failed at GitHub Pages ("Deployment failed, try again later", 17:43 UTC);
+  a fresh run on main (47549510369, workflow_dispatch) deployed 8fb5a80 at 17:47 UTC. #51 changed nothing in site/;
+  live: / and /playbook 200; /docs/cr-6-mockup/site/index.html and /mockup.js 404 (the mock-up is not published).
+  No pull request open. This is the third Pages failure (4 Dec at S7, 5 Dec at #48 and #51). On 4 Dec the owner chose
+  the manual retry ("D1 wait and retry", M43, 19:06 UTC) and the plan said a wait-and-retry step in the deploy would
+  follow only if it happened again; it happened again at #48 and I did not raise it then. Put to the owner now as DP.
+  (Written to the handover copy; it reaches docs/ with the next branch, copied from this copy to docs/, not back.)
+- 2026-12-05 17:50 UTC: owner: "A but do not use Fable anymore since it limit is almost done" (rows DP, NF); then "activate
+  away protocol" (keep-awake on). Row DR records the 4 Dec choice under its own id. On cr-6/deploy-retry: DP-1 written
+  first and seen failing ("two deploy steps"); the deploy job's deploy-pages step may fail, then waits 60s and deploys
+  the same upload once more (id deployment_retry), failing the job only if that fails too; the environment's address
+  comes from whichever try published. Sources read (actions/deploy-pages README and action.yml; issues #418, #454): no
+  built-in retry, and nothing says whether a second deployment of the same upload in one run is accepted: to prove on the
+  first real failure, with DR's fresh run as the fallback. The workflow parses as YAML (PyYAML); the deploy job does not
+  run on pull requests, so CI checks its shape (DP-1), not its behaviour.
+- 2026-12-05 17:59 UTC: DP review round 1 (Opus 5.5, high, fresh session; review-dp/REVIEW.md): CHANGES NEEDED, 2 HIGH,
+  1 MEDIUM; the retry itself behaves as rows DP and DR say. H1: the workflow comment and DP-1's header said "Deployment
+  failed, try again later" three times; on 4 Dec the failure was different (the upload not found yet, 0.4s after it
+  finished; the entry of 18:50 UTC that day): reworded in both and in REQUIREMENTS. H2: the environment address took the
+  first try's address first, and a first try that fails at "try again later" has already set one, so the 17:50 entry's
+  "comes from whichever try published" was untrue: the retry's address now comes first. M1: DP-1 now pins the wait at
+  exactly 60 seconds and holds that neither try names another package (each seen failing: a 600s wait, a retry with
+  artifact_name). CORRECTION to the 17:50 entry: read "the environment's address is the second try's when it ran, else
+  the first try's".
