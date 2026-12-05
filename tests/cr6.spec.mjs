@@ -1639,7 +1639,49 @@ const PHASES = [
   ["2 · While building", "Checked from outside", ["Programs check, not agents", "No one reviews own work", "One file holds the state"]],
   ["3 · Before release, and after", "Released on evidence", ["The person decides", "A first-time user tests it", "The rules get shorter"]],
 ];
+// Every piece of text inside a drawing on the page whose size on screen is under `min` px, as [first 24 characters, px]
+// (decision S13-1A). It starts from the text itself, not from a list of elements: every text node that renders inside
+// an <svg>, whatever holds it (text, tspan, textPath, a link, page text in a foreignObject), measured as the font size of
+// the element holding it times the smaller of the two scales (across, up) that the nearest drawing element's screen
+// transform applies, so any viewBox, fit, transform or squash counts. It also returns how many pieces it measured, so a
+// check that measured nothing cannot pass unseen.
+function smallDrawingWords(min) {
+  const out = [];
+  let measured = 0;
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const holder = n.parentElement;
+    if (!n.textContent.trim() || !holder || !holder.closest("svg")) continue;
+    const range = document.createRange(); range.selectNodeContents(n);
+    if (![...range.getClientRects()].some((r) => r.width && r.height)) continue;
+    let g = holder; while (!(g instanceof SVGGraphicsElement)) g = g.parentElement;
+    const m = g.getScreenCTM();
+    const px = parseFloat(getComputedStyle(holder).fontSize) * Math.min(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d));
+    measured++;
+    if (px < min) out.push([n.textContent.trim().slice(0, 24), +px.toFixed(2)]);
+  }
+  return { measured, small: out };
+}
 test.describe("S13: /playbook's three phases (owner's Option B)", () => {
+  // Decision S13-1A (owner, 5 Dec 2026): the A2 check proves the outcome, every piece of text in a drawing measured
+  // where it renders, whatever element holds it. Shown here on a drawing built for the test: a smaller nested piece, a
+  // page-text piece inside the drawing, and a drawing squashed in one direction are each caught; a large word is not.
+  test("decision S13-1A: the A2 measure catches small text in any element of a drawing, and only that", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/playbook");
+    const found = await page.evaluate((fn) => {
+      const NS = "http://www.w3.org/2000/svg";
+      const box = document.createElement("div");
+      box.innerHTML = `<svg xmlns="${NS}" viewBox="0 0 100 100" width="200" height="200"><text x="0" y="20" font-size="10">big<tspan font-size="4">tiny</tspan></text>`
+        + `<foreignObject x="0" y="40" width="100" height="40"><div xmlns="http://www.w3.org/1999/xhtml">fo-small</div></foreignObject></svg>`
+        + `<svg xmlns="${NS}" viewBox="0 0 100 100" width="200" height="50" preserveAspectRatio="none"><text x="0" y="50" font-size="10">squashed</text></svg>`;
+      box.querySelector("foreignObject div").style.fontSize = "5px";
+      document.querySelector("main").prepend(box);
+      return new Function(`return (${fn})(15.95)`)();
+    }, smallDrawingWords.toString());
+    expect(found.small.map(([word]) => word).sort()).toEqual(["fo-small", "squashed", "tiny"]);
+  });
+
   // Decision A2 (owner, 4 Dec 2026: every word in the site's drawings 16px or more; S8-1A: from 375px wide), proved for
   // the whole site at once rather than drawing by drawing: S8 to S10 each checked their own drawing, and /playbook's old
   // drawing (9.8 to 14.8px) was in no story, so nothing failed on it (the investigation of 5 Dec 2026).
@@ -1647,17 +1689,17 @@ test.describe("S13: /playbook's three phases (owner's Option B)", () => {
     test(`decision A2, site-wide: every word in every drawing on every page is 16px or more (${colorScheme}, ${width}px)`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       await page.setViewportSize({ width, height });
-      {
-        for (const path of ALL_PAGES) {
-          await page.goto(path);
-          // S13 review M3: every word in every drawing on the page, of any form: its size on screen is its font size
-          // times the scale its screen transform applies (any viewBox, fit or transform), not one form's width ratio.
-          const small = await page.evaluate(() => [...document.querySelectorAll("svg text")].filter((t) => t.getClientRects().length && t.textContent.trim())
-            .map((t) => { const m = t.getScreenCTM(); return [t.textContent.trim().slice(0, 24), +(parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b)).toFixed(2)]; })
-            .filter(([, px]) => px < 15.95));
-          expect(small, `${colorScheme} ${width} ${path}`).toEqual([]);
-        }
+      let measured = 0;
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        // Every piece of text in every drawing on the page (decision S13-1A; the measure is smallDrawingWords).
+        const r = await page.evaluate(smallDrawingWords, 15.95);
+        expect(r.small, `${colorScheme} ${width} ${path}`).toEqual([]);
+        measured += r.measured;
       }
+      // The check ran: the site's drawings hold words at every width, so a run that measured none is a broken check.
+      console.log(`A2 site-wide ${colorScheme} ${width}px: ${measured} pieces of text measured`);
+      expect(measured, `${colorScheme} ${width}: pieces of text measured`).toBeGreaterThan(0);
     });
   }
 

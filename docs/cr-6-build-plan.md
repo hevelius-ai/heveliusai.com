@@ -687,3 +687,9 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   (the site has none): another way around the check round 1's M3 fix closed, so under build-loop 2.5 no further form is
   added; put to the owner as S13-1 (an outcome check over every text node, which restarts the review at round 1, or the
   gap accepted as a known limit).
+- 2026-12-05 14:46 UTC: owner: S13-1A, C6-1A; PV-1 to PV-4 to be evaluated by the owner in a separate session for a
+  solution that applies to every build (rows S13-1, C6-1, PV). S13-1A built on cr-6/s13-playbook-phases: the A2 measure
+  starts from every text node inside an <svg> that renders (any holder, page text in a foreignObject included), at the
+  holder's font size times the smaller of the screen transform's two scales, and reports how many pieces it measured
+  (54 to 56 a width; a run that measures none fails). A test drawing seen failing on the old measure (it missed all
+  three small pieces), passing on the new. S13's review restarts at round 1 (Opus 5.5, high).
