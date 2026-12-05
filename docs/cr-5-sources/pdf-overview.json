@@ -1,5 +1,5 @@
 {
-  "source": "Hevelius_Playbook_Three_Skills.pdf (17 pages, skill text as updated on 3 December 2026), pages 1, 2, 3, 8 and 12, typed from the PDF's text. One change, the owner's 3a (3 Dec 2026): each Length line ends 'The whole text follows.' in place of 'The whole text follows this page.' Two since, for the build-loop skill's 5 Dec 2026 text: its Length line reads 'about 2,160 words' (the PDF says 2,000), and the date line reads 5 December 2026 (owner WF-1B).",
+  "source": "Hevelius_Playbook_Three_Skills.pdf (17 pages, skill text as updated on 3 December 2026), pages 1, 2, 3, 8 and 12, typed from the PDF's text. One change, the owner's 3a (3 Dec 2026): each Length line ends 'The whole text follows.' in place of 'The whole text follows this page.' Since then, for the skills' 5 Dec 2026 text (build loop updated at 01:38 and 15:02 UTC, playbook at 15:02 UTC): the Length lines read 'about 2,690 words' (playbook; the PDF says 2,640) and 'about 2,440 words' (build loop; the PDF says 2,000), and the date line reads 5 December 2026 (owner WF-1B).",
   "updated": "Skill text as updated on 5 December 2026.",
   "together": [
     { "lead": "Before and around the build.", "skill": "engineering-playbook", "rest": "sets what must be agreed first (\"done\", a budget, a hard stop), how decisions are made and recorded, and the safety limits." },
@@ -26,7 +26,7 @@
       "subtitle": "How the agent and the person work together: scope, decisions, records, safety.",
       "intro": "This skill is the working agreement between the person (the skill calls them \"the owner\") and the AI agent. It says what must be agreed before anything is built, how a decision is put to the person and then kept, what is written down and where, and what the agent is never allowed to do. It holds sections 1 and 3 of the playbook; part 2 holds sections 2 and 4, and the numbering is shared, so \"1.5\" or \"2.5\" means the same rule in either file.",
       "when": "At the start of every session that works with the owner on software built with Claude Code, together with the project's own skill.",
-      "length": "about 2,640 words. The whole text follows.",
+      "length": "about 2,690 words. The whole text follows.",
       "covers": [
         ["Build-or-prompt check:", "before any build, the agent asks once whether a skill, a prompt, a setting or an existing tool could meet \"done\" without writing code."],
         ["Scope guard and stopping rule:", "\"done\" in at most three testable lines, a budget and a hard stop; anything \"done\" does not need goes on a parking list; a report at 80% of the budget."],
@@ -44,7 +44,7 @@
       "subtitle": "How each piece of work is built: plan, locked tests, checks, review, pull request.",
       "intro": "This skill is the build procedure. It takes one story from an agreed design to a merged pull request and says, at each step, what proves the step is done. The proof comes from programs and from an independent reviewer, never from the agent that built the work. It holds sections 2 and 4 of the playbook.",
       "when": "With part 1 and the project's own skill, before any design, story, pull request, review or gate.",
-      "length": "about 2,160 words. The whole text follows.",
+      "length": "about 2,440 words. The whole text follows.",
       "covers": [
         ["Design first, for the current release only:", "checks by a program are preferred over rules that try to guard an agent; build on stable, documented interfaces; a premortem for every story."],
         ["A written plan, then locked tests:", "each criterion gets a test named after it, seen failing first; acceptance tests are locked and the builder never edits them; three attempts, then re-plan."],

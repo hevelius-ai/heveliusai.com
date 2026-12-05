@@ -709,3 +709,12 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-05 15:05 UTC: S13 review round 2 after S13-1A (Opus 5.5, high; review-s13-1a-r2/REVIEW.md): APPROVE, 0 HIGH,
   0 MEDIUM, 0 LOW, 0 PARKED; round 1's M1 closed; nothing under 16px from 375px on any of the 15 pages at any width up to
   1920px in either scheme (strict 16px). Its wording note taken: REQUIREMENTS now names the 0.01px over the mock-up.
+- 2026-12-05 15:18 UTC: PR #49 (S13) merged by the owner (chrisz-glitch), merge 2a5bdc2; cr-6/s13-playbook-phases deleted on
+  both sides; deploy run 47535435956 success. Live: /playbook's figure.phases with "You say what you want" and "You hold
+  the record" and no drawing text; the stylesheet's 44.5rem container query and /aschecked's 17.61px phone labels.
+  Checks changed by the merge recorded as S13-checks. No pull request open; known issues: none open.
+- 2026-12-05 15:21 UTC: owner: "reload the skills they update with findings from your report ... make sure both version
+  are in sync" (row SK). engineering-playbook (a3cd4187...) and engineering-build-loop (b261e2ea...), updated at 15:02 UTC
+  with the investigation's preventions, replace the copies in docs/cr-5-sources/ byte for byte on cr-6/skills-sync
+  (user-walkthrough-qa unchanged, 2c1823ac...). CR5-8 seen failing on the new hashes first. Generator run; Length lines
+  "about 2,690 words" (2,692 counted) and "about 2,440 words" (2,444 counted). Full local run: 926 passed.

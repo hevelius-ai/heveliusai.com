@@ -160,8 +160,8 @@ test("CR5-5: each Length figure is within 1% of its source file's word count", (
 // SKILL.md it was taken from, by the sha256 recorded in docs/cr-5-sources/README.md (the build-loop copy: the owner's
 // latest, 5 Dec 2026 01:38 UTC). A copy changed by even one byte fails here.
 const SKILL_SHA256 = {
-  "engineering-playbook": "5028928ebfde59b6534598cda00872a083244edb8898c899360a53355a2477f1",
-  "engineering-build-loop": "495a57e15d6ef628d37ad5567abb5084df7c5b1b838e4294bea2fa21a550acca",
+  "engineering-playbook": "a3cd418739607ec25a18c3e2e13260b600e042c4a2dde40852b2b3786b374959",
+  "engineering-build-loop": "b261e2ea919fcb5f4bc535c35f01dff4607cb75e99f02bd8c205d0021f05544d",
   "user-walkthrough-qa": "2c1823ac844ca970ba408b361d68bee63aad9fbc91213987da700950c8f0dbaf",
 };
 test("CR5-8: each skill copy is the recorded SKILL.md, byte for byte (sha256), and the sources' README names that hash", () => {
