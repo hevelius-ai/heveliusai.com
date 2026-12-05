@@ -581,3 +581,21 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-05 00:59 UTC: owner: S10-1B (the quickstart heading on /asrecorded is "Get it and write your first record"; copy entry and
   check, 530 entries) and S10-2B (the Time fact on /asrecorded-technical is "About 12 minutes on the first record"; AR_FACTS
   follows). Recorded in docs/cr-6-decisions.md.
+- 2026-12-05 01:08 UTC: PR #46 (S10) merged by the owner (chrisz-glitch), merge commit 20edc9c. Branch deleted on both
+  sides. Deploy run 47459391592: checks and deploy success at 01:13 UTC. Live checks (s10-live): all 34 pass:
+  /asrecorded-technical 200, title, eight sections in order, Time "About 12 minutes on the first record" (S10-2B), the
+  evidence figures without F2's line, its four links, share image, sitemap fourteen pages, three command blocks;
+  /asrecorded's quickstart heading (S10-1B) and commands with cd, type sentence, glossary, the two rows linking their
+  changes with the accounts by role (D7), item 5's rewording; three pills on all three AsRecorded pages; both rings one
+  drawing, smallest word 16.00 to 16.36px at 1440, 1024 and 375; page weight 210 to 216 KB; six outside links 200.
+  S10-checks recorded in review-1/DECISIONS.md (it reaches docs/ with the next branch). All ten stories are live.
+- 2026-12-05 01:45 UTC: release walkthrough (decision WT): Opus 5.5 01:20 to 01:35, BLOCKER FOUND (73 rows: 49 PASS, 2 FAIL,
+  3 UNCLEAR, 19 NOT VISIBLE; 1 MEDIUM); Fable 5.2 01:20 to 01:40, BLOCKER FOUND (74 rows: 46 PASS, 2 FAIL, 7 UNCLEAR,
+  19 NOT VISIBLE; 1 MEDIUM, 2 LOW, 2 PARKED). Reports in C:\Users\chris\walkthroughs\cr6-*\REPORT.md. Both MEDIUMs are
+  one finding (F1): the homepage is 3,922px at 1024 in dark, 1px over 3,921 (the dark scheme's border under the opening;
+  the height check measured light only, a check that listed one form instead of proving the outcome). Branch
+  cr-6/walkthrough-fixes: the height check now measures light and dark (seen failing on 3,922); the dark line drawn as
+  an inset shadow (no height); both schemes 3,921. LOW F2 (a README line for a visitor) and F3 (breadcrumb data named as
+  data in REQUIREMENTS.md) taken; the stale 3,916 in the S3 row points to the rows that replaced it. PARKED: a visible
+  breadcrumb trail. Owner, same session: /playbook shows the build-loop skill's latest text (updated 5 Dec 01:38 UTC,
+  sha256 495a57e1...): copied byte for byte into docs/cr-5-sources/, section regenerated; the other two skills unchanged.

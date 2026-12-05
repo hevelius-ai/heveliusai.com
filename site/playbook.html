@@ -470,7 +470,7 @@
 <summary><h3 class="skill-head"><span class="skill-eyebrow">Skill 2 of 3 · Part 2 of 2</span> <span class="skill-name">engineering-build-loop</span> <span class="skill-sub">How each piece of work is built: plan, locked tests, checks, review, pull request.</span></h3></summary>
 <div class="skill-body">
 <p>This skill is the build procedure. It takes one story from an agreed design to a merged pull request and says, at each step, what proves the step is done. The proof comes from programs and from an independent reviewer, never from the agent that built the work. It holds sections 2 and 4 of the playbook.</p>
-<div class="skill-note"><p><strong>When it is loaded:</strong> With part 1 and the project's own skill, before any design, story, pull request, review or gate.</p><p><strong>Length:</strong> about 2,000 words. The whole text follows.</p></div>
+<div class="skill-note"><p><strong>When it is loaded:</strong> With part 1 and the project's own skill, before any design, story, pull request, review or gate.</p><p><strong>Length:</strong> about 2,160 words. The whole text follows.</p></div>
 <h4>What it covers</h4>
 <ul class="skill-covers">
 <li><strong>Design first, for the current release only:</strong> checks by a program are preferred over rules that try to guard an agent; build on stable, documented interfaces; a premortem for every story.</li>
@@ -493,9 +493,11 @@
 <ul>
 <li><strong>Checks over guards:</strong> prefer a program that verifies the result at a checkpoint (CI, a gate, a test) over rules that try to stop an agent misbehaving while it works. An in-session guard is built only when the owner accepts its cost, and is never the only control.
 </li>
+<li><strong>Prove the outcome, not a list of forms:</strong> a check that must stop something that can happen in many ways proves the end state it promises (every locked test ran and passed; no file changed outside the folder), never a list of the ways found so far. Where only a list is possible, that is a stated known limit with a test row.
+</li>
 <li><strong>Stable ground only:</strong> build on documented, stable interfaces. Anything that depends on a vendor's undocumented behaviour is marked "to prove", has a fallback, and is never load-bearing alone.
 </li>
-<li><strong>Premortem, every story:</strong> before review, the design or plan names 3-5 ways the story could fail, one of them always "a check silently does not run" (every safety check writes a record that it ran, and the results step refuses without it), each ending in a test, a stated limit or an owner decision (else dropped); the PR counts how many review findings fell in the named areas.
+<li><strong>Premortem, every story:</strong> before review, the design or plan names 3-5 ways the story could fail, always including "a check silently does not run" (every safety check writes a record that it ran, and the results step refuses without it) and, where the story builds or changes a check, "a check lists forms instead of proving the outcome", each ending in a test, a stated limit or an owner decision (else dropped); the PR counts how many review findings fell in the named areas.
 </li></ul>
 </li>
 <li><strong>A written plan before code, then locked tests first, seen failing.</strong> Each task: its files, its criteria, its tests first; change only the planned files. Each criterion is proven by a test named after it, seen failing first, the failure recorded. Acceptance tests are agreed before code and then locked: the builder never edits them, and changing one is an owner decision recorded in the PR; a hook or CI check named in the project's skill proves the locked files are unchanged (section 3).
@@ -517,7 +519,9 @@
 </li>
 <li><strong>Round 1 reviews the whole story; later rounds</strong> the new commits, the call sites and tests they affect, and whether each earlier finding is closed; the final APPROVE is on the whole branch against main (a new finding then only if HIGH). <strong>At most three full rounds,</strong> for a review and for any other checking loop I run (checker agents, mutation runs, re-checks); a re-check that only confirms a fix is not a round. If round 3 still blocks, the build stops and the owner gets one page (the findings, each fix's cost, my lean); it never merges without the owner.
 </li>
-<li><strong>Security code:</strong> at plan time agree the safety net that catches what the first line misses. After that, a finding counts only when it is a real hole the safety net misses, through a form an agent could plausibly use; everything else is a stated known limit with a test row.
+<li><strong>A new form of the same gap, then change the approach:</strong> when triage finds that a blocking finding is another way around a check that the previous round's fix was meant to close, no further form is added. The owner gets one block: replace the list with an outcome check (2.1; a design change, so the owner's yes, and its review starts again at round 1), or accept the gap as a known limit with a test row.
+</li>
+<li><strong>Security code:</strong> at plan time agree the safety net that catches what the first line misses, as an outcome check where one is possible (2.1). After that, a finding counts only when it is a real hole the safety net misses, through a form an agent could plausibly use; everything else is a stated known limit with a test row.
 </li>
 <li><strong>Triage before a fix round</strong> (read-only): each blocking finding is "confirmed", "not reproducible" (with the exact lines) or "cannot tell" (= confirmed). Triage never drops a HIGH by itself (the main session proves it, by running it when it is about a tool's behaviour) and never lowers a grade without that evidence; a "not reproducible" goes back to the reviewer's next round and into the PR.
 </li>

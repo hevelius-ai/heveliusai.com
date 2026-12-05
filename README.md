@@ -1,5 +1,8 @@
 # heveliusai.com
 
+Live at https://heveliusai.com. The build that is live shows in each page's stylesheet address: `styles.css?v=` and
+the first eight characters of the commit on `main`.
+
 The public website of Hevelius AI Group LLC: fourteen static pages, plain HTML and CSS, no framework,
 and no build step a visitor depends on. The requirements are locked in the Notion page
 "Hevelius website: proposal and requirements"; [`REQUIREMENTS.md`](REQUIREMENTS.md) maps each story to its check.

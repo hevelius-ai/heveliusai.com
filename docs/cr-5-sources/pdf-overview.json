@@ -44,7 +44,7 @@
       "subtitle": "How each piece of work is built: plan, locked tests, checks, review, pull request.",
       "intro": "This skill is the build procedure. It takes one story from an agreed design to a merged pull request and says, at each step, what proves the step is done. The proof comes from programs and from an independent reviewer, never from the agent that built the work. It holds sections 2 and 4 of the playbook.",
       "when": "With part 1 and the project's own skill, before any design, story, pull request, review or gate.",
-      "length": "about 2,000 words. The whole text follows.",
+      "length": "about 2,160 words. The whole text follows.",
       "covers": [
         ["Design first, for the current release only:", "checks by a program are preferred over rules that try to guard an agent; build on stable, documented interfaces; a premortem for every story."],
         ["A written plan, then locked tests:", "each criterion gets a test named after it, seen failing first; acceptance tests are locked and the builder never edits them; three attempts, then re-plan."],

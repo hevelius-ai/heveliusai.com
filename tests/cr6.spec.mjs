@@ -213,10 +213,12 @@ test.describe("CR6-1 and CR6-2: the homepage opening", () => {
     expect(light.width).toBe(light.vw);
     expect(light.h1).toBe("rgb(242, 244, 247)");
     await page.emulateMedia({ colorScheme: "dark" });
-    const dark = await page.locator(".hero").evaluate((h) => { const c = getComputedStyle(h); return { bg: c.backgroundColor, body: getComputedStyle(document.body).backgroundColor, line: `${c.borderBottomWidth} ${c.borderBottomStyle} ${c.borderBottomColor}` }; });
+    const dark = await page.locator(".hero").evaluate((h) => { const c = getComputedStyle(h); return { bg: c.backgroundColor, body: getComputedStyle(document.body).backgroundColor, border: c.borderBottomWidth, line: c.boxShadow }; });
     expect(dark.bg).toBe(NAVY);
     expect(dark.body).toBe(NAVY);
-    expect(dark.line).toBe("1px solid rgb(42, 64, 98)");
+    // Release walkthrough F1: the line is drawn inside the band (no border), so it adds no height.
+    expect(dark.border).toBe("0px");
+    expect(dark.line).toBe("rgb(42, 64, 98) 0px -1px 0px 0px inset");
   });
 
   test("on the navy band: a white primary button with navy words, a quiet button outlined in light grey, and a yellow focus ring", async ({ page }) => {
@@ -482,12 +484,19 @@ test.describe("CR6-4: the homepage order", () => {
 
   // CR-6 S6 (owner's decision in the S6 pull request): 3,921px, the approved mock-up's own height with the footer's row
   // of links (C10); decision A1 accepted 3,916px, measured before that row.
-  test("the homepage is at most 3,921px tall at 1024px wide (decision A1 and the S6 pull request; it was 5,272px)", async ({ page }) => {
+  // Release walkthrough F1 (both walkers): the limit holds in every colour scheme the page has, not only in light; the
+  // dark scheme's line under the opening once made the page 3,922px. The outcome is proved for each scheme.
+  test("the homepage is at most 3,921px tall at 1024px wide, in light and in dark (decision A1 and the S6 pull request; it was 5,272px)", async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 768 });
-    await page.goto("/");
-    const h = await page.evaluate(() => document.documentElement.scrollHeight);
-    console.log(`homepage height at 1024px: ${h}px`);
-    expect(h).toBeLessThanOrEqual(3921);
+    const heights = {};
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto("/");
+      heights[colorScheme] = await page.evaluate(() => document.documentElement.scrollHeight);
+    }
+    console.log(`homepage height at 1024px: ${JSON.stringify(heights)}`);
+    expect(heights).toEqual({ light: expect.any(Number), dark: expect.any(Number) });
+    expect(Math.max(heights.light, heights.dark)).toBeLessThanOrEqual(3921);
   });
 
   // Review S3-4: the old cards' discs and the ring's prompt pills went with them.
