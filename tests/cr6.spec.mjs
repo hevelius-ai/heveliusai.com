@@ -1088,6 +1088,10 @@ test.describe("S7: commands and the family pills (spec 6.1)", () => {
   // CR-6 S10: S7's two-pill form of CR6-7 is retired; each family's three pills are checked in S8, S9 and S10.
 });
 
+// Decision A2 with S8-1A: every word in a drawing is 16px or more on screen from 375px wide. Only a rounding allowance
+// (0.001px) is taken off, so a word at 15.995px fails (S13 review, round 1 after S13-1A, M1: 15.95 let it through).
+const A2_MIN = 16 - 1e-3;
+
 // ---------------------------------------------------------------- S8: AsBuild's overview and /asbuild-technical (spec 6.2 T-AB; checks CR6-7, CR6-8, CR6-10; decisions A2, F1, Facts)
 const AB_FACTS = [["What it is", "A Claude Code plugin and two GitHub Actions workflows"], ["Calls an AI model", "No"],
   ["Runs", "On GitHub Actions, on every push to a pull request"], ["Posts", "One check named \"AsBuild\" and one receipt on the pull request"],
@@ -1233,10 +1237,10 @@ test.describe("S8: /asbuild, the overview (spec 6.2 T-AB items 1 to 7; decision 
     for (const width of [1440, 1024, 768, 390, 375]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/asbuild");
-      const small = await page.locator("#how .diagram-orbit svg").evaluateAll((svgs) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
+      const small = await page.locator("#how .diagram-orbit svg").evaluateAll((svgs, min) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
         const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < 15.95);
-      }));
+        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < min);
+      }), A2_MIN);
       expect(small, `${width}`).toEqual([]);
     }
   });
@@ -1387,10 +1391,10 @@ test.describe("S9: /aschecked, the overview (spec 6.3 items 1 to 6; decision A2)
     for (const width of [1440, 1024, 768, 390, 375]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/aschecked");
-      const small = await page.locator("#how figure.diagram-read svg").evaluateAll((svgs) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
+      const small = await page.locator("#how figure.diagram-read svg").evaluateAll((svgs, min) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
         const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < 15.95);
-      }));
+        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < min);
+      }), A2_MIN);
       expect(small, `${width}`).toEqual([]);
     }
   });
@@ -1556,10 +1560,10 @@ test.describe("S10: /asrecorded, the overview (spec 6.4 items 1 to 6; decisions 
     for (const width of [1440, 1024, 768, 390, 375]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/asrecorded");
-      const small = await page.locator("#how .diagram-orbit svg").evaluateAll((svgs) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
+      const small = await page.locator("#how .diagram-orbit svg").evaluateAll((svgs, min) => svgs.filter((s) => s.getClientRects().length).flatMap((svg) => {
         const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < 15.95);
-      }));
+        return [...svg.querySelectorAll("text")].map((t) => [t.textContent.trim(), parseFloat(getComputedStyle(t).fontSize) * scale]).filter(([, px]) => px < min);
+      }), A2_MIN);
       expect(small, `${width}`).toEqual([]);
     }
   });
@@ -1658,7 +1662,7 @@ function smallDrawingWords(min) {
     const m = g.getScreenCTM();
     const px = parseFloat(getComputedStyle(holder).fontSize) * Math.min(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d));
     measured++;
-    if (px < min) out.push([n.textContent.trim().slice(0, 24), +px.toFixed(2)]);
+    if (px < min) out.push([n.textContent.trim().slice(0, 24), +px.toFixed(3)]);
   }
   return { measured, small: out };
 }
@@ -1669,7 +1673,7 @@ test.describe("S13: /playbook's three phases (owner's Option B)", () => {
   test("decision S13-1A: the A2 measure catches small text in any element of a drawing, and only that", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/playbook");
-    const found = await page.evaluate((fn) => {
+    const found = await page.evaluate(([fn, min]) => {
       const NS = "http://www.w3.org/2000/svg";
       const box = document.createElement("div");
       box.innerHTML = `<svg xmlns="${NS}" viewBox="0 0 100 100" width="200" height="200"><text x="0" y="20" font-size="10">big<tspan font-size="4">tiny</tspan></text>`
@@ -1677,8 +1681,8 @@ test.describe("S13: /playbook's three phases (owner's Option B)", () => {
         + `<svg xmlns="${NS}" viewBox="0 0 100 100" width="200" height="50" preserveAspectRatio="none"><text x="0" y="50" font-size="10">squashed</text></svg>`;
       box.querySelector("foreignObject div").style.fontSize = "5px";
       document.querySelector("main").prepend(box);
-      return new Function(`return (${fn})(15.95)`)();
-    }, smallDrawingWords.toString());
+      return new Function(`return (${fn})(${min})`)();
+    }, [smallDrawingWords.toString(), A2_MIN]);
     expect(found.small.map(([word]) => word).sort()).toEqual(["fo-small", "squashed", "tiny"]);
   });
 
@@ -1693,7 +1697,7 @@ test.describe("S13: /playbook's three phases (owner's Option B)", () => {
       for (const path of ALL_PAGES) {
         await page.goto(path);
         // Every piece of text in every drawing on the page (decision S13-1A; the measure is smallDrawingWords).
-        const r = await page.evaluate(smallDrawingWords, 15.95);
+        const r = await page.evaluate(smallDrawingWords, A2_MIN);
         expect(r.small, `${colorScheme} ${width} ${path}`).toEqual([]);
         measured += r.measured;
       }

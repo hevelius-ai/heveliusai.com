@@ -897,7 +897,9 @@ pre.report { background: var(--surface); border: 1px solid var(--rule); border-r
 .diagram-read.ac-areas .diagram-wide .dg-li { font-size: 23px; }
 .diagram-read.ac-areas .diagram-wide .dg-ph { font-size: 23px; }
 .diagram-read.ac-areas .diagram-wide .dg-mid { font-size: 26px; }
-.diagram-read.ac-areas .diagram-tall .dg-li { font-size: 17.6px; }
+/* 17.61px, not the mock-up's 17.6px: at 375px the phone drawing is 309px wide and 17.6px drew the twelve labels at
+   15.995px; 17.61px draws them at 16.004px (decision A2 with S8-1A; S13 review M1, 5 Dec 2026). */
+.diagram-read.ac-areas .diagram-tall .dg-li { font-size: 17.61px; }
 .diagram-read.ac-areas .diagram-tall .dg-ph { font-size: 19px; }
 .diagram-read.ac-areas .diagram-tall .dg-mid { font-size: 18.6px; }
 

@@ -693,3 +693,12 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   holder's font size times the smaller of the screen transform's two scales, and reports how many pieces it measured
   (54 to 56 a width; a run that measures none fails). A test drawing seen failing on the old measure (it missed all
   three small pieces), passing on the new. S13's review restarts at round 1 (Opus 5.5, high).
+- 2026-12-05 14:53 UTC: PR #48 (follow-ups) merged by the owner (chrisz-glitch), merge 5faf620; #49 pointed at main, then
+  cr-6/follow-ups deleted on GitHub (14:54 UTC) and locally; main merged into cr-6/s13-playbook-phases (5125db5). Checks
+  changed by the merge recorded as FU-checks.
+- 2026-12-05 14:54 UTC: S13 review, round 1 again after S13-1A (Opus 5.5, high, fresh session; review-s13-1a/REVIEW.md):
+  CHANGES NEEDED, 0 HIGH, 1 MEDIUM. M1: the 16px checks allowed 15.95px, a bound in no record, and /aschecked's phone
+  drawing drew a label at 15.995px at 375px. Confirmed and wider than reported: all twelve area labels (the check's
+  two-decimal output showed them as 16). Fix: one bound, 16px less 0.001px, in the site-wide check and the S8 to S10
+  drawing checks (seen failing: S9 and the site-wide check at 375px in both schemes); the labels at 17.61px (16.004px at
+  375px), 0.01px over the mock-up, recorded in the stylesheet and REQUIREMENTS; the measure reports three decimals.
