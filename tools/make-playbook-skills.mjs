@@ -1,5 +1,6 @@
 // CR-5: writes the /playbook section "How they work together" (the PDF's page 2 and its three skill dropdowns) from
-// docs/cr-5-sources/: the three skills' SKILL.md files, byte for byte as synced on 3 Dec 2026, and pdf-overview.json,
+// docs/cr-5-sources/: the three skills' SKILL.md files, byte for byte as recorded in its README (synced on 3 Dec 2026, the build-loop
+// skill replaced on 5 Dec 2026), and pdf-overview.json,
 // the PDF's overview text. The section goes between the two cr-5 marker lines of the page. Usage:
 //   node tools/make-playbook-skills.mjs [page.html]      (default site/playbook.html)
 // The Markdown reader covers only what the three files use: one front matter block, # and ## headings, paragraphs,

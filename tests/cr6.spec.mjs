@@ -212,13 +212,17 @@ test.describe("CR6-1 and CR6-2: the homepage opening", () => {
     expect(light.left).toBe(0);
     expect(light.width).toBe(light.vw);
     expect(light.h1).toBe("rgb(242, 244, 247)");
+    const nextTop = () => page.locator(".hero + *").evaluate((n) => n.getBoundingClientRect().top);
+    const lightNext = await nextTop();
     await page.emulateMedia({ colorScheme: "dark" });
-    const dark = await page.locator(".hero").evaluate((h) => { const c = getComputedStyle(h); return { bg: c.backgroundColor, body: getComputedStyle(document.body).backgroundColor, border: c.borderBottomWidth, line: c.boxShadow }; });
+    const dark = await page.locator(".hero").evaluate((h) => { const c = getComputedStyle(h); return { bg: c.backgroundColor, body: getComputedStyle(document.body).backgroundColor, line: `${c.borderBottomWidth} ${c.borderBottomStyle} ${c.borderBottomColor}`, onTop: h.contains(document.elementFromPoint(720, h.getBoundingClientRect().bottom - 0.5)) }; });
     expect(dark.bg).toBe(NAVY);
     expect(dark.body).toBe(NAVY);
-    // Release walkthrough F1: the line is drawn inside the band (no border), so it adds no height.
-    expect(dark.border).toBe("0px");
-    expect(dark.line).toBe("rgb(42, 64, 98) 0px -1px 0px 0px inset");
+    expect(dark.line).toBe("1px solid rgb(42, 64, 98)");
+    // Release walkthrough F1 and its review (M1): the line is a border (no shadow, C6); the next section starts under it
+    // by 1px, so it starts where it does in light, and the line is drawn above that section, not covered by it.
+    expect(await nextTop()).toBe(lightNext);
+    expect(dark.onTop).toBe(true);
   });
 
   test("on the navy band: a white primary button with navy words, a quiet button outlined in light grey, and a yellow focus ring", async ({ page }) => {
@@ -730,13 +734,17 @@ test.describe("S5: section rhythm (C6)", () => {
     }
   });
 
-  test("C6: no gradients and no shadows on any section or its content", async ({ page }) => {
-    for (const path of ALL_PAGES) {
-      await page.goto(path);
-      const bad = await page.locator("main > section, main > section > .wrap, main > section > .wrap > *").evaluateAll((els) => els
-        .map((e) => { const c = getComputedStyle(e); return [e.className || e.tagName, c.backgroundImage, c.boxShadow]; })
-        .filter(([, bi, bs]) => bi.includes("gradient") || bs !== "none"));
-      expect(bad, path).toEqual([]);
+  // Review of the walkthrough fixes, M1: the promise covers every ground in main, the opening too, in both colour schemes.
+  test("C6: no gradients and no shadows on any section, the opening, or their content, in light and in dark", async ({ page }) => {
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      for (const path of ALL_PAGES) {
+        await page.goto(path);
+        const bad = await page.locator("main > section, main > section > .wrap, main > section > .wrap > *, main > .hero, main > .hero > .wrap, main > .hero > .wrap > *").evaluateAll((els) => els
+          .map((e) => { const c = getComputedStyle(e); return [e.className || e.tagName, c.backgroundImage, c.boxShadow]; })
+          .filter(([, bi, bs]) => bi.includes("gradient") || bs !== "none"));
+        expect(bad, `${colorScheme} ${path}`).toEqual([]);
+      }
     }
   });
 });

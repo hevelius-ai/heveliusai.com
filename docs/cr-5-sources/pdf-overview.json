@@ -1,6 +1,6 @@
 {
   "source": "Hevelius_Playbook_Three_Skills.pdf (17 pages, skill text as updated on 3 December 2026), pages 1, 2, 3, 8 and 12, typed from the PDF's text. One change, the owner's 3a (3 Dec 2026): each Length line ends 'The whole text follows.' in place of 'The whole text follows this page.'",
-  "updated": "Skill text as updated on 3 December 2026.",
+  "updated": "Skill text as updated on 5 December 2026.",
   "together": [
     { "lead": "Before and around the build.", "skill": "engineering-playbook", "rest": "sets what must be agreed first (\"done\", a budget, a hard stop), how decisions are made and recorded, and the safety limits." },
     { "lead": "During the build.", "skill": "engineering-build-loop", "rest": "takes each story from design to a merged pull request: a plan, locked tests seen failing, checks run by a program, an independent review, and a merge made by the person." },
