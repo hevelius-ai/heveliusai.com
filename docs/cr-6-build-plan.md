@@ -801,3 +801,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   to 3px in /asrecorded's record table, one row height in /aschecked-technical) do not cross the 1px tolerance with
   Linux's text layout. Those 14 entries are marked "only": "win32": still required on Windows, not on Linux. Every
   other entry is required on both.
+- 2026-12-05 17:31 UTC: RR re-check after round 3 (Opus 5.5, high; review-rr-r4/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM,
+  0 LOW; docs/cr-6-mockup/site/ equals the handover's mock-up; HS, RS and RR4 as decided. Its two notes taken:
+  REQUIREMENTS RR-4 says that a listed element passes on its listed properties and that the 14 Windows-only entries
+  are required on Windows only. CI on 2659e64: 930 passed.
