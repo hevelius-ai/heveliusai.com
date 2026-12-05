@@ -652,3 +652,13 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   1 MEDIUM; round 1's M1, M2, L1 closed. M3: the TL-1A check proved the line before the README line but not after the
   table: it now holds the section's whole order (heading, table, the line, the README line), seen failing with the line
   moved above the table.
+- 2026-12-05 03:29 UTC: follow-ups re-check of M3 (Opus 5.5, high, fresh session; review-fu-r2c/REVIEW.md): APPROVE.
+- 2026-12-05 03:29 UTC: FOUND (owner asked): /playbook's "three phases" graphic, Option B, approved with the final design on 4 Dec
+  (entry above, "owner: playbook option B"), was never built: the live page still shows the moons with the two "You"
+  circles, and its words are under 16px (9.8 to 14.8px; decision A2 asks 16px). Root cause: the story table (section 5)
+  was made from the spec's change list; the graphic came from the mock-up review, not the spec, and was never added as a
+  story or a requirement row. Contributing: each story's review compared only its own pages with the mock-up; no step
+  compared the whole built site with the whole mock-up before the release; the walkthrough checks requirement rows, and
+  none named it; the old drawing's checks (CR3-9 and others) kept it green. A text-and-drawing comparison of every
+  mock-up page with the built site found this the only approved change not built (every other difference is a later owner
+  decision). Prevention proposed to the owner: that comparison as a release gate. First occurrence.
