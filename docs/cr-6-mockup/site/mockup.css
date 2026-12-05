@@ -1,0 +1,14 @@
+/* Mock-up only, not part of the design: the switch panel for the choices still open (D1, D6, the phone header). */
+.mk-panel { position: fixed; right: 8px; bottom: 8px; z-index: 50; background: #FFD479; color: #0B1F3A; font: 600 13px/1.3 system-ui, sans-serif; border-radius: 6px; padding: 6px 8px; box-shadow: 0 2px 8px rgba(0,0,0,.3); display: grid; gap: 4px; max-width: 15rem; }
+.mk-panel button { font: inherit; font-weight: 500; background: #fff; color: #0B1F3A; border: 1px solid #0B1F3A; border-radius: 4px; padding: 2px 6px; cursor: pointer; text-align: left; }
+.mk-panel .mk-x { justify-self: end; border: 0; background: transparent; padding: 0 2px; }
+html.mk-hide-panel .mk-panel { display: none; }
+/* Mock-up only: a sentence that waits for the decision of the owner (hover for why). */
+mark.mk-check { background: #FFD479; color: #0B1F3A; padding: 0 0.15em; }
+/* A2 option (mock-up): the diagrams may use the full width of their column. */
+html.mk-a2 .diagram-orbit svg, html.mk-a2 .diagram-record .diagram-wide svg { max-width: none; }
+html.mk-a2-col main .diagram .diagram-wide { display: none !important; }
+html.mk-a2-col main .diagram .diagram-tall { display: block !important; margin-inline: auto; }
+/* ?hc=link: Contact as a plain header link (the alternative to the button). */
+html.mk-hc-link .site-nav .nav-cta .btn { background: transparent; border: 0; padding: 0; border-radius: 0; color: var(--fg); font-weight: 500; line-height: 1.6; letter-spacing: 0.02em; min-height: var(--tap); }
+html.mk-hc-link .site-nav .nav-cta .btn:hover { color: var(--link); text-decoration: underline; }

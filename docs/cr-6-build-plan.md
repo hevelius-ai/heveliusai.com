@@ -783,3 +783,12 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   headings meet C6, and logged it as built from the mock-up: row HS corrected. 59 look differences, each with its row.
   QUALITY RISK: RR-4 fails in CI (1,020 differences): the looks snapshot was taken on Windows, CI draws text on Linux;
   decision RR4 is with the owner (the mock-up in the repository, or the check run on this PC only).
+- 2026-12-05 16:36 UTC: RR review round 3 (Opus 5.5, high; review-rr-r3/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM, 0 LOW.
+  CI on a53aecc: 929 passed, RR-4 failed (row RR4, open). PR #51 stays a draft until RR4, HS and RS are answered.
+  (Written to the handover copy first; it reaches docs/ with #51's next commit.)
+- 2026-12-05 17:05 UTC: owner: "HS-A, RS-A, RR4-A". Rows HS and RS decided (not building: the 1rem and the 832px ring
+  stay); RR4: before publishing, the mock-up's content not already on the live site was read (older page text, the
+  preview script and stylesheet, comments; its /tools receipt names the two accounts, as PR #48 and the history do),
+  then its site folder copied unchanged into docs/cr-6-mockup/site/ (1.5 MB; the deploy publishes site/ only). RR-3 and
+  RR-4 now serve it beside the build and read both in the same browser; the Windows snapshots (docs/cr-6-design-text.json,
+  docs/cr-6-design-looks.json) and tools/make-design-text.mjs are removed.

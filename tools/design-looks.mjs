@@ -1,7 +1,7 @@
 // The looks half of the comparison between the approved mock-up and the build (engineering-build-loop 2.10; row RR):
-// every displayed element on a page, with its size, place across, font, colours and, for a drawing, its markup. Shared
-// by tools/make-design-text.mjs (the mock-up) and tests/cr6-records.spec.mjs RR-4 (the build), read the same way on
-// both, at each of LOOK_WIDTHS in light with every "more" section opened.
+// every displayed element on a page, with its size, place across, font, colours and, for a drawing, its markup. Read by
+// tests/cr6-records.spec.mjs RR-4 from the mock-up (docs/cr-6-mockup/site/) and the build in the same browser, the same way
+// on both, at each of LOOK_WIDTHS in light with every "more" section opened.
 //
 // pageLooks runs in the page. compareLooks pairs the two pages' elements by their path, tag, class and first words
 // (their longest common sequence) and reports, for each pair, the properties that differ. A box that differs only in

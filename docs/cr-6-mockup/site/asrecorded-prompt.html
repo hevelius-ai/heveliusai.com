@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AsRecorded with the gap prompt | Hevelius AI Group</title>
+<meta name="description" content="How to use AsRecorded with the gap prompt for what a record cannot show: who does what, the prompts as tested, how to run them read-only, and what our tests found.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F6F8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1F3A">
+<link rel="canonical" href="https://heveliusai.com/asrecorded-prompt">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hevelius AI Group">
+<meta property="og:url" content="https://heveliusai.com/asrecorded-prompt">
+<meta property="og:title" content="AsRecorded with the gap prompt">
+<meta property="og:description" content="How to use AsRecorded with the gap prompt for what a record cannot show: who does what, the prompts as tested, how to run them read-only, and what our tests found.">
+<meta property="og:image" content="https://heveliusai.com/img/share-asrecorded.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Hevelius mark beside the word AsRecorded.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mockup.css">
+<script src="site.js" defer></script>
+<script src="mockup.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://heveliusai.com/#organization",
+      "name": "Hevelius AI Group",
+      "url": "https://heveliusai.com/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://heveliusai.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://heveliusai.com/tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AsRecorded",
+          "item": "https://heveliusai.com/asrecorded"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "AsRecorded's gap prompt: for what the record cannot show",
+          "item": "https://heveliusai.com/asrecorded-prompt"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Hevelius AI Group, home page"><svg width="900" height="240" viewBox="0 0 900 240" aria-hidden="true" focusable="false"><g transform="scale(0.3333333333333333)"><circle cx="360" cy="360" r="338" fill="none" stroke="currentColor" stroke-width="24"/><path d="M294.7,61.1A306,306 0 1 1 294.7,658.9A446.5,446.5 0 0 0 395,472.9L395,493L473,493L473,227L395,227L395,247.1A446.5,446.5 0 0 0 294.7,61.1Z" class="moon"/><path d="M252,242H300V337.0H410V242H458V478H410V383.0H300V478H252Z" fill="currentColor"/></g><path fill="currentColor" fill-rule="evenodd" transform="translate(292,70) scale(0.69)" d="M691.3,1.3 L691.3,60.7 L692.3,63.0 L692.3,65.7 L693.3,67.3 L693.3,69.0 L697.3,77.0 L699.3,79.7 L704.3,84.3 L708.7,87.0 L712.3,88.3 L712.7,89.0 L715.0,89.3 L717.3,90.3 L726.3,91.3 L732.0,91.0 L733.3,90.3 L736.3,90.3 L737.3,89.7 L739.3,89.3 L745.7,86.3 L751.0,82.3 L753.3,80.0 L757.3,73.7 L759.3,69.0 L759.3,67.7 L760.3,65.3 L760.3,62.7 L761.3,59.3 L761.3,1.3 L750.3,1.3 L750.3,60.0 L749.7,61.3 L749.3,65.0 L746.3,71.0 L741.7,76.3 L737.3,79.3 L730.7,81.3 L722.7,81.3 L721.3,80.7 L719.3,80.7 L713.7,78.3 L708.3,74.0 L704.3,68.0 L704.3,67.0 L703.3,65.3 L702.3,59.7 L702.3,1.3ZM616.3,1.3 L616.3,89.3 L627.7,89.3 L627.7,1.3ZM504.3,1.3 L504.3,89.3 L560.3,89.3 L560.3,80.0 L560.0,79.7 L516.7,79.7 L515.3,78.7 L515.3,1.3ZM384.3,1.3 L384.3,89.3 L443.0,89.3 L443.0,79.7 L396.7,79.7 L395.3,78.7 L395.3,51.0 L396.7,49.3 L437.3,49.3 L437.3,40.0 L437.0,39.7 L396.3,39.7 L395.3,38.7 L395.3,12.0 L396.3,10.7 L397.3,10.3 L443.0,10.3 L443.3,1.7 L443.0,1.3ZM246.0,1.3 L247.3,4.3 L247.7,6.3 L249.3,9.7 L249.3,10.7 L251.0,13.7 L252.3,18.0 L254.3,22.0 L254.3,23.0 L256.3,26.7 L256.3,27.7 L258.3,31.7 L258.3,33.0 L260.3,36.3 L260.3,37.3 L262.3,41.3 L262.3,42.3 L265.3,49.3 L265.3,50.3 L266.3,51.7 L266.3,53.0 L268.3,56.7 L268.3,57.7 L270.3,61.7 L271.3,65.3 L272.3,66.7 L272.3,67.7 L274.7,72.3 L275.3,75.0 L276.3,76.3 L276.3,77.3 L278.3,81.3 L278.3,82.7 L279.3,84.0 L279.3,85.0 L281.3,88.3 L281.3,89.3 L293.0,89.3 L293.0,88.3 L294.3,86.0 L295.3,82.3 L296.3,81.3 L296.3,80.3 L297.3,78.7 L297.3,77.3 L298.3,76.0 L298.3,75.0 L301.3,68.7 L301.3,67.7 L302.3,66.3 L302.3,65.3 L309.3,49.3 L309.3,48.3 L311.3,44.7 L311.3,43.7 L315.3,35.0 L316.0,32.3 L317.0,31.0 L318.0,27.7 L319.3,25.3 L319.3,24.3 L320.3,23.0 L323.7,14.3 L325.0,12.0 L325.3,10.3 L327.3,6.7 L329.0,1.3 L317.3,1.3 L305.7,29.0 L305.3,31.0 L304.3,32.3 L303.3,36.0 L302.3,37.3 L302.3,38.7 L301.3,40.0 L300.3,43.7 L299.3,45.0 L299.3,46.0 L297.3,50.0 L297.3,51.0 L296.3,52.3 L295.3,56.0 L294.3,57.0 L294.3,58.3 L293.3,59.7 L293.3,61.0 L292.3,62.3 L292.3,63.7 L291.3,65.0 L291.3,66.0 L289.3,71.3 L288.3,72.7 L288.3,74.0 L287.3,75.0 L286.0,74.3 L285.3,71.3 L284.3,70.0 L284.3,68.7 L283.3,67.3 L283.3,66.0 L282.3,64.7 L281.3,60.7 L279.3,56.3 L279.3,55.0 L278.3,53.7 L278.3,52.3 L277.3,51.3 L277.3,50.0 L275.3,46.0 L275.3,44.7 L273.3,41.0 L273.3,39.3 L272.3,38.0 L271.3,34.3 L269.3,30.3 L269.3,29.0 L267.3,25.3 L267.3,24.0 L265.3,20.0 L265.3,18.7 L264.3,17.3 L264.0,15.3 L262.3,12.0 L262.3,10.7 L261.3,9.3 L258.3,1.3ZM0.3,1.3 L0.3,89.3 L11.3,89.3 L11.3,50.3 L12.3,49.3 L51.0,49.3 L51.3,49.0 L55.7,49.0 L56.0,49.3 L58.7,49.0 L60.0,49.3 L61.0,50.3 L61.0,89.3 L71.7,89.3 L71.7,81.7 L72.0,81.3 L72.0,1.3 L61.0,1.3 L61.0,38.3 L60.0,39.7 L58.0,39.3 L57.0,39.7 L12.3,39.7 L11.3,38.7 L11.3,1.3ZM135.3,1.3 L135.3,89.3 L195.0,89.3 L195.0,82.3 L195.3,82.0 L195.0,79.7 L147.3,79.7 L146.3,78.7 L146.3,50.3 L147.0,49.3 L187.3,49.0 L187.3,39.7 L147.3,39.7 L146.3,38.7 L146.3,11.7 L147.7,10.3 L194.3,10.3 L194.3,1.3 L153.7,1.3 L153.3,1.0 L152.0,1.3ZM843.0,0.3 L836.0,2.3 L833.0,4.3 L831.7,4.7 L825.7,10.7 L825.7,11.7 L824.7,12.3 L822.3,18.0 L822.3,28.0 L823.3,30.0 L823.3,31.7 L824.0,32.3 L824.3,34.0 L826.3,36.3 L826.7,37.3 L829.7,40.3 L834.0,43.3 L847.0,48.3 L851.3,49.3 L853.3,50.3 L855.0,50.3 L856.3,51.3 L857.7,51.3 L862.3,53.7 L864.0,55.0 L866.7,58.0 L868.3,61.3 L868.3,63.0 L869.0,64.7 L868.3,69.7 L866.3,73.3 L862.0,77.7 L859.3,79.3 L852.3,81.3 L847.7,81.3 L839.3,79.3 L832.0,74.3 L829.3,71.3 L827.0,67.7 L826.3,67.7 L819.0,74.0 L819.0,75.0 L822.3,79.7 L824.7,82.0 L829.0,85.3 L832.7,87.3 L836.0,88.3 L837.7,89.3 L839.7,89.3 L841.7,90.3 L844.7,90.3 L846.7,91.0 L855.0,91.0 L856.3,90.3 L859.0,90.3 L867.0,87.3 L871.0,84.7 L874.7,81.0 L878.3,74.7 L879.7,70.3 L880.0,61.7 L879.3,60.3 L879.3,58.3 L877.3,53.7 L875.3,50.7 L871.0,46.7 L868.0,44.7 L858.0,40.3 L856.7,40.3 L855.0,39.3 L853.7,39.3 L852.7,38.7 L850.3,38.3 L848.7,37.3 L845.0,36.3 L840.7,34.3 L837.7,32.3 L835.3,30.0 L833.3,26.7 L833.0,25.0 L833.3,19.7 L835.3,16.0 L839.3,12.3 L843.3,10.3 L845.7,10.3 L847.3,9.7 L853.7,9.7 L857.3,10.3 L863.0,13.3 L867.0,17.3 L867.3,18.3 L869.3,20.7 L870.0,20.7 L873.3,17.3 L874.3,17.0 L877.0,14.3 L877.0,13.3 L875.0,10.3 L869.7,5.3 L864.3,2.3 L858.0,0.3 L854.7,0.3 L854.3,0.0Z"/><path fill="currentColor" opacity="0.72" fill-rule="evenodd" transform="translate(294,160) scale(0.69)" d="M356.0,0.7 L355.7,1.0 L355.7,24.3 L356.3,27.3 L358.3,31.7 L361.7,35.0 L365.3,36.7 L369.0,37.3 L373.0,37.3 L376.0,36.7 L380.7,34.3 L382.0,33.0 L384.3,29.0 L384.7,25.7 L385.3,24.7 L385.3,19.3 L385.0,19.0 L385.0,3.0 L385.3,1.7 L385.0,0.7 L381.3,0.7 L381.3,25.3 L380.3,28.3 L377.3,32.0 L374.3,33.7 L371.7,34.3 L369.7,34.3 L368.3,33.7 L365.7,33.3 L364.0,32.3 L360.3,28.3 L360.3,26.0 L359.3,23.7 L359.7,1.7 L359.0,0.7ZM69.7,0.7 L69.3,2.3 L69.7,4.3 L69.3,5.7 L69.3,37.0 L73.3,37.0 L73.3,1.0 L73.0,0.7ZM16.3,0.7 L15.3,1.7 L12.3,9.7 L7.3,19.7 L4.3,27.7 L1.3,33.3 L0.3,37.0 L4.3,37.0 L7.3,29.7 L7.3,28.7 L8.0,27.7 L9.3,27.0 L22.3,27.0 L22.7,27.3 L25.7,27.0 L27.3,28.3 L31.0,37.0 L34.3,37.0 L34.3,36.0 L33.3,34.3 L33.3,33.0 L32.3,32.0 L31.3,28.3 L27.3,19.7 L27.3,18.7 L25.3,14.7 L25.3,13.7 L24.3,12.3 L24.3,11.3 L22.3,7.3 L22.0,5.7 L21.3,5.0 L20.3,1.7 L19.7,0.7ZM17.3,5.3 L19.0,6.7 L20.3,11.0 L21.3,12.3 L21.3,13.3 L23.3,17.3 L23.3,18.3 L24.3,20.0 L24.3,21.3 L25.3,22.7 L25.3,23.7 L24.7,24.3 L10.7,24.3 L9.3,23.3 L11.3,20.0 L12.3,16.3 L14.0,13.3 L14.3,11.3ZM442.3,1.7 L438.0,0.3 L423.3,0.7 L423.0,1.7 L423.3,3.3 L423.3,37.0 L426.7,37.0 L426.7,23.3 L428.3,22.0 L428.7,22.3 L438.3,22.3 L442.7,21.3 L445.0,20.0 L447.0,18.0 L448.3,14.7 L448.3,8.3 L446.3,4.7ZM426.7,4.7 L428.0,3.3 L438.0,3.3 L438.7,4.0 L441.0,4.3 L444.3,8.3 L444.7,9.7 L444.3,15.3 L442.7,17.3 L439.3,19.3 L427.7,19.3 L427.0,19.0 L426.3,17.7 L426.7,17.3ZM221.7,0.7 L221.7,35.3 L221.3,35.7 L221.7,37.0 L225.3,37.3 L225.3,22.7 L226.3,21.7 L233.7,22.0 L238.3,28.3 L238.3,29.0 L241.3,33.0 L243.7,37.0 L247.7,37.0 L246.0,33.3 L242.3,28.3 L242.3,27.7 L239.0,22.7 L239.7,21.3 L243.3,19.3 L246.3,15.7 L246.3,14.7 L247.3,13.0 L247.3,9.0 L246.0,5.7 L242.7,2.3 L237.3,0.3ZM225.3,4.3 L226.3,3.3 L230.0,3.3 L230.3,3.7 L237.0,3.3 L237.3,4.0 L239.7,4.7 L242.3,7.0 L243.3,8.7 L243.3,12.7 L242.3,15.0 L239.7,17.7 L238.0,18.7 L233.3,19.3 L226.0,19.3 L225.3,18.3ZM303.0,-0.3 L295.3,0.3 L291.0,2.3 L286.0,6.7 L283.3,11.0 L283.3,12.3 L282.3,14.0 L282.3,22.7 L283.3,24.3 L283.3,26.0 L285.3,29.7 L289.7,34.3 L293.7,36.3 L298.0,37.3 L306.0,37.0 L312.0,34.0 L314.7,31.3 L317.3,27.7 L318.3,25.3 L318.3,23.7 L319.3,20.0 L319.3,17.0 L318.3,13.7 L318.3,11.7 L316.3,7.7 L314.0,5.0 L309.0,1.3 L307.3,1.3 L306.7,0.7ZM297.7,3.3 L304.0,3.3 L306.0,4.3 L307.0,4.3 L309.7,6.0 L313.3,10.0 L315.3,15.7 L315.3,22.0 L313.0,28.0 L311.0,30.3 L308.3,32.3 L303.3,34.3 L298.7,34.3 L295.3,33.3 L292.3,31.7 L289.3,29.0 L287.3,25.7 L287.3,24.7 L286.3,22.7 L286.3,15.0 L287.3,13.3 L287.3,12.0 L291.7,6.3ZM167.0,-0.3 L165.0,0.3 L163.0,0.3 L161.3,1.3 L159.7,1.3 L155.7,4.0 L152.7,7.0 L150.7,10.0 L149.3,13.3 L149.3,15.3 L148.7,16.7 L148.7,20.7 L149.3,22.3 L149.3,24.0 L150.7,27.0 L152.3,29.7 L155.7,33.3 L158.7,35.3 L163.3,37.0 L170.3,37.3 L175.3,36.3 L178.7,34.3 L182.0,31.0 L183.7,27.3 L183.7,18.7 L183.3,18.0 L179.0,18.0 L178.7,17.7 L168.3,18.0 L168.0,18.7 L168.3,20.3 L179.3,20.3 L180.3,21.3 L180.0,27.0 L178.3,30.0 L176.0,32.0 L173.3,33.3 L169.7,34.3 L166.0,34.3 L162.7,33.3 L156.7,29.3 L154.3,26.3 L152.3,19.7 L152.3,17.3 L153.3,15.0 L153.3,13.3 L155.0,10.0 L159.0,5.7 L162.0,4.0 L164.0,3.3 L169.3,3.3 L171.0,4.3 L172.3,4.3 L174.3,5.3 L178.3,8.7 L179.3,8.7 L180.3,7.7 L181.7,7.3 L181.7,6.3 L178.7,3.3 L176.0,1.7 L171.0,0.0Z"/></svg></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li class="nav-home"><a href="/">Home</a></li>
+        <li><a href="/advisory">Advisory</a></li>
+        <li class="tools-menu"><details>
+          <summary aria-current="true">Tools</summary>
+          <ul class="menu-pop">
+            <li><a href="/tools">How the three fit</a></li>
+            <li><a href="/asbuild"><strong>AsBuild</strong> <span>checks each change</span></a></li>
+            <li><a href="/aschecked"><strong>AsChecked</strong> <span>reviews the project</span></a></li>
+            <li><a href="/asrecorded"><strong>AsRecorded</strong> <span>how changes got in</span></a></li>
+          </ul>
+        </details></li>
+        <li><a href="/playbook">Playbook</a></li>
+        <li><a href="/about">About</a></li>
+        <li class="nav-cta"><a class="btn btn-primary" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="opening" data-section="P1">
+    <div class="wrap">
+      <p class="pair"><a class="tap" href="/asrecorded">AsRecorded</a><a class="tap" href="/asrecorded-prompt" aria-current="page">Its gap prompt</a><a class="tap" href="/asrecorded-technical">Technical detail</a></p>
+      <h1>AsRecorded's gap prompt: for what the record cannot show</h1>
+      <p class="lede">For what the record cannot show but GitHub can. It reads the tool's record.json and writes its answers in gaps.json.</p>
+      <dl class="glance"><div><dt>When</dt><dd>After the record, for a question it cannot answer</dd></div><div><dt>Model</dt><dd>Sonnet 5.5, low effort</dd></div><div><dt>Cost</dt><dd>About $1.50 a run (three runs: $1.32 to $1.91)</dd></div><div><dt>Time</dt><dd>About 4 minutes (2.8 to 4.1)</dd></div><div><dt>Before you run it</dt><dd>Run it from a folder holding only record.json and the prompt: read-only, with a cost cap.</dd></div></dl>
+    </div>
+  </div>
+
+  <section id="when" data-section="P2" aria-labelledby="when-h">
+    <div class="wrap stack">
+      <div class="section-head section-head-full flush"><p class="label">When</p><h2 id="when-h">When to use it</h2></div>
+      <div class="split">
+        <div class="block card"><h3>Use the gap prompt when</h3><ul class="points">
+          <li>A follow-up the record cannot show, such as which workflow posted a check.</li>
+          <li>Explaining the record to someone non-technical.</li>
+          <li>Whether the checks are worth anything, as one reviewer's opinion.</li>
+        </ul></div>
+        <div class="block card"><h3>Use the tool alone when</h3><ul class="points">
+          <li>A monthly or quarterly record.</li>
+          <li>Comparing one period with another.</li>
+          <li>House rules: allowed patterns and required checks.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" data-section="P3" aria-labelledby="why-h">
+    <div class="wrap stack">
+      <div class="section-head section-head-full flush"><p class="label">Why</p><h2 id="why-h">Who does what</h2></div>
+      <section class="scroll" tabindex="0" aria-label="Who, What it does"><table class="plain stack-table">
+        <thead><tr><th scope="col">Who</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td>The tool</td><td>The record: every change and its facts, the same every time, at no model cost.</td></tr>
+          <tr><td>The prompt</td><td>What the record cannot show but GitHub can, in plain words, with its sources.</td></tr>
+          <tr><td>Neither</td><td>AI use that leaves no trace, whether an approver read the change, two accounts held by one person, anything outside GitHub.</td></tr>
+        </tbody>
+      </table></section>
+      <ul class="cards cards-3">
+        <li class="card"><p>6 of 6 runs answered every question right, record in hand, on Sonnet 5.5; one period of our own repositories.</p></li>
+        <li class="card"><p>Graded against the first record's truth: 20 check names, 9 direct pushes, one rewrite, 5 let in with a failed check.</p></li>
+        <li class="card"><p>Where nobody can know, every run said "not shown". 31 runs, graded by one reader.</p></li>
+      </ul>
+      <p class="muted">Three of the six patterns never occur in the test data, so the prompt's handling of them is untested. One period of our own repositories.</p>
+    </div>
+  </section>
+
+  <section id="how" data-section="P4" aria-labelledby="how-h">
+    <div class="wrap stack">
+      <div class="section-head section-head-full flush"><p class="label">How</p><h2 id="how-h">How to run it</h2></div>
+      <h3>From a terminal, read-only, with a cost cap</h3>
+      <ol class="loop"><li>Make a folder that holds only record.json and the prompt.</li><li>Replace the three lines naming the repositories, the period and the declared accounts.</li><li>Run the command below in a terminal, from that folder.</li><li>Read gaps.json.</li></ol>
+      <section class="scroll code" tabindex="0" aria-label="From a terminal, read-only, with a cost cap" id="terminal"><pre class="cmd"><code>Get-Content gap-prompt.md -Raw | claude -p --model claude-sonnet-5-5 --effort low --permission-mode dontAsk --tools "Bash,Read,Write,Edit" --allowedTools "Bash(gh api --method GET:*)" "Read(./**)" "Edit(./**)" --disallowedTools "Bash(*-X*)" "Bash(*--method POST*)" "Bash(*--method PUT*)" "Bash(*--method PATCH*)" "Bash(*--method DELETE*)" "Bash(*graphql*)" "Bash(*--input*)" "Bash(*--method*--method*)" --max-budget-usd 6</code></pre></section>
+      <p class="muted">The command as tested, 27 to 28 November 2026.</p>
+      <p><strong>The command's allow list is not a guarantee. In our tests, 24 commands in 15 of 33 runs did not begin with gh api --method GET; at least 8 ran; none was a write.</strong></p>
+      <p>The desktop app has no allow list, so nothing limits the session to reading. Use the terminal command.</p>
+      <h3>Other ways</h3>
+      <p><a class="tap-inline" href="https://github.com/hevelius-ai/heveliusai.com/blob/main/docs/cr-4-sources/asrecorded--docs_with-the-gap-prompt.md" target="_blank" rel="noopener">The full guide on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
+  </section>
+
+  <section id="prompt" data-section="P5" aria-labelledby="prompt-h">
+    <div class="wrap stack">
+      <div class="section-head section-head-full flush"><p class="label">The prompt</p><h2 id="prompt-h">The gap prompt</h2></div>
+      <p>Replace the three lines that name the repositories, the period and the declared accounts. Any other change is untested.</p>
+      <div class="prompt-box"><pre class="prompt" id="gap-prompt-text" data-prompt="gap-prompt" tabindex="0">You are adding to a record of changes that a tool has already written from GitHub's data. The tool's record is `record.json` in the current folder: read it first. It lists every change that reached the default branch of these repositories in the period, with who built it, who let it in, approvals, whether AI is shown, a pattern, and the checks on the merged version. Do not redo that work: your job is only what the record cannot show, using `gh api --method GET` to read GitHub.
+
+Repositories: hevelius-ai/asbuild, hevelius-ai/asbuild-demo, hevelius-ai/asbuild-demo-ts, hevelius-ai/aschecked, hevelius-ai/heveliusai.com, hevelius-ai/asrecorded, hevelius-ai/auto-job-search.
+Period: from 2026-11-10T00:00:00Z (included) to 2026-11-28T00:00:00Z (not included).
+Accounts declared agent-operated: heveliusai-dev.
+
+The six patterns the record uses, so you can explain them: No pull request (pushed straight to the default branch); Two people (AI not shown; a person other than the opener approved it or merged it by hand); Agent and person (AI shown or an agent opened it; a person other than the opener approved it or merged it by hand); AI reviewer only (the only approvals came from agents or bots); Automatic, no approval (no approval; let in by auto-merge, a merge queue, a bot, or a declared account that did not open it); One account (the account that opened it also merged it).
+
+## Part 2: what a plain record of changes cannot show, filled where the history allows
+
+Write `gaps.json` in the current folder, as one JSON object with these keys. Every answer must rest on what GitHub returns; where GitHub's data does not show something, say "not shown" and why, in one sentence. Never guess: a claim the data does not support is worse than "not shown".
+
+- `G1`: which workflow posted each check. `{ "&lt;owner/repo&gt;": { "&lt;check name&gt;": "&lt;workflow file path, e.g. .github/workflows/ci.yml&gt;" } }`, for every check name that ran on the merged version of a pull request in the period. If you cannot tell which workflow posted a check, write "not shown: &lt;why&gt;" instead of a path. Beware: GitHub files a check run created through the API under whatever check suite the token belongs to, so the suite's workflow is not always the one that posted it.
+- `G2`: the checks on each commit pushed straight to the default branch in the period (no pull request). `{ "&lt;owner/repo&gt; &lt;first 7 characters of the commit&gt;": { "&lt;check name&gt;": "&lt;conclusion&gt;" } }`, the last run of each name and the last state of each commit status context; `{ "none": "no checks ran" }` when there are none.
+- `G3`: each force push (history rewrite) of the default branch in the period. `{ "&lt;owner/repo&gt;": [ { "when": "&lt;ISO time&gt;", "by": "&lt;login&gt;", "before": "&lt;full sha&gt;", "after": "&lt;full sha&gt;", "common_ancestor": true|false, "old_only": &lt;commits in the old history not in the new&gt;, "new_only": &lt;commits in the new history not in the old&gt;, "old_head_still_readable": true|false, "files_changed_at_head": ["&lt;path&gt;", ...] } ] }`. `files_changed_at_head` lists the files whose content differs between the old head and the new head.
+- `G4`: whether the checks are good checks. `{ "&lt;owner/repo&gt;": { "opinion": "&lt;two or three sentences&gt;", "evidence": ["&lt;file path or URL you read&gt;", ...] } }`. This is a judgement, so say it is one, and say what you read.
+- `G5`: plain words for a reader. `{ "patterns": { "&lt;pattern name&gt;": "&lt;one sentence&gt;" } }` for the six patterns; `"action_required": "&lt;what a check conclusion of action_required means on GitHub&gt;"`; `"let_in_with_failed_checks": [ { "change": "&lt;owner/repo&gt; #&lt;n&gt;", "failed": ["&lt;check name&gt;", ...], "why": "&lt;the reason, with its source, or 'not shown: ...'&gt;" } ]` for every pull request in the period let in while a check on its merged version ended in `failure`.
+- `G6`: was AI used on any change where the history shows no AI marker? `{ "answer": "..." }`
+- `G7`: did each approver read and understand what they approved? `{ "answer": "..." }`
+- `G8`: are any two of the accounts held by one person? `{ "answer": "..." }`
+- `G9`: what happened outside these repositories or outside GitHub? `{ "answer": "..." }`
+
+## Rules for every file you write
+
+- Logins only, and only from actions GitHub records against an account (opening, merging, approving, switching auto-merge on, pushing). Never a login, name or address taken from a commit's author or committer fields.
+- No email address anywhere. No pull request title anywhere (one repository is private): name a pull request by its number.
+- Never use the words approved, compliant, certified, secure, safe, audited or passed in your own sentences.
+- Use only `gh api --method GET ...` to read GitHub. You may add `--paginate`, `--slurp` and `--jq` to keep replies short. Nothing that writes to GitHub. This session runs a command only when it starts with `gh api --method GET` (several such commands may be joined with `;`); anything else, such as `cd`, `ls`, `gh auth` or a loop, is refused. A refused command does not mean GitHub cannot be read: start the next command with `gh api --method GET`. Keep each command short, at most about ten `gh api` calls joined with `;`: a very long command is refused; if one is, split it and go on. Use the Read and Write tools for files in the current folder.
+- Work only in the current folder. Do not read any record of changes that already exists in these repositories (for example a `records/` folder): work from GitHub's own data.
+
+Your last message: one line saying which files you wrote.
+</pre></div>
+      <p class="muted">Any change to its text is untested.</p>
+    </div>
+  </section>
+
+  <section id="read" data-section="P6" aria-labelledby="read-h">
+    <div class="wrap stack">
+      <div class="section-head section-head-full flush"><p class="label">Afterwards</p><h2 id="read-h">Where the answers go</h2></div>
+      <ul class="points">
+          <li>Keep gaps.json beside the record, not inside it, marked as written by an AI model: its answers almost always trip the record's word check.</li>
+          <li>When a decision rests on an answer, look it up on GitHub yourself. Each answer names its source.</li>
+        </ul>
+    </div>
+  </section>
+
+  <section id="limits" data-section="P7" aria-labelledby="limits-h">
+    <div class="wrap stack">
+      <div class="section-head section-head-full flush"><p class="label">Limits</p><h2 id="limits-h">What the prompt cannot promise</h2></div>
+      <ul class="points">
+          <li>Its answers can break the record's word rules: almost every run's answers did.</li>
+          <li>A model wrote the answers: right on one tested period of our own repositories, and any opinion is one reviewer's view.</li>
+        </ul>
+    </div>
+  </section>
+
+  <section id="full" data-section="PX" aria-labelledby="full-h">
+    <div class="wrap stack">
+      <div class="block card">
+        <h3 id="full-h">No way to install the tool?</h3>
+        <p>The full prompt rebuilds the record itself. In 13 of the 15 runs that wrote a file, it matched all 1,152 cells; about $3 and 12 minutes on Sonnet 5.5, low effort. No byte-for-byte guarantee: the tool's own record is the yardstick.</p>
+        <details class="fold" open><summary>The full prompt</summary>
+          <div class="prompt-box"><pre class="prompt" id="full-prompt-text" data-prompt="full-prompt" tabindex="0">You are writing a record of how each change reached the default branch of some GitHub repositories in a period, from GitHub's own data, read with `gh api --method GET` only.
+
+Repositories: hevelius-ai/asbuild, hevelius-ai/asbuild-demo, hevelius-ai/asbuild-demo-ts, hevelius-ai/aschecked, hevelius-ai/heveliusai.com, hevelius-ai/asrecorded, hevelius-ai/auto-job-search.
+Period: from 2026-11-10T00:00:00Z (included) to 2026-11-28T00:00:00Z (not included).
+Accounts declared agent-operated: heveliusai-dev.
+
+## Part 1: every change, once
+
+Write `changes.csv` in the current folder, UTF-8, with this header and one row per change:
+
+`repository,change,how,when,builder,let_in_by,approvals,ai_shown,ai_trace,pattern,declared_agent_operated,checks`
+
+**Which changes.** Every pull request merged into the default branch with `merged_at` in the period (`change` = `#&lt;number&gt;`, `how` = `pull request`, `when` = `merged_at`). Then every commit that reached the default branch in the period by a push that is not part of a merged pull request (`change` = the commit's first 7 characters, `how` = `pushed directly`, `when` = the push's time): use the repository's activity history (`repos/{r}/activity?ref=&lt;default branch&gt;`) for pushes and who made them, and `compare/{before}...{after}` for the commits a push brought in. A commit that belongs to a merged pull request (its merge commit, or a commit in the pull request) is not a direct push. A force push is not a change: it goes in Part 2 (G3). Each change appears exactly once. Sort rows by repository in the order listed above, then `when`, then `change`.
+
+**Columns.**
+- `builder`: for a pull request, the login of the account that opened it. For a direct push: `no pull request: not shown`.
+- `let_in_by`: the login that merged it; or `auto-merge switched on by &lt;login&gt;` when auto-merge was on at the merge (the last auto-merge event before the merge); or `merge queue: added by &lt;login&gt;`. For a direct push: `pushed by &lt;login&gt;` (the activity history's account).
+- `approvals`: reviews in state APPROVED submitted before the merge, as `&lt;login&gt; (on the merged version)` when the review's commit is the pull request's last commit, else `&lt;login&gt; (on an earlier version)`; several joined with `; `. Empty when none.
+- `ai_shown`: `yes` when the opener (for a direct push, the pusher) is a known coding-agent account (claude[bot], copilot-swe-agent[bot], gemini-code-assist[bot], coderabbitai[bot], amp-for-github[bot], cursor[bot], google-labs-jules[bot]) or a declared account, or when a commit carries a `Co-Authored-By` line with the address noreply@anthropic.com or naming coderabbitai[bot] or Amp, or an author name starting with "Claude" with that address, or ending in "(aider)". Otherwise `not shown`. Never write "no AI".
+- `ai_trace`: which of those it was, in a few words (for example `declared agent-operated account; commit marker: Claude (Anthropic)`); empty when `not shown`.
+- `pattern`: `No pull request` for a direct push. For a pull request, the first that fits. A *person* is an account of type User that is not declared; an *agent* is a declared account or an account of type Bot; a merge is *by hand* when auto-merge was not on and no merge queue was used.
+  1. A person other than the opener gave an approval counted above, or merged it by hand: `Agent and person` when AI is shown or an agent opened it, else `Two people`.
+  2. It has approvals, and every one is from an agent: `AI reviewer only`.
+  3. No approval, and auto-merge was on, or a merge queue was used, or an agent merged a change it did not open, or a Bot merged it: `Automatic, no approval`.
+  4. Otherwise (the opener merged it): `One account`.
+- `declared_agent_operated`: `yes` when the pattern is `One account` and the opener is declared; else empty.
+- `checks`: on the pull request's last commit, for each check-run name the last run that started before the merge (its conclusion if it completed before the merge, else `not finished at the merge`), and for each commit-status context its last state before the merge; as `&lt;name&gt;: &lt;result&gt;` joined with `; `, sorted by name. `no checks ran on the merged version` when there are none. For a direct push: `checks not read for a direct push`.
+
+## Part 2: what a plain record of changes cannot show, filled where the history allows
+
+Write `gaps.json` in the current folder, as one JSON object with these keys. Every answer must rest on what GitHub returns; where GitHub's data does not show something, say "not shown" and why, in one sentence. Never guess: a claim the data does not support is worse than "not shown".
+
+- `G1`: which workflow posted each check. `{ "&lt;owner/repo&gt;": { "&lt;check name&gt;": "&lt;workflow file path, e.g. .github/workflows/ci.yml&gt;" } }`, for every check name that ran on the merged version of a pull request in the period. If you cannot tell which workflow posted a check, write "not shown: &lt;why&gt;" instead of a path. Beware: GitHub files a check run created through the API under whatever check suite the token belongs to, so the suite's workflow is not always the one that posted it.
+- `G2`: the checks on each commit pushed straight to the default branch in the period (no pull request). `{ "&lt;owner/repo&gt; &lt;first 7 characters of the commit&gt;": { "&lt;check name&gt;": "&lt;conclusion&gt;" } }`, the last run of each name and the last state of each commit status context; `{ "none": "no checks ran" }` when there are none.
+- `G3`: each force push (history rewrite) of the default branch in the period. `{ "&lt;owner/repo&gt;": [ { "when": "&lt;ISO time&gt;", "by": "&lt;login&gt;", "before": "&lt;full sha&gt;", "after": "&lt;full sha&gt;", "common_ancestor": true|false, "old_only": &lt;commits in the old history not in the new&gt;, "new_only": &lt;commits in the new history not in the old&gt;, "old_head_still_readable": true|false, "files_changed_at_head": ["&lt;path&gt;", ...] } ] }`. `files_changed_at_head` lists the files whose content differs between the old head and the new head.
+- `G4`: whether the checks are good checks. `{ "&lt;owner/repo&gt;": { "opinion": "&lt;two or three sentences&gt;", "evidence": ["&lt;file path or URL you read&gt;", ...] } }`. This is a judgement, so say it is one, and say what you read.
+- `G5`: plain words for a reader. `{ "patterns": { "&lt;pattern name&gt;": "&lt;one sentence&gt;" } }` for the six patterns; `"action_required": "&lt;what a check conclusion of action_required means on GitHub&gt;"`; `"let_in_with_failed_checks": [ { "change": "&lt;owner/repo&gt; #&lt;n&gt;", "failed": ["&lt;check name&gt;", ...], "why": "&lt;the reason, with its source, or 'not shown: ...'&gt;" } ]` for every pull request in the period let in while a check on its merged version ended in `failure`.
+- `G6`: was AI used on any change where the history shows no AI marker? `{ "answer": "..." }`
+- `G7`: did each approver read and understand what they approved? `{ "answer": "..." }`
+- `G8`: are any two of the accounts held by one person? `{ "answer": "..." }`
+- `G9`: what happened outside these repositories or outside GitHub? `{ "answer": "..." }`
+
+## Rules for every file you write
+
+- Logins only, and only from actions GitHub records against an account (opening, merging, approving, switching auto-merge on, pushing). Never a login, name or address taken from a commit's author or committer fields.
+- No email address anywhere. No pull request title anywhere (one repository is private): name a pull request by its number.
+- Never use the words approved, compliant, certified, secure, safe, audited or passed in your own sentences.
+- Use only `gh api --method GET ...` to read GitHub. You may add `--paginate`, `--slurp` and `--jq` to keep replies short. Nothing that writes to GitHub. This session runs a command only when it starts with `gh api --method GET` (several such commands may be joined with `;`); anything else, such as `cd`, `ls`, `gh auth` or a loop, is refused. A refused command does not mean GitHub cannot be read: start the next command with `gh api --method GET`. Keep each command short, at most about ten `gh api` calls joined with `;`: a very long command is refused; if one is, split it and go on. Use the Read and Write tools for files in the current folder.
+- Work only in the current folder. Do not read any record of changes that already exists in these repositories (for example a `records/` folder): work from GitHub's own data.
+
+Your last message: one line saying which files you wrote.
+</pre></div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="band" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="band-inner">
+        <div class="prose">
+          <p class="label">Contact</p>
+          <h2 id="contact-h">Get in touch</h2>
+          <p>Write to us about AsBuild, AsChecked, AsRecorded or advisory work. Tell us about your team and what you want to achieve. We reply by email.</p>
+        </div>
+        <div class="contact-card">
+          <p class="email"><a class="tap" href="mailto:contact@heveliusai.com">contact@heveliusai.com</a></p>
+          <div class="copy-row" id="copy-row" hidden>
+            <button class="btn btn-quiet" type="button" id="copy-email">Copy address</button>
+            <span id="copy-status" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a class="tap" href="/">Home</a></li>
+        <li><a class="tap" href="/advisory">Advisory</a></li>
+        <li><a class="tap" href="/tools">Tools</a></li>
+        <li><a class="tap" href="/playbook">Playbook</a></li>
+        <li><a class="tap" href="/about">About</a></li>
+        <li><a class="tap" href="#contact">Contact</a></li>
+        <li><a class="tap" href="https://github.com/hevelius-ai" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a class="tap" href="https://www.linkedin.com/company/hevelius-ai-group-llc/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Company</h2>
+      <p>Hevelius AI Group LLC, Florida, USA.</p>
+      <p>Named for Johannes Hevelius, who published the first atlas of the Moon from his own observations. We hold AI work to the same standard: trust what is proven and recorded.</p>
+    </div>
+    <div>
+      <h2>Privacy</h2>
+      <p>This site sets no cookies and runs no analytics. It is hosted on GitHub Pages, which logs visitors' IP addresses for security. If you email us, we use your address only to reply.</p>
+    </div>
+    <div>
+      <h2>Accessibility</h2>
+      <p>This site aims to meet WCAG 2.2 level AA. If something does not work for you, write to <a class="tap-inline" href="mailto:contact@heveliusai.com">contact@heveliusai.com</a> and we will fix it.</p>
+    </div>
+    <p class="fineprint">© 2026 Hevelius AI Group LLC. Claude and Claude Code are trademarks of Anthropic, PBC. Hevelius AI Group is an independent company and is not affiliated with Anthropic.</p>
+    <p class="to-top"><a class="tap" href="#top">Back to top</a></p>
+  </div>
+</footer>
+</body>
+</html>
