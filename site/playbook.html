@@ -267,7 +267,7 @@
 <summary><h3 class="skill-head"><span class="skill-eyebrow">Skill 1 of 3 · Part 1 of 2</span> <span class="skill-name">engineering-playbook</span> <span class="skill-sub">How the agent and the person work together: scope, decisions, records, safety.</span></h3></summary>
 <div class="skill-body">
 <p>This skill is the working agreement between the person (the skill calls them "the owner") and the AI agent. It says what must be agreed before anything is built, how a decision is put to the person and then kept, what is written down and where, and what the agent is never allowed to do. It holds sections 1 and 3 of the playbook; part 2 holds sections 2 and 4, and the numbering is shared, so "1.5" or "2.5" means the same rule in either file.</p>
-<div class="skill-note"><p><strong>When it is loaded:</strong> At the start of every session that works with the owner on software built with Claude Code, together with the project's own skill.</p><p><strong>Length:</strong> about 2,640 words. The whole text follows.</p></div>
+<div class="skill-note"><p><strong>When it is loaded:</strong> At the start of every session that works with the owner on software built with Claude Code, together with the project's own skill.</p><p><strong>Length:</strong> about 2,690 words. The whole text follows.</p></div>
 <h4>What it covers</h4>
 <ul class="skill-covers">
 <li><strong>Build-or-prompt check:</strong> before any build, the agent asks once whether a skill, a prompt, a setting or an existing tool could meet "done" without writing code.</li>
@@ -322,7 +322,7 @@
 </li>
 <li><strong>Stopping rule:</strong> at most two rounds. If the bar is still not met, stop: say what would settle it, recommend the cheapest option that is easiest to reverse, and the owner decides. Where two views conflict on a fact, the smallest time-boxed test settles it, not another round of opinions.
 </li>
-<li><strong>Every decision goes in the decision log</strong> (1.13): the choice, what it covers, why, the date and what would reopen it. A bar the owner sets for one piece of work is never carried to another. Decided items are frozen. <strong>Only evidence reopens one:</strong> a failing test, a measurement, a real user's problem, a fact shown false. A different opinion, a better-sounding idea or a newer model's preference is not evidence: it goes on the parking list (1.2).
+<li><strong>Every decision goes in the decision log</strong> (1.13): the choice, what it covers, why, the date and what would reopen it. Each row has an id used nowhere else and, for anything approved to be built, its home: a story, or "not building" (2.1). A program in the project's checks (the project's skill names it) fails on an id cited without its row, an id used twice, or an approved row with no home. A bar the owner sets for one piece of work is never carried to another. Decided items are frozen. <strong>Only evidence reopens one:</strong> a failing test, a measurement, a real user's problem, a fact shown false. A different opinion, a better-sounding idea or a newer model's preference is not evidence: it goes on the parking list (1.2).
 </li>
 <li><strong>Every reviewer brief carries the scope and the decision log,</strong> with the instruction: report what is wrong (a defect, an untrue claim, a safety gap, a criterion not met); do not reopen decided items or propose additions; anything else is graded PARKED (2.5).
 </li>
@@ -390,7 +390,7 @@
 <summary><h3 class="skill-head"><span class="skill-eyebrow">Skill 2 of 3 · Part 2 of 2</span> <span class="skill-name">engineering-build-loop</span> <span class="skill-sub">How each piece of work is built: plan, locked tests, checks, review, pull request.</span></h3></summary>
 <div class="skill-body">
 <p>This skill is the build procedure. It takes one story from an agreed design to a merged pull request and says, at each step, what proves the step is done. The proof comes from programs and from an independent reviewer, never from the agent that built the work. It holds sections 2 and 4 of the playbook.</p>
-<div class="skill-note"><p><strong>When it is loaded:</strong> With part 1 and the project's own skill, before any design, story, pull request, review or gate.</p><p><strong>Length:</strong> about 2,160 words. The whole text follows.</p></div>
+<div class="skill-note"><p><strong>When it is loaded:</strong> With part 1 and the project's own skill, before any design, story, pull request, review or gate.</p><p><strong>Length:</strong> about 2,440 words. The whole text follows.</p></div>
 <h4>What it covers</h4>
 <ul class="skill-covers">
 <li><strong>Design first, for the current release only:</strong> checks by a program are preferred over rules that try to guard an agent; build on stable, documented interfaces; a premortem for every story.</li>
@@ -413,7 +413,9 @@
 <ul>
 <li><strong>Checks over guards:</strong> prefer a program that verifies the result at a checkpoint (CI, a gate, a test) over rules that try to stop an agent misbehaving while it works. An in-session guard is built only when the owner accepts its cost, and is never the only control.
 </li>
-<li><strong>Prove the outcome, not a list of forms:</strong> a check that must stop something that can happen in many ways proves the end state it promises (every locked test ran and passed; no file changed outside the folder), never a list of the ways found so far. Where only a list is possible, that is a stated known limit with a test row.
+<li><strong>Prove the outcome, not a list of forms:</strong> a check that must stop something that can happen in many ways proves the end state it promises (every locked test ran and passed; no file changed outside the folder), never a list of the ways found so far. Where only a list is possible, that is a stated known limit with a test row. A rule that covers the whole product is checked on the whole product in one check, never story by story.
+</li>
+<li><strong>Every approval gets a home before the next story starts:</strong> when the owner approves a design, or changes it later, each approved item becomes a row in the decision log (1.5) with its home: a story, or a decision not to build it. The work list is rebuilt from those rows, every record that names the design is updated, and the tests that hold the replaced design are listed for removal. An approved item in no story is a defect in the plan.
 </li>
 <li><strong>Stable ground only:</strong> build on documented, stable interfaces. Anything that depends on a vendor's undocumented behaviour is marked "to prove", has a fallback, and is never load-bearing alone.
 </li>
@@ -437,6 +439,8 @@
 </li>
 <li><strong>The reviewer grades every finding,</strong> never the builder: HIGH (wrong behaviour, a security or safety gap, a false claim about behaviour or evidence); MEDIUM (anything else wrong: a narrow-trigger defect, a missing or weak test for a criterion, an untrue line in a document, a missed edge case); LOW (cosmetic only; a defect is never LOW); PARKED (outside the agreed scope: a new feature, extra hardening, another platform). HIGH and MEDIUM block; LOW is taken when convenient, else listed under "Not taken (low)"; PARKED goes to the parking list (1.2) and never blocks. In a disagreement between HIGH, MEDIUM and LOW, the higher grade stands.
 </li>
+<li><strong>Approved but in no story:</strong> a finding that something the owner approved is in no story is never PARKED and never handled as one item: it is at least MEDIUM, and the approvals audit (2.10) runs before the next story starts.
+</li>
 <li><strong>Round 1 reviews the whole story; later rounds</strong> the new commits, the call sites and tests they affect, and whether each earlier finding is closed; the final APPROVE is on the whole branch against main (a new finding then only if HIGH). <strong>At most three full rounds,</strong> for a review and for any other checking loop I run (checker agents, mutation runs, re-checks); a re-check that only confirms a fix is not a round. If round 3 still blocks, the build stops and the owner gets one page (the findings, each fix's cost, my lean); it never merges without the owner.
 </li>
 <li><strong>A new form of the same gap, then change the approach:</strong> when triage finds that a blocking finding is another way around a check that the previous round's fix was meant to close, no further form is added. The owner gets one block: replace the list with an outcome check (2.1; a design change, so the owner's yes, and its review starts again at round 1), or accept the gap as a known limit with a test row.
@@ -457,6 +461,9 @@
 <li><strong>Every blocker gets a root-cause investigation.</strong> A defect that stops work is not just fixed: find the root cause, the contributing causes (why nothing caught it earlier), the smallest change that stops a repeat (in the rules, the checks or the code), and what it means for the product's users. Report all four to the owner. The prevention is a check or a setting where one can do it; otherwise the first occurrence goes in the log, and a rule is written into the skills only when the same problem comes up again, replacing an older rule where possible. Change nothing destructive until the owner has seen it.
 </li>
 <li><strong>Before a release is called done:</strong> run the user walkthrough (skill <code>user-walkthrough-qa</code>) once on the release build, in a fresh agent; a release that only fixes defects re-checks the rows those fixes touch instead. Never skipped to save time: a skip is the owner's decision, recorded as a QUALITY RISK. Its HIGH and MEDIUM findings are handled like review findings (2.5); the owner's own try comes last.
+<ul>
+<li><strong>Approvals audit, before the walkthrough:</strong> a fresh session, run like a reviewer (2.5), reads every message the owner sent since the last audit (the project's skill names where the session records are) and the decision log, never the story list. For each instruction or approval it checks three things: it has a decision row; the row names its home; the build shows it. Each miss is a finding, graded as in 2.5. The audit also runs when a design is approved or changed, at each story's close for the messages since the last audit, and when a finding says something approved is in no story. Where the agreed design is itself a built artifact (a mock-up, a prototype), a program also compares it with the build, and every difference names a decision row.
+</li></ul>
 </li></ol>
 <h6>4. Lessons in tool use</h6>
 <ul>

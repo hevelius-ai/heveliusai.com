@@ -709,3 +709,16 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-05 15:05 UTC: S13 review round 2 after S13-1A (Opus 5.5, high; review-s13-1a-r2/REVIEW.md): APPROVE, 0 HIGH,
   0 MEDIUM, 0 LOW, 0 PARKED; round 1's M1 closed; nothing under 16px from 375px on any of the 15 pages at any width up to
   1920px in either scheme (strict 16px). Its wording note taken: REQUIREMENTS now names the 0.01px over the mock-up.
+- 2026-12-05 15:18 UTC: PR #49 (S13) merged by the owner (chrisz-glitch), merge 2a5bdc2; cr-6/s13-playbook-phases deleted on
+  both sides; deploy run 47535435956 success. Live: /playbook's figure.phases with "You say what you want" and "You hold
+  the record" and no drawing text; the stylesheet's 44.5rem container query and /aschecked's 17.61px phone labels.
+  Checks changed by the merge recorded as S13-checks. No pull request open; known issues: none open.
+- 2026-12-05 15:21 UTC: owner: "reload the skills they update with findings from your report ... make sure both version
+  are in sync" (row SK). engineering-playbook (a3cd4187...) and engineering-build-loop (b261e2ea...), updated at 15:02 UTC
+  with the investigation's preventions, replace the copies in docs/cr-5-sources/ byte for byte on cr-6/skills-sync
+  (user-walkthrough-qa unchanged, 2c1823ac...). CR5-8 seen failing on the new hashes first. Generator run; Length lines
+  "about 2,690 words" (2,692 counted) and "about 2,440 words" (2,444 counted). Full local run: 926 passed.
+- 2026-12-05 15:27 UTC: SK review round 1 (Opus 5.5, high, fresh session; review-sk/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  2 MEDIUM, 1 LOW; the three copies byte for byte the installed skills, 926 checks pass. M1: the sources README said the
+  build loop gained four rules since 3 Dec: five (one later extended). M2: CR5-8's comment still named the 01:38 UTC
+  copy. L1 taken: REQUIREMENTS says both hashes were compared by hand, and drops "new". All three confirmed and fixed.
