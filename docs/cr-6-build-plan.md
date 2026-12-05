@@ -618,3 +618,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   updated on 5 Dec) no further form is added: put to the owner as WF-2 (an outcome check over every ground in main, which
   restarts the review at round 1, or the gap accepted as a known limit). PARKED P1: the /advisory cards' faint shadow and
   one gradient mark on two prompt pages, deeper than C6's check reads (on main since before CR-6).
+- 2026-12-05 02:22 UTC: owner WF-2A: C6's check reads every ground in main (main > *, its .wrap and their content) on all 15 pages in
+  light and dark, and sees at least two grounds a page. Seen first: a shadow planted on the other pages' openings passed the
+  round 2 check and fails the new one (first on /tools); passes without it. The review starts again at round 1, on Claude
+  Opus 5.5 at high effort only (owner).

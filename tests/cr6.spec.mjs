@@ -734,13 +734,18 @@ test.describe("S5: section rhythm (C6)", () => {
     }
   });
 
-  // Review of the walkthrough fixes, M1: the promise covers every ground in main, the opening too, in both colour schemes.
-  test("C6: no gradients and no shadows on any section, the opening, or their content, in light and in dark", async ({ page }) => {
+  // Review of the walkthrough fixes, M1, and the owner's WF-2A: the check proves the promise itself, not a list of the places
+  // found so far: every ground in main (each child of main: the sections, the opening, any band), its inner column and their
+  // content, on every page, in both colour schemes.
+  test("C6: no gradients and no shadows on any ground in main or its content, on every page, in light and in dark", async ({ page }) => {
     for (const colorScheme of ["light", "dark"]) {
       await page.emulateMedia({ colorScheme });
       for (const path of ALL_PAGES) {
         await page.goto(path);
-        const bad = await page.locator("main > section, main > section > .wrap, main > section > .wrap > *, main > .hero, main > .hero > .wrap, main > .hero > .wrap > *").evaluateAll((els) => els
+        const grounds = page.locator("main > *, main > * > .wrap, main > * > .wrap > *");
+        // The check must see what it judges: every page has at least its opening and one more ground in main.
+        expect(await page.locator("main > *").count(), `${colorScheme} ${path}`).toBeGreaterThanOrEqual(2);
+        const bad = await grounds.evaluateAll((els) => els
           .map((e) => { const c = getComputedStyle(e); return [e.className || e.tagName, c.backgroundImage, c.boxShadow]; })
           .filter(([, bi, bs]) => bi.includes("gradient") || bs !== "none"));
         expect(bad, `${colorScheme} ${path}`).toEqual([]);
