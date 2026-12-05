@@ -924,7 +924,7 @@ pre.report { background: var(--surface); border: 1px solid var(--rule); border-r
 .ph-list h3 { margin: 0; }
 .ph-list ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.2rem; color: var(--muted); }
 /* Three in a row once the figure itself is 44.5rem wide (the mock-up switched at a 52rem screen, 832px; this switches
-   at 830px at the normal text size), so with larger text the row waits for room (S13 review M1). */
+   at 831px at the normal text size), so with larger text the row waits for room (S13 review M1). */
 @container (min-width: 44.5rem) {
   .ph-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
   .ph-list::before { left: 64px; right: calc((100% - 4rem) / 3); top: 32px; bottom: auto; border-left: 0; border-top: 1.5px solid var(--muted); }

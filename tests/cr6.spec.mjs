@@ -1683,8 +1683,8 @@ test.describe("S13: /playbook's three phases (owner's Option B)", () => {
     expect(await fig.evaluate((f) => [...f.children].map((c) => c.className || c.tagName))).toEqual(["ph-end ph-start", "ph-list", "ph-end ph-finish", "visually-hidden"]);
   });
 
-  test("every word is 16px or more, nothing runs past its edge, one column on phones and three from 830px", async ({ page }) => {
-    for (const [width, height] of [[320, 568], [360, 740], [375, 812], [390, 844], [430, 932], [768, 1024], [832, 900], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) {
+  test("every word is 16px or more, nothing runs past its edge, one column on phones and three from 831px", async ({ page }) => {
+    for (const [width, height] of [[320, 568], [360, 740], [375, 812], [390, 844], [430, 932], [768, 1024], [830, 900], [831, 900], [832, 900], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) {
       await page.setViewportSize({ width, height });
       await page.goto("/playbook");
       const fig = page.locator("figure.phases");
@@ -1704,7 +1704,7 @@ test.describe("S13: /playbook's three phases (owner's Option B)", () => {
       expect(r.small, `${width}`).toEqual([]);
       expect(r.out, `${width}`).toEqual([]);
       expect(r.sideways, `${width}`).toBe(false);
-      expect(r.rows, `${width}: one row of three once the figure is 44.5rem wide (830px), else one column`).toBe(width >= 830 ? 1 : 3);
+      expect(r.rows, `${width}: one row of three once the figure is 44.5rem wide (831px), else one column`).toBe(width >= 831 ? 1 : 3);
       expect(r.startLeft, `${width}: the start line on the left`).toBeLessThan(40);
       expect(r.finishRight, `${width}: the end line on the right`).toBeLessThan(40);
     }

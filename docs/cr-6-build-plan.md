@@ -681,3 +681,9 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   failing at 832px before the fix). M2: the CR-3 late-wording check's /playbook line asserted nothing: it reads /aschecked
   only. M3: the site-wide A2 check measures each word by its screen transform, any drawing form. L1: a stale comment.
   PARKED: h3 at min(1.5rem, 7vw) reads smaller than body text at 200% on phones (site-wide S5 rule).
+- 2026-12-05 04:09 UTC: S13 review round 2 (Opus 5.5, high; review-s13-r2/REVIEW.md): CHANGES NEEDED, 0 HIGH, 2 MEDIUM; round 1 all
+  closed. M1: the three-in-a-row starts at 831px, not 830px (the entry above is wrong by 1px): records, comment and check
+  say 831px and the check now tries 830 and 831. M2: the site-wide A2 check misses a word in a <tspan> with its own size
+  (the site has none): another way around the check round 1's M3 fix closed, so under build-loop 2.5 no further form is
+  added; put to the owner as S13-1 (an outcome check over every text node, which restarts the review at round 1, or the
+  gap accepted as a known limit).
