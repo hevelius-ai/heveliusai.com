@@ -9,7 +9,8 @@
 //   docs/cr-6-build-plan.md), "not building", "no build" (a decision about how we work, not about what is built) or
 //   "open" (not decided yet), separated by commas.
 // - A decision is cited as "decision X", "decisions X, Y and Z", "row X" or "rows X and Y" (any case, on one line), in
-//   the CR-6 records and the CR-6 checks (CITING below); an option answer such as "S13-1A" or "P-A" cites row S13-1 or P.
+//   the CR-6 records and the CR-6 checks (CITING below); an option answer such as "S13-1A" or "P-A" cites row S13-1 or P
+//   (a letter after a digit or a hyphen only).
 //   An id written any other way is not read as a citation.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -57,9 +58,11 @@ export function checkRecords(files = {}) {
     }
   }
   for (const [id, n] of ids) if (n > 1) problems.push(`row ${id}: id used ${n} times`);
-  // An option answer cites its row: "S13-1A" and "P-A" cite rows S13-1 and P.
-  const known = (c) => ids.has(c) || (/[A-D]$/.test(c) && ids.has(c.slice(0, -1).replace(/-$/, "")));
-  const cite = new RegExp(String.raw`\b(?:decisions?|rows?)[ \t]+(${ID}(?:(?:${SEP})${ID})*)`, "gi");
+  // An option answer cites its row, in the two forms the records use: a letter after a digit ("S13-1A" cites S13-1) or
+  // after a hyphen ("P-A" cites P). Any other id is a row itself: "PB" and "HC" never stand for rows P and H.
+  const known = (c) => ids.has(c) || (/\d[A-D]$/.test(c) && ids.has(c.slice(0, -1))) || (/-[A-D]$/.test(c) && ids.has(c.slice(0, -2)));
+  // The keyword in any case; the ids themselves start with a capital letter (a lower-case word ends the list).
+  const cite = new RegExp(String.raw`\b(?:[Dd]ecisions?|[Rr]ows?|DECISIONS?|ROWS?)[ \t]+(${ID}(?:(?:${SEP})${ID})*)`, "g");
   for (const p of CITING) {
     const text = get(p);
     for (const m of text.matchAll(cite)) {

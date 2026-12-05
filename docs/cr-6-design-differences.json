@@ -202,5 +202,592 @@
   "change": "added",
   "row": "S10-2",
   "text": "About 12 minutes on the first record"
+ },
+ {
+  "page": "/advisory",
+  "change": "look",
+  "width": 1440,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"MethodHow we work Plain language. Every \"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/advisory",
+  "change": "look",
+  "width": 1440,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"Who you work withChristopher Zaczek Heve\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/advisory",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/div/details/p. \"Hevelius AI Group is led by Christopher \"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/about",
+  "change": "look",
+  "width": 1440,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"The companyHevelius AI Group LLC Heveliu\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/about",
+  "change": "look",
+  "width": 1440,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"The nameJohannes Hevelius Named for Joha\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 1440,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"The skillsThe three skills engineering-p\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 1440,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"Get themGet them The whole text of each \"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 1440,
+  "row": "SK",
+  "key": "/body/main/section/div/div/details/div/div/ol/li/ul/li/strong. \"Only evidence reopens one:\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 1440,
+  "row": "SK",
+  "key": "/body/main/section/div/div/details/div/div/ol/li/ul/li. \"Premortem, every story: before review, t\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 1440,
+  "row": "SK",
+  "key": "/body/main/section/div/div/details/div/div/ol/li/ul/li. \"Security code: at plan time agree the sa\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 1440,
+  "row": "SK",
+  "key": "/body/main/section/div/div/details/div/div/ol/li. \"Before a release is called done: run the\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/asbuild",
+  "change": "look",
+  "width": 1440,
+  "row": "S8-L1",
+  "key": "/body/main/section/div/figure/div/svg. \"How a change travels through AsBuild A r\"",
+  "props": [
+   "markup"
+  ]
+ },
+ {
+  "page": "/asbuild",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/figure/p/a/span.visually-hidden \"(opens in a new tab)\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"What was run\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"Result for the recommended setting\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was runFour real projects with 19 p\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Result for the recommended setting15.0 o\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was runEight apps written for the t\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Result for the recommended settingMost s\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was run24 sample apps (19 with plan\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Result for the recommended setting112 of\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/tbody/tr/th. \"Against a strong plain prompt\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was run16 of the full test's sample\"",
+  "props": [
+   "w",
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Result for the recommended settingKnown \"",
+  "props": [
+   "w",
+   "h",
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"Change\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"When (UTC)\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"How\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"Built by\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"Let in by\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td/a/span.visually-hidden \"(opens in a new tab)\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"When (UTC)2026-11-10 17:05\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Howpushed directly\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Built byno pull request: not shown\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Let in bypushed by an agent account\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td/a/span.visually-hidden \"(opens in a new tab)\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"When (UTC)2026-11-10 19:21\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Howpull request\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Built byan agent account\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Let in bythe owner's account\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 1440,
+  "row": "Facts",
+  "key": "/body/main/section/div/section/pre/code. \"git clone https://github.com/hevelius-ai\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/advisory",
+  "change": "look",
+  "width": 390,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"MethodHow we work Plain language. Every \"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/advisory",
+  "change": "look",
+  "width": 390,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"Who you work withChristopher Zaczek Heve\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/advisory",
+  "change": "look",
+  "width": 390,
+  "row": "TA",
+  "key": "/body/main/section/div/div/details/p. \"Hevelius AI Group is led by Christopher \"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/about",
+  "change": "look",
+  "width": 390,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"The companyHevelius AI Group LLC Heveliu\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/about",
+  "change": "look",
+  "width": 390,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"The nameJohannes Hevelius Named for Joha\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 390,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"The skillsThe three skills engineering-p\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 390,
+  "row": "HS",
+  "key": "/body/main/section/div/div/div.block \"Get themGet them The whole text of each \"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 390,
+  "row": "SK",
+  "key": "/body/main/section/div/div/details/div/div/ol/li/ul/li/strong. \"Only evidence reopens one:\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 390,
+  "row": "SK",
+  "key": "/body/main/section/div/div/details/div/div/ol/li/ul/li. \"Premortem, every story: before review, t\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 390,
+  "row": "SK",
+  "key": "/body/main/section/div/div/details/div/div/ol/li/ul/li. \"Security code: at plan time agree the sa\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/playbook",
+  "change": "look",
+  "width": 390,
+  "row": "SK",
+  "key": "/body/main/section/div/div/details/div/div/ol/li. \"Before a release is called done: run the\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/asbuild",
+  "change": "look",
+  "width": 390,
+  "row": "TA",
+  "key": "/body/main/section/div/figure/p/a/span.visually-hidden \"(opens in a new tab)\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/aschecked",
+  "change": "look",
+  "width": 390,
+  "row": "S9-1",
+  "key": "/body/main. \"AsCheckedIts quick-check promptTechnical\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 390,
+  "row": "Facts, S9-2, S9-L1",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was runEight apps written for the t\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 390,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td/a/span.visually-hidden \"(opens in a new tab)\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 390,
+  "row": "TA",
+  "key": "/body/main/section/div/section/table/tbody/tr/td/a/span.visually-hidden \"(opens in a new tab)\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/asrecorded",
+  "change": "look",
+  "width": 390,
+  "row": "Facts",
+  "key": "/body/main/section/div/section/pre/code. \"git clone https://github.com/hevelius-ai\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/asrecorded-technical",
+  "change": "look",
+  "width": 390,
+  "row": "S10-2",
+  "key": "/body/main/div/div/dl.glance.glance-facts \"What it isA Python command-line tool Nee\"",
+  "props": [
+   "h"
+  ]
  }
 ]
