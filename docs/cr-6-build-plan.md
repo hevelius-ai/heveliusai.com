@@ -74,7 +74,7 @@ park the rest.
 | D8 | D8-A: link to the reviewed copies in `docs/cr-4-sources/` |
 | D9 | D9-B: footer company line unchanged |
 | M | Mock-up budget ok: total now about 45 agent hours (was 39), hard stop 56 (was 50) |
-| Small | All five smaller inputs take their defaults |
+| Small | Not answered: the five smaller inputs take their defaults by the rule in section 3 ("Anything not answered takes the default shown"; approvals audit 1, F6) |
 
 Decided 3 Dec 2026 by the owner in chat.
 
@@ -211,6 +211,14 @@ difference to you rather than choosing silently.
 | S10 | AsRecorded overview changes and `/asrecorded-technical` | T-AR | CR6-8 | CR-4 copy for `/asrecorded` |
 | S11 | One-line links in the tool READMEs | C12 | in those repos | parked unless W2-B |
 | S12 | `favicon.ico`, `security.txt`, AVIF photo, `docs/design.md` | C14, C15 | | only with your yes; not in the budget |
+| S13 | `/playbook`'s three phases as page text (Option B, approved 4 Dec, built late); A2 checked site-wide (PR #49) | decisions PB, A2, S13-1 | the S13 checks, A2 site-wide | E5-S2-6, CR3-9, M3, the CR-3 late-wording check; the S8 to S10 16px bound |
+| WT-fixes | The release walkthrough's fixes (PR #47) | decisions WT, WF-1, WF-2 | CR5-8 | CR6-4, CR6-2, C6, CR5-5's data |
+| FU | Follow-ups: `/tools` names the accounts by role, CR5-6 fixed, the "Technical detail:" line, the last records in `docs/` (PR #48) | decisions FU, TL-1, P2, CL | D7 on `/tools`, TL-1A | CR5-6, the CR-4 copy list (531) |
+| SK | `/playbook`'s skill text in sync with the owner's skills (PR #50) | decision SK | none | CR5-8's hashes |
+| RR | The records follow the skills as updated on 5 Dec 2026: decision ids and homes, the records check, the design comparison, the approvals audit | decision RR | RR-1, RR-2, the design comparison | none |
+
+Rebuilt on 5 Dec 2026 from the decision rows (engineering-build-loop 2.1; row RR): S13, WT-fixes, FU and SK were
+built without a line here; every decision row names its home in this table.
 
 S6's Q&A answers (C8.3) are drafted only from sentences already on `/advisory` and `/about`, and shown to you in full
 before they are published.
@@ -713,7 +721,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   both sides; deploy run 47535435956 success. Live: /playbook's figure.phases with "You say what you want" and "You hold
   the record" and no drawing text; the stylesheet's 44.5rem container query and /aschecked's 17.61px phone labels.
   Checks changed by the merge recorded as S13-checks. No pull request open; known issues: none open.
-- 2026-12-05 15:21 UTC: owner: "reload the skills they update with findings from your report ... make sure both version
+- 2026-12-05 15:19 UTC: owner: "reload the skills they update with findings from your report ... make sure both version
   are in sync" (row SK). engineering-playbook (a3cd4187...) and engineering-build-loop (b261e2ea...), updated at 15:02 UTC
   with the investigation's preventions, replace the copies in docs/cr-5-sources/ byte for byte on cr-6/skills-sync
   (user-walkthrough-qa unchanged, 2c1823ac...). CR5-8 seen failing on the new hashes first. Generator run; Length lines
@@ -722,3 +730,78 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   2 MEDIUM, 1 LOW; the three copies byte for byte the installed skills, 926 checks pass. M1: the sources README said the
   build loop gained four rules since 3 Dec: five (one later extended). M2: CR5-8's comment still named the 01:38 UTC
   copy. L1 taken: REQUIREMENTS says both hashes were compared by hand, and drops "new". All three confirmed and fixed.
+- 2026-12-05 15:30 UTC: SK review round 2 (Opus 5.5, high; review-sk-r2/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM, 0 LOW, 0
+  PARKED; round 1's three findings closed. PR #50 marked ready (CI success on f91aadf).
+- 2026-12-05 15:33 UTC: PR #50 (SK) merged by the owner (chrisz-glitch), merge 47edc23; cr-6/skills-sync deleted on both
+  sides; deploy run 47536884542 success (15:38 UTC). Live: /playbook equals main's site/playbook.html except the deploy's
+  ?v=47edc232 on the stylesheet and script links; the Length lines read 2,690, 2,440 and 3,200 words; main's three copies
+  equal the installed SKILL.md files by sha256 (a3cd4187, b261e2ea, 2c1823ac); CR5 checks pass on main (29). No pull
+  request open; known issues: none open. (These two entries were first written to the handover copy only, lost when the
+  repository's log was copied over it at 15:48 UTC, and restored at 16:00 UTC from the session record.)
+- 2026-12-05 15:41 UTC: owner: "apply only what in the skills" (row RR). On cr-6/records-rules: every decision row has a
+  home (column Home; the homes are mine, for the approvals audit to check); rows B, Gate, M and Small came over from the
+  plan's 3a, where they were decided on 3 Dec but never logged; row S9-L1 records the one design difference that had no
+  row (S9 review L1, approved by the merge of PR #45); the work list gains S13, WT-fixes, FU, SK and RR (built without a
+  line in section 5). tools/check-records.mjs (RR-1) seen failing first: no Home column, 58 rows without a home, decision
+  B cited without a row; RR-2 shows it catching each fault on made-up records. RR-3 compares the approved mock-up's words
+  (docs/cr-6-design-text.json, 2,303 lines) with the build: 34 differences, each with its row; seen failing with the
+  list emptied. QUALITY RISK: heveliusai.com has no project skill, so the places the skills say it names are named here
+  and in REQUIREMENTS instead: the records program is tools/check-records.mjs; the session records are Claude Code's
+  .jsonl files for the Hevelius folder, in %USERPROFILE%\.claude\projects\ (the folder named after the Hevelius path),
+  and tools/owner-messages.mjs cuts the owner's messages from them for an approvals audit.
+- 2026-12-05 15:58 UTC: approvals audit 1 (engineering-build-loop 2.10; Opus 5.5, high, fresh session, from the owner's 77
+  messages cut by a program and the decision log, never the story list; audit-1/AUDIT.md): MISSES FOUND, 0 HIGH,
+  6 MEDIUM, 1 LOW; everything approved is built and live, every miss is in the decision log. All seven confirmed against
+  the messages and fixed: F1 rows HC ("Yes, keep the button") and S1-checks (PR #37's check change); F2 row S1-notes ("Fix
+  menu, accept 2 and 3"); F3 P4's home S6; F4 D3's home S4, S6; F5 PV brought up to date (answered through the skill
+  updates, applied as row RR); F6 Small reworded: the five inputs took their defaults by the plan's rule, not by the
+  owner's words; F7 (LOW) row S8-L1, the AsBuild loop caption's 26-unit move. Limit: pictures the owner attached are
+  not in the cut.
+- 2026-12-05 16:10 UTC: RR review round 1 (Opus 5.5, high, fresh session; review-rr/REVIEW.md): CHANGES NEEDED, 0 HIGH,
+  7 MEDIUM, 0 LOW, 1 PARKED. All confirmed and fixed. M1: the records check read "PB" and "HC" as answers to rows P and
+  H, so either row could go missing unseen: an option letter now counts only after a digit or a hyphen, and the "decision"
+  keyword alone ignores case (ids are case-sensitive; RR-2 holds both; removing row HC, PB or S1-notes now fails).
+  M2: the mock-up comparison read words only: RR-4 now compares every displayed element's size, place across, font,
+  colours and drawings' markup at 1440 and 390px. (For a while the snapshot was taken without the mock-up's ?a2=16
+  option, which hid the AsRecorded ring's difference; review round 2's H1 put that right: see below.) RR-4 found
+  two look differences with no row: the touch area on six new inline links, reported in PRs #42, #44 and #46 (row TA);
+  and a block heading's space below, the mock-up's 1.5rem against the build's 1rem (S5's). Built at first, the 1.5rem broke
+  spec C6's rule (twice the space above: 64px above, 40px below at 390px) and the one-look check (7 checks failed), so
+  it was taken back: row HS, open for the owner (HS-A keep 1rem, HS-B the mock-up's). RR-4 seen failing before HS and TA
+  were listed. 58 look differences, each with its row.
+  M3: the row for "Fix menu, accept 2 and 3" renamed S1-notes (its old id named S1 review round 1's first finding). M4: the plan's 3a no longer
+  says the owner decided Small. M5: PV and SK give 15:19 UTC (M74's time), M gives 4 Dec 00:34 UTC ("M ok"). M6: the
+  session records' place and tools/owner-messages.mjs named. M7: S1-checks names the 404 check too. PARKED: older
+  parts of playbook 1.5 (each row's "what would reopen it" and date) not applied to every row.
+- 2026-12-05 16:29 UTC: RR review round 2 (Opus 5.5, high; review-rr-r2/REVIEW.md): CHANGES NEEDED, 2 HIGH; round 1's
+  M1 and M3 to M7 closed. H1: I had taken the design snapshot without the mock-up's ?a2=16 option, the state the owner
+  was shown decision A2 in, and wrote that "the rings match": that redefined the approved design and hid a difference.
+  Snapshot retaken with ?pb=b&a2=16 (the size attributes the mock-up's script writes into drawing words set aside, as
+  its own note says the build sets them in the stylesheet); one difference more: AsRecorded's ring, 1310 x 945px in the
+  mock-up at 1440 against the build's 832 x 600: row RS, open for the owner. H2: row HS said the 1rem was there "since
+  before CR-6" and that S5 "kept" it: S5 (cc42bdd) changed the site's 1.5rem, which the mock-up keeps, to 1rem so that
+  headings meet C6, and logged it as built from the mock-up: row HS corrected. 59 look differences, each with its row.
+  QUALITY RISK: RR-4 fails in CI (1,020 differences): the looks snapshot was taken on Windows, CI draws text on Linux;
+  decision RR4 is with the owner (the mock-up in the repository, or the check run on this PC only).
+- 2026-12-05 16:36 UTC: RR review round 3 (Opus 5.5, high; review-rr-r3/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM, 0 LOW.
+  CI on a53aecc: 929 passed, RR-4 failed (row RR4, open). PR #51 stays a draft until RR4, HS and RS are answered.
+  (Written to the handover copy first; it reaches docs/ with #51's next commit.)
+- 2026-12-05 17:05 UTC: owner: "HS-A, RS-A, RR4-A". Rows HS and RS decided (not building: the 1rem and the 832px ring
+  stay); RR4: before publishing, the mock-up's content not already on the live site was read (older page text, the
+  preview script and stylesheet, comments; its /tools receipt names the two accounts, as PR #48 and the history do),
+  then its site folder copied unchanged into docs/cr-6-mockup/site/ (1.5 MB; the deploy publishes site/ only). RR-3 and
+  RR-4 now serve it beside the build and read both in the same browser; the Windows snapshots (docs/cr-6-design-text.json,
+  docs/cr-6-design-looks.json) and tools/make-design-text.mjs are removed.
+- 2026-12-05 17:15 UTC: CI on 1b6f42b (mock-up and build read in one browser, on Linux): 929 passed; RR-4 failed on two
+  table cells of /aschecked-technical's fourth row (rows Facts, S9-2, S9-L1) that differ in width there but in width and
+  height on Windows: text is laid out a little differently on the two systems. RR-4 now passes an element when the
+  properties that differ are among those listed for it, and still fails on a property not listed and on a listed
+  element that no longer differs (seen failing with /advisory's touch-area entries taken out).
+- 2026-12-05 17:21 UTC: CI on 5c4e7bb: 929 passed; RR-4 failed the other way: 14 listed look differences (shifts of 2
+  to 3px in /asrecorded's record table, one row height in /aschecked-technical) do not cross the 1px tolerance with
+  Linux's text layout. Those 14 entries are marked "only": "win32": still required on Windows, not on Linux. Every
+  other entry is required on both.
+- 2026-12-05 17:31 UTC: RR re-check after round 3 (Opus 5.5, high; review-rr-r4/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM,
+  0 LOW; docs/cr-6-mockup/site/ equals the handover's mock-up; HS, RS and RR4 as decided. Its two notes taken:
+  REQUIREMENTS RR-4 says that a listed element passes on its listed properties and that the 14 Windows-only entries
+  are required on Windows only. CI on 2659e64: 930 passed.

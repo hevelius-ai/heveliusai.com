@@ -1,0 +1,996 @@
+/* Hevelius AI Group, heveliusai.com
+   One calm column (max 90rem), phone first. Each section opens with a small label over a hairline.
+   Nothing is fixed to the screen and nothing animates. Colors are tokens; dark follows the system. */
+
+@font-face { font-family: "Montserrat"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  --bg: #F5F6F8;
+  --surface: #FFFFFF;
+  --fg: #0B1F3A;
+  --muted: #44546B;
+  --rule: #D3D8E0;
+  --accent: #0B1F3A;
+  --accent-fg: #FFFFFF;
+  --link: #1B4B8F;
+  --silver: #C0C6CF;
+  --focus: #1B4B8F;
+  --agent: #E6EBF3; /* the fill for "an AI" in the drawings and their keys */
+  --you: #0B1F3A; --on-you: #FFFFFF; --you-edge: #0B1F3A; /* "you" in the drawings: a navy shape, white words */
+  --display: "Montserrat", "Avenir Next", "Century Gothic", "Segoe UI", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --step--1: 1rem; /* smallest text on the page: 16px (section 6); the footer uses 13px */
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-3: clamp(min(1.75rem, 8vw), 1.35rem + 1.7vw, 2.375rem);
+  /* Headings are capped by screen width on very narrow phones, so large system text never splits a word. */
+  --step-4: clamp(min(2.25rem, 10.5vw), 1.5rem + 3.6vw, 3.75rem);
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --tap: max(44px, 2.75rem); /* touch target, never under 44px */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0B1F3A;
+    --surface: #12294A;
+    --fg: #F2F4F7;
+    --muted: #C0C6CF;
+    --rule: #2A4062;
+    --accent: #FFFFFF;
+    --accent-fg: #0B1F3A;
+    --link: #AFC6F2;
+    --focus: #FFD479;
+    --agent: #1B355C;
+    --you-edge: #C0C6CF;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; }
+/* iOS only: follow the visitor's Dynamic Type text size (default 17px). */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  html { font: -apple-system-body; }
+  :root { --step-0: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+img, svg { max-width: 100%; }
+p, ul, ol, h1, h2, h3, figure, table { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+/* One-column grids get an explicit track so a long word never widens the page. */
+.hero-copy, .section-head, .prose, .stack, .block, .steps li, .services > li, .contact-card, .site-footer div { grid-template-columns: minmax(0, 1fr); }
+/* Headings never hyphenate (owner, 9 Oct 2026): a split word in a headline reads badly. */
+h1, h2, h3 { hyphens: manual; }
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+a:hover { text-decoration-thickness: 0.14em; }
+a:active { opacity: 0.7; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+/* A link that stands on its own line: a full 44px touch target. */
+.tap { display: inline-flex; align-items: center; min-height: var(--tap); }
+/* A link inside a sentence: the touch area grows without moving the text around it. */
+.tap-inline { padding-block: 0.85rem; }
+
+.skip {
+  position: absolute; top: -10rem; left: max(1rem, env(safe-area-inset-left)); z-index: 10;
+  display: inline-flex; align-items: center; min-height: var(--tap);
+  background: var(--accent); color: var(--accent-fg);
+  padding: 0.5rem 1rem; font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: max(1rem, env(safe-area-inset-top)); }
+
+.wrap {
+  max-width: 90rem; margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+
+/* Header */
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.5rem 2rem; padding-top: max(1.25rem, env(safe-area-inset-top)); padding-bottom: 1.25rem;
+}
+.brand { color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--tap); }
+.brand svg { height: 2.9rem; width: auto; display: block; }
+.brand .moon { fill: var(--silver); }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: var(--tap);
+  color: var(--fg); text-decoration: none; font-weight: 500; font-size: var(--step--1);
+  letter-spacing: 0.02em;
+}
+.site-nav a:hover { color: var(--link); text-decoration: underline; }
+.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--fg); }
+/* Header E (CR-4): one row of links; on phones they wrap to two lines, with no Menu button. Tools is a <details>
+   disclosure, so it opens by keyboard, tap and click without a script; the script only closes it on Escape or an
+   outside click. Its menu lists the hub and the three tools, each with its job line. */
+.site-header .wrap { position: relative; }
+@media (max-width: 39.99rem) { .site-nav > ul { column-gap: 1rem; } }
+.site-nav summary {
+  display: inline-flex; align-items: center; min-height: var(--tap); cursor: pointer; list-style: none;
+  color: var(--fg); font-weight: 500; font-size: var(--step--1); letter-spacing: 0.02em;
+}
+.site-nav summary::-webkit-details-marker { display: none; }
+.site-nav summary::after { content: "\00a0\25BE"; }
+.site-nav summary:hover { color: var(--link); }
+.site-nav summary[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--fg); }
+.tools-menu { position: relative; }
+.site-nav .menu-pop {
+  position: absolute; z-index: 5; top: 100%; left: 0; display: grid; gap: 0; width: max-content; max-width: 24rem;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 1rem;
+  box-shadow: 0 6px 18px rgba(11, 31, 58, 0.14);
+}
+.site-nav .menu-pop a { display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
+.site-nav .menu-pop strong { font-weight: 600; }
+.site-nav .menu-pop span { color: var(--muted); font-weight: 400; }
+/* Phones and small tablets: the menu runs the width of the header, inside its margins. */
+@media (max-width: 47.99rem) {
+  .tools-menu { position: static; }
+  .site-nav .menu-pop {
+    top: auto; width: auto; max-width: none;
+    left: max(var(--gutter), env(safe-area-inset-left)); right: max(var(--gutter), env(safe-area-inset-right));
+  }
+}
+.site-header { border-bottom: 1px solid var(--rule); }
+
+/* Opening */
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 3rem; align-items: center; padding-block: clamp(2rem, 6vw, 4.5rem);
+}
+.hero-copy { display: grid; gap: 1.5rem; min-width: 0; }
+h1 {
+  font-family: var(--display); font-weight: 600; font-size: var(--step-4);
+  line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance;
+}
+.lede { font-size: var(--step-1); line-height: 1.5; color: var(--muted); max-width: 34rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: max(48px, 3rem); padding: 0.6rem 1.25rem; border-radius: 4px;
+  font: inherit; font-weight: 600; font-size: 1rem; line-height: 1.3; text-decoration: none; cursor: pointer;
+  border: 2px solid var(--accent);
+}
+.btn-primary { background: var(--accent); color: var(--accent-fg); }
+.btn-quiet { background: transparent; color: var(--fg); border-color: var(--fg); }
+.btn:hover { text-decoration: underline; }
+.btn:active { opacity: 0.8; }
+/* On phones the emblem follows the buttons, so the headline and its sentence come first. */
+.plate { justify-self: start; width: min(62%, 14rem); }
+.plate img { display: block; width: 100%; height: auto; border-radius: 12px; }
+
+/* Sections */
+main > section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.section-head { display: grid; gap: 0.75rem; margin-bottom: 2.5rem; max-width: 44rem; }
+/* In a paired column the heading block sits in a 1rem grid gap; together they make the same 2.5rem as everywhere else. */
+.block > .section-head.flush { margin-bottom: 1.5rem; }
+.section-head.flush { margin-bottom: 0; }
+/* Product, Advisory and Contact: the hairline runs the full column; the text keeps its reading width. */
+.section-head-full { max-width: none; }
+.section-head-full > :not(.label) { max-width: 44rem; }
+.label {
+  font-family: var(--mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  border-top: 1px solid var(--rule); padding-top: 1rem;
+}
+h2 { font-family: var(--display); font-weight: 600; font-size: var(--step-3); line-height: 1.12; text-wrap: balance; }
+h3 { font-family: var(--body); font-weight: 600; font-size: var(--step-1); line-height: 1.3; }
+.prose { display: grid; gap: 1rem; max-width: 40rem; }
+.muted { color: var(--muted); }
+code { font-family: var(--mono); font-size: max(1rem, 0.92em); overflow-wrap: anywhere; }
+
+.status {
+  display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start;
+  font-family: var(--mono); font-size: var(--step--1); color: var(--muted);
+  border: 1px solid var(--muted); border-radius: 999px; padding: 0.3rem 0.85rem;
+  /* At 200% text on the narrowest phones a word may be wider than the pill; it breaks rather than leave the screen. */
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.status::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--muted); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
+.stack { display: grid; gap: 2.5rem; }
+.block { display: grid; gap: 1rem; min-width: 0; }
+
+/* Evidence example */
+.evidence { border: 1px solid var(--rule); background: var(--surface); border-radius: 6px; min-width: 0; }
+.evidence figcaption {
+  font-family: var(--mono); font-size: var(--step--1); color: var(--muted);
+  padding: 0.7rem 1rem; border-bottom: 1px solid var(--rule);
+}
+.scroll { overflow-x: auto; }
+.evidence pre {
+  margin: 0; padding: 1rem; font-family: var(--mono); font-size: var(--step--1); line-height: 1.7;
+  color: var(--fg); white-space: pre; overflow-wrap: normal;
+}
+.ok { color: var(--link); font-weight: 500; }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; counter-reset: step; }
+.steps li { display: grid; gap: 0.6rem; align-content: start; counter-increment: step; min-width: 0; }
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--mono); font-size: var(--step--1); color: var(--muted);
+}
+small { font-size: var(--step--1); }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+caption { text-align: left; font-weight: 600; font-size: var(--step-1); padding-bottom: 0.75rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.8rem 1rem 0.8rem 0; border-top: 1px solid var(--rule); }
+thead th { font-family: var(--mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+tbody th { font-weight: 600; }
+
+/* Lists */
+.points { display: grid; gap: 0.9rem; }
+.points li { padding-left: 1.4rem; position: relative; }
+.points li::before {
+  content: ""; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 0.5rem;
+  background: var(--accent); transform: rotate(45deg);
+}
+.points strong { font-weight: 600; }
+
+.services { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.services > li { display: grid; gap: 0.6rem; align-content: start; border-top: 2px solid var(--accent); padding-top: 1rem; min-width: 0; }
+
+/* Contact */
+.contact-card {
+  display: grid; gap: 1.25rem; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 6px; padding: clamp(1.25rem, 4vw, 2.25rem); max-width: 44rem;
+}
+.email { font-family: var(--display); font-weight: 600; font-size: var(--step-1); line-height: 1.2; }
+.email a { overflow-wrap: anywhere; }
+.copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+#copy-status { font-size: var(--step--1); color: var(--muted); }
+
+/* Footer */
+/* The footer is the one exception to the 16px minimum (owner decision, 9 Oct 2026). */
+.site-footer { border-top: 1px solid var(--rule); font-size: 0.8125rem; color: var(--muted); }
+.site-footer .wrap {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 2.5rem;
+  padding-top: 2.5rem; padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+}
+.site-footer h2 { font-family: var(--mono); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg); margin-bottom: 0.5rem; }
+.site-footer div { display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
+.fineprint { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+/* The way back up after a long scroll (owner, 28 Oct 2026); text size as the rest of the page, not the footer's 13px. */
+.to-top { grid-column: 1 / -1; margin-top: -0.75rem; }
+.to-top a { font-family: var(--display); font-weight: 600; font-size: var(--step--1); color: var(--fg); text-decoration: none; }
+.to-top a::after { content: "\00a0\2191"; }
+.to-top a:hover { text-decoration: underline; }
+
+[id] { scroll-margin-top: 1rem; }
+
+/* Wider screens add columns. */
+@media (min-width: 52rem) {
+  .hero .wrap { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .plate { justify-self: end; /* right edge in line with the text and cards below (owner, 2 Dec 2026) */ width: min(100%, 21rem); }
+  .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-card { max-width: none; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: center; }
+  .contact-card > :first-child { grid-row: 1 / span 2; }
+  .contact-card > :not(:first-child) { grid-column: 2; }
+  .steps, .services, .site-footer .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  tbody th { white-space: nowrap; }
+}
+
+/* The pages beside the main one: AsBuild, AsChecked, Playbook, Advisory, About (CR-1 to CR-3).
+   They reuse everything above; the rules below are for their own parts only. */
+.opening .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: clamp(2rem, 6vw, 4.5rem); } /* the same as the main page's opening */
+.opening .lede { max-width: 40rem; }
+.eyebrow {
+  font-family: var(--mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+}
+.arrow { font-family: var(--display); font-weight: 600; text-decoration: none; }
+.arrow::after { content: "\00a0\2192"; display: inline-block; }
+.arrow:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .arrow::after { transition: transform 0.15s; }
+  .arrow:hover::after { transform: translateX(4px); }
+}
+
+/* Numbered steps in two columns, read down the first column, then the second. */
+.steps li { border-left: 1px solid var(--rule); padding-left: 1.25rem; }
+.steps li::before { font-size: 1.5rem; line-height: 1.2; }
+.steps strong { font-weight: 600; }
+
+/* Diagrams: the drawing, its one-sentence reading, and nothing else. Colours come from the tokens,
+   so both themes work; labels are drawn, and the steps or the table that follow carry the same text. */
+.diagram {
+  margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0;
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: clamp(1rem, 3vw, 1.5rem);
+}
+.diagram svg { display: block; width: 100%; height: auto; margin-inline: auto; }
+.diagram-orbit svg { max-width: 48rem; }
+.diagram figcaption { color: var(--muted); max-width: 60rem; }
+.diagram-tall { display: none; }
+.diagram-tall svg { max-width: 27rem; margin-inline: 0; }
+@media (max-width: 44.99rem) {
+  .diagram-wide { display: none; }
+  .diagram-tall { display: block; }
+}
+.diagram { --dg-agent: #E6EBF3; }
+.dg-you { fill: #0B1F3A; }
+.dg-agent { fill: var(--dg-agent); stroke: var(--fg); stroke-width: 2; }
+.dg-prog { fill: var(--surface); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 4; }
+.dg-core { fill: var(--surface); }
+.dg-crescent { fill: var(--dg-agent); }
+.dg-line { fill: none; stroke: var(--muted); stroke-width: 1.8; }
+.dg-loop { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.dg-guide { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 5; }
+.dg-ah { fill: var(--muted); }
+.dg-halo { fill: var(--bg); stroke: var(--fg); stroke-width: 3; }
+.dg-shadow { fill: #0B1F3A; }
+.dg-lit { fill: #C0C6CF; }
+.diagram text { font-family: var(--body); fill: var(--muted); }
+.diagram .dg-num { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; }
+.diagram .dg-role { font-family: var(--display); font-weight: 600; font-size: 15px; fill: var(--fg); }
+.diagram .dg-act { font-size: 12px; }
+.diagram .dg-mid { font-family: var(--display); font-weight: 600; font-size: 26px; fill: var(--fg); }
+.diagram .dg-cap { font-size: 13px; }
+.diagram .dg-eye { font-family: var(--mono); font-size: 15px; letter-spacing: 2px; }
+.diagram .dg-ph { font-family: var(--display); font-weight: 600; font-size: 21px; fill: var(--fg); }
+.diagram .dg-li { font-size: 16px; }
+.diagram .dg-you-t { font-family: var(--display); font-weight: 600; font-size: 15px; }
+.diagram .dg-you-s { font-size: 14px; }
+.diagram-tall .dg-eye { font-size: 10.5px; letter-spacing: 1.5px; }
+.diagram-tall .dg-ph { font-size: 16px; }
+.diagram-tall .dg-li { font-size: 13.5px; }
+.diagram-tall .dg-you-t { font-size: 13px; }
+.diagram-tall .dg-you-s { font-size: 10.5px; }
+/* On a navy disc the words are white and silver; on the full (silver) moon they are navy, in both themes. */
+.diagram .dg-on { fill: #FFFFFF; }
+.diagram .dg-on-soft { fill: #C0C6CF; }
+.diagram .dg-on-lit { fill: #0B1F3A; }
+
+/* Roles table: a table on wider screens, one card per role on phones (the same markup). */
+.roles tbody th { white-space: normal; }
+@media (max-width: 39.99rem) {
+  .roles thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .roles, .roles caption, .roles tbody, .roles tr, .roles th, .roles td { display: block; border: 0; padding: 0; }
+  .roles tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; margin-top: 1rem;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem;
+  }
+  .roles th { font-size: var(--step-1); }
+  .roles td { grid-column: 1 / -1; color: var(--muted); }
+}
+
+/* Advisory offers */
+.offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.offer {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; min-width: 0;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0 1px 2px rgba(11, 31, 58, 0.06);
+}
+.offer dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+.offer dt {
+  font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.2rem;
+}
+.offer dd { margin: 0; color: var(--muted); }
+/* "Assessment, transformation, governance" stays on one line from 640px (owner, 27 Oct 2026). */
+@media (min-width: 40rem) { .one-line { white-space: nowrap; font-size: min(var(--step-3), 4vw); } }
+
+/* The owner's own words: body size, a navy rule on the left, no quotation marks. */
+.quote { margin: 0; border-left: 2px solid var(--fg); padding-left: 1.25rem; max-width: 40rem; }
+.quote-lead { font-size: var(--step-1); line-height: 1.5; color: var(--muted); } /* set like the other pages' introductions */
+.founder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
+.portrait { max-width: 20rem; }
+.portrait img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
+.facts li { padding: 1.1rem 0 1.1rem 1.5rem; border-top: 1px solid var(--rule); }
+.facts li:last-child { border-bottom: 1px solid var(--rule); }
+.facts strong { font-weight: 600; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Closing band: navy in both themes; in the dark theme the hairline above separates it from the page. */
+.band { background: #0B1F3A; color: #F2F4F7; border-top: 1px solid var(--rule); }
+.band h2, .band p { color: #F2F4F7; }
+.band .label { color: #C0C6CF; border-top-color: #44546B; }
+.band :focus-visible { outline-color: #FFD479; }
+.band-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; align-items: center; }
+.band .contact-card { background: #12294A; border-color: #2A4062; max-width: none; grid-template-columns: minmax(0, 1fr); }
+.band .contact-card > * { grid-column: auto; grid-row: auto; }
+.band .email a { color: #F2F4F7; }
+.band .btn-quiet { color: #F2F4F7; border-color: #F2F4F7; }
+.band #copy-status { color: #C0C6CF; }
+
+@media (min-width: 52rem) {
+  .steps-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(3, auto); }
+  .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .founder { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* the text starts on the same line as every other right-hand column */
+  .band-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-color-scheme: dark) {
+  .diagram { --dg-agent: #1B355C; }
+  /* A navy disc would vanish on the navy page; a silver ring keeps its edge. */
+  .dg-you { stroke: #C0C6CF; stroke-width: 2; }
+}
+.dg-key { stroke-width: 1.5; }
+.dg-prog.dg-key { stroke-dasharray: 3 2; }
+
+/* AsBuild page (CR-2). Four steps sit as two columns of two; the verdict names stay on one line; the receipt
+   is set in the evidence box. Under 720px the orbit becomes a column of three stops whose words stay readable at 360px. */
+@media (min-width: 52rem) {
+  .steps-2.steps-four { grid-template-rows: repeat(2, auto); }
+  .verdicts tbody th { white-space: nowrap; }
+}
+.receipt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 1rem; }
+.receipt ul { display: grid; gap: 0.4rem; }
+.receipt strong { font-weight: 600; }
+.diagram-orbit .diagram-tall .dg-num { font-size: 15px; }
+.diagram-orbit .diagram-tall .dg-role { font-size: 19px; }
+.diagram-orbit .diagram-tall .dg-act { font-size: 16px; }
+.diagram-orbit .diagram-tall .dg-cap { font-size: 15px; }
+.diagram-orbit .diagram-tall .dg-mid { font-size: 18px; }
+
+/* Wide screens: the openings of the three pages put the title on the left and the introduction on the right,
+   and the sections that are only text put the heading on the left and the text on the right, with the hairline
+   across both. Lines keep their reading length and the width is used evenly, as in the other sections. */
+@media (min-width: 64rem) {
+  .opening .wrap:has(.lede) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem;
+    grid-template-areas: "eye ." "h1 lede" "act lede"; align-items: start;
+  }
+  .opening .wrap:has(.lede) .eyebrow { grid-area: eye; }
+  .opening .wrap:has(.lede) h1 { grid-area: h1; }
+  .opening .wrap:has(.lede) .lede { grid-area: lede; } /* starts level with the title */
+  .opening .wrap:has(.lede) .actions { grid-area: act; }
+  /* The heading and the text share one grid row, so the text starts level with the heading. */
+  .side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 3rem; align-items: start; }
+  .side::before { content: ""; grid-row: 1; grid-column: 1 / -1; border-top: 1px solid var(--rule); margin-bottom: 0.25rem; }
+  .side .section-head { display: contents; }
+  .side .label { grid-row: 2; grid-column: 1; border-top: 0; padding-top: 0; }
+  .side h2 { grid-row: 3; grid-column: 1; }
+  .side .prose, .side .facts { grid-row: 3; grid-column: 2; }
+}
+
+/* On the three pages every section's hairline runs the full width; headings and text keep their reading width. */
+main:has(.opening) .section-head { max-width: none; }
+main:has(.opening) .section-head > :not(.label) { max-width: 44rem; }
+/* Every two-column layout uses the same two equal columns and 3rem gap, so right-hand columns line up on every page. */
+
+/* CR-3 (22 Nov 2026). Four advisory cards and four offers sit two by two (the cards four across on very wide
+   screens); the playbook's nine rules are three lists that count on from 01 to 09. */
+@media (min-width: 52rem) {
+  .services-four, .offers-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 80rem) {
+  .services-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.steps-from-4 { counter-reset: step 3; }
+.steps-from-7 { counter-reset: step 6; }
+/* A file path in the report illustration is one long word: at the largest text size on a small phone it wraps
+   inside the report instead of pushing the list off the screen. */
+.receipt li { overflow-wrap: anywhere; }
+/* The pictures on /aschecked and /playbook: under 1024px their column drawings are set near full size,
+   so every word stays at 13px or more on a 360px phone. */
+.diagram-read .diagram-tall svg { max-width: 22rem; }
+/* V1 (owner, 22 Nov 2026): scaled down, their wide drawings would show words under 11px below 1024px, so these two
+   pictures keep their column drawing up to 1023px. */
+@media (max-width: 63.99rem) {
+  .diagram-read .diagram-wide { display: none; }
+  .diagram-read .diagram-tall { display: block; }
+}
+.diagram-read .diagram-tall .dg-eye { font-size: 15.5px; letter-spacing: 1px; }
+.diagram-read .diagram-tall .dg-ph { font-size: 18px; }
+.diagram-read .diagram-tall .dg-li { font-size: 16px; }
+.diagram-read .diagram-tall .dg-you-t { font-size: 16px; }
+.diagram-read .diagram-tall .dg-you-s { font-size: 15.5px; }
+.diagram-read .diagram-tall .dg-mid { font-size: 18px; }
+
+/* CR-4: the /tools hub, the AsRecorded page and the prompt pages. */
+.crumb { margin: 0 0 0.5rem; }
+.intro { max-width: 44rem; margin: 0 0 1.5rem; }
+/* "Under the hood": the line for engineers, set smaller and apart. */
+.under { border: 1px dashed var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: grid; gap: 0.5rem; max-width: 48rem; margin-top: 1.25rem; }
+
+.under p { margin: 0; }
+.fineprint-note { max-width: 48rem; margin: 1rem 0 0; }
+/* Three result tiles: separate numbers, never one shared scale. */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.2rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+.tile .who { font-weight: 600; }
+.tile .big { font-family: var(--display); font-weight: 600; font-size: var(--step-3); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile .was { font-size: var(--step--1); color: var(--muted); }
+/* How a change moves: four moments, side by side on wide screens, stacked on phones. */
+.moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; counter-reset: moment; }
+.moments li { counter-increment: moment; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; display: grid; gap: 0.3rem; align-content: start; min-width: 0; }
+.moments .when { font-family: var(--display); font-weight: 600; font-size: var(--step-1); }
+.moments .when::before { content: counter(moment) " · "; color: var(--muted); }
+.moments .sub, .moments .d { color: var(--muted); font-size: var(--step--1); }
+.moments .t { font-weight: 600; margin-top: 0.4rem; }
+.moments .p { border-top: 1px dashed var(--rule); padding-top: 0.5rem; margin-top: 0.4rem; font-size: var(--step--1); }
+.decide { margin: 1rem 0 0; padding: 0.9rem 1.1rem; border-radius: 6px; background: var(--accent); color: var(--accent-fg); font-weight: 600; text-align: center; }
+/* A hand-off, as numbered steps. */
+.loop { display: grid; gap: 0.5rem; counter-reset: step; padding: 0; margin: 0.5rem 0 0; }
+.loop li { counter-increment: step; padding-left: 2rem; position: relative; }
+.loop li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid var(--rule); font-family: var(--mono); font-size: 0.85rem; display: grid; place-items: center; }
+.block h3 { margin: 0; }
+.tool-cards li { display: grid; gap: 0.6rem; align-content: start; }
+.tool-cards h3 { margin: 0; }
+/* The prompt pages: long documents, code and the prompts. */
+.doc h2 { margin-top: 2.5rem; }
+.doc h3 { margin-top: 1.75rem; }
+.doc h4 { margin-top: 1.25rem; }
+.doc table { margin: 0.5rem 0 1rem; }
+.code pre, pre.prompt { margin: 0; font-family: var(--mono); font-size: 1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; margin: 0.5rem 0 1rem; }
+.prompt-box { display: grid; gap: 0.5rem; margin: 0.75rem 0 1.5rem; }
+pre.prompt { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; max-height: 32rem; overflow-y: auto; }
+.prompt-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+
+/* CR-4 build (2 Dec 2026): the approved mock-up v8, in the site's own parts. Cards, the main page's ring with its
+   numbered list, the hub's drawing of a change, the tool cards, the S5 line, the details list, the pair switch and the
+   dots. Step numbers are drawn by CSS, so the words on the page are the approved ones. */
+.hero-more { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-width: 0; }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; align-content: start; min-width: 0;
+}
+@media (min-width: 52rem) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Three across only from 1024px, so a phone held sideways at the largest text keeps one card per row. */
+@media (min-width: 64rem) { .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 80rem) { .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* P: a program (dashed ring) · AI: an AI model (filled), as in the drawings' keys. */
+.disc {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  font-family: var(--mono); font-weight: 500; border: 2px dashed var(--muted); color: var(--fg); background: var(--surface);
+}
+.disc-ai { border: 2px solid var(--fg); background: var(--agent); }
+.link-row { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+
+/* Main page, How it fits: the ring from 720px, the numbered list beside it at every width (D-B9). */
+.fit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
+.fit-figure { --dg-agent: var(--agent); }
+.fit-figure svg { max-width: 34rem; }
+.fit-figure .fit-role { font-size: 23px; }
+.fit-figure .fit-num { font-size: 17px; }
+.fit-figure .fit-mid { font-size: 36px; }
+.fit-figure .fit-cap { font-size: 20px; }
+/* From 720px the ring shows above the list, at most 34rem wide; beside it only from 1280px, where the column is wide
+   enough to keep every word in the ring at 13px or more (the drawing is 680 units wide; its smallest text is 17). */
+.fit-figure { width: 100%; max-width: 37.25rem; justify-self: center; }
+@media (min-width: 80rem) { .fit { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } .fit-figure { max-width: none; } }
+/* Phones get a small ring of the five numbered stops (owner, 3 Dec 2026); the numbered list under it names each one. */
+.fit-figure .fit-ring-tall { display: none; }
+.fit-figure .fit-ring-tall .fit-num { font-size: 18px; }
+.fit-figure .fit-ring-tall .fit-mid { font-size: 18px; }
+@media (max-width: 44.99rem) { .fit-figure { padding: 0; border: 0; } .fit-figure .fit-ring { display: none; } .fit-figure .fit-ring-tall { display: block; max-width: 18rem; margin-inline: auto; } }
+.fit-list { display: grid; gap: 1.25rem; counter-reset: fit; }
+.fit-list li { counter-increment: fit; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.3rem; align-items: start; min-width: 0; }
+.fit-list li > * { grid-column: 2; }
+.fit-list li::before {
+  content: counter(fit, decimal-leading-zero); grid-column: 1; grid-row: 1 / span 3;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; box-sizing: border-box;
+  font-family: var(--mono); font-weight: 500; color: var(--fg); background: var(--agent); border: 2px solid var(--fg);
+}
+.fit-list .fit-you::before { background: #0B1F3A; color: #FFFFFF; border-color: #0B1F3A; }
+.fit-list .fit-prog::before { background: var(--surface); border: 2px dashed var(--muted); }
+.fit-list .fit-prompt::before { outline: 1.5px dashed var(--muted); outline-offset: 3px; }
+.fit-list strong { font-family: var(--display); font-weight: 600; }
+.pill {
+  justify-self: start; font-family: var(--mono); color: var(--muted);
+  border: 1px dashed var(--muted); border-radius: 999px; padding: 0.05rem 0.7rem; max-width: 100%; overflow-wrap: anywhere;
+}
+
+/* /tools, the life of a change (D1): the three steps, the three lanes, the dashed link through GitHub. */
+.life, .thread { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.dash-link { border: 1px dashed var(--fg); border-radius: 6px; padding: 0.5rem 0.9rem; }
+.life figcaption { color: var(--muted); }
+
+/* /tools, the three tool cards (moved from the main page). */
+.tool-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.tool-card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.25rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; min-width: 0;
+}
+@media (min-width: 64rem) { .tool-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.slots { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+.slots dt, .details dt, .glance dt {
+  font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+.slots dt:not(:first-child) { margin-top: 0.5rem; }
+.slots dd, .details dd, .glance dd { margin: 0; }
+.tool-card .evidence { background: var(--bg); }
+
+/* Questions, and the full prompt: disclosures that work without a script. */
+.qa { display: grid; gap: 0.75rem; }
+.qa details, details.fold { border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: 0 1.1rem; }
+.qa summary, details.fold summary { display: flex; align-items: center; min-height: var(--tap); font-weight: 600; cursor: pointer; }
+.qa details p { padding-bottom: 1rem; }
+.tile .q { font-size: var(--step--1); color: var(--muted); }
+
+/* The tool pages: the pair switch (tool, its prompt), the jump links, the S5 line, the details list. */
+.pair { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pair a { color: var(--fg); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0 1.1rem; font-weight: 500; }
+.pair a[aria-current="page"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.jump { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; counter-reset: flow; }
+.flow li { counter-increment: flow; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; align-content: start; min-width: 0; border-top: 2px solid var(--fg); padding-top: 0.75rem; }
+.flow li::before { content: counter(flow); font-family: var(--mono); color: var(--muted); }
+/* The prompt step is the optional one: dashed, as the prompt rings in the drawings. */
+.flow .flow-prompt { border: 2px dashed var(--muted); border-radius: 6px; padding: 0.75rem; }
+.flow .flow-prompt::before { content: none; }
+.flow-when { font-family: var(--mono); color: var(--muted); }
+.flow-when::before { content: counter(flow) " \00b7 "; }
+@media (min-width: 52rem) { .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.details { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.details > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem 2rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+.details > div:last-child { border-bottom: 1px solid var(--rule); }
+@media (min-width: 52rem) { .details > div { grid-template-columns: 14rem minmax(0, 1fr); } }
+
+/* The prompt pages: the glance strip and the dots. */
+.glance { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+.glance > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: grid; gap: 0.3rem; align-content: start; min-width: 0; }
+.dots-figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dots i, .dot-legend li::before { display: block; width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; }
+.dot-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.dot-legend li { display: flex; align-items: center; gap: 0.5rem; }
+.dot-legend li::before { content: ""; flex: none; }
+.dots .dot-a, .dot-legend .dot-a::before { background: var(--fg); }
+.dots .dot-b, .dot-legend .dot-b::before { border: 2px solid var(--fg); background: linear-gradient(90deg, var(--fg) 50%, transparent 50%); }
+.dots .dot-c, .dot-legend .dot-c::before { border: 2px solid var(--fg); }
+.dots .dot-d, .dot-legend .dot-d::before { border: 2px dashed var(--muted); }
+.dots-figure figcaption { color: var(--muted); }
+
+/* Wide screens: the openings with a pair switch, a glance strip or cards place them across both columns. */
+@media (min-width: 64rem) {
+  .opening .wrap:has(.pair) { grid-template-areas: "pair pair" "eye ." "h1 lede" "act lede" "jump jump"; }
+  .opening .wrap:has(.glance) { grid-template-areas: "pair pair" "h1 lede" "glance glance"; }
+  .opening .wrap:has(.cards) { grid-template-areas: "eye ." "h1 lede" "cards cards"; }
+  .opening .wrap > .pair { grid-area: pair; }
+  .opening .wrap > .jump { grid-area: jump; }
+  .opening .wrap > .glance { grid-area: glance; }
+  .opening .wrap > .cards { grid-area: cards; }
+}
+@media (prefers-color-scheme: dark) {
+  .fit-list .fit-you::before { border-color: #C0C6CF; }
+}
+/* Links inside a navy band read in white, like the contact address. */
+.band .tap-inline { color: #F2F4F7; }
+/* A closed Tools menu takes no space and no keyboard stop. */
+.site-nav details:not([open]) .menu-pop { display: none; }
+/* A card's title where a heading would skip a level (the openings' cards): set as a sub-heading. */
+.card-title { display: block; font-weight: 600; font-size: var(--step-1); line-height: 1.3; }
+.go::after { content: "\00a0\2192"; }
+/* At the largest text on the smallest phones, cards give their width to the words. */
+.card, .tool-card, .dots-figure, .glance > div { padding-inline: min(1.25rem, 4vw); }
+.dot-legend li { display: block; min-width: 0; }
+.dot-legend li::before { display: inline-block; vertical-align: -0.1em; margin-right: 0.5rem; }
+.card .points li { min-width: 0; }
+/* The opening's grid places only its own eyebrow; the cards' labels stay in their cards. */
+.opening .wrap .cards .eyebrow { grid-area: auto; }
+
+/* Data tables on phones (under 640px): each row is a card, as the live roles table does, so nothing is cut at 360px.
+   A cell's column name shows above its text where the table has more than two columns. */
+.cell-label { display: none; }
+@media (max-width: 39.99rem) {
+  .stack-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stack-table, .stack-table tbody, .stack-table tr, .stack-table th, .stack-table td { display: block; border: 0; padding: 0; }
+  .stack-table tr {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin-top: 1rem;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem min(1.25rem, 4vw);
+  }
+  .stack-table .cell-label {
+    display: block; font-family: var(--mono); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+}
+/* /asrecorded's ring: wide enough on a desktop screen, with its numbers and small lines set larger in its own figure,
+   that every word stays at 13px or more (the AsBuild ring is the live drawing and stays as it is). */
+.diagram-record .diagram-wide svg { max-width: 65rem; }
+.diagram-record .diagram-wide .dg-num { font-size: 13px; }
+.diagram-record .diagram-wide .dg-act { font-size: 12.5px; }
+
+/* D1 v2, "Your line" (owner's pick, 2 Dec 2026): a navy band is you. The change drops off it once to the AI builder;
+   each tool's result lands back on it. Wide: one band across, the receipt before "You merge". Narrow: a rail down the left. */
+.your-line { container: life / inline-size; }
+.yl-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+.yl-spine, .yl-tools, .yl-l { display: contents; }
+.yl-band { background: var(--you); border: 2px solid var(--you-edge); }
+.yl-spine li { font-family: var(--display); font-weight: 600; line-height: 1.35; }
+.yl-tools > li { position: relative; display: flex; flex-direction: column; gap: 0.5rem; }
+.arw { display: none; position: absolute; }
+@container life (max-width: 1047.98px) {
+  .yl-grid { max-width: 34rem; }
+  .yl-band { position: absolute; left: 0; top: 0; bottom: 0; width: 7px; border-radius: 4px; }
+  .yl-spine li.you, .yl-tools .yl-get {
+    justify-self: start; align-self: flex-start; background: var(--you); color: var(--on-you);
+    border: 2px solid var(--you-edge); border-left: 0; border-radius: 0 999px 999px 0;
+    padding: 0.4rem 1.15rem 0.4rem 1.1rem; margin-left: 7px; font-weight: 600;
+  }
+  .yl-spine li.ai, .yl-tools > li, .your-line .dash-link { margin-left: 1.9rem; }
+  .yl-spine li.ai { position: relative; justify-self: start; background: var(--agent); border: 2px solid var(--fg); border-radius: 6px; padding: 0.5rem 0.9rem; }
+  .yl-spine li.yl-a { order: 1; } .yl-spine li.ai { order: 2; } .yl-tools .t1 { order: 3; } .yl-spine li.yl-m { order: 4; }
+  .yl-tools .t2 { order: 5; } .yl-tools .t3 { order: 6; } .your-line .dash-link { order: 7; }
+  .yl-tools > li { padding: 1rem; border-radius: 6px; background: var(--surface); border: 2px dashed var(--muted); }
+  .yl-tools > li.t2 { background: var(--agent); border: 2px solid var(--fg); }
+  .yl-spine li.ai::before, .yl-tools > li::after { content: ""; position: absolute; left: calc(-1.9rem + 7px); width: calc(1.9rem - 7px); top: 1.35rem; border-top: 1.8px solid var(--muted); }
+  .yl-tools .yl-get { margin: 0.35rem 0 0 calc(-1.9rem - 1rem - 2px + 7px); }
+  .your-line .dash-link { border: 1.5px dashed var(--fg); }
+}
+@container life (min-width: 1048px) {
+  .yl-grid {
+    --band: 4rem; --drop: 2.75rem;
+    grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr) minmax(0, 0.42fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: var(--band) auto auto; column-gap: 1.25rem; row-gap: 0;
+  }
+  .yl-band { grid-row: 1; grid-column: 1 / -1; border-radius: 12px; }
+  .yl-spine li.you { position: relative; grid-row: 1; align-self: center; color: var(--on-you); padding-left: 1.5rem; }
+  .yl-spine li.you::before { content: ""; position: absolute; left: 0.6rem; top: 50%; margin-top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--on-you); }
+  .yl-spine li.yl-a { grid-column: 1; }
+  .yl-spine li.yl-m { grid-column: 3; padding-left: 1.1rem; }
+  .yl-spine li.yl-m::before { left: 0.2rem; }
+  .yl-spine li.ai { position: relative; grid-row: 2; grid-column: 1; align-self: start; margin-top: var(--drop); background: var(--agent); border: 2px solid var(--fg); border-radius: 6px; padding: 0.9rem 1.1rem; }
+  .yl-tools > li { grid-row: 1 / 3; padding: 0 0.9rem 1.1rem; }
+  .yl-tools .t1 { grid-column: 2; } .yl-tools .t2 { grid-column: 4; } .yl-tools .t3 { grid-column: 5; }
+  .yl-tools > li::before { content: ""; position: absolute; inset: calc(var(--band) + var(--drop)) 0 0 0; border-radius: 6px; background: var(--surface); border: 2px dashed var(--muted); }
+  .yl-tools > li.t2::before { background: var(--agent); border: 2px solid var(--fg); }
+  .yl-tools > li > *, .yl-tools .yl-l > * { position: relative; }
+  .yl-tools .yl-get { order: -1; height: var(--band); display: flex; align-items: center; color: var(--on-you); font-weight: 600; margin-bottom: calc(var(--drop) + 1.1rem - 0.5rem); padding-left: 0.2rem; }
+  .arw { display: block; }
+  .arw-d, .arw-u { width: 0; border-left: 1.8px solid var(--muted); }
+  .arw-d::after { content: ""; position: absolute; left: -5.9px; bottom: -3px; border: 5px solid transparent; border-top: 7px solid var(--muted); border-bottom: 0; }
+  .arw-u::after { content: ""; position: absolute; left: -5.9px; top: -3px; border: 5px solid transparent; border-bottom: 7px solid var(--muted); border-top: 0; }
+  .arw-r { height: 0; border-top: 1.8px solid var(--muted); }
+  .arw-r::after { content: ""; position: absolute; right: -3px; top: -5.9px; border: 5px solid transparent; border-left: 7px solid var(--muted); border-right: 0; }
+  .yl-spine li.ai .arw-d { left: 1.4rem; top: calc(-1 * var(--drop) - 2px + 6px); height: calc(var(--drop) - 12px); }
+  .yl-spine li.ai .arw-r { left: calc(100% + 5px); top: 50%; width: calc(1.25rem - 10px); }
+  .yl-tools > li > .arw-u { position: absolute; left: 1.4rem; top: calc(var(--band) + 8px); height: calc(var(--drop) - 14px); }
+  .your-line .dash-link {
+    grid-row: 3; grid-column: 2 / 6; margin: 0 14.6%; position: relative;
+    border: 1.5px dashed var(--fg); border-top: 0; border-radius: 0 0 12px 12px; padding: 1.4rem 1rem 0.7rem; text-align: center;
+  }
+  .your-line .dash-link::after { content: ""; position: absolute; right: -6.75px; top: 0; border: 6px solid transparent; border-bottom: 9px solid var(--fg); border-top: 0; }
+}
+
+/* CR-5 (3 Dec 2026): /playbook's "How they work together", the PDF's page 2, and one dropdown per skill holding the
+   PDF's pages for it: the overview, what it covers and the whole skill. The words come from docs/cr-5-sources/. */
+/* No label above "How they work together" (owner, 3 Dec 2026): the heading block carries the label's hairline itself. */
+#together .section-head { border-top: 1px solid var(--rule); padding-top: 1rem; }
+.together { display: grid; gap: 1rem; max-width: 48rem; padding-left: 1.6rem; list-style: decimal; }
+.together li { padding-left: 0.3rem; }
+.together li::marker { font-weight: 600; }
+.together strong, .skill-covers strong { font-weight: 600; }
+.where { max-width: 48rem; }
+.where th[scope="row"] { width: 2.5rem; }
+.skills-full { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+details.skill { padding: 0; }
+details.skill summary { display: block; list-style: none; min-height: var(--tap); padding: 1.1rem 3rem 1.1rem 1.1rem; position: relative; }
+details.skill summary::-webkit-details-marker { display: none; }
+details.skill summary::after { content: "+"; position: absolute; right: 1.1rem; top: 1rem; font-family: var(--mono); font-size: 1.5rem; line-height: 1; color: var(--muted); }
+details.skill[open] summary::after { content: "\2212"; }
+details.skill summary:hover .skill-name { color: var(--link); }
+.skill-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; margin: 0; }
+.skill-eyebrow { font-family: var(--mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.skill-name { font-family: var(--display); font-weight: 600; font-size: var(--step-3); line-height: 1.15; overflow-wrap: anywhere; }
+.skill-sub { font-weight: 500; min-width: 0; }
+.skill-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 0 1.1rem 1.5rem; max-width: 48rem; min-width: 0; }
+.skill-body h4 { font-family: var(--display); font-weight: 600; font-size: var(--step-1); margin: 1.25rem 0 0; padding-bottom: 0.5rem; hyphens: manual; border-bottom: 1px solid var(--rule); }
+.skill-note { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; background: var(--bg); border-left: 4px solid var(--fg); padding: 0.9rem 1rem; }
+.skill-covers { display: grid; grid-template-columns: minmax(0, 1fr); }
+.skill-covers li { padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+.skill-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; min-width: 0; }
+.skill-meta { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; }
+.skill-meta div { display: block; }
+.skill-meta dt { display: inline; font-family: var(--mono); color: var(--link); }
+.skill-meta dd { display: inline; margin: 0; }
+.skill-text h5 { font-family: var(--display); font-weight: 600; font-size: var(--step-1); line-height: 1.3; margin: 1rem 0 0; hyphens: manual; }
+.skill-text h6 { font-family: var(--display); font-weight: 600; font-size: 1.125rem; margin: 0.75rem 0 0; hyphens: manual; }
+.skill-text ol, .skill-text ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding-left: 1.6rem; min-width: 0; }
+.skill-text ol { list-style: decimal; }
+.skill-text ul { list-style: disc; }
+.skill-text li ul { list-style: circle; margin-top: 0.6rem; }
+.skill-text li > p, .skill-text li > blockquote { margin-top: 0.6rem; }
+.skill-text li { min-width: 0; }
+.skill-text blockquote { margin: 0; border-left: 4px solid var(--rule); padding: 0.4rem 0 0.4rem 1rem; }
+.skill-text strong { font-weight: 600; }
+.skill-text code, .skill-head, .skill-body p, .skill-body li { overflow-wrap: anywhere; }
+
+/* CR-6 (3 Dec 2026, mock-up): header, the homepage opening on a navy band, section rhythm, type, the founder strip,
+   linked tool cards, the footer's links, the Copy button for commands and the technical pages. Existing tokens only. */
+:root { --step-2: 1.5rem; }
+
+/* S1 (C2): Home, Advisory, Tools, Playbook, About, then Contact as a button at the right end. */
+.site-nav ul { align-items: center; }
+.site-nav .nav-cta .btn { min-height: var(--tap); padding: 0.35rem 1.1rem; font-size: var(--step--1); color: var(--accent-fg); }
+.site-nav .nav-cta .btn:hover { color: var(--accent-fg); }
+@media (max-width: 39.99rem) {
+  .site-header .wrap { padding-top: max(0.4rem, env(safe-area-inset-top)); padding-bottom: 0.3rem; row-gap: 0; }
+  .brand svg { height: 2.6rem; }
+  .site-nav { width: 100%; }
+  .site-nav > ul { column-gap: 0.65rem; }
+  .site-nav a, .site-nav summary { letter-spacing: 0; }
+}
+
+/* S2 (C1): the opening on a navy band. .on-navy re-declares the tokens to the dark values, so everything inside follows. */
+.on-navy {
+  --bg: #0B1F3A; --surface: #12294A; --fg: #F2F4F7; --muted: #C0C6CF; --rule: #2A4062;
+  --accent: #FFFFFF; --accent-fg: #0B1F3A; --link: #AFC6F2; --focus: #FFD479; --agent: #1B355C;
+  background: var(--bg); color: var(--fg);
+}
+@media (prefers-color-scheme: dark) { .hero.on-navy { border-bottom: 1px solid var(--rule); } }
+.hero .lede { font-family: var(--body); font-weight: 400; font-size: var(--step-1); max-width: 60ch; color: var(--muted); }
+@media (max-width: 39.99rem) { .hero .lede { font-size: 1.125rem; } }
+.hero .plate { justify-self: start; width: clamp(12.5rem, 56vw, 15rem); }
+.plate img { border-radius: 0; }
+.plate .mk-d1-mark { display: none; }
+@media (min-width: 52rem) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } .hero .plate { width: 15rem; } }
+@media (min-width: 64rem) {
+  .hero .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .hero .plate { justify-self: center; width: clamp(20rem, 27vw, 22.5rem); }
+}
+
+/* S5 (C6): section rhythm. Grounds alternate with existing tokens; the space above a heading is twice the space below. */
+main > section { padding-block: clamp(4rem, 8vw, 6rem); }
+.ground-surface { background: var(--surface); }
+.ground-surface .card, .ground-surface .tile, .ground-surface .glance > div { background: var(--bg); }
+.section-head { margin-bottom: 2rem; }
+.stack { gap: 2rem; }
+
+/* S5 (C7.1): labels stay in IBM Plex Mono (owner, D6-B, 4 Dec 2026). */
+/* Measure: no paragraph in main runs past about 65 characters. */
+main p:not(.label):not(.pair) { max-width: 65ch; }
+main .lede { max-width: 60ch; }
+/* h3 and card titles: Montserrat 600, 24px on 30px. */
+h3, .card-title { font-family: var(--display); font-weight: 600; font-size: var(--step-2); line-height: 1.25; }
+/* /advisory: a long title spans the container, the introduction under it. */
+@media (min-width: 64rem) {
+  .opening-wide .wrap:has(.lede) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "eye" "h1" "lede" "act"; }
+  .opening-wide h1 { max-width: 30ch; }
+}
+
+/* S3 (C3): the founder strip under the Advisory offers, and the tool cards as whole-card links. */
+.founder-strip { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 1rem 1.5rem; align-items: start; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+.founder-strip img { display: block; width: 120px; height: 150px; object-fit: cover; border-radius: 6px; }
+.founder-name { font-family: var(--display); font-weight: 600; font-size: var(--step-1); }
+@media (max-width: 29.99rem) { .founder-strip { grid-template-columns: minmax(0, 1fr); } }
+.card-links > li { display: grid; min-width: 0; }
+a.card { color: var(--fg); text-decoration: none; }
+a.card .card-text { color: var(--muted); }
+a.card .card-title::after { content: "\00a0\2192"; }
+a.card:hover { border-color: var(--fg); }
+a.card:hover .card-title { text-decoration: underline; }
+/* The ring on /tools: names with clearance inside their rings (C13); the phone drawing names every stop. */
+#fit .fit-role { font-size: 20px; }
+.fit-figure .fit-ring-tall .fit-name { font-family: var(--body); font-weight: 600; font-size: 15px; fill: var(--fg); }
+.fit-figure .fit-ring-tall .fit-name.dg-on { fill: #FFFFFF; }
+.fit-figure .fit-ring-tall .fit-key { font-size: 14.5px; }
+@media (max-width: 44.99rem) { #fit .fit-figure .fit-ring-tall { max-width: 24rem; } }
+
+/* S6 (C10): one row of links at the top of the footer, at the body text size. */
+.footer-nav { grid-column: 1 / -1; }
+.footer-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.footer-nav a { font-size: var(--step--1); font-weight: 500; color: var(--fg); text-decoration: none; }
+.footer-nav a:hover { text-decoration: underline; }
+
+/* S7 (6.1): a Copy button above every command block; without a script the commands stay on the page, selectable. */
+.cmd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.5rem 0 -0.25rem; }
+.cmd-tools .btn { min-height: var(--tap); padding: 0.3rem 0.9rem; }
+
+/* S8 to S10: the technical pages. */
+.glance-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.version-line { color: var(--muted); }
+.tech-table { max-width: 64rem; }
+.tech-table td code { overflow-wrap: anywhere; }
+.quick-steps { display: grid; gap: 0.75rem; max-width: 48rem; padding-left: 1.6rem; list-style: decimal; }
+.quick-steps strong { font-weight: 600; }
+.glossary { max-width: 64rem; border-top: 1px solid var(--rule); padding-top: 1rem; color: var(--muted); }
+.glossary strong { color: var(--fg); font-weight: 600; }
+pre.report { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; font-family: var(--mono); font-size: 1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+/* T-AB, T-AC, T-AR: the one-sentence "what kind of thing it is" line in each tool's opening. */
+.opening .kind { font-weight: 500; max-width: 40rem; }
+@media (min-width: 64rem) {
+  .opening .wrap:has(.pair):has(.kind) { grid-template-areas: "pair pair" "eye ." "h1 lede" "act kind" "jump jump"; }
+  .opening .wrap > .kind { grid-area: kind; }
+}
+.fig-source { padding: 0 1rem 0.8rem; }
+/* C7.2: list items that read as paragraphs keep the same measure. */
+main .points li, main .quick-steps li { max-width: 65ch; }
+/* Fixes from running the site's checks on the mock-up. */
+:root { --step-2: min(1.5rem, 7vw); } /* card titles: capped by screen width, as the headings are, so 200% text fits 320px */
+.hero .plate { width: min(100%, clamp(12.5rem, 56vw, 15rem)); }
+@media (min-width: 52rem) { .hero .plate { width: min(100%, 15rem); } }
+@media (min-width: 64rem) { .hero .plate { width: min(100%, clamp(20rem, 27vw, 22.5rem)); } }
+a.card:hover { border-color: var(--rule); }
+.cmd-tools { margin-top: 0; }
+.founder-strip h3 { font-size: var(--step-1); }
+
+/* S1 (C2), H-B (owner, 4 Dec 2026): on phones Contact sits in row one, beside the logo; the other links form row two.
+   Keyboard order stays Home ... About, Contact (recorded in the pull request). */
+@media (max-width: 39.99rem) {
+  .site-nav .nav-cta { position: absolute; top: max(0.4rem, env(safe-area-inset-top)); right: max(var(--gutter), env(safe-area-inset-right)); }
+}
+/* The founder strip fills the width: photo, name and text, then the section's links in their own column. */
+.founder-strip { grid-template-columns: 120px minmax(0, 1fr); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: clamp(1rem, 3vw, 1.5rem); }
+.founder-strip .prose { max-width: none; }
+.strip-links { display: grid; gap: 0; grid-column: 1 / -1; }
+@media (min-width: 52rem) { .strip-links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; } }
+@media (min-width: 64rem) {
+  .founder-strip { grid-template-columns: 120px minmax(0, 1fr) auto; column-gap: 2.5rem; align-items: center; }
+  .strip-links { grid-column: 3; display: grid; justify-items: start; border-left: 1px solid var(--rule); padding-left: 2rem; }
+}
+.founder-strip p { max-width: 75ch; }
+
+/* W-B (owner, 4 Dec 2026): no line-length limit. Headings, introductions, paragraphs and lists run the full width of
+   their column; two-column sections keep their two columns. */
+main p:not(.label):not(.pair), main .lede, main .points li, main .quick-steps li, .prose, .section-head,
+.section-head-full > :not(.label), main:has(.opening) .section-head > :not(.label), .intro, .glossary,
+.founder-strip p, .opening .lede, .opening .kind, .opening-wide h1, .hero .lede { max-width: none; }
+/* /playbook: the line under each skill name in the dropdowns is regular weight (owner, 4 Dec 2026). */
+.skill-sub { font-family: var(--body); font-weight: 400; font-size: var(--step-1); line-height: 1.4; }
+
+/* Review fixes (4 Dec 2026). */
+/* 1: the founder card stacks on phones (this rule comes after the card's two-column rule, so it wins). */
+@media (max-width: 29.99rem) { .founder-strip { grid-template-columns: minmax(0, 1fr); } .founder-strip img { width: 96px; height: 120px; } }
+/* 7: the founder's name line is a sub-heading like every other (24px on 30px). */
+.founder-strip h3 { font-size: var(--step-2); }
+/* 6: at 320px the five links of row two share one row. */
+@media (max-width: 22.49rem) { .site-nav > ul { column-gap: 0; justify-content: space-between; } }
+/* 14: the record rows use the full width; dates do not break. */
+#get .tech-table { width: 100%; }
+@media (min-width: 40rem) { #get .tech-table td:nth-child(3) { white-space: nowrap; } }
+/* 15: the fact panels: four across from 64rem, so eight facts fill two rows. */
+@media (min-width: 64rem) { .glance-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* A2 (owner, 4 Dec 2026): the AsBuild and AsRecorded rings keep every word at 16px or more. The ring shows from 64rem
+   at a fixed 52rem (1 unit = 0.8px), with each description outside its circle; below 64rem the one-column drawing. */
+.diagram.diagram-orbit .diagram-wide { display: none; }
+.diagram.diagram-orbit .diagram-tall { display: block; }
+@media (min-width: 64rem) {
+  .diagram.diagram-orbit .diagram-wide { display: block; }
+  .diagram.diagram-orbit .diagram-tall { display: none; }
+}
+.diagram.diagram-orbit .diagram-wide svg { max-width: 52rem; }
+.diagram.diagram-orbit .diagram-wide .dg-num { font-size: 20px; }
+.diagram.diagram-orbit .diagram-wide .dg-role { font-size: 21px; }
+.diagram.diagram-orbit .diagram-wide .dg-act, .diagram.diagram-orbit .diagram-wide .dg-cap { font-size: 21px; }
+.diagram.diagram-orbit .diagram-wide .dg-mid { font-size: 28px; }
+.diagram.diagram-orbit .diagram-tall .dg-num { font-size: 18px; }
+.diagram.diagram-orbit .diagram-tall .dg-role { font-size: 20px; }
+.diagram.diagram-orbit .diagram-tall .dg-act, .diagram.diagram-orbit .diagram-tall .dg-cap { font-size: 18px; }
+.diagram.diagram-orbit .diagram-tall .dg-mid { font-size: 18.5px; }
+
+/* A2, /playbook (owner, 4 Dec 2026, option B): the three phases as page text, every word 16px or more. */
+.phases { margin: 0; display: grid; gap: 1.25rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: clamp(1rem, 3vw, 1.75rem); min-width: 0; }
+.ph-end { margin: 0; font-family: var(--display); font-weight: 600; padding: 0.45rem 1.1rem; border-radius: 999px; }
+.ph-start { justify-self: start; background: #0B1F3A; color: #FFFFFF; border: 2px solid var(--you-edge); }
+.ph-finish { justify-self: end; background: #C0C6CF; color: #0B1F3A; }
+.ph-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; position: relative; }
+.ph-list::before { content: ""; position: absolute; left: 31px; top: 32px; bottom: 32px; border-left: 1.5px solid var(--muted); }
+.ph-list > li { position: relative; display: grid; gap: 0.35rem; align-content: start; padding-left: 5rem; min-width: 0; }
+.ph-moon { position: absolute; left: 0; top: 0; width: 64px; height: 64px; }
+.ph-eye { margin: 0; font-family: var(--mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.ph-list h3 { margin: 0; }
+.ph-list ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.2rem; color: var(--muted); }
+@media (min-width: 52rem) {
+  .ph-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .ph-list::before { left: 64px; right: calc((100% - 4rem) / 3); top: 32px; bottom: auto; border-left: 0; border-top: 1.5px solid var(--muted); }
+  .ph-list > li { padding-left: 0; padding-top: 5rem; }
+}
+/* A2, /aschecked (owner, 4 Dec 2026): the twelve areas keep their drawing; every word 16px or more. */
+.diagram-read.ac-areas .diagram-wide .dg-li { font-size: 23px; }
+.diagram-read.ac-areas .diagram-wide .dg-ph { font-size: 23px; }
+.diagram-read.ac-areas .diagram-wide .dg-mid { font-size: 26px; }
+.diagram-read.ac-areas .diagram-tall .dg-li { font-size: 17.6px; }
+.diagram-read.ac-areas .diagram-tall .dg-ph { font-size: 19px; }
+.diagram-read.ac-areas .diagram-tall .dg-mid { font-size: 18.6px; }
