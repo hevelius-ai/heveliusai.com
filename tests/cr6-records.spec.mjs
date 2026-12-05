@@ -75,7 +75,10 @@ test("RR-4: every look difference between the approved mock-up and the built sit
     }
   }
   expect(found.filter((f) => !covered(f)).map(key), "look differences with no row").toEqual([]);
-  expect(looks.filter((d) => !found.some((f) => where(f) === where(d))).map(key), "listed look differences no longer there").toEqual([]);
+  // An entry marked "only": "win32" is a difference of a pixel or two that Linux's text layout does not show (CI); it
+  // must still be there on Windows.
+  const expected = looks.filter((d) => !d.only || d.only === process.platform);
+  expect(expected.filter((d) => !found.some((f) => where(f) === where(d))).map(key), "listed look differences no longer there").toEqual([]);
 });
 
 test("RR-1: every decision row has an id used once and a home in the work list, and every cited id has its row", () => {

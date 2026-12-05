@@ -792,8 +792,12 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   then its site folder copied unchanged into docs/cr-6-mockup/site/ (1.5 MB; the deploy publishes site/ only). RR-3 and
   RR-4 now serve it beside the build and read both in the same browser; the Windows snapshots (docs/cr-6-design-text.json,
   docs/cr-6-design-looks.json) and tools/make-design-text.mjs are removed.
-- 2026-12-05 17:16 UTC: CI on 1b6f42b (mock-up and build read in one browser, on Linux): 929 passed; RR-4 failed on two
+- 2026-12-05 17:15 UTC: CI on 1b6f42b (mock-up and build read in one browser, on Linux): 929 passed; RR-4 failed on two
   table cells of /aschecked-technical's fourth row (rows Facts, S9-2, S9-L1) that differ in width there but in width and
   height on Windows: text is laid out a little differently on the two systems. RR-4 now passes an element when the
   properties that differ are among those listed for it, and still fails on a property not listed and on a listed
   element that no longer differs (seen failing with /advisory's touch-area entries taken out).
+- 2026-12-05 17:21 UTC: CI on 5c4e7bb: 929 passed; RR-4 failed the other way: 14 listed look differences (shifts of 2
+  to 3px in /asrecorded's record table, one row height in /aschecked-technical) do not cross the 1px tolerance with
+  Linux's text layout. Those 14 entries are marked "only": "win32": still required on Windows, not on Linux. Every
+  other entry is required on both.

@@ -425,7 +425,8 @@
   "key": "/body/main/section/div/section/table/tbody/tr/th. \"Against a strong plain prompt\"",
   "props": [
    "h"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/aschecked-technical",
@@ -470,7 +471,8 @@
   "key": "/body/main/section/div/section/table/thead/tr/th. \"Change\"",
   "props": [
    "w"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -480,7 +482,8 @@
   "key": "/body/main/section/div/section/table/thead/tr/th. \"When (UTC)\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -490,7 +493,8 @@
   "key": "/body/main/section/div/section/table/thead/tr/th. \"How\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -500,7 +504,8 @@
   "key": "/body/main/section/div/section/table/thead/tr/th. \"Built by\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -510,7 +515,8 @@
   "key": "/body/main/section/div/section/table/thead/tr/th. \"Let in by\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -530,7 +536,8 @@
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"When (UTC)2026-11-10 17:05\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -540,7 +547,8 @@
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"Howpushed directly\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -550,7 +558,8 @@
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"Built byno pull request: not shown\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -560,7 +569,8 @@
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"Let in bypushed by an agent account\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -580,7 +590,8 @@
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"When (UTC)2026-11-10 19:21\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -590,7 +601,8 @@
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"Howpull request\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -600,7 +612,8 @@
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"Built byan agent account\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
@@ -610,7 +623,8 @@
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"Let in bythe owner's account\"",
   "props": [
    "x"
-  ]
+  ],
+  "only": "win32"
  },
  {
   "page": "/asrecorded",
