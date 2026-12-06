@@ -1733,7 +1733,8 @@ const sha = (text) => createHash("sha256").update(text, "utf8").digest("hex");
 const source = (name) => readFileSync(new URL(`../docs/cr-4-sources/${name}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const PROMPTS = [
   ["/asbuild-prompt", "check-prompt", source("asbuild--docs_check-prompt.md").match(/^````\n([\s\S]*?)\n````$/m)[1]],
-  ["/aschecked-prompt", "quick-check-prompt", source("aschecked--paste_quick-check-prompt.md")],
+  // CR-7 (decision CR7, 6 Dec 2026): /aschecked-prompt shows version 2, saved in docs/cr-7-sources/.
+  ["/aschecked-prompt", "quick-check-prompt", readFileSync(new URL("../docs/cr-7-sources/aschecked--quick-check-prompt-v2.md", import.meta.url), "utf8").replace(/\r\n/g, "\n")],
   ["/asrecorded-prompt", "gap-prompt", source("asrecorded--prompts_gap-prompt.md")],
   ["/asrecorded-prompt", "full-prompt", source("asrecorded--prompts_full-prompt.md")],
 ];

@@ -217,6 +217,7 @@ difference to you rather than choosing silently.
 | SK | `/playbook`'s skill text in sync with the owner's skills (PR #50) | decision SK | none | CR5-8's hashes |
 | RR | The records follow the skills as updated on 5 Dec 2026: decision ids and homes, the records check, the design comparison, the approvals audit | decision RR | RR-1, RR-2, the design comparison | none |
 | DP | The deploy tries once more by itself after a GitHub Pages failure (PR on cr-6/deploy-retry) | decision DP | DP-1, the deploy job's shape | none |
+| CR7 | AsChecked's quick-check prompt version 2 on the site; version 1's claims labelled (PR on cr-7/prompt-v2) | decision CR7 | CR7-1 to CR7-4 | the CR-4 copy list, the AsChecked prompt and technical-page words checks, RR-3 and RR-4's listed differences |
 
 Rebuilt on 5 Dec 2026 from the decision rows (engineering-build-loop 2.1; row RR): S13, WT-fixes, FU and SK were
 built without a line here; every decision row names its home in this table.
@@ -831,3 +832,50 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   exactly 60 seconds and holds that neither try names another package (each seen failing: a 600s wait, a retry with
   artifact_name). CORRECTION to the 17:50 entry: read "the environment's address is the second try's when it ran, else
   the first try's".
+- 2026-12-05 18:06 UTC: DP review round 2 (Opus 5.5, high; review-dp-r2/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM, 0 LOW;
+  round 1 closed. CI on 339a071: success. PR #52 marked ready. (Handover copy first; copy it to docs/ on the next
+  branch.)
+- 2026-12-06 20:39 UTC: PR #52 (DP) merged by the owner (chrisz-glitch), merge 05ccea9; cr-6/deploy-retry deleted on both
+  sides. Its own deploy (run 47699012043) used the retry: the first deploy-pages found 0 artifacts 0.9s after the upload
+  (20:43:37 UTC, the 4 Dec kind of failure), the job waited 60s, and the second try found the upload, created the
+  deployment and reported success (20:44:43 UTC). Row DP is proved for that kind; the "try again later" kind (the
+  deployment created, then refused) is still to prove. Live serves styles.css?v=05ccea99. No pull request open.
+  (Handover copy first; copy it to docs/ on the next branch.)
+- 2026-12-06 21:01 UTC: owner (20:42 UTC): "prompt have been updated to catch more issues ... reflect it on the website.
+  present me mock up before build and show it vs current state" (CR-7, design in cr7-2026-12-06/). Sources read: the
+  two attached PDFs (the same 14-page report of 5 Dec: v1.1 not released, prompt v2 replaces v1) and the explainer PDF
+  of 5 Dec (prompt v2 word for word, p18-20). Mock-up (cr7-2026-12-06/mockup/site/, from the live site at 05ccea9):
+  30 changes on /aschecked-prompt, /aschecked, /aschecked-technical and /tools. Design review (Opus 5.5, high):
+  round 1 CHANGES NEEDED, 1 HIGH, 7 MEDIUM, 3 LOW, all taken except filling the November date (owner's S9-2B);
+  round 2: 2 MEDIUM left open, both one-sentence fixes, made. Before/after page published (private):
+  https://claude.ai/artifact/AhvMA7N3gxKCis5s91btzs. Three decisions with the owner: CR7-1 (version 1 kept below),
+  CR7-2 (cost and time), CR7-3 (the v1.1 test on /aschecked-technical). Nothing built.
+- 2026-12-06 21:18 UTC: owner (21:05 UTC): "CR7-1 only show what have changed below version 2 in a closed section,
+  CR7-2A, CR7-3A" (rows CR7, CR7-1 to CR7-3; CR7-1 is the owner's own option). On cr-7/prompt-v2: version 2 saved in
+  docs/cr-7-sources/ (sha256 5f5b9ae9b1da..., 682 words); tests/cr7.spec.mjs (5 checks) seen failing on main, then the
+  approved edits applied to site/ by the mock-up's own script (cr7-2026-12-06/make-mockup.py, which also proves version 2
+  is version 1 plus two lines); sitemap dates for the four pages. Existing checks changed, each listed in REQUIREMENTS:
+  CR4-9, CR4-11, CR6-6, C5 item 2, S9's evidence and words data, the copy list (531 to 544, docs/cr-7-copy-changes.json),
+  RR-3 and RR-4's differences (89 new, each naming its CR-7 row; the November row's entry names S9-2, S9-L1 and CR7;
+  one stale Windows-only entry removed). Full run: 935 passed, 1 failed: E4-S3-2 on /asbuild (largest paint 2,508ms
+  against 2,500ms while the suite ran in parallel; 3 of 3 alone): QUALITY RISK, a timing check that can miss under load.
+- 2026-12-06 21:28 UTC: CR-7 code review round 1 (Opus 5.5, high, fresh session; cr7-2026-12-06/review-code/REVIEW.md):
+  CHANGES NEEDED, 1 HIGH, 4 MEDIUM, 2 PARKED; CI on 4854829 passed. All confirmed and fixed. H1: /tools' own "15 every
+  round" tile still unlabelled: labelled, with its copy entry (hub.T8.t2) and differences. M1: the labels check looked
+  only for five old forms: it now also requires the bare endings gone and the /tools tile labelled (seen failing on
+  /tools first). M2: the closed section sat on <details class="qa">, so it had no box and no sign that it opens: it is
+  now <div class="qa"><details>, as on /tools and /advisory. M3: seven /aschecked-technical look entries whose listed
+  properties CR-7's fifth row widened also name CR7-3; besides the stale Windows-only entry, the /aschecked 390px
+  height of main (S9-1) left the list too, as RR-4 now finds the differences inside it; REQUIREMENTS' counts (84 word
+  entries, 99 look entries, 13 Windows-only) updated. M4: a check runs the AsChecked word list over every new or
+  changed text in docs/cr-7-copy-changes.json. The mock-up script now starts from main's site (SITE_FROM) and gives
+  the four pages byte for byte as built. PARKED, for the owner: (P1) the technical page's limits line says "the tool
+  versions of November 2026" (the explainer's words) though the fifth test ran in December, and the fifth row sits
+  under "Result for the recommended setting"; (P2) the v1.1 point compares v1.1 in Auto mode with v1.0.0's 15.0 from
+  plan mode on an older version, which the report and explainer call confounded, and the approved text does not say so.
+- 2026-12-06 21:35 UTC: owner (21:32 UTC): "keep wording as it is" on the review's two parked points (row CR7-W).
+  CR-7 code review round 2 (Opus 5.5, high; cr7-2026-12-06/review-code-r2/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM, 0 LOW;
+  round 1's five findings closed. CI on 8a710af: success. Its two observations below the bar: RR-4's row list in
+  REQUIREMENTS named S9-1 and CR7-1, which no look entry carries now: corrected from the entries; with the closed section
+  open, its last bullet sits 1px above the box's edge (the site's .qa rule pads a closing paragraph, not a list): not
+  taken (cosmetic; a stylesheet change after the approval).

@@ -1,0 +1,229 @@
+{
+ "about": "CR-7: owner-approved changes to the copy list (decision CR7, 6 Dec 2026), applied by tools/make-copy-json.mjs after CR-6's, in the same format: { key, text } a field's new words; { fixed, page, text, remove } a fixed text off its page; { add, page, section, text } a new text on a page. Each names its decision and source.",
+ "changes": [
+  {
+   "story": "CR7",
+   "fixed": true,
+   "page": "/aschecked-prompt",
+   "text": "$0.60 a review (median, API prices)",
+   "remove": true,
+   "source": "decision CR7-2: the cost labelled"
+  },
+  {
+   "story": "CR7",
+   "fixed": true,
+   "page": "/aschecked-prompt",
+   "text": "1.3 minutes (median)",
+   "remove": true,
+   "source": "decision CR7-2: the time labelled"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P1",
+   "text": "$0.60 a review in the November comparison (version 1, median); about $3 on our four real projects in December, for either version (mean, API prices)",
+   "source": "decision CR7-2; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P1",
+   "text": "1.3 minutes in the November comparison (version 1, median); about 3 minutes on our four real projects in December, for either version (mean)",
+   "source": "decision CR7-2; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P2",
+   "text": "These uses come from the November comparison with version 1; version 2 keeps every check of version 1.",
+   "source": "decision CR7: a version 1 claim labelled; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "cprompt.P3.caption",
+   "text": "Together, the two found all 18 confirmed serious problems that any review found: 13 both, 4 only AsChecked, 1 only the prompt. AsChecked alone 17, the prompt alone 14. Two real projects of our own, three rounds; prompt version 1, November 2026.",
+   "source": "decision CR7: labelled version 1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "cprompt.P3.limits",
+   "text": "Version 1 of the prompt, 589 words, frozen before the first run; one setting (Claude Fable 5.2, medium effort); our own apps and projects.",
+   "source": "decision CR7: labelled version 1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P3",
+   "text": "Version 2: more checks",
+   "source": "decisions CR7 and CR7-3: version 2 and its test; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P3",
+   "text": "The prompt is now version 2, which adds checks for server code that fetches any address a user gives it, forged cross-site requests, sign-in limits and the app's own AI features.",
+   "source": "decisions CR7 and CR7-3: version 2 and its test; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P3",
+   "text": "On a practice app with 6 planted security problems, it found all 6 in every run (version 1 was not run on it).",
+   "source": "decisions CR7 and CR7-3: version 2 and its test; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P3",
+   "text": "On our four real projects it found as many known problems as version 1: 35 against 34 over 12 reports, level within what three runs can show.",
+   "source": "decisions CR7 and CR7-3: version 2 and its test; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P3",
+   "text": "No run changed a file, and no report showed a key.",
+   "source": "decisions CR7 and CR7-3: version 2 and its test; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P3",
+   "text": "The same checks were tried inside AsChecked, as version 1.1. It found fewer of the known problems on the four projects than version 1.0.0 (13.3 of 19 on average, against 15, under a mark of 14 fixed in advance), so it was not released: AsChecked stays at version 1.0.0, and the checks live in the prompt.",
+   "source": "decisions CR7 and CR7-3: version 2 and its test; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P3",
+   "text": "A practice app and four real projects, three runs each; the same setting as version 1; scored blind; 4 and 5 December 2026.",
+   "source": "decisions CR7 and CR7-3: version 2 and its test; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "cprompt.P4.other",
+   "text": "The full guide on GitHub (version 1)",
+   "source": "decision CR7: the guide quotes version 1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P5",
+   "text": "The quick-check prompt, version 2",
+   "source": "decision CR7; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "cprompt.P5.label",
+   "text": "682 words, frozen by its hash before its first test run.",
+   "source": "decision CR7: version 2's length; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "fixed": true,
+   "page": "/aschecked-prompt",
+   "text": "Fingerprint: SHA-256 begins 25986c019f1f, taken with Windows line endings. Any change to its text is untested.",
+   "remove": true,
+   "source": "decision CR7: version 2's fingerprint"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P5",
+   "text": "Fingerprint: SHA-256 begins 5f5b9ae9b1da, taken with Windows line endings. Any change to its text is untested.",
+   "source": "decision CR7; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P5",
+   "text": "What changed from version 1",
+   "source": "decision CR7-1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P5",
+   "text": "Version 1, the prompt we tested against AsChecked in November, had 589 words (fingerprint: SHA-256 begins 25986c019f1f, taken with Windows line endings). Version 2 adds two lines to its checklist, after \"Uncapped public endpoints that spend the owner's money (AI, email, SMS).\"; nothing else changed:",
+   "source": "decision CR7-1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P5",
+   "text": "Server routes that fetch any address a user supplies, accept cookie logins with nothing stopping requests forged from other sites, or allow unlimited login, sign-up or password-reset attempts.",
+   "source": "decision CR7-1: a line version 2 adds; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "add": true,
+   "page": "/aschecked-prompt",
+   "section": "P5",
+   "text": "The app's own AI features: outside text (user input, uploads, web pages, emails) that can steer a model holding tools, other users' data or secrets; a model's answer used unchecked in a query, command, page as HTML or file path; a system prompt that holds a secret or is the only access rule; memory or logs that show one user's content to another.",
+   "source": "decision CR7-1: a line version 2 adds; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "cprompt.P7.careful",
+   "text": "It is less careful: in the November test, on one project, version 1 copied pieces of stand-in keys into its notes in 6 of 6 runs. Use only your own project, with no real keys in the folder.",
+   "source": "decision CR7: labelled version 1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "cprompt.P7.misses",
+   "text": "In the November test, version 1 missed a rule-based check it was not told about, how GitHub Actions are pinned, and some reliability and lost-work problems that AsChecked found.",
+   "source": "decision CR7: labelled version 1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "aschecked.S5.st2",
+   "text": "After each feature: AsChecked's quick-check prompt\nAbout $0.60 and 1.3 minutes a review in the November comparison (version 1, medians, API prices).",
+   "source": "decision CR7-2: the flow line labelled version 1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "aschecked.S5.tile",
+   "text": "15 every round\nOne run of each found 15 confirmed serious problems in every round; one run alone, 6 to 13.\nTwo real projects of our own, three rounds; prompt version 1.",
+   "source": "decision CR7: labelled version 1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "aschecked.S8.t1",
+   "text": "18 of 18\nconfirmed serious problems that any review found, together; AsChecked alone 17, prompt alone 14.\nTwo real projects of our own; prompt version 1.",
+   "source": "decision CR7: labelled version 1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "aschecked.S8.t2",
+   "text": "39 of 39 runs\nfound the most serious problem. 9 runs, 3 correct apps: no false alarm.\nIn the comparison with a plain prompt (version 1): 13 sample apps with planted problems, 3 rounds each.",
+   "source": "decision CR7: labelled version 1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "hub.T8.t2",
+   "text": "15 every round\nOne run of each found 15 confirmed serious problems in every round; one run alone, 6 to 13.\nTwo real projects of our own, three rounds; prompt version 1.",
+   "source": "decision CR7: labelled version 1 (code review H1); cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
+   "key": "hub.T5.c",
+   "text": "Tool: fixed areas and rules per kind of project.\nPrompt: follows the data.\nTests: together found all 18 confirmed serious problems that any review found; AsChecked alone 17, the prompt alone 14. Two real projects of our own; prompt version 1.",
+   "source": "decision CR7: labelled version 1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  }
+ ]
+}
