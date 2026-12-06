@@ -859,3 +859,17 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   RR-3 and RR-4's differences (89 new, each naming its CR-7 row; the November row's entry names S9-2, S9-L1 and CR7;
   one stale Windows-only entry removed). Full run: 935 passed, 1 failed: E4-S3-2 on /asbuild (largest paint 2,508ms
   against 2,500ms while the suite ran in parallel; 3 of 3 alone): QUALITY RISK, a timing check that can miss under load.
+- 2026-12-06 21:28 UTC: CR-7 code review round 1 (Opus 5.5, high, fresh session; cr7-2026-12-06/review-code/REVIEW.md):
+  CHANGES NEEDED, 1 HIGH, 4 MEDIUM, 2 PARKED; CI on 4854829 passed. All confirmed and fixed. H1: /tools' own "15 every
+  round" tile still unlabelled: labelled, with its copy entry (hub.T8.t2) and differences. M1: the labels check looked
+  only for five old forms: it now also requires the bare endings gone and the /tools tile labelled (seen failing on
+  /tools first). M2: the closed section sat on <details class="qa">, so it had no box and no sign that it opens: it is
+  now <div class="qa"><details>, as on /tools and /advisory. M3: seven /aschecked-technical look entries whose listed
+  properties CR-7's fifth row widened also name CR7-3; besides the stale Windows-only entry, the /aschecked 390px
+  height of main (S9-1) left the list too, as RR-4 now finds the differences inside it; REQUIREMENTS' counts (84 word
+  entries, 99 look entries, 13 Windows-only) updated. M4: a check runs the AsChecked word list over every new or
+  changed text in docs/cr-7-copy-changes.json. The mock-up script now starts from main's site (SITE_FROM) and gives
+  the four pages byte for byte as built. PARKED, for the owner: (P1) the technical page's limits line says "the tool
+  versions of November 2026" (the explainer's words) though the fifth test ran in December, and the fifth row sits
+  under "Result for the recommended setting"; (P2) the v1.1 point compares v1.1 in Auto mode with v1.0.0's 15.0 from
+  plan mode on an older version, which the report and explainer call confounded, and the approved text does not say so.

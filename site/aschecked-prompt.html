@@ -213,9 +213,9 @@ Use plain words a non-coder understands. Open with a verdict: is this safe for r
 
 Give lesser problems the same parts in a line or two each. End with "Check yourself" and anything left unreviewed. If nothing serious turns up, say so. Before sending, reread: no secret values, nothing unproven.</pre></div>
       <p class="muted">Fingerprint: SHA-256 begins 5f5b9ae9b1da, taken with Windows line endings. Any change to its text is untested.</p>
-      <details class="qa"><summary>What changed from version 1</summary>
+      <div class="qa"><details><summary>What changed from version 1</summary>
       <p>Version 1, the prompt we tested against AsChecked in November, had 589 words (fingerprint: SHA-256 begins 25986c019f1f, taken with Windows line endings). Version 2 adds two lines to its checklist, after "Uncapped public endpoints that spend the owner's money (AI, email, SMS)."; nothing else changed:</p>
-      <ul class="points"><li>Server routes that fetch any address a user supplies, accept cookie logins with nothing stopping requests forged from other sites, or allow unlimited login, sign-up or password-reset attempts.</li><li>The app's own AI features: outside text (user input, uploads, web pages, emails) that can steer a model holding tools, other users' data or secrets; a model's answer used unchecked in a query, command, page as HTML or file path; a system prompt that holds a secret or is the only access rule; memory or logs that show one user's content to another.</li></ul></details>
+      <ul class="points"><li>Server routes that fetch any address a user supplies, accept cookie logins with nothing stopping requests forged from other sites, or allow unlimited login, sign-up or password-reset attempts.</li><li>The app's own AI features: outside text (user input, uploads, web pages, emails) that can steer a model holding tools, other users' data or secrets; a model's answer used unchecked in a query, command, page as HTML or file path; a system prompt that holds a secret or is the only access rule; memory or logs that show one user's content to another.</li></ul></details></div>
     </div>
   </section>
 

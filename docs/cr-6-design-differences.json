@@ -13,6 +13,12 @@
  },
  {
   "page": "/tools",
+  "change": "missing",
+  "row": "CR7",
+  "text": "Two real projects of our own, three rounds."
+ },
+ {
+  "page": "/tools",
   "change": "added",
   "row": "FU",
   "text": "asbuild #1 · built by an agent account · let in by the owner's account · Agent and person · check: success"
@@ -22,6 +28,12 @@
   "change": "added",
   "row": "CR7",
   "text": "AsChecked's quick-check prompt fixed areas and rules per kind of project. follows the data. together found all 18 confirmed serious problems that any review found; AsChecked alone 17, the prompt alone 14. Two real projects of our own; prompt version 1."
+ },
+ {
+  "page": "/tools",
+  "change": "added",
+  "row": "CR7",
+  "text": "Two real projects of our own, three rounds; prompt version 1."
  },
  {
   "page": "/playbook",
@@ -670,6 +682,16 @@
   ]
  },
  {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/ul/li/span.q \"Two real projects of our own, three roun\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
   "page": "/playbook",
   "change": "look",
   "width": 1440,
@@ -824,7 +846,7 @@
   "page": "/aschecked-technical",
   "change": "look",
   "width": 1440,
-  "row": "Facts, S9-2, S9-L1",
+  "row": "Facts, S9-2, S9-L1, CR7-3",
   "key": "/body/main/section/div/section/table/thead/tr/th. \"What was run\"",
   "props": [
    "w",
@@ -869,7 +891,7 @@
   "page": "/aschecked-technical",
   "change": "look",
   "width": 1440,
-  "row": "Facts, S9-2, S9-L1",
+  "row": "Facts, S9-2, S9-L1, CR7-3",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was runFour real projects with 19 p\"",
   "props": [
    "w",
@@ -881,7 +903,7 @@
   "page": "/aschecked-technical",
   "change": "look",
   "width": 1440,
-  "row": "Facts, S9-2, S9-L1",
+  "row": "Facts, S9-2, S9-L1, CR7-3",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"Result for the recommended setting15.0 o\"",
   "props": [
    "w",
@@ -916,7 +938,7 @@
   "page": "/aschecked-technical",
   "change": "look",
   "width": 1440,
-  "row": "Facts, S9-2, S9-L1",
+  "row": "Facts, S9-2, S9-L1, CR7-3",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was runEight apps written for the t\"",
   "props": [
    "w",
@@ -928,7 +950,7 @@
   "page": "/aschecked-technical",
   "change": "look",
   "width": 1440,
-  "row": "Facts, S9-2, S9-L1",
+  "row": "Facts, S9-2, S9-L1, CR7-3",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"Result for the recommended settingMost s\"",
   "props": [
    "w",
@@ -961,7 +983,7 @@
   "page": "/aschecked-technical",
   "change": "look",
   "width": 1440,
-  "row": "Facts, S9-2, S9-L1",
+  "row": "Facts, S9-2, S9-L1, CR7-3",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was run24 sample apps (19 with plan\"",
   "props": [
    "w",
@@ -983,7 +1005,7 @@
   "page": "/aschecked-technical",
   "change": "look",
   "width": 1440,
-  "row": "Facts, S9-2, S9-L1",
+  "row": "Facts, S9-2, S9-L1, CR7-3",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was run16 of the full test's sample\"",
   "props": [
    "w",
@@ -1304,6 +1326,16 @@
   "width": 390,
   "row": "HS",
   "key": "/body/main/section/div/div/div.block \"The nameJohannes Hevelius Named for Joha\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 390,
+  "row": "CR7",
+  "key": "/body/main/section/div/ul/li/span.q \"Two real projects of our own, three roun\"",
   "props": [
    "h"
   ]

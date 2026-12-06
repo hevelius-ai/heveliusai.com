@@ -215,6 +215,12 @@
   },
   {
    "story": "CR7",
+   "key": "hub.T8.t2",
+   "text": "15 every round\nOne run of each found 15 confirmed serious problems in every round; one run alone, 6 to 13.\nTwo real projects of our own, three rounds; prompt version 1.",
+   "source": "decision CR7: labelled version 1 (code review H1); cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"
+  },
+  {
+   "story": "CR7",
    "key": "hub.T5.c",
    "text": "Tool: fixed areas and rules per kind of project.\nPrompt: follows the data.\nTests: together found all 18 confirmed serious problems that any review found; AsChecked alone 17, the prompt alone 14. Two real projects of our own; prompt version 1.",
    "source": "decision CR7: labelled version 1; cr7-2026-12-06/DESIGN.md (the owner's report and explainer of 5 Dec 2026); the owner approved the design on 6 Dec 2026"

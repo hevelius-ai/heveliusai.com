@@ -87,6 +87,7 @@ const LABELLED = [
   ["/aschecked-technical", "Against a strong plain prompt (version 1)"],
   ["/aschecked-technical", "Against the plain prompt (version 1, November):"],
   ["/tools", "together found all 18 confirmed serious problems that any review found; AsChecked alone 17, the prompt alone 14. Two real projects of our own; prompt version 1."],
+  ["/tools", "Two real projects of our own, three rounds; prompt version 1."],
 ];
 test("CR7: every claim measured with version 1 says so, on /aschecked-prompt, /aschecked, /aschecked-technical and /tools", async ({ page }) => {
   for (const path of [...new Set(LABELLED.map(([p]) => p))]) {
@@ -94,8 +95,17 @@ test("CR7: every claim measured with version 1 says so, on /aschecked-prompt, /a
     const text = norm(await page.locator("main").evaluate((m) => { for (const d of m.querySelectorAll("details")) d.open = true; return m.innerText; }));
     for (const [p, t] of LABELLED.filter(([p]) => p === path)) expect(text, `${p}: ${t}`).toContain(norm(t));
     // No version 1 figure is left bare: the old unlabelled forms are gone.
-    for (const old of ["One prompt of 589 words", "$0.60 a review (median, API prices)", "1.3 minutes (median)", "About $0.60 and 1.3 minutes a review (medians, API prices).", "SHA-256 begins 25986c019f1f, taken with Windows line endings. Any change"]) expect(text, `${path}: ${old}`).not.toContain(old);
+    // The bare endings of the November figures are in no labelled form, so none of them can match one.
+    for (const old of ["One prompt of 589 words", "$0.60 a review (median, API prices)", "1.3 minutes (median)", "About $0.60 and 1.3 minutes a review (medians, API prices).", "SHA-256 begins 25986c019f1f, taken with Windows line endings. Any change",
+      "Two real projects of our own, three rounds.", "Two real projects of our own."]) expect(text, `${path}: ${old}`).not.toContain(old);
   }
+});
+
+// The AsChecked word rules on every new or changed text of CR-7: docs/cr-7-copy-changes.json is the list of its words.
+test("CR7: none of CR-7's new or changed texts uses a banned word", () => {
+  const changes = JSON.parse(file("docs/cr-7-copy-changes.json")).changes.filter((c) => typeof c.text === "string" && !c.remove);
+  expect(changes.length).toBeGreaterThan(20);
+  for (const c of changes) expect(c.text, c.key || c.text).not.toMatch(BANNED);
 });
 
 const ROW = ["Security checks: AsChecked v1.1 and prompt v2", "4 and 5 Dec 2026",
