@@ -873,3 +873,9 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   versions of November 2026" (the explainer's words) though the fifth test ran in December, and the fifth row sits
   under "Result for the recommended setting"; (P2) the v1.1 point compares v1.1 in Auto mode with v1.0.0's 15.0 from
   plan mode on an older version, which the report and explainer call confounded, and the approved text does not say so.
+- 2026-12-06 21:35 UTC: owner (21:32 UTC): "keep wording as it is" on the review's two parked points (row CR7-W).
+  CR-7 code review round 2 (Opus 5.5, high; cr7-2026-12-06/review-code-r2/REVIEW.md): APPROVE, 0 HIGH, 0 MEDIUM, 0 LOW;
+  round 1's five findings closed. CI on 8a710af: success. Its two observations below the bar: RR-4's row list in
+  REQUIREMENTS named S9-1 and CR7-1, which no look entry carries now: corrected from the entries; with the closed section
+  open, its last bullet sits 1px above the box's edge (the site's .qa rule pads a closing paragraph, not a list): not
+  taken (cosmetic; a stylesheet change after the approval).
