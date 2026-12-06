@@ -16,10 +16,14 @@ const BANNED = /\b(certified|compliant|secure|audits?|certificates?|security sca
 test("CR7-1: /aschecked-prompt shows version 2 byte for byte, its length and fingerprint, and it is the prompt copied", async ({ page }) => {
   // The saved copy is the one the README names, held to its hash, and is the whole prompt (a check that read an empty
   // or missing file would fail here).
-  const raw = readFileSync(new URL("../docs/cr-7-sources/aschecked--quick-check-prompt-v2.md", import.meta.url));
-  const sha = createHash("sha256").update(raw).digest("hex");
-  expect(file("docs/cr-7-sources/README.md")).toContain(`${sha} *aschecked--quick-check-prompt-v2.md`);
-  expect(sha.startsWith("5f5b9ae9b1da")).toBe(true);
+  // Git may hold it with either line ending (Windows checks it out with CRLF, Linux with LF), so both fingerprints are
+  // taken from the text with its line endings set: LF as the repository stores it (named in the README), CRLF as it
+  // was frozen and as the page gives it.
+  const hash = (s) => createHash("sha256").update(s, "utf8").digest("hex");
+  const lf = hash(V2), crlf = hash(V2.replace(/\n/g, "\r\n"));
+  expect(file("docs/cr-7-sources/README.md")).toContain(`${lf} *aschecked--quick-check-prompt-v2.md`);
+  expect(file("docs/cr-7-sources/README.md")).toContain(crlf);
+  expect(crlf.startsWith("5f5b9ae9b1da")).toBe(true);
   expect(words(V2)).toBe(682);
   await page.goto("/aschecked-prompt");
   const section = page.locator("#prompt");
