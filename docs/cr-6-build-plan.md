@@ -879,3 +879,19 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   REQUIREMENTS named S9-1 and CR7-1, which no look entry carries now: corrected from the entries; with the closed section
   open, its last bullet sits 1px above the box's edge (the site's .qa rule pads a closing paragraph, not a list): not
   taken (cosmetic; a stylesheet change after the approval).
+- 2026-12-06 21:56 UTC: PR #53 (CR-7) merged by the owner (chrisz-glitch), merge 6c65183; cr-7/prompt-v2 deleted on both
+  sides. Deploy run 47706959706: success on the first try (22:00 UTC; the retry steps skipped). Live check (10 of 10,
+  cr7-2026-12-06/live-check.mjs): /aschecked-prompt shows version 2 byte for byte, one prompt box, its heading, length
+  and fingerprint, the closed "What changed from version 1" with the two added lines, the version 2 block and the
+  labelled cost; /aschecked's flow and tiles, /aschecked-technical's five tests and fifth row, and both /tools figures
+  labelled "version 1"; the site serves the 6c65183 release. No pull request open. (Handover copy first; copy it to
+  docs/ on the next branch.)
+- 2026-12-06 22:25 UTC: owner (22:24 UTC): "1 and 3, skip the walkthrough": approvals audit 2 over the owner's messages
+  since the last audit (5 Dec 2026, 15:41 UTC), and a records pull request (cr-7/records) with its fixes and the log
+  entries not yet in docs/. No walkthrough for CR-7 (row CR7-WT). QUALITY RISK: the CR-7 release was not walked through
+  by a first-time user; its six checks and the live check (10 of 10) stand in for it.
+- 2026-12-06 22:30 UTC: approvals audit 2 (Opus 5.5, high, fresh session, the owner's 13 messages since 5 Dec 15:41 UTC
+  and the decision log; cr6-2026-12-03/audit-2/AUDIT.md): MISSES FOUND, 0 HIGH, 1 MEDIUM; 16 instructions and approvals
+  checked, 15 pass; everything approved is built as the rows say and the three reported merges are live. F1: "activate
+  away protocol" (5 Dec 17:50 UTC) had no row: row AW, covering the two earlier requests too (4 Dec 21:37, 5 Dec 03:34),
+  which audit 1 had listed as needing none.
