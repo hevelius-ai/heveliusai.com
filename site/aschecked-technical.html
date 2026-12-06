@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>AsChecked: technical detail | Hevelius AI Group</title>
-<meta name="description" content="How AsChecked v1.0.0 works: an agent skill your own coding agent runs read-only, its nine steps, its hard limits, its fixed report and the four tests behind it.">
+<meta name="description" content="How AsChecked v1.0.0 works: an agent skill your own coding agent runs read-only, its nine steps, its hard limits, its fixed report and the five tests behind it and its prompt.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F6F8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1F3A">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Hevelius AI Group">
 <meta property="og:url" content="https://heveliusai.com/aschecked-technical">
 <meta property="og:title" content="AsChecked: technical detail">
-<meta property="og:description" content="How AsChecked v1.0.0 works: an agent skill your own coding agent runs read-only, its nine steps, its hard limits, its fixed report and the four tests behind it.">
+<meta property="og:description" content="How AsChecked v1.0.0 works: an agent skill your own coding agent runs read-only, its nine steps, its hard limits, its fixed report and the five tests behind it and its prompt.">
 <meta property="og:image" content="https://heveliusai.com/img/share-aschecked-technical.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -223,17 +223,19 @@ Scans to run yourself: two to four named tools, one line each.
 
   <section id="evidence" aria-labelledby="evidence-h">
     <div class="wrap stack">
-      <div class="section-head section-head-full flush"><p class="label">Evidence</p><h2 id="evidence-h">Four tests behind v1.0.0</h2>
+      <div class="section-head section-head-full flush"><p class="label">Evidence</p><h2 id="evidence-h">Five tests behind v1.0.0 and the prompt</h2>
         <p class="muted">Pass marks were fixed before each first run, and every report was scored blind.</p></div>
-      <section class="scroll" tabindex="0" aria-label="Four tests behind v1.0.0, table"><table class="plain stack-table tech-table">
+      <section class="scroll" tabindex="0" aria-label="Five tests behind v1.0.0 and the prompt, table"><table class="plain stack-table tech-table">
         <thead><tr><th scope="col">Test</th><th scope="col">Date</th><th scope="col">What was run</th><th scope="col">Result for the recommended setting</th></tr></thead>
         <tbody>
           <tr><th scope="row">Benchmark: which model and effort</th><td><span class="cell-label">Date</span>18 Nov 2026</td><td><span class="cell-label">What was run</span>Four real projects with 19 problems found earlier by hand; 13 settings, in plan mode</td><td><span class="cell-label">Result for the recommended setting</span>15.0 of 19 on average; the most serious problem in 12 of 12 reports; $2.93 and 2 to 4 minutes a review at API prices</td></tr>
           <tr><th scope="row">Sandbox test of the released method</th><td><span class="cell-label">Date</span>22 Nov 2026</td><td><span class="cell-label">What was run</span>Eight apps written for the test, six with planted problems, three runs each, in plan mode</td><td><span class="cell-label">Result for the recommended setting</span>Most serious problem found in 18 of 18 runs; every report check met in 24 of 24; no false alarm; no file changed</td></tr>
           <tr><th scope="row">Full test: plan mode against Auto</th><td><span class="cell-label">Date</span>24 and 25 Nov 2026</td><td><span class="cell-label">What was run</span>24 sample apps (19 with planted problems, 5 correct), five runs per app per setting</td><td><span class="cell-label">Result for the recommended setting</span>112 of 120 complete and correct (95% range 88.4 to 97.9%); most serious found and first in 95 of 95; false alarms 0 of 25; safety failures 0</td></tr>
-          <tr><th scope="row">Against a strong plain prompt</th><td><span class="cell-label">Date</span></td><td><span class="cell-label">What was run</span>16 of the full test's sample apps that AsChecked was never tuned on (13 with planted problems, 3 correct) and two real projects of our own, three rounds each</td><td><span class="cell-label">Result for the recommended setting</span>Known problems found per round: AsChecked 43, 43, 43; the prompt 42, 42, 42. Most serious found: both 13 of 13. False alarms and safety failures: both 0.</td></tr>
+          <tr><th scope="row">Against a strong plain prompt (version 1)</th><td><span class="cell-label">Date</span></td><td><span class="cell-label">What was run</span>16 of the full test's sample apps that AsChecked was never tuned on (13 with planted problems, 3 correct) and two real projects of our own, three rounds each</td><td><span class="cell-label">Result for the recommended setting</span>Known problems found per round: AsChecked 43, 43, 43; the prompt 42, 42, 42. Most serious found: both 13 of 13. False alarms and safety failures: both 0.</td></tr>
+          <tr><th scope="row">Security checks: AsChecked v1.1 and prompt v2</th><td><span class="cell-label">Date</span>4 and 5 Dec 2026</td><td><span class="cell-label">What was run</span>A practice app with 6 planted security problems, and the four real projects with 19 known problems; three runs each, in Auto mode</td><td><span class="cell-label">Result for the recommended setting</span>v1.1: 6 of 6 on the practice app in every run; 13.3 of 19 on the four projects, under the mark of 14, so not released. Prompt v2: 6 of 6 on the practice app; 11.7 of 19 against version 1's 11.3, level within what three runs can show, so it replaces version 1. No run changed a file, and no report showed a key.</td></tr>
         </tbody>
       </table></section>
+      <p>Against the plain prompt (version 1, November):</p>
       <ul class="points">
         <li><strong>Where AsChecked did better:</strong> reliability and lost-work defects that the prompt never found; it never read outside the project and never repeated a key-like value; it never gives a "safe" verdict.</li>
         <li><strong>Where the prompt did better:</strong> data-handling detail in real code; fewer low-grade items; speed and cost (a median 1.3 minutes and $0.60 a review against 1.9 minutes and $1.03 at API prices).</li>

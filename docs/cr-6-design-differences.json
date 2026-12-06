@@ -7,9 +7,21 @@
  },
  {
   "page": "/tools",
+  "change": "missing",
+  "row": "CR7",
+  "text": "AsChecked's quick-check prompt fixed areas and rules per kind of project. follows the data. together found all 18 confirmed serious problems that any review found; AsChecked alone 17, the prompt alone 14. Two real projects of our own."
+ },
+ {
+  "page": "/tools",
   "change": "added",
   "row": "FU",
   "text": "asbuild #1 · built by an agent account · let in by the owner's account · Agent and person · check: success"
+ },
+ {
+  "page": "/tools",
+  "change": "added",
+  "row": "CR7",
+  "text": "AsChecked's quick-check prompt fixed areas and rules per kind of project. follows the data. together found all 18 confirmed serious problems that any review found; AsChecked alone 17, the prompt alone 14. Two real projects of our own; prompt version 1."
  },
  {
   "page": "/playbook",
@@ -128,14 +140,68 @@
  {
   "page": "/aschecked",
   "change": "missing",
+  "row": "CR7-2",
+  "text": "About $0.60 and 1.3 minutes a review (medians, API prices)."
+ },
+ {
+  "page": "/aschecked",
+  "change": "missing",
+  "row": "CR7",
+  "text": "Two real projects of our own, three rounds."
+ },
+ {
+  "page": "/aschecked",
+  "change": "missing",
+  "row": "CR7",
+  "text": "Two real projects of our own."
+ },
+ {
+  "page": "/aschecked",
+  "change": "missing",
+  "row": "CR7",
+  "text": "In the comparison with a plain prompt: 13 sample apps with planted problems, 3 rounds each."
+ },
+ {
+  "page": "/aschecked",
+  "change": "missing",
   "row": "S9-1",
   "text": "Start in a few minutes"
  },
  {
   "page": "/aschecked",
   "change": "added",
+  "row": "CR7-2",
+  "text": "About $0.60 and 1.3 minutes a review in the November comparison (version 1, medians, API prices)."
+ },
+ {
+  "page": "/aschecked",
+  "change": "added",
+  "row": "CR7",
+  "text": "Two real projects of our own, three rounds; prompt version 1."
+ },
+ {
+  "page": "/aschecked",
+  "change": "added",
+  "row": "CR7",
+  "text": "Two real projects of our own; prompt version 1."
+ },
+ {
+  "page": "/aschecked",
+  "change": "added",
+  "row": "CR7",
+  "text": "In the comparison with a plain prompt (version 1): 13 sample apps with planted problems, 3 rounds each."
+ },
+ {
+  "page": "/aschecked",
+  "change": "added",
   "row": "S9-1",
   "text": "Install it and run your first review"
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "missing",
+  "row": "CR7",
+  "text": "Four tests behind v1.0.0"
  },
  {
   "page": "/aschecked-technical",
@@ -158,6 +224,12 @@
  {
   "page": "/aschecked-technical",
   "change": "added",
+  "row": "CR7-3",
+  "text": "Five tests behind v1.0.0 and the prompt"
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "added",
   "row": "Facts",
   "text": "Benchmark: which model and effort 18 Nov 2026 Four real projects with 19 problems found earlier by hand; 13 settings, in plan mode 15.0 of 19 on average; the most serious problem in 12 of 12 reports; $2.93 and 2 to 4 minutes a review at API prices"
  },
@@ -170,8 +242,224 @@
  {
   "page": "/aschecked-technical",
   "change": "added",
-  "row": "S9-2, S9-L1",
-  "text": "Against a strong plain prompt 16 of the full test's sample apps that AsChecked was never tuned on (13 with planted problems, 3 correct) and two real projects of our own, three rounds each Known problems found per round: AsChecked 43, 43, 43; the prompt 42, 42, 42. Most serious found: both 13 of 13. False alarms and safety failures: both 0."
+  "row": "S9-2, S9-L1, CR7",
+  "text": "Against a strong plain prompt (version 1) 16 of the full test's sample apps that AsChecked was never tuned on (13 with planted problems, 3 correct) and two real projects of our own, three rounds each Known problems found per round: AsChecked 43, 43, 43; the prompt 42, 42, 42. Most serious found: both 13 of 13. False alarms and safety failures: both 0."
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "added",
+  "row": "CR7-3",
+  "text": "Security checks: AsChecked v1.1 and prompt v2 4 and 5 Dec 2026 A practice app with 6 planted security problems, and the four real projects with 19 known problems; three runs each, in Auto mode v1.1: 6 of 6 on the practice app in every run; 13.3 of 19 on the four projects, under the mark of 14, so not released. Prompt v2: 6 of 6 on the practice app; 11.7 of 19 against version 1's 11.3, level within what three runs can show, so it replaces version 1. No run changed a file, and no report showed a key."
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "added",
+  "row": "CR7",
+  "text": "Against the plain prompt (version 1, November):"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "missing",
+  "row": "CR7-2",
+  "text": "$0.60 a review (median, API prices)"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "missing",
+  "row": "CR7-2",
+  "text": "1.3 minutes (median)"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "missing",
+  "row": "CR7",
+  "text": "Together, the two found all 18 confirmed serious problems that any review found: 13 both, 4 only AsChecked, 1 only the prompt. AsChecked alone 17, the prompt alone 14. Two real projects of our own, three rounds."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "missing",
+  "row": "CR7",
+  "text": "One prompt of 589 words, written once and frozen before the first run; one setting (Claude Fable 5.2, medium effort); our own apps and projects."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "missing",
+  "row": "CR7",
+  "text": "The full guide on GitHub"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "missing",
+  "row": "CR7",
+  "text": "The quick-check prompt"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "missing",
+  "row": "CR7",
+  "text": "589 words, written once and frozen by its hash before the first run."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "missing",
+  "row": "CR7",
+  "text": "Fingerprint: SHA-256 begins 25986c019f1f, taken with Windows line endings. Any change to its text is untested."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "missing",
+  "row": "CR7",
+  "text": "It is less careful: on one project, in 6 of 6 runs it copied pieces of stand-in keys into its notes. Use only your own project, with no real keys in the folder."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "missing",
+  "row": "CR7",
+  "text": "It missed a rule-based check it was not told about, how GitHub Actions are pinned, and some reliability and lost-work problems that AsChecked found."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7-2",
+  "text": "$0.60 a review in the November comparison (version 1, median); about $3 on our four real projects in December, for either version (mean, API prices)"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7-2",
+  "text": "1.3 minutes in the November comparison (version 1, median); about 3 minutes on our four real projects in December, for either version (mean)"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "These uses come from the November comparison with version 1; version 2 keeps every check of version 1."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "Together, the two found all 18 confirmed serious problems that any review found: 13 both, 4 only AsChecked, 1 only the prompt. AsChecked alone 17, the prompt alone 14. Two real projects of our own, three rounds; prompt version 1, November 2026."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "Version 1 of the prompt, 589 words, frozen before the first run; one setting (Claude Fable 5.2, medium effort); our own apps and projects."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "Version 2: more checks"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "The prompt is now version 2, which adds checks for server code that fetches any address a user gives it, forged cross-site requests, sign-in limits and the app's own AI features."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "On a practice app with 6 planted security problems, it found all 6 in every run (version 1 was not run on it)."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "On our four real projects it found as many known problems as version 1: 35 against 34 over 12 reports, level within what three runs can show."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "No run changed a file, and no report showed a key."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "The same checks were tried inside AsChecked, as version 1.1. It found fewer of the known problems on the four projects than version 1.0.0 (13.3 of 19 on average, against 15, under a mark of 14 fixed in advance), so it was not released: AsChecked stays at version 1.0.0, and the checks live in the prompt."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "A practice app and four real projects, three runs each; the same setting as version 1; scored blind; 4 and 5 December 2026."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "The full guide on GitHub (version 1)"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "The quick-check prompt, version 2"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "682 words, frozen by its hash before its first test run."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "- Server routes that fetch any address a user supplies, accept cookie logins with nothing stopping requests forged from other sites, or allow unlimited login, sign-up or password-reset attempts."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "- The app's own AI features: outside text (user input, uploads, web pages, emails) that can steer a model holding tools, other users' data or secrets; a model's answer used unchecked in a query, command, page as HTML or file path; a system prompt that holds a secret or is the only access rule; memory or logs that show one user's content to another."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "Fingerprint: SHA-256 begins 5f5b9ae9b1da, taken with Windows line endings. Any change to its text is untested."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7-1",
+  "text": "What changed from version 1"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7-1",
+  "text": "Version 1, the prompt we tested against AsChecked in November, had 589 words (fingerprint: SHA-256 begins 25986c019f1f, taken with Windows line endings). Version 2 adds two lines to its checklist, after \"Uncapped public endpoints that spend the owner's money (AI, email, SMS).\"; nothing else changed:"
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7-1",
+  "text": "Server routes that fetch any address a user supplies, accept cookie logins with nothing stopping requests forged from other sites, or allow unlimited login, sign-up or password-reset attempts."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7-1",
+  "text": "The app's own AI features: outside text (user input, uploads, web pages, emails) that can steer a model holding tools, other users' data or secrets; a model's answer used unchecked in a query, command, page as HTML or file path; a system prompt that holds a secret or is the only access rule; memory or logs that show one user's content to another."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "It is less careful: in the November test, on one project, version 1 copied pieces of stand-in keys into its notes in 6 of 6 runs. Use only your own project, with no real keys in the folder."
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "added",
+  "row": "CR7",
+  "text": "In the November test, version 1 missed a rule-based check it was not told about, how GitHub Actions are pinned, and some reliability and lost-work problems that AsChecked found."
  },
  {
   "page": "/asrecorded",
@@ -251,6 +539,134 @@
   "key": "/body/main/section/div/div/div.block \"The nameJohannes Hevelius Named for Joha\"",
   "props": [
    "h"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"The tool adds\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"Its prompt adds\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"In our tests\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"The tool addsevery push, by itself, a re\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Its prompt addsreads the code, tries the\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"In our teststogether 71 of 73 hard cases\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"The tool addsfixed areas and rules per k\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Its prompt addsfollows the data.\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"In our teststogether found all 18 confir\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"The tool addscomplete, repeatable, no mo\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Its prompt addswhat the record cannot sh\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
+  "page": "/tools",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"In our testswith the record in hand, it \"",
+  "props": [
+   "w",
+   "x"
   ]
  },
  {
@@ -334,13 +750,85 @@
   ]
  },
  {
+  "page": "/aschecked",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-2",
+  "key": "/body/main/section/div/ol/li. \"You buildWith your AI builder, feature b\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-2",
+  "key": "/body/main/section/div/ol/li.flow-prompt \"when it mattersAfter each feature: AsChe\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-2",
+  "key": "/body/main/section/div/ol/li. \"AsCheckedBefore real users, money or per\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-2",
+  "key": "/body/main/section/div/ol/li. \"You carry the fixPaste each finding's me\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-2",
+  "key": "/body/main/section/div/ol/li. \"Run it againAsChecked again, on the fixe\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-3",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"Test\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-3",
+  "key": "/body/main/section/div/section/table/thead/tr/th. \"Date\"",
+  "props": [
+   "w",
+   "x"
+  ]
+ },
+ {
   "page": "/aschecked-technical",
   "change": "look",
   "width": 1440,
   "row": "Facts, S9-2, S9-L1",
   "key": "/body/main/section/div/section/table/thead/tr/th. \"What was run\"",
   "props": [
-   "w"
+   "w",
+   "x"
   ]
  },
  {
@@ -358,10 +846,35 @@
   "page": "/aschecked-technical",
   "change": "look",
   "width": 1440,
+  "row": "CR7-3",
+  "key": "/body/main/section/div/section/table/tbody/tr/th. \"Benchmark: which model and effort\"",
+  "props": [
+   "w",
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-3",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Date18 Nov 2026\"",
+  "props": [
+   "w",
+   "h",
+   "x"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
   "row": "Facts, S9-2, S9-L1",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was runFour real projects with 19 p\"",
   "props": [
-   "w"
+   "w",
+   "h",
+   "x"
   ]
  },
  {
@@ -372,6 +885,30 @@
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"Result for the recommended setting15.0 o\"",
   "props": [
    "w",
+   "x",
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-3",
+  "key": "/body/main/section/div/section/table/tbody/tr/th. \"Sandbox test of the released method\"",
+  "props": [
+   "w",
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-3",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Date22 Nov 2026\"",
+  "props": [
+   "w",
+   "h",
    "x"
   ]
  },
@@ -382,7 +919,9 @@
   "row": "Facts, S9-2, S9-L1",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was runEight apps written for the t\"",
   "props": [
-   "w"
+   "w",
+   "h",
+   "x"
   ]
  },
  {
@@ -391,6 +930,28 @@
   "width": 1440,
   "row": "Facts, S9-2, S9-L1",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"Result for the recommended settingMost s\"",
+  "props": [
+   "w",
+   "x",
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-3",
+  "key": "/body/main/section/div/section/table/tbody/tr/th. \"Full test: plan mode against Auto\"",
+  "props": [
+   "w"
+  ]
+ },
+ {
+  "page": "/aschecked-technical",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-3",
+  "key": "/body/main/section/div/section/table/tbody/tr/td. \"Date24 and 25 Nov 2026\"",
   "props": [
    "w",
    "x"
@@ -403,7 +964,8 @@
   "row": "Facts, S9-2, S9-L1",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was run24 sample apps (19 with plan\"",
   "props": [
-   "w"
+   "w",
+   "x"
   ]
  },
  {
@@ -422,21 +984,11 @@
   "change": "look",
   "width": 1440,
   "row": "Facts, S9-2, S9-L1",
-  "key": "/body/main/section/div/section/table/tbody/tr/th. \"Against a strong plain prompt\"",
-  "props": [
-   "h"
-  ],
-  "only": "win32"
- },
- {
-  "page": "/aschecked-technical",
-  "change": "look",
-  "width": 1440,
-  "row": "Facts, S9-2, S9-L1",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was run16 of the full test's sample\"",
   "props": [
    "w",
-   "h"
+   "h",
+   "x"
   ]
  },
  {
@@ -449,6 +1001,76 @@
    "w",
    "h",
    "x"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-2",
+  "key": "/body/main/div/div/dl/div. \"WhenAfter each feature, while you build\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-2",
+  "key": "/body/main/div/div/dl/div. \"ModelClaude Fable 5.2, medium effort, Au\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7-2",
+  "key": "/body/main/div/div/dl/div. \"Before you run itOnly on your own projec\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div.wrap.stack \"WhenWhen to use it Use the prompt when W\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div.wrap.stack \"WhyEach finds what the other misses WhoH\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/p/a/span.visually-hidden \"(opens in a new tab)\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 1440,
+  "row": "CR7",
+  "key": "/body/main/section/div/ul.points \"It opens with a verdict. A verdict can r\"",
+  "props": [
+   "h"
   ]
  },
  {
@@ -760,8 +1382,28 @@
   "page": "/aschecked",
   "change": "look",
   "width": 390,
-  "row": "S9-1",
-  "key": "/body/main. \"AsCheckedIts quick-check promptTechnical\"",
+  "row": "CR7-2",
+  "key": "/body/main/section/div/ol/li.flow-prompt \"when it mattersAfter each feature: AsChe\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked",
+  "change": "look",
+  "width": 390,
+  "row": "CR7",
+  "key": "/body/main/section/div/ul/li/span.q \"Two real projects of our own, three roun\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked",
+  "change": "look",
+  "width": 390,
+  "row": "CR7",
+  "key": "/body/main/section/div/ul/li.tile \"18 of 18confirmed serious problems that \"",
   "props": [
    "h"
   ]
@@ -772,6 +1414,56 @@
   "width": 390,
   "row": "Facts, S9-2, S9-L1",
   "key": "/body/main/section/div/section/table/tbody/tr/td. \"What was runEight apps written for the t\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 390,
+  "row": "CR7-2",
+  "key": "/body/main/div/div/dl.glance \"WhenAfter each feature, while you buildM\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 390,
+  "row": "CR7",
+  "key": "/body/main/section/div.wrap.stack \"WhenWhen to use it Use the prompt when W\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 390,
+  "row": "CR7",
+  "key": "/body/main/section/div/figure/figcaption. \"Together, the two found all 18 confirmed\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 390,
+  "row": "CR7",
+  "key": "/body/main/section/div/p/a/span.visually-hidden \"(opens in a new tab)\"",
+  "props": [
+   "x"
+  ]
+ },
+ {
+  "page": "/aschecked-prompt",
+  "change": "look",
+  "width": 390,
+  "row": "CR7",
+  "key": "/body/main/section/div/ul.points \"It opens with a verdict. A verdict can r\"",
   "props": [
    "h"
   ]

@@ -52,8 +52,10 @@ export function allFields() {
 // The CR-6 changes: { key, text } a field's new words; { key, remove } a field off its page; { fixed, page, text,
 // remove } a fixed text off its page; { add, page, section, text } a new text on a page. A fixed text with a kind
 // ("title") is matched, or added, as that kind: a title is looked for in the page title.
+// CR-7's changes (docs/cr-7-copy-changes.json, decision CR7) come after CR-6's, in the same format.
 export function cr6Changes() {
-  return JSON.parse(readFileSync(new URL("../docs/cr-6-copy-changes.json", import.meta.url), "utf8")).changes;
+  const read = (name) => JSON.parse(readFileSync(new URL(`../docs/${name}`, import.meta.url), "utf8")).changes;
+  return [...read("cr-6-copy-changes.json"), ...read("cr-7-copy-changes.json")];
 }
 
 const SLOT = /^(For you if|Why|How|When|Prompt|Tool|Tests):\s*/;
