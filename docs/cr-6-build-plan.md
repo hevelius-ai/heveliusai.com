@@ -914,3 +914,6 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   0 MEDIUM, 2 LOW; all nine round-1 findings closed; its own 20 edits to the skill, 17 caught, the 3 missed a program
   word or a flag. Both LOW taken: the skill, row PS and the check's header say what is held (scripts and npm commands,
   workflows, files, rows) and what is not (command flags); two long lines wrapped.
+- 2026-12-07 02:59 UTC: #54 (cr-7/records) merged by the owner (chrisz-glitch, 02:59:20 UTC, merge commit 7516fcf);
+  #55 pointed at main before cr-7/records was deleted on both sides; deploy run 47739240212 started (no site change);
+  ps/project-skill takes in main.
