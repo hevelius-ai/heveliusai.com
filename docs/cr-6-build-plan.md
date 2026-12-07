@@ -902,3 +902,11 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   gathering the facts (7 Dec 2026, 00:08 UTC, from the GitHub API): `main` has no branch protection and no ruleset, and the Claude Code
   settings hold no deny rule, so "the owner merges" (2.6), credentials (3.1) and settings (3.4) rest on instruction only,
   and no check proves locked tests unchanged (2.2): one QUALITY RISK, the owner's step; the skill says so.
+- 2026-12-07 00:22 UTC: PS review round 1 (Opus 5.5, high, fresh session; cr6-2026-12-03/review-ps/REVIEW.md): CHANGES NEEDED, 0
+  HIGH, 5 MEDIUM, 3 LOW, 1 PARKED; all confirmed, all fixed. M1: the checks held only some names (five of eight shell
+  commands not held): PS-2 now holds npm's own commands and the workflow in `gh workflow run`, PS-3 reads paths anywhere
+  in a code span, PS-4 reads the "decision" form of a citation too; the review's nine mutations are all caught now
+  (review-ps/mutate-fix.mjs), and the skill and row PS say what is not checked. M2: where the session records are. M3:
+  the build plan named as the control file. M4: the handover's two word rules (plain words with terms defined; diagrams
+  as brand pictures). M5: PS-5 at 12,000 characters, the agreed size. L1 to L3 taken; P1 (a restore instruction for
+  `npm run images`, in no record) dropped, the fact kept.

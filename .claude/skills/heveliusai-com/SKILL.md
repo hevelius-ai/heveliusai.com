@@ -8,7 +8,8 @@ description: The facts of the heveliusai.com repository that the owner's playboo
 The owner's general rules are in `engineering-playbook` and `engineering-build-loop`, the website rules in
 `www-building`. This file only gathers this repository's facts, each decided already (decision PS, 7 Dec 2026); it adds
 no rule. Where it and the decision log disagree, the decision log wins: fix this file in the same pull request.
-`tests/ps-skill.spec.mjs` holds every command, file and row named here to exist.
+`tests/ps-skill.spec.mjs` holds every npm, node, npx and gh command, repository file and decision row named here to
+exist; the `claude` command, the folders outside the repository and the numbers are not checked.
 
 ## The site
 
@@ -31,6 +32,7 @@ no rule. Where it and the decision log disagree, the decision log wins: fix this
 - Strictly factual: no invented testimonials, clients or figures; every number from its named source; a claim with no
   source in the pages the site links goes to the owner (rows F1, F2, S9-2, S10-2).
 - The founder text is not rephrased; employer names stay as written. No everyday analogies from the product documents.
+- Plain words; define a working term where it first appears. Diagrams stay brand pictures, not flowcharts.
 - When asking about wording, quote the whole current and proposed text.
 - AsBuild, AsChecked and AsRecorded are finalized: their repositories are only read, never changed (row W2). Where a
   product document and a product repository disagree, the repository wins and the owner is told (row Facts).
@@ -51,19 +53,22 @@ no rule. Where it and the decision log disagree, the decision log wins: fix this
 - The handover folder `Desktop\Hevelius\cr6-2026-12-03\` holds the working copies: `cr-6-build-plan.md` and
   `review-1\DECISIONS.md`, with every review's brief and report. Copy handover to `docs/`, never the other way (two log
   entries were lost that way once). CR-7's design and reviews are in `Desktop\Hevelius\cr7-2026-12-06\`.
-- No separate control file exists: the build plan's log and the open pull request hold the state.
+- The control file is the build plan itself (it says so in its opening lines: decisions, merge order, open items, log),
+  kept in the handover folder and copied to `docs/`; there is no separate one.
 - Approved copy is held by checks: `docs/cr-6-copy-changes.json` and `docs/cr-7-copy-changes.json` change the CR-4 copy;
-  `npm run copy` writes `tests/cr4-copy.json` (544 entries). Change the copy source and its check in the same pull
-  request, and list each changed check for the owner.
-- An approvals audit reads the owner's messages from the session records: `node tools/owner-messages.mjs <since> <out.md>
-  <record.jsonl>`; audits so far are in the handover folder's `audit-1\` and `audit-2\`.
+  `npm run copy` writes `tests/cr4-copy.json`. Change the copy source and its check in the same pull request, and list
+  each changed check for the owner.
+- An approvals audit reads the owner's messages from the session records with `tools/owner-messages.mjs`
+  (`node tools/owner-messages.mjs <since> <out.md> <record.jsonl>`). The session records are Claude Code's `.jsonl`
+  files for the Hevelius folder, in `%USERPROFILE%\.claude\projects\` (the folder named after the Hevelius path).
+  Audits so far are in the handover folder's `audit-1\` and `audit-2\`.
 
 ## Commands (run from the repository root)
 
 - `npm ci` once; `npm run check` is the full local gate: `npm run validate` (html-validate on `site/*.html`) then
   `npm test` (Playwright, Chromium). One file: `npx playwright test tests/cr7.spec.mjs`.
 - `npm run serve` serves `site/` as GitHub Pages does (404 page, gzip). `npm run copy` after a copy change;
-  `npm run images` after a logo change (it rewrites every PNG: restore the ones the story did not change);
+  `npm run images` after a logo change (it rewrites every PNG in `site/img/` and the small founder photo);
   `npm run fonts` after a font version change.
 - A page change moves its `lastmod` in `site/sitemap.xml` in the same pull request.
 
@@ -91,7 +96,8 @@ no rule. Where it and the decision log disagree, the decision log wins: fix this
 ## The owner
 
 - Shell: Windows PowerShell 5.1. Times shown to the owner in US Eastern time; records stay UTC.
-- The owner merges every pull request; I never merge, push to `main` or tag. Branch names: `cr-<n>/<short-name>`.
+- The owner merges every pull request; I never merge, push to `main` or tag. Branches so far: `cr-6/s<n>-<short-name>` for CR-6 stories (the build plan's section 4),
+  `cr-<n>/<short-name>` for other change-request work, `ps/project-skill` for this file.
 - Show designs as a published before/after page with pictures; the owner does not judge from a local preview.
 
 ## Which rules a control holds (checked 7 Dec 2026)
@@ -101,6 +107,6 @@ no rule. Where it and the decision log disagree, the decision log wins: fix this
   held by instruction only.
 - Locked acceptance tests (2.2): no hook or CI check proves them unchanged; held by review only.
 - Repository and organisation settings (3.4): no deny rule; held by instruction only.
-- Unattended work (1.17): no sandbox or separate machine; it runs on the owner's PC, which the app keeps awake.
+- Unattended work (1.17): no sandbox or separate machine; it runs on the owner's PC, kept awake while sessions run (row AW).
 
 Each of these is a QUALITY RISK until the owner adds a control; adding one is the owner's step.
