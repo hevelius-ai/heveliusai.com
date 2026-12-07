@@ -38,6 +38,11 @@ test("FP-1: the owner's photo is kept unchanged as the source", () => {
 });
 
 test("FP-2: the /about photo (640 x 800) is the owner's new photo, cut to the 4:5 frame", async ({ page }) => {
+  // The page shows that file, in the portrait and in its structured data (review FP, F1).
+  await page.goto("/about");
+  await expect(page.locator("section[aria-labelledby=founder-h] .portrait img")).toHaveAttribute("src", "img/founder-640x800.jpg");
+  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join("\n");
+  expect(ld).toContain('"image": "https://heveliusai.com/img/founder-640x800.jpg"');
   const r = await meanDiff(page, dataUri("docs/founder-photo/source.webp", "image/webp"),
     dataUri("site/img/founder-640x800.jpg", "image/jpeg"), 640, 800, CUT);
   expect(r.size).toEqual([640, 800]);

@@ -932,3 +932,8 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   `node tools/make-founder-photo.mjs` and `npm run images`. That run also rewrote six share PNGs this story does not
   need; they were restored from main. `/` and `/about` move to 2026-12-07 in the sitemap. This pull request also
   carries the records waiting since #55 (two log entries, row QR, one parking line).
+- 2026-12-07 16:46 UTC: FP review round 1 (Opus 5.5, high, fresh session; cr6-2026-12-03/review-fp/REVIEW.md, 16:39 to
+  16:45 UTC): CHANGES NEEDED, 0 HIGH, 1 MEDIUM, 1 LOW. F1 (MEDIUM, confirmed): FP-2 checked the file but not that
+  `/about` shows it; FP-2 now also opens `/about` and holds the portrait's `src` and the structured data's `image`,
+  each seen failing on a wrong address. F2 (LOW, not reproducible): the reviewer measured 25.76 for FP-3 on the stale
+  copy, this run printed 25.67; the log keeps the measured 25.7. CI passed on a202f60 (16:43 UTC).
