@@ -218,6 +218,7 @@ difference to you rather than choosing silently.
 | RR | The records follow the skills as updated on 5 Dec 2026: decision ids and homes, the records check, the design comparison, the approvals audit | decision RR | RR-1, RR-2, the design comparison | none |
 | DP | The deploy tries once more by itself after a GitHub Pages failure (PR on cr-6/deploy-retry) | decision DP | DP-1, the deploy job's shape | none |
 | CR7 | AsChecked's quick-check prompt version 2 on the site; version 1's claims labelled (PR on cr-7/prompt-v2) | decision CR7 | CR7-1 to CR7-4 | the CR-4 copy list, the AsChecked prompt and technical-page words checks, RR-3 and RR-4's listed differences |
+| PS | The project skill `.claude/skills/heveliusai-com/SKILL.md` (PR on ps/project-skill) | decision PS | PS-1 to PS-5 | none |
 
 Rebuilt on 5 Dec 2026 from the decision rows (engineering-build-loop 2.1; row RR): S13, WT-fixes, FU and SK were
 built without a line here; every decision row names its home in this table.
@@ -895,3 +896,9 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   checked, 15 pass; everything approved is built as the rows say and the three reported merges are live. F1: "activate
   away protocol" (5 Dec 17:50 UTC) had no row: row AW, covering the two earlier requests too (4 Dec 21:37, 5 Dec 03:34),
   which audit 1 had listed as needing none.
+- 2026-12-07 00:11 UTC: owner chose PS-A (00:07 UTC): the project skill `.claude/skills/heveliusai-com/SKILL.md` on branch
+  ps/project-skill, stacked on cr-7/records (#54), with checks PS-1 to PS-5 (`tests/ps-skill.spec.mjs`), seen failing
+  (5 of 5, no file) before the skill was written, and seen catching a made-up row, file and command. Found while
+  gathering the facts (7 Dec 2026, 00:08 UTC, from the GitHub API): `main` has no branch protection and no ruleset, and the Claude Code
+  settings hold no deny rule, so "the owner merges" (2.6), credentials (3.1) and settings (3.4) rest on instruction only,
+  and no check proves locked tests unchanged (2.2): one QUALITY RISK, the owner's step; the skill says so.
