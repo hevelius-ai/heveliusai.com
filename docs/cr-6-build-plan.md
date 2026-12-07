@@ -219,6 +219,7 @@ difference to you rather than choosing silently.
 | DP | The deploy tries once more by itself after a GitHub Pages failure (PR on cr-6/deploy-retry) | decision DP | DP-1, the deploy job's shape | none |
 | CR7 | AsChecked's quick-check prompt version 2 on the site; version 1's claims labelled (PR on cr-7/prompt-v2) | decision CR7 | CR7-1 to CR7-4 | the CR-4 copy list, the AsChecked prompt and technical-page words checks, RR-3 and RR-4's listed differences |
 | PS | The project skill `.claude/skills/heveliusai-com/SKILL.md` (PR on ps/project-skill) | decision PS | PS-1 to PS-5 | none |
+| FP | The owner's new photo on `/about` and the homepage founder card (PR on fp/founder-photo) | decision FP | FP-1 to FP-3 | none |
 
 Rebuilt on 5 Dec 2026 from the decision rows (engineering-build-loop 2.1; row RR): S13, WT-fixes, FU and SK were
 built without a line here; every decision row names its home in this table.
@@ -274,6 +275,8 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - C16, the five-reader test: your step, not a build step.
 - From CR-5: `REQUIREMENTS.md` lines older than CR-5 ("six pages", "seven links", the Menu button). CR-6 rewrites the
   header rows anyway; the rest stays parked.
+- A CI check that proves the agreed (locked) tests unchanged (engineering-build-loop 2.2): no control holds it today
+  (decision QR); parked until the owner asks.
 
 ## 9. Found on the way (not fixed)
 
@@ -917,3 +920,15 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
 - 2026-12-07 02:59 UTC: #54 (cr-7/records) merged by the owner (chrisz-glitch, 02:59:20 UTC, merge commit 7516fcf);
   #55 pointed at main before cr-7/records was deleted on both sides; deploy run 47739240212 started (no site change);
   ps/project-skill takes in main.
+- 2026-12-07 03:09 UTC: #55 (ps/project-skill, decision PS) merged by the owner (chrisz-glitch, 03:09:29 UTC, merge commit
+  fc639cf) after its CI passed on b2e6406 (03:06 UTC); ps/project-skill deleted on both sides; no pull request open.
+  Deploy run 47740418646 started (no site change). This entry reaches `docs/` with the next records change.
+- 2026-12-07 14:06 UTC: deploy after #55 passed (run 47740418646, checks and deploy, 03:14 UTC); live site 200. Owner
+  chose QR-3 (14:06 UTC): no control added for 2.2, 2.6, 3.1 and 3.4, an accepted QUALITY RISK (row QR); the locked-tests check is
+  parked. Rows QR and the parking line reach `docs/` with the next records change.
+- 2026-12-07 16:36 UTC: FP: the owner asked for the new photo (16:34 UTC); decision FP, branch fp/founder-photo. Checks
+  FP-1 to FP-3 (`tests/fp.spec.mjs`) written first: FP-2 failed on the old photo (mean difference 26.2 per channel,
+  limit 4), FP-3 failed once the large photo was new and its small copy old (25.7); all three pass after
+  `node tools/make-founder-photo.mjs` and `npm run images`. That run also rewrote six share PNGs this story does not
+  need; they were restored from main. `/` and `/about` move to 2026-12-07 in the sitemap. This pull request also
+  carries the records waiting since #55 (two log entries, row QR, one parking line).

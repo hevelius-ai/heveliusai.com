@@ -69,7 +69,9 @@ numbers are not checked.
 - `npm ci` once; `npm run check` is the full local gate: `npm run validate` (html-validate on `site/*.html`) then
   `npm test` (Playwright, Chromium). One file: `npx playwright test tests/cr7.spec.mjs`.
 - `npm run serve` serves `site/` as GitHub Pages does (404 page, gzip). `npm run copy` after a copy change;
-  `npm run images` after a logo change (it rewrites every PNG in `site/img/` and the small founder photo);
+  `npm run images` after a logo change (it rewrites every PNG in `site/img/` and the small founder photo); the
+  founder photo is cut from the owner's file `docs/founder-photo/source.webp` by `node tools/make-founder-photo.mjs`,
+  then `npm run images` makes its small copy (row FP);
   `npm run fonts` after a font version change.
 - A page change moves its `lastmod` in `site/sitemap.xml` in the same pull request.
 
