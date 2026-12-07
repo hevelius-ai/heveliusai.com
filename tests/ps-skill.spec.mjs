@@ -1,6 +1,6 @@
 // The project skill (decision PS): .claude/skills/heveliusai-com/SKILL.md holds this repository's facts for every new
-// session. These checks keep it from going stale: every npm, node, npx and gh command, every repository file and every
-// decision row it names exists here, and it stays short enough to load in full (the agreed "under about 3,000 tokens").
+// session. These checks keep it from going stale: every npm script and verb, workflow, repository file and decision
+// row it names exists here (not command flags or program words), and it stays short enough to load in full (the agreed "under about 3,000 tokens").
 import { readFileSync, existsSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 import { decisionIds } from "../tools/check-records.mjs";

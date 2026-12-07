@@ -910,3 +910,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   the build plan named as the control file. M4: the handover's two word rules (plain words with terms defined; diagrams
   as brand pictures). M5: PS-5 at 12,000 characters, the agreed size. L1 to L3 taken; P1 (a restore instruction for
   `npm run images`, in no record) dropped, the fact kept.
+- 2026-12-07 00:31 UTC: PS review round 2 (Opus 5.5, high, fresh session; cr6-2026-12-03/review-ps-r2/REVIEW.md): APPROVE, 0 HIGH,
+  0 MEDIUM, 2 LOW; all nine round-1 findings closed; its own 20 edits to the skill, 17 caught, the 3 missed a program
+  word or a flag. Both LOW taken: the skill, row PS and the check's header say what is held (scripts and npm commands,
+  workflows, files, rows) and what is not (command flags); two long lines wrapped.

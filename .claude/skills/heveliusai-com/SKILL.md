@@ -8,8 +8,9 @@ description: The facts of the heveliusai.com repository that the owner's playboo
 The owner's general rules are in `engineering-playbook` and `engineering-build-loop`, the website rules in
 `www-building`. This file only gathers this repository's facts, each decided already (decision PS, 7 Dec 2026); it adds
 no rule. Where it and the decision log disagree, the decision log wins: fix this file in the same pull request.
-`tests/ps-skill.spec.mjs` holds every npm, node, npx and gh command, repository file and decision row named here to
-exist; the `claude` command, the folders outside the repository and the numbers are not checked.
+`tests/ps-skill.spec.mjs` holds every package script and npm's own commands, each workflow, repository file and
+decision row named here to exist; the `claude` command, command flags, the folders outside the repository and the
+numbers are not checked.
 
 ## The site
 
@@ -96,8 +97,9 @@ exist; the `claude` command, the folders outside the repository and the numbers 
 ## The owner
 
 - Shell: Windows PowerShell 5.1. Times shown to the owner in US Eastern time; records stay UTC.
-- The owner merges every pull request; I never merge, push to `main` or tag. Branches so far: `cr-6/s<n>-<short-name>` for CR-6 stories (the build plan's section 4),
-  `cr-<n>/<short-name>` for other change-request work, `ps/project-skill` for this file.
+- The owner merges every pull request; I never merge, push to `main` or tag. Branches so far:
+  `cr-6/s<n>-<short-name>` for CR-6 stories (the build plan's section 4), `cr-<n>/<short-name>` for other
+  change-request work, `ps/project-skill` for this file.
 - Show designs as a published before/after page with pictures; the owner does not judge from a local preview.
 
 ## Which rules a control holds (checked 7 Dec 2026)
@@ -107,6 +109,7 @@ exist; the `claude` command, the folders outside the repository and the numbers 
   held by instruction only.
 - Locked acceptance tests (2.2): no hook or CI check proves them unchanged; held by review only.
 - Repository and organisation settings (3.4): no deny rule; held by instruction only.
-- Unattended work (1.17): no sandbox or separate machine; it runs on the owner's PC, kept awake while sessions run (row AW).
+- Unattended work (1.17): no sandbox or separate machine; it runs on the owner's PC, kept awake while
+  sessions run (row AW).
 
 Each of these is a QUALITY RISK until the owner adds a control; adding one is the owner's step.
