@@ -71,7 +71,7 @@ numbers are not checked.
 - `npm run serve` serves `site/` as GitHub Pages does (404 page, gzip). `npm run copy` after a copy change;
   `npm run images` after a logo change (it rewrites every PNG in `site/img/` and the small founder photo); the
   founder photo is cut from the owner's file `docs/founder-photo/source.webp` by `node tools/make-founder-photo.mjs`,
-  then `npm run images` makes its small copy (row FP);
+  then `npm run images` makes its small copy (rows FP and FP2);
   `npm run fonts` after a font version change.
 - A page change moves its `lastmod` in `site/sitemap.xml` in the same pull request.
 
