@@ -1,13 +1,13 @@
-// Decision FP (owner, 7 Dec 2026): the site shows the owner's new photo. The owner's file is kept unchanged in
-// docs/founder-photo/source.webp; the photo on /about is its 800 x 1000 cut (x 45, y 40) at 640 x 800, and the
+// Decisions FP and FP2 (owner, 7 Dec 2026): the site shows the owner's newest photo (FP2 replaced FP's). The owner's file
+// is kept unchanged in docs/founder-photo/source.webp; the photo on /about is its 716 x 895 cut (x 101, y 0) at 640 x 800, and the
 // homepage founder card's 240 x 300 file is that photo scaled down. Each picture is compared pixel by pixel with what it
 // is made from (JPEG leaves small differences; the photo it replaces differs by far more).
 import { test, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-const OWNER_FILE_SHA256 = "6bdee2f4b7f400f1f93f811bf88d4328cfbfac973e8232e4084458765e91abb4";
-const CUT = { x: 45, y: 40, width: 800, height: 1000 };
+const OWNER_FILE_SHA256 = "d3068854c11707c098c6c6479b24d041f08e52317679a736b858f1d7daf31867";
+const CUT = { x: 101, y: 0, width: 716, height: 895 };
 const MAX_MEAN_DIFF = 4; // per channel, 0 to 255
 
 const file = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url));

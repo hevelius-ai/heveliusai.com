@@ -220,6 +220,7 @@ difference to you rather than choosing silently.
 | CR7 | AsChecked's quick-check prompt version 2 on the site; version 1's claims labelled (PR on cr-7/prompt-v2) | decision CR7 | CR7-1 to CR7-4 | the CR-4 copy list, the AsChecked prompt and technical-page words checks, RR-3 and RR-4's listed differences |
 | PS | The project skill `.claude/skills/heveliusai-com/SKILL.md` (PR on ps/project-skill) | decision PS | PS-1 to PS-5 | none |
 | FP | The owner's new photo on `/about` and the homepage founder card (PR on fp/founder-photo) | decision FP | FP-1 to FP-3 | none |
+| FP2 | The owner's newest photo on `/about` and the homepage founder card (PR on fp2/founder-photo) | decision FP2 | FP-1 to FP-3 (FP-1 and FP-2 changed by decision FP2) | none |
 
 Rebuilt on 5 Dec 2026 from the decision rows (engineering-build-loop 2.1; row RR): S13, WT-fixes, FU and SK were
 built without a line here; every decision row names its home in this table.
@@ -937,3 +938,15 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   `/about` shows it; FP-2 now also opens `/about` and holds the portrait's `src` and the structured data's `image`,
   each seen failing on a wrong address. F2 (LOW, not reproducible): the reviewer measured 25.76 for FP-3 on the stale
   copy, this run printed 25.67; the log keeps the measured 25.7. CI passed on a202f60 (16:43 UTC).
+- 2026-12-07 16:58 UTC: #56 (fp/founder-photo, decision FP) merged by the owner (chrisz-glitch, 16:58:08 UTC, merge
+  commit 44c6ab6) after review round 2 APPROVE (cr6-2026-12-03/review-fp-r2/REVIEW.md) and CI on 8678e28 (16:52 UTC);
+  fp/founder-photo deleted on both sides; no pull request open. Deploy run 47872950547 started. This entry reaches
+  `docs/` with the next records change.
+- 2026-12-07 17:03 UTC: deploy after #56 passed (run 47872950547, checks and deploy, 17:03:18 UTC); both live founder
+  photos are byte-identical to the repository (SHA-256), `/about` 200.
+- 2026-12-07 18:07 UTC: FP2: the owner sent a newer photo (18:05 UTC, "update website with this photo"); decision FP2, branch
+  fp2/founder-photo. FP-1 and FP-2 changed first, by that decision (the new file's SHA-256; the cut 716 x 895 at x 101,
+  y 0): FP-2 failed on the old photo (mean difference 34.45 per channel, limit 4); all three pass after
+  `node tools/make-founder-photo.mjs` and `npm run images`. That run also rewrote six share PNGs this story does not
+  need; they were restored from main. The sitemap already shows 2026-12-07 for `/` and `/about`. This pull request
+  also carries the two entries waiting since #56.
