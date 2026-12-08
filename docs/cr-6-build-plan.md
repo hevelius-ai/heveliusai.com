@@ -222,6 +222,7 @@ difference to you rather than choosing silently.
 | FP | The owner's new photo on `/about` and the homepage founder card (PR on fp/founder-photo) | decision FP | FP-1 to FP-3 | none |
 | FP2 | The owner's newest photo on `/about` and the homepage founder card (PR on fp2/founder-photo) | decision FP2 | FP-1 to FP-3 (FP-1 and FP-2 changed by decision FP2) | none |
 | CO | The owner's company paragraph on `/about`, page and structured data (PR on co/company-text) | decision CO | E5-S2-3 and CR-4 (changed by decision CO); RR-3 and RR-4 (four differences listed) | none |
+| LOC | The company's place as "Florida, USA" on the whole site (PR on loc/florida, stacked on co/company-text) | decision LOC | LOC; E5-S2-3 and E5-S2-1 (changed by decision LOC); RR-3 (two differences listed) | none |
 
 Rebuilt on 5 Dec 2026 from the decision rows (engineering-build-loop 2.1; row RR): S13, WT-fixes, FU and SK were
 built without a line here; every decision row names its home in this table.
@@ -985,3 +986,21 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   back to the old text and passes as built. F4 (PARKED): a `node tools/serve.mjs` process on port 4173, started
   2026-12-07 18:13:40 UTC by the FP2 review session, was still running and every local gate since reused it (it serves
   files from disk, so the results stand); stopped at this entry's time.
+- 2026-12-08 18:35 UTC: CO review round 2 (Opus 5.5, high, fresh session; cr6-2026-12-03/review-co-r2/REVIEW.md, 18:30 to 18:34
+  UTC): APPROVE, 0 HIGH, 0 MEDIUM, 0 LOW, 0 PARKED; all four round-1 findings closed. Draft PR #58 open.
+- 2026-12-08 18:35 UTC: LOC: the owner asked for the company's place as "Florida, USA" across the whole site (by 18:33 UTC);
+  decision LOC, branch loc/florida on top of co/company-text (#58). Four places named Naples: `/about`'s line, its two
+  descriptions and the structured data's address, and `/advisory`'s title. Checks first: LOC (new), E5-S2-3 and E5-S2-1
+  failed on the old pages; all pass after the change. RR-3 lists the line's two differences. `/advisory` moves to
+  2026-12-08 in the sitemap.
+- 2026-12-08 18:35 UTC: CI on 116e937 passed (#58); #58 marked ready for the owner.
+- 2026-12-08 18:45 UTC: LOC review round 1 (Opus 5.5, high, fresh session; cr6-2026-12-03/review-loc/REVIEW.md, 18:37 to 18:45
+  UTC): APPROVE, 0 HIGH, 0 MEDIUM, 2 LOW, 2 PARKED. LOW 1 (taken): the 18:35 entry's "Four places" lists five mentions;
+  Naples appeared five times (`/about`'s line, its two descriptions, its address; `/advisory`'s title). LOW 2 (taken):
+  E5-S2-1's changed line now names decision LOC. PARKED: the LOC check reads the HTML pages only, not the site's other
+  text files (none names a place today); REQUIREMENTS.md lists no rows for the checks changed since FP. CI on 9f18fde
+  passed (run 48132552879, 18:43:02 UTC).
+- 2026-12-08 18:49 UTC: CI on 0fca564 passed (#59); #59 stays a draft until #58 merges.
+- 2026-12-08 18:51 UTC: #58 (co/company-text, decision CO) merged by the owner (chrisz-glitch, 18:50:54 UTC, merge commit 14b44ca)
+  after review round 2 APPROVE and CI on 116e937; #59 pointed at main before co/company-text was deleted on both sides;
+  main merged into loc/florida. Deploy watched; its result reaches `docs/` with the next records change.
