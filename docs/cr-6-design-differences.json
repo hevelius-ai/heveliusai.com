@@ -538,16 +538,6 @@
   "change": "look",
   "width": 1440,
   "row": "HS",
-  "key": "/body/main/section/div/div/div.block \"The companyHevelius AI Group LLC Heveliu\"",
-  "props": [
-   "h"
-  ]
- },
- {
-  "page": "/about",
-  "change": "look",
-  "width": 1440,
-  "row": "HS",
   "key": "/body/main/section/div/div/div.block \"The nameJohannes Hevelius Named for Joha\"",
   "props": [
    "h"
@@ -1315,16 +1305,6 @@
   "change": "look",
   "width": 390,
   "row": "HS",
-  "key": "/body/main/section/div/div/div.block \"The companyHevelius AI Group LLC Heveliu\"",
-  "props": [
-   "h"
-  ]
- },
- {
-  "page": "/about",
-  "change": "look",
-  "width": 390,
-  "row": "HS",
   "key": "/body/main/section/div/div/div.block \"The nameJohannes Hevelius Named for Joha\"",
   "props": [
    "h"
@@ -1536,6 +1516,38 @@
   "width": 390,
   "row": "S10-2",
   "key": "/body/main/div/div/dl.glance.glance-facts \"What it isA Python command-line tool Nee\"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/about",
+  "change": "missing",
+  "row": "CO",
+  "text": "Hevelius AI Group LLC is an AI advisory and developer-tools company in Naples, Florida, founded in 2026 by Christopher Zaczek. It builds AsBuild, a Claude Code plugin; AsChecked, a review method that runs in the AI tool you already use; and AsRecorded, a command-line tool that records how each change reached a GitHub repository. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance."
+ },
+ {
+  "page": "/about",
+  "change": "added",
+  "row": "CO",
+  "text": "Hevelius AI Group LLC is an AI advisory and developer-tools company in Florida, USA, founded in 2026 by Christopher Zaczek. It builds tools for reviewing the work of AI coding agents, such as Claude Code, and other AI tools that build in GitHub repositories. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance."
+ },
+ {
+  "page": "/about",
+  "change": "look",
+  "width": 1440,
+  "row": "CO",
+  "key": "/body/main/section/div/div/div/div/p. \"Hevelius AI Group LLC is an AI advisory \"",
+  "props": [
+   "h"
+  ]
+ },
+ {
+  "page": "/about",
+  "change": "look",
+  "width": 390,
+  "row": "CO",
+  "key": "/body/main/section/div/div/div/div/p. \"Hevelius AI Group LLC is an AI advisory \"",
   "props": [
    "h"
   ]

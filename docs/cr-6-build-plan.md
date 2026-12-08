@@ -221,7 +221,7 @@ difference to you rather than choosing silently.
 | PS | The project skill `.claude/skills/heveliusai-com/SKILL.md` (PR on ps/project-skill) | decision PS | PS-1 to PS-5 | none |
 | FP | The owner's new photo on `/about` and the homepage founder card (PR on fp/founder-photo) | decision FP | FP-1 to FP-3 | none |
 | FP2 | The owner's newest photo on `/about` and the homepage founder card (PR on fp2/founder-photo) | decision FP2 | FP-1 to FP-3 (FP-1 and FP-2 changed by decision FP2) | none |
-| CO | The owner's company paragraph on `/about`, page and structured data (PR on co/company-text) | decision CO | E5-S2-3 (changed by decision CO) | none |
+| CO | The owner's company paragraph on `/about`, page and structured data (PR on co/company-text) | decision CO | E5-S2-3 and CR-4 (changed by decision CO); RR-3 and RR-4 (four differences listed) | none |
 
 Rebuilt on 5 Dec 2026 from the decision rows (engineering-build-loop 2.1; row RR): S13, WT-fixes, FU and SK were
 built without a line here; every decision row names its home in this table.
@@ -966,3 +966,12 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   old paragraph, and its new structured-data line failed on its own while only the visible paragraph was new; it passes
   with both changed. `/about` moves to 2026-12-08 in the sitemap. This pull request also carries the four entries
   waiting since #57.
+- 2026-12-08 18:16 UTC: CO gate: the first `npm run check` failed 3 of 945 (RR-3 and RR-4: the new paragraph's words and height
+  had no row in `docs/cr-6-design-differences.json`; CR-4: its structured-data line still held the old sentence). I
+  committed and pushed 79149dd before reading the failure (no pull request yet; a QUALITY RISK reported to the owner):
+  my summary line read the background job's exit, not the gate's. Fixed: the four differences are listed (under row CO); CR-4's
+  line holds the new sentence (decision CO), row CO names both checks.
+- 2026-12-08 18:18 UTC: CO gate, second run: 2 of 945 failed. RR-4: the company block's height difference listed under row HS is gone
+  with the shorter text; its two entries (1440, 390px) leave `docs/cr-6-design-differences.json`. E4-S3-2 on
+  `/asrecorded` (a timing check on a page this change does not touch) failed once under the full run's load and passed
+  alone on all 14 pages: a flaky check, a QUALITY RISK reported to the owner.

@@ -1252,8 +1252,8 @@ test("CR-4: About names the three tools and the playbook; Advisory's approach na
   // CR-6 S4 (spec C4): every contact band has the same sentence, naming the three tools and advisory work. Changed with
   // S4, not named by the spec (owner's decision in the S4 pull request).
   await expect(page.locator("#contact")).toContainText("Write to us about AsBuild, AsChecked, AsRecorded or advisory work.");
-  // The structured data carries the same company sentence as the page.
-  expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain("It builds AsBuild, a Claude Code plugin; AsChecked, a review method that runs in the AI tool you already use; and AsRecorded, a command-line tool that records how each change reached a GitHub repository. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.");
+  // The structured data carries the same company sentence as the page (decision CO, 8 Dec 2026: the owner's new text).
+  expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain("It builds tools for reviewing the work of AI coding agents, such as Claude Code, and other AI tools that build in GitHub repositories. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.");
   await open(page, "/advisory");
   await expect(page.locator("main")).toContainText("The principles behind AsBuild, AsChecked, AsRecorded and our playbook apply to any process where AI does part of the work.");
   await expect(page.locator("main").getByRole("link", { name: "our playbook" })).toHaveAttribute("href", "/playbook");
