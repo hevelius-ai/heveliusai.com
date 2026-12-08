@@ -715,7 +715,7 @@ test("E5-S2-1: each page beside the main one has its own title, main heading, de
     "/asbuild": ["AsBuild: AI-written code, checked against tests you approved | Hevelius AI Group", "AsBuild", "share-asbuild.png"],
     "/aschecked": ["AsChecked: a read-only review of what you built with AI | Hevelius AI Group", "AsChecked", "share-aschecked.png"],
     "/playbook": ["The Hevelius playbook: nine rules for building with AI agents | Hevelius AI Group", "The Hevelius playbook", "share-playbook.png"],
-    "/advisory": ["AI readiness, transformation and governance advisory | Hevelius AI Group, Naples FL", "AI adoption, from first assessment to working practice.", "share-advisory.png"],
+    "/advisory": ["AI readiness, transformation and governance advisory | Hevelius AI Group, Florida, USA", "AI adoption, from first assessment to working practice.", "share-advisory.png"],
     "/about": ["About Christopher Zaczek and Hevelius AI Group | Hevelius AI Group", "Who you work with", "share-about.png"], // CR-6 S6 (C9)
   };
   for (const [path, [title, h1, share]] of Object.entries(pages)) {
@@ -808,7 +808,7 @@ test("E5-S2-3: the about page carries the founder text, the photo, the company a
   expect(text).toContain(NAME_LINE);
   const COMPANY = "Hevelius AI Group LLC is an AI advisory and developer-tools company in Florida, USA, founded in 2026 by Christopher Zaczek. It builds tools for reviewing the work of AI coding agents, such as Claude Code, and other AI tools that build in GitHub repositories. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.";
   expect(text).toContain(COMPANY);
-  expect(text).toContain("Hevelius AI Group is a company in Naples, Florida, and has no connection to any astronomical institution.");
+  expect(text).toContain("Hevelius AI Group is a company in Florida, USA, and has no connection to any astronomical institution."); // decision LOC
   const photo = page.getByRole("img", { name: "Christopher Zaczek, founder of Hevelius AI Group" });
   await expect(photo).toBeVisible();
   expect(await photo.evaluate((img) => img.naturalWidth)).toBe(640);
@@ -841,6 +841,23 @@ test("E5-S2-4: the Southwest Florida sentence is in the advisory page's introduc
   await expect(page.locator(".offer h3")).toHaveText(["AI readiness assessment", "Transformation", "Strategy and governance", "AsChecked hand review"]);
   expect(text).toContain("We have spent 15+ years on those programs with global banks"); // CR-6 S6 (decision A3)
   for (const city of ["/southwest-florida", "/naples", "/fort-myers"]) expect((await page.request.get(city)).status(), city).toBe(404);
+});
+
+// Decision LOC (owner, 8 Dec 2026): the site names the company's place as "Florida, USA", the same way everywhere. No page
+// names Naples, in its text, its title, its search and share descriptions or its structured data; /about's description
+// and the structured data's address follow.
+test("LOC: every page names the company's place as Florida, USA, never Naples", async ({ page }) => {
+  for (const path of [...PAGES, "/no-such-page"]) {
+    await page.goto(path);
+    expect(await page.content(), path).not.toMatch(/naples/i);
+  }
+  await page.goto("/about");
+  const about = "Hevelius AI Group LLC is an AI advisory and developer-tools company in Florida, USA, founded in 2026 by Christopher Zaczek after 15+ years of transformation work with global banks.";
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", about);
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", about);
+  const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  const org = data["@graph"].find((n) => n["@type"] === "Organization");
+  expect(org.address).toEqual({ "@type": "PostalAddress", addressRegion: "FL", addressCountry: "US" });
 });
 
 test("E5-S2-4: the offers heading stays on one line from 640px", async ({ page }) => {

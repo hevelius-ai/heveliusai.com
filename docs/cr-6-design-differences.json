@@ -1551,5 +1551,17 @@
   "props": [
    "h"
   ]
+ },
+ {
+  "page": "/about",
+  "change": "missing",
+  "row": "LOC",
+  "text": "Hevelius AI Group is a company in Naples, Florida, and has no connection to any astronomical institution."
+ },
+ {
+  "page": "/about",
+  "change": "added",
+  "row": "LOC",
+  "text": "Hevelius AI Group is a company in Florida, USA, and has no connection to any astronomical institution."
  }
 ]
