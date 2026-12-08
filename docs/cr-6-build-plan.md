@@ -1000,3 +1000,7 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   E5-S2-1's changed line now names decision LOC. PARKED: the LOC check reads the HTML pages only, not the site's other
   text files (none names a place today); REQUIREMENTS.md lists no rows for the checks changed since FP. CI on 9f18fde
   passed (run 48132552879, 18:43:02 UTC).
+- 2026-12-08 18:49 UTC: CI on 0fca564 passed (#59); #59 stays a draft until #58 merges.
+- 2026-12-08 18:51 UTC: #58 (co/company-text, decision CO) merged by the owner (chrisz-glitch, 18:50:54 UTC, merge commit 14b44ca)
+  after review round 2 APPROVE and CI on 116e937; #59 pointed at main before co/company-text was deleted on both sides;
+  main merged into loc/florida. Deploy watched; its result reaches `docs/` with the next records change.
