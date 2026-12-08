@@ -806,7 +806,11 @@ test("E5-S2-3: the about page carries the founder text, the photo, the company a
   const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
   expect(text).toContain(FOUNDER);
   expect(text).toContain(NAME_LINE);
-  expect(text).toContain("Hevelius AI Group LLC is an AI advisory and developer-tools company in Naples, Florida, founded in 2026 by Christopher Zaczek. It builds AsBuild, a Claude Code plugin; AsChecked, a review method that runs in the AI tool you already use; and AsRecorded, a command-line tool that records how each change reached a GitHub repository. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.");
+  const COMPANY = "Hevelius AI Group LLC is an AI advisory and developer-tools company in Florida, USA, founded in 2026 by Christopher Zaczek. It builds tools for reviewing the work of AI coding agents, such as Claude Code, and other AI tools that build in GitHub repositories. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.";
+  expect(text).toContain(COMPANY);
+  // Decision CO (owner, 8 Dec 2026): the same company text, word for word, in the structured data's Organization description.
+  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join("\n");
+  expect(ld).toContain(`"description": ${JSON.stringify(COMPANY)}`);
   expect(text).toContain("Hevelius AI Group is a company in Naples, Florida, and has no connection to any astronomical institution.");
   const photo = page.getByRole("img", { name: "Christopher Zaczek, founder of Hevelius AI Group" });
   await expect(photo).toBeVisible();

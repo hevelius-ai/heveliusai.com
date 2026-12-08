@@ -221,6 +221,7 @@ difference to you rather than choosing silently.
 | PS | The project skill `.claude/skills/heveliusai-com/SKILL.md` (PR on ps/project-skill) | decision PS | PS-1 to PS-5 | none |
 | FP | The owner's new photo on `/about` and the homepage founder card (PR on fp/founder-photo) | decision FP | FP-1 to FP-3 | none |
 | FP2 | The owner's newest photo on `/about` and the homepage founder card (PR on fp2/founder-photo) | decision FP2 | FP-1 to FP-3 (FP-1 and FP-2 changed by decision FP2) | none |
+| CO | The owner's company paragraph on `/about`, page and structured data (PR on co/company-text) | decision CO | E5-S2-3 (changed by decision CO) | none |
 
 Rebuilt on 5 Dec 2026 from the decision rows (engineering-build-loop 2.1; row RR): S13, WT-fixes, FU and SK were
 built without a line here; every decision row names its home in this table.
@@ -950,3 +951,18 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   `node tools/make-founder-photo.mjs` and `npm run images`. That run also rewrote six share PNGs this story does not
   need; they were restored from main. The sitemap already shows 2026-12-07 for `/` and `/about`. This pull request
   also carries the two entries waiting since #56.
+- 2026-12-07 18:15 UTC: FP2 review round 1 (Opus 5.5, high, fresh session; cr6-2026-12-03/review-fp2/REVIEW.md, 18:10 to
+  18:14 UTC): APPROVE, 0 HIGH, 0 MEDIUM, 0 LOW, 0 PARKED. Draft PR #57 opened; this entry reaches `docs/` with the
+  next records change.
+- 2026-12-07 18:15 UTC: CI on 74f68e1 passed (run 47887453292, checks, 18:15:30 UTC); #57 marked ready for the owner.
+- 2026-12-07 19:43 UTC: #57 (fp2/founder-photo, decision FP2) merged by the owner (chrisz-glitch, 19:42:59 UTC, merge
+  commit 803a3c0) after review round 1 APPROVE and CI on 74f68e1; fp2/founder-photo deleted on both sides; no pull
+  request open. This entry reaches `docs/` with the next records change.
+- 2026-12-07 19:57 UTC: deploy after #57 passed (run 47904235680; GitHub started it at 19:51:22 UTC, about 8 minutes after the
+  merge; checks 19:56:11, deploy 19:57:30 UTC); both live founder photos are byte-identical to the repository
+  (SHA-256), `/about` 200.
+- 2026-12-08 18:13 UTC: CO: the owner approved the company paragraph for `/about` (sent in full by 18:11 UTC: option 1A
+  with "Florida, USA"); decision CO, branch co/company-text. E5-S2-3 changed first, by that decision: it failed on the
+  old paragraph, and its new structured-data line failed on its own while only the visible paragraph was new; it passes
+  with both changed. `/about` moves to 2026-12-08 in the sitemap. This pull request also carries the four entries
+  waiting since #57.
