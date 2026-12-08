@@ -975,3 +975,13 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   with the shorter text; its two entries (1440, 390px) leave `docs/cr-6-design-differences.json`. E4-S3-2 on
   `/asrecorded` (a timing check on a page this change does not touch) failed once under the full run's load and passed
   alone on all 14 pages: a flaky check, a QUALITY RISK reported to the owner.
+- 2026-12-08 18:28 UTC: CO review round 1 (Opus 5.5, high, fresh session; cr6-2026-12-03/review-co/REVIEW.md, 18:21 to 18:27
+  UTC): CHANGES NEEDED, 0 HIGH, 2 MEDIUM, 1 LOW, 1 PARKED; all confirmed. F1 (MEDIUM): the 18:18 entry's reason is
+  untrue. The company block still differs in height from the mock-up; RR-4 no longer reports it on its own because the
+  new paragraph inside it differs (`tools/design-looks.mjs` leaves such a box out). Removing the two entries under row
+  HS stands; row CO now gives the true reason. F2 (MEDIUM): the 2026-12-07 19:57 entry's "GitHub started it at
+  19:51:22 UTC" is wrong: run 47904235680 was created and started at 19:51:02 UTC (19:51:22 is when my wait loop saw
+  it). F3 (LOW, taken): E5-S2-3 now holds the Organization's description itself; it failed with that description put
+  back to the old text and passes as built. F4 (PARKED): a `node tools/serve.mjs` process on port 4173, started
+  2026-12-07 18:13:40 UTC by the FP2 review session, was still running and every local gate since reused it (it serves
+  files from disk, so the results stand); stopped at this entry's time.
