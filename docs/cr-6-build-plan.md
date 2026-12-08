@@ -221,6 +221,7 @@ difference to you rather than choosing silently.
 | PS | The project skill `.claude/skills/heveliusai-com/SKILL.md` (PR on ps/project-skill) | decision PS | PS-1 to PS-5 | none |
 | FP | The owner's new photo on `/about` and the homepage founder card (PR on fp/founder-photo) | decision FP | FP-1 to FP-3 | none |
 | FP2 | The owner's newest photo on `/about` and the homepage founder card (PR on fp2/founder-photo) | decision FP2 | FP-1 to FP-3 (FP-1 and FP-2 changed by decision FP2) | none |
+| CO | The owner's company paragraph on `/about`, page and structured data (PR on co/company-text) | decision CO | E5-S2-3 and CR-4 (changed by decision CO); RR-3 and RR-4 (four differences listed) | none |
 
 Rebuilt on 5 Dec 2026 from the decision rows (engineering-build-loop 2.1; row RR): S13, WT-fixes, FU and SK were
 built without a line here; every decision row names its home in this table.
@@ -950,3 +951,37 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   `node tools/make-founder-photo.mjs` and `npm run images`. That run also rewrote six share PNGs this story does not
   need; they were restored from main. The sitemap already shows 2026-12-07 for `/` and `/about`. This pull request
   also carries the two entries waiting since #56.
+- 2026-12-07 18:15 UTC: FP2 review round 1 (Opus 5.5, high, fresh session; cr6-2026-12-03/review-fp2/REVIEW.md, 18:10 to
+  18:14 UTC): APPROVE, 0 HIGH, 0 MEDIUM, 0 LOW, 0 PARKED. Draft PR #57 opened; this entry reaches `docs/` with the
+  next records change.
+- 2026-12-07 18:15 UTC: CI on 74f68e1 passed (run 47887453292, checks, 18:15:30 UTC); #57 marked ready for the owner.
+- 2026-12-07 19:43 UTC: #57 (fp2/founder-photo, decision FP2) merged by the owner (chrisz-glitch, 19:42:59 UTC, merge
+  commit 803a3c0) after review round 1 APPROVE and CI on 74f68e1; fp2/founder-photo deleted on both sides; no pull
+  request open. This entry reaches `docs/` with the next records change.
+- 2026-12-07 19:57 UTC: deploy after #57 passed (run 47904235680; GitHub started it at 19:51:22 UTC, about 8 minutes after the
+  merge; checks 19:56:11, deploy 19:57:30 UTC); both live founder photos are byte-identical to the repository
+  (SHA-256), `/about` 200.
+- 2026-12-08 18:13 UTC: CO: the owner approved the company paragraph for `/about` (sent in full by 18:11 UTC: option 1A
+  with "Florida, USA"); decision CO, branch co/company-text. E5-S2-3 changed first, by that decision: it failed on the
+  old paragraph, and its new structured-data line failed on its own while only the visible paragraph was new; it passes
+  with both changed. `/about` moves to 2026-12-08 in the sitemap. This pull request also carries the four entries
+  waiting since #57.
+- 2026-12-08 18:16 UTC: CO gate: the first `npm run check` failed 3 of 945 (RR-3 and RR-4: the new paragraph's words and height
+  had no row in `docs/cr-6-design-differences.json`; CR-4: its structured-data line still held the old sentence). I
+  committed and pushed 79149dd before reading the failure (no pull request yet; a QUALITY RISK reported to the owner):
+  my summary line read the background job's exit, not the gate's. Fixed: the four differences are listed (under row CO); CR-4's
+  line holds the new sentence (decision CO), row CO names both checks.
+- 2026-12-08 18:18 UTC: CO gate, second run: 2 of 945 failed. RR-4: the company block's height difference listed under row HS is gone
+  with the shorter text; its two entries (1440, 390px) leave `docs/cr-6-design-differences.json`. E4-S3-2 on
+  `/asrecorded` (a timing check on a page this change does not touch) failed once under the full run's load and passed
+  alone on all 14 pages: a flaky check, a QUALITY RISK reported to the owner.
+- 2026-12-08 18:28 UTC: CO review round 1 (Opus 5.5, high, fresh session; cr6-2026-12-03/review-co/REVIEW.md, 18:21 to 18:27
+  UTC): CHANGES NEEDED, 0 HIGH, 2 MEDIUM, 1 LOW, 1 PARKED; all confirmed. F1 (MEDIUM): the 18:18 entry's reason is
+  untrue. The company block still differs in height from the mock-up; RR-4 no longer reports it on its own because the
+  new paragraph inside it differs (`tools/design-looks.mjs` leaves such a box out). Removing the two entries under row
+  HS stands; row CO now gives the true reason. F2 (MEDIUM): the 2026-12-07 19:57 entry's "GitHub started it at
+  19:51:22 UTC" is wrong: run 47904235680 was created and started at 19:51:02 UTC (19:51:22 is when my wait loop saw
+  it). F3 (LOW, taken): E5-S2-3 now holds the Organization's description itself; it failed with that description put
+  back to the old text and passes as built. F4 (PARKED): a `node tools/serve.mjs` process on port 4173, started
+  2026-12-07 18:13:40 UTC by the FP2 review session, was still running and every local gate since reused it (it serves
+  files from disk, so the results stand); stopped at this entry's time.

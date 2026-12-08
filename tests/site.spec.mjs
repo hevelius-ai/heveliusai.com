@@ -806,7 +806,8 @@ test("E5-S2-3: the about page carries the founder text, the photo, the company a
   const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
   expect(text).toContain(FOUNDER);
   expect(text).toContain(NAME_LINE);
-  expect(text).toContain("Hevelius AI Group LLC is an AI advisory and developer-tools company in Naples, Florida, founded in 2026 by Christopher Zaczek. It builds AsBuild, a Claude Code plugin; AsChecked, a review method that runs in the AI tool you already use; and AsRecorded, a command-line tool that records how each change reached a GitHub repository. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.");
+  const COMPANY = "Hevelius AI Group LLC is an AI advisory and developer-tools company in Florida, USA, founded in 2026 by Christopher Zaczek. It builds tools for reviewing the work of AI coding agents, such as Claude Code, and other AI tools that build in GitHub repositories. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.";
+  expect(text).toContain(COMPANY);
   expect(text).toContain("Hevelius AI Group is a company in Naples, Florida, and has no connection to any astronomical institution.");
   const photo = page.getByRole("img", { name: "Christopher Zaczek, founder of Hevelius AI Group" });
   await expect(photo).toBeVisible();
@@ -823,6 +824,8 @@ test("E5-S2-3: the about page carries the founder text, the photo, the company a
   const org = data["@graph"].find((n) => n["@type"] === "Organization");
   expect(org.sameAs).toEqual(["https://www.linkedin.com/company/hevelius-ai-group-llc/"]);
   expect(org.founder["@id"]).toBe(person["@id"]);
+  // Decision CO (owner, 8 Dec 2026): the same company text, word for word, is the Organization's description (review CO, F3).
+  expect(org.description).toBe(COMPANY);
 });
 
 // CR-6 S6 (decision Q; owner's decision in the S6 pull request): the approved answer to "Where do you work?" repeats the
@@ -1248,8 +1251,8 @@ test("CR-4: About names the three tools and the playbook; Advisory's approach na
   // CR-6 S4 (spec C4): every contact band has the same sentence, naming the three tools and advisory work. Changed with
   // S4, not named by the spec (owner's decision in the S4 pull request).
   await expect(page.locator("#contact")).toContainText("Write to us about AsBuild, AsChecked, AsRecorded or advisory work.");
-  // The structured data carries the same company sentence as the page.
-  expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain("It builds AsBuild, a Claude Code plugin; AsChecked, a review method that runs in the AI tool you already use; and AsRecorded, a command-line tool that records how each change reached a GitHub repository. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.");
+  // The structured data carries the same company sentence as the page (decision CO, 8 Dec 2026: the owner's new text).
+  expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain("It builds tools for reviewing the work of AI coding agents, such as Claude Code, and other AI tools that build in GitHub repositories. It publishes the rules it builds by, and advises organizations on AI readiness, transformation and governance.");
   await open(page, "/advisory");
   await expect(page.locator("main")).toContainText("The principles behind AsBuild, AsChecked, AsRecorded and our playbook apply to any process where AI does part of the work.");
   await expect(page.locator("main").getByRole("link", { name: "our playbook" })).toHaveAttribute("href", "/playbook");
