@@ -715,7 +715,7 @@ test("E5-S2-1: each page beside the main one has its own title, main heading, de
     "/asbuild": ["AsBuild: AI-written code, checked against tests you approved | Hevelius AI Group", "AsBuild", "share-asbuild.png"],
     "/aschecked": ["AsChecked: a read-only review of what you built with AI | Hevelius AI Group", "AsChecked", "share-aschecked.png"],
     "/playbook": ["The Hevelius playbook: nine rules for building with AI agents | Hevelius AI Group", "The Hevelius playbook", "share-playbook.png"],
-    "/advisory": ["AI readiness, transformation and governance advisory | Hevelius AI Group, Florida, USA", "AI adoption, from first assessment to working practice.", "share-advisory.png"],
+    "/advisory": ["AI readiness, transformation and governance advisory | Hevelius AI Group, Florida, USA", "AI adoption, from first assessment to working practice.", "share-advisory.png"],  // decision LOC
     "/about": ["About Christopher Zaczek and Hevelius AI Group | Hevelius AI Group", "Who you work with", "share-about.png"], // CR-6 S6 (C9)
   };
   for (const [path, [title, h1, share]] of Object.entries(pages)) {

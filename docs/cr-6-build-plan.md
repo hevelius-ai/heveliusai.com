@@ -994,3 +994,9 @@ HIGH and MEDIUM findings are handled like review findings. Your own try comes la
   failed on the old pages; all pass after the change. RR-3 lists the line's two differences. `/advisory` moves to
   2026-12-08 in the sitemap.
 - 2026-12-08 18:35 UTC: CI on 116e937 passed (#58); #58 marked ready for the owner.
+- 2026-12-08 18:45 UTC: LOC review round 1 (Opus 5.5, high, fresh session; cr6-2026-12-03/review-loc/REVIEW.md, 18:37 to 18:45
+  UTC): APPROVE, 0 HIGH, 0 MEDIUM, 2 LOW, 2 PARKED. LOW 1 (taken): the 18:35 entry's "Four places" lists five mentions;
+  Naples appeared five times (`/about`'s line, its two descriptions, its address; `/advisory`'s title). LOW 2 (taken):
+  E5-S2-1's changed line now names decision LOC. PARKED: the LOC check reads the HTML pages only, not the site's other
+  text files (none names a place today); REQUIREMENTS.md lists no rows for the checks changed since FP. CI on 9f18fde
+  passed (run 48132552879, 18:43:02 UTC).
